@@ -1,5 +1,8 @@
 * text=auto !eol
 /CMakeLists.txt -text
+core/CMakeLists.txt -text
+core/include/deepframework/core.hpp -text
+core/include/deepframework/core/compilerdetection.hpp -text
 xml/CMakeLists.txt -text
 xml/include/deepframework/xml.hpp -text
 xml/include/deepframework/xml/document.hpp -text
