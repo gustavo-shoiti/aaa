@@ -2,6 +2,7 @@
 #define __DEEPFRAMEWORK_XML_DOCUMENT_HPP_INCLUDED
 
 #include "deepframework/xml/node.hpp"
+#include "deepframework/xml/detail/config.hpp"
 
 #include <string>
 #include <iterator>
@@ -11,42 +12,26 @@ namespace xml {
 
 class document;
 
-deepframework::xml::document load_document(const std::string &file_name);
-deepframework::xml::document load_document(const char *buffer, std::size_t buffer_size);
+DEEPFW_XMLMODULE_PUBLIC deepframework::xml::document load_document(const std::string &file_name);
+DEEPFW_XMLMODULE_PUBLIC deepframework::xml::document load_document(const char *buffer, std::size_t buffer_size);
 
-class document
+class DEEPFW_XMLMODULE_PUBLIC document : public deepframework::xml::node
 {
 public:
-    typedef deepframework::xml::node_iterator       iterator;
-    typedef deepframework::xml::const_node_iterator const_iterator;
-    typedef std::reverse_iterator<iterator>         reverse_iterator;
-    typedef std::reverse_iterator<const_iterator>   const_reverse_iterator;
-
     document();
+    document(const document &other); /* FIXME: APAGAR O CONSTRUTOR DE CÓPIA */
     ~document();
 
-    iterator begin();
-    const_iterator begin() const;
-    const_iterator cbegin() const;
-
-    iterator end();
-    const_iterator end() const;
-    const_iterator cend() const;
-
-    reverse_iterator rbegin();
-    const_reverse_iterator rbegin() const;
-    const_reverse_iterator crbegin() const;
-
-    reverse_iterator rend();
-    const_reverse_iterator rend() const;
-    const_reverse_iterator crend() const;
+#if defined(DEEPFW_CXXFEATURE_RVALUEREF)
+    document(document &&other);
+    document &operator=(document &&other);
+#endif
 
 private:
     friend document deepframework::xml::load_document(const std::string &);
     friend document deepframework::xml::load_document(const char *, std::size_t);
 
-    struct impl;
-    impl *m_impl;
+    explicit document(xmlDoc *ptr);
 };
 
 } /* xml */

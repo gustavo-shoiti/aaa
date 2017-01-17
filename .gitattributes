@@ -5,6 +5,8 @@ core/include/deepframework/core.hpp -text
 core/include/deepframework/core/compilerdetection.hpp -text
 xml/CMakeLists.txt -text
 xml/include/deepframework/xml.hpp -text
+xml/include/deepframework/xml/detail/config.hpp -text
 xml/include/deepframework/xml/document.hpp -text
 xml/include/deepframework/xml/node.hpp -text
 xml/src/document.cpp -text
+xml/src/node.cpp -text
