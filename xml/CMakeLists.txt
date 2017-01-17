@@ -1,5 +1,3 @@
-cmake_minimum_required(VERSION 2.8)
-
 project(xml)
 
 find_package(LibXml2 REQUIRED)
