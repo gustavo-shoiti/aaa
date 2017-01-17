@@ -22,6 +22,8 @@
 * +---------------------------------------------+
 * | DEEPFW_CXXFEATURE_DEFAULTEDDELETEDFUNCTIONS |
 * +---------------------------------------------+
+* | DEEPFW_CXXFEATURE_NULLPTR                   |
+* +---------------------------------------------+
 */
 
 #if !defined(DEEPFW_CXXFEATURE_RVALUEREF)
@@ -54,6 +56,24 @@
 #else
     #define DEEPFW_DECL_EQDELETE
     #define DEEPFW_DECL_EQDEFAULT
+#endif
+
+#if !defined(DEEPFW_CXXFEATURE_NULLPTR)
+    #if __cplusplus >= 201103L
+        #define DEEPFW_CXXFEATURE_NULLPTR
+    #else
+        #if defined(DEEPFW_COMPILER_GCC)
+            #if defined(__GXX_EXPERIMENTAL_CXX0X__) && DEEPFW_GCC_VERSION >= DEEPFW_GCC_MAKEVERSION(4, 6, 0)
+                #define DEEPFW_CXXFEATURE_NULLPTR
+            #endif
+        #endif
+    #endif
+#endif
+
+#if defined(DEEPFW_CXXFEATURE_NULLPTR)
+    #define DEEPFW_NULLPTR nullptr
+#else
+    #define DEEPFW_NULLPTR 0
 #endif
 
 #endif /* __DEEPFRAMEWORK_CORE_COMPILERDETECTION_HPP_INCLUDED */
