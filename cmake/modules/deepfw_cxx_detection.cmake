@@ -34,11 +34,11 @@ function(__deepfw_internalfunc_cxx_gcc_get_standard_flag _supported _experimenta
     #
     # Ler CMP0054
     #
-    string(COMPARE EQUAL "${_std}" "cxx98" __deepfw_localvar_IS_CXX98)
-    string(COMPARE EQUAL "${_std}" "cxx03" __deepfw_localvar_IS_CXX03)
-    string(COMPARE EQUAL "${_std}" "cxx11" __deepfw_localvar_IS_CXX11)
-    string(COMPARE EQUAL "${_std}" "cxx14" __deepfw_localvar_IS_CXX14)
-    string(COMPARE EQUAL "${_std}" "cxx17" __deepfw_localvar_IS_CXX17)
+    string(COMPARE EQUAL "${_std}" "C++98" __deepfw_localvar_IS_CXX98)
+    string(COMPARE EQUAL "${_std}" "C++03" __deepfw_localvar_IS_CXX03)
+    string(COMPARE EQUAL "${_std}" "C++11" __deepfw_localvar_IS_CXX11)
+    string(COMPARE EQUAL "${_std}" "C++14" __deepfw_localvar_IS_CXX14)
+    string(COMPARE EQUAL "${_std}" "C++17" __deepfw_localvar_IS_CXX17)
 
     if(${__deepfw_localvar_IS_CXX98})
         set(__deepfw_localvar_STD_FLAG "-std=c++98")

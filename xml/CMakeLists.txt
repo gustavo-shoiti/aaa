@@ -12,8 +12,4 @@ set(DEEP_XMLPROJECT_HEADERS "include/deepframework/xml.hpp"
 set(DEEP_XMLPROJECT_SOURCES "src/document.cpp"
                             "src/node.cpp")
 
-add_definitions(-DDEEPFW_BUILDINGMODULE_XML)
-
-add_library(deepframework-xml SHARED ${DEEP_XMLPROJECT_HEADERS} ${DEEP_XMLPROJECT_SOURCES})
-
-set_property(TARGET deepframework-xml PROPERTY CXX_STANDARD 98)
+deepfw_library_add("xml" SOURCES ${DEEP_XMLPROJECT_SOURCES} HEADERS ${DEEP_XMLPROJECT_HEADERS})

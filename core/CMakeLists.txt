@@ -1,3 +1,5 @@
+include(deepfw_library)
+
 project(core)
 
 include_directories(include)
@@ -7,6 +9,5 @@ set(DEEP_COREPROJECT_HEADERS "include/deepframework/core.hpp"
 
 set(DEEP_COREPROJECT_SOURCES)
 
-add_library(deepframework-core SHARED ${DEEP_COREPROJECT_HEADERS} ${DEEP_COREPROJECT_SOURCES})
 
-set_property(TARGET deepframework-core PROPERTY CXX_STANDARD 98)
+deepfw_library_add("core" SOURCES ${DEEP_COREPROJECT_SOURCES} HEADERS ${DEEP_COREPROJECT_HEADERS})
