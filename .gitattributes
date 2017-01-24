@@ -1,5 +1,7 @@
 * text=auto !eol
 /CMakeLists.txt -text
+cmake/modules/cxx_standard_detection.cpp -text
+cmake/modules/deepfw_cxx_detection.cmake -text
 core/CMakeLists.txt -text
 core/include/deepframework/core.hpp -text
 core/include/deepframework/core/compilerdetection.hpp -text
