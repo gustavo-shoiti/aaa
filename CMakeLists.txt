@@ -22,7 +22,7 @@ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH}
 include(deepfw_cxx_detection)
 
 if(NOT DEFINED DEEPFW_CXX_STANDARD_FLAG)
-    message(STATUS "Detencting C++ standard version...")
+    message(STATUS "Detecting C++ standard version...")
 
     foreach(_std "C++11" "C++03" "C++98")
         deepfw_cxx_get_standard_flag(__deepfw_localvar_IS_SUPPORTED __deepfw_localvar_IS_EXPERIMENTAL __deepfw_localvar_COMPILER_FLAG ${_std})
