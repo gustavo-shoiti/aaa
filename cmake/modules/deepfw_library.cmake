@@ -29,6 +29,32 @@ function(__deepfw_internalfunction_library_add_shared_impl _target_name _target_
     __deepfw_internalfunction_library_add_impl(${_target_name} DEFINITIONS ${__deepfw_localvar_COMPILER_DEFINITIONS} ${__deepfw_localvar_ARG_UNPARSED_ARGUMENTS})
 endfunction()
 
+function(__deepfw_internalfunction_library_get_static_target _name _is_found _target_name)
+    set(__deepfw_localvar_TARGET_NAME "${_name}_static")
+
+    if(TARGET ${__deepfw_localvar_TARGET_NAME})
+        set(__deepfw_localvar_TARGET_FOUND TRUE)
+    else()
+        set(__deepfw_localvar_TARGET_FOUND FALSE)
+    endif()
+
+    set(${_is_found} ${__deepfw_localvar_TARGET_FOUND} PARENT_SCOPE)
+    set(${_target_name} ${__deepfw_localvar_TARGET_NAME} PARENT_SCOPE)
+endfunction()
+
+function(__deepfw_internalfunction_library_get_shared_target _name _is_found _target_name)
+    set(__deepfw_localvar_TARGET_NAME "${_name}_shared")
+
+    if(TARGET ${__deepfw_localvar_TARGET_NAME})
+        set(__deepfw_localvar_TARGET_FOUND TRUE)
+    else()
+        set(__deepfw_localvar_TARGET_FOUND FALSE)
+    endif()
+
+    set(${_is_found} ${__deepfw_localvar_TARGET_FOUND} PARENT_SCOPE)
+    set(${_target_name} ${__deepfw_localvar_TARGET_NAME} PARENT_SCOPE)
+endfunction()
+
 function(deepfw_library_add _name)
     cmake_parse_arguments(__deepfw_localvar_ARG "" "OUTPUT_NAME" "" ${ARGN})
 
@@ -43,11 +69,75 @@ function(deepfw_library_add _name)
         message(FATAL_ERROR "At least one mode (static or shared) must be enabled in order to build the libraries")
     endif()
 
+    __deepfw_internalfunction_library_get_static_target(${_name} __deepfw_localvar_STATIC_TARGET_FOUND __deepfw_localvar_STATIC_TARGET_NAME)
+    __deepfw_internalfunction_library_get_shared_target(${_name} __deepfw_localvar_SHARED_TARGET_FOUND __deepfw_localvar_SHARED_TARGET_NAME)
+
+    if(__deepfw_localvar_STATIC_TARGET_FOUND OR __deepfw_localvar_SHARED_TARGET_FOUND)
+        message(FATAL_ERROR "The library ${_name} is already defined")
+    endif()
+
     if(DEEPFW_BUILD_SHARED_LIBS)
-        __deepfw_internalfunction_library_add_shared_impl("${_name}_shared" "${__deepfw_localvar_BUILDING_LIBRARY_MACRO}" "OUTPUT_NAME;${__deepfw_localvar_ARG_OUTPUT_NAME}" ${ARGN})
+        __deepfw_internalfunction_library_add_shared_impl("${__deepfw_localvar_SHARED_TARGET_NAME}"
+                                                          "${__deepfw_localvar_BUILDING_LIBRARY_MACRO}"
+                                                          "OUTPUT_NAME;${__deepfw_localvar_ARG_OUTPUT_NAME}"
+                                                          ${__deepfw_localvar_ARG_UNPARSED_ARGUMENTS})
     endif()
 
     if(DEEPFW_BUILD_STATIC_LIBS)
-        __deepfw_internalfunction_library_add_static_impl("${_name}_static" "${__deepfw_localvar_BUILDING_LIBRARY_MACRO}" "OUTPUT_NAME;${__deepfw_localvar_ARG_OUTPUT_NAME}" ${ARGN})
+        __deepfw_internalfunction_library_add_static_impl("${__deepfw_localvar_STATIC_TARGET_NAME}"
+                                                          "${__deepfw_localvar_BUILDING_LIBRARY_MACRO}"
+                                                          "OUTPUT_NAME;${__deepfw_localvar_ARG_OUTPUT_NAME}"
+                                                          ${__deepfw_localvar_ARG_UNPARSED_ARGUMENTS})
+    endif()
+endfunction()
+
+function(deepfw_library_add_include_dir _name _incdir)
+    __deepfw_internalfunction_library_get_static_target(${_name} __deepfw_localvar_STATIC_TARGET_FOUND __deepfw_localvar_STATIC_TARGET_NAME)
+    __deepfw_internalfunction_library_get_shared_target(${_name} __deepfw_localvar_SHARED_TARGET_FOUND __deepfw_localvar_SHARED_TARGET_NAME)
+
+    if((NOT __deepfw_localvar_STATIC_TARGET_FOUND) AND (NOT __deepfw_localvar_SHARED_TARGET_FOUND))
+        message(FATAL_ERROR "Library not found: ${_name}")
+    endif()
+
+    if(__deepfw_localvar_STATIC_TARGET_FOUND)
+        list(APPEND __deepfw_localvar_TARGET_LIST "${__deepfw_localvar_STATIC_TARGET_NAME}")
+    endif()
+
+    if(__deepfw_localvar_SHARED_TARGET_FOUND)
+        list(APPEND __deepfw_localvar_TARGET_LIST "${__deepfw_localvar_SHARED_TARGET_NAME}")
+    endif()
+
+    set_property(TARGET ${__deepfw_localvar_TARGET_LIST} APPEND PROPERTY INCLUDE_DIRECTORIES "${_incdir}")
+endfunction()
+
+function(deepfw_library_add_dependency _name _dep)
+    __deepfw_internalfunction_library_get_static_target(${_name} __deepfw_localvar_STATIC_TARGET_FOUND __deepfw_localvar_STATIC_TARGET_NAME)
+    __deepfw_internalfunction_library_get_shared_target(${_name} __deepfw_localvar_SHARED_TARGET_FOUND __deepfw_localvar_SHARED_TARGET_NAME)
+
+    if((NOT __deepfw_localvar_STATIC_TARGET_FOUND) AND (NOT __deepfw_localvar_SHARED_TARGET_FOUND))
+        message(FATAL_ERROR "Library not found: ${_name}")
+    endif()
+
+    __deepfw_internalfunction_library_get_static_target(${_dep} __deepfw_localvar_STATIC_DEP_FOUND __deepfw_localvar_STATIC_DEP_NAME)
+    __deepfw_internalfunction_library_get_shared_target(${_dep} __deepfw_localvar_SHARED_DEP_FOUND __deepfw_localvar_SHARED_DEP_NAME)
+
+    if(__deepfw_localvar_STATIC_TARGET_FOUND)
+        if(__deepfw_localvar_STATIC_DEP_FOUND)
+            target_link_libraries("${__deepfw_localvar_STATIC_TARGET_NAME}" "${__deepfw_localvar_STATIC_DEP_NAME}")
+        elseif(__deepfw_localvar_SHARED_DEP_FOUND)
+            target_link_libraries("${__deepfw_localvar_STATIC_TARGET_NAME}" "${__deepfw_localvar_SHARED_DEP_NAME}")
+        else()
+            message(FATAL_ERROR "Dependency not found: ${_dep}")
+        endif()
+    endif()
+
+    if(__deepfw_localvar_SHARED_TARGET_FOUND)
+        if(__deepfw_localvar_SHARED_DEP_FOUND)
+            target_link_libraries("${__deepfw_localvar_SHARED_TARGET_NAME}" "${__deepfw_localvar_SHARED_DEP_NAME}")
+        elseif(__deepfw_localvar_STATIC_DEP_FOUND)
+            target_link_libraries("${__deepfw_localvar_SHARED_TARGET_NAME}" "${__deepfw_localvar_STATIC_DEP_NAME}")
+        else()
+            message(FATAL_ERROR "Dependency not found: ${_dep}")
+        endif()
     endif()
 endfunction()

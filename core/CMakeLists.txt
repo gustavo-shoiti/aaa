@@ -2,8 +2,6 @@ include(deepfw_library)
 
 project(core)
 
-include_directories(include)
-
 set(DEEP_COREPROJECT_HEADERS "include/deepframework/core.hpp"
                              "include/deepframework/core/compilerdetection.hpp")
 
@@ -37,3 +35,6 @@ set(DEEPFW_COREMODULE_OUTPUTCONFIG "${PROJECT_BINARY_DIR}/include/deepframework/
 configure_file(${DEEPFW_COREMODULE_INPUTCONFIG} ${DEEPFW_COREMODULE_OUTPUTCONFIG})
 
 deepfw_library_add("core" SOURCES ${DEEP_COREPROJECT_SOURCES} HEADERS ${DEEP_COREPROJECT_HEADERS})
+
+deepfw_library_add_include_dir("core" "${PROJECT_SOURCE_DIR}/include")
+deepfw_library_add_include_dir("core" "${PROJECT_BINARY_DIR}/include")
