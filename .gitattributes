@@ -1,11 +1,20 @@
 * text=auto !eol
 /CMakeLists.txt -text
+cmake/modules/cxx_feature_constexpr.cpp -text
+cmake/modules/cxx_feature_defaulted_deleted_functions.cpp -text
+cmake/modules/cxx_feature_lambda_constexpr.cpp -text
+cmake/modules/cxx_feature_noexcept.cpp -text
+cmake/modules/cxx_feature_nullptr.cpp -text
+cmake/modules/cxx_feature_reference_qualifiers.cpp -text
+cmake/modules/cxx_feature_relaxed_constexpr.cpp -text
+cmake/modules/cxx_feature_rvalue_reference.cpp -text
 cmake/modules/cxx_standard_detection.cpp -text
 cmake/modules/deepfw_cxx_detection.cmake -text
 cmake/modules/deepfw_library.cmake -text
 core/CMakeLists.txt -text
 core/include/deepframework/core.hpp -text
 core/include/deepframework/core/compilerdetection.hpp -text
+core/include/deepframework/core/config.hpp.in -text
 xml/CMakeLists.txt -text
 xml/include/deepframework/xml.hpp -text
 xml/include/deepframework/xml/detail/config.hpp -text

@@ -37,6 +37,22 @@ if(NOT DEFINED DEEPFW_CXX_STANDARD_FLAG)
     endforeach()
 endif()
 
+if(NOT DEFINED DEEPFW_CXX_SUPPORTED_FEATURES)
+    message(STATUS "Detecting supported C++ features...")
+
+    deepfw_cxx_get_feature_list(__deepfw_localvar_SUPPORTED_FEATURES "${DEEPFW_CXX_STANDARD_FLAG}")
+
+    list(LENGTH __deepfw_localvar_SUPPORTED_FEATURES __deepfw_localvar_FEATURE_COUNT)
+
+    message(STATUS "Detected ${__deepfw_localvar_FEATURE_COUNT} features")
+
+    foreach(_feature ${__deepfw_localvar_SUPPORTED_FEATURES})
+        message(STATUS "    * ${_feature}")
+    endforeach()
+
+    set(DEEPFW_CXX_SUPPORTED_FEATURES ${__deepfw_localvar_SUPPORTED_FEATURES} CACHE STRING "C++ supported features" FORCE)
+endif()
+
 option(DEEPFW_BUILD_SHARED_LIBS "Build shared libraries" ON)
 option(DEEPFW_BUILD_STATIC_LIBS "Build static libraries" ON)
 

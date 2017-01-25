@@ -138,3 +138,26 @@ function(deepfw_cxx_get_standard_flag _supported _experimental _flag _std)
     set(${_supported} ${__deepfw_localvar_IS_SUPPORTED} PARENT_SCOPE)
     set(${_experimental} ${__deepfw_localvar_IS_EXPERIMENTAL} PARENT_SCOPE)
 endfunction()
+
+function(deepfw_cxx_get_feature_list _supported_features _std_flag)
+    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "rvalue_reference")
+    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "reference_qualifiers")
+    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "defaulted_deleted_functions")
+    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "nullptr")
+    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "noexcept")
+    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "constexpr")
+    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "relaxed_constexpr")
+    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "lambda_constexpr")
+
+    foreach(_feature ${__deepfw_localvar_FEATURE_TEST_LIST})
+        try_compile(__deepfw_localvar_COMPILE_RESULT "${CMAKE_BINARY_DIR}"
+                                                     "${__deepfw_internalvar_DETECTION_DIR}/cxx_feature_${_feature}.cpp"
+                                                     CMAKE_FLAGS "-DCOMPILE_DEFINITIONS:STRING=${_std_flag}" OUTPUT_VARIABLE ahdksahkhdsahdashkdhdas)
+
+        if(__deepfw_localvar_COMPILE_RESULT)
+            list(APPEND __deepfw_localvar_SUPPORTED_FEATURES ${_feature})
+        endif()
+    endforeach()
+
+    set(${_supported_features} ${__deepfw_localvar_SUPPORTED_FEATURES} PARENT_SCOPE)
+endfunction()
