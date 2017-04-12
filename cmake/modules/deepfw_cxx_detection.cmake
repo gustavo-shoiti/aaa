@@ -2,6 +2,8 @@
 # Funções utilizadas na detecção de recursos do C++ disponiveis
 #
 
+#include(CMakeParseArguments)
+
 get_filename_component(__deepfw_internalvar_DETECTION_DIR "${CMAKE_CURRENT_LIST_FILE}" PATH)
 
 function(__deepfw_internalfunc_cxx_test_gcc_standard_flag _success _macro_value _flag)
@@ -129,25 +131,74 @@ function(deepfw_cxx_get_standard_flag _std _supported _experimental _flag)
     set(${_experimental} ${__deepfw_localvar_IS_EXPERIMENTAL} PARENT_SCOPE)
 endfunction()
 
-function(deepfw_cxx_get_feature_list _supported_features _std_flag)
-    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "rvalue_reference")
-    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "reference_qualifiers")
-    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "defaulted_deleted_functions")
-    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "nullptr")
-    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "noexcept")
-    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "constexpr")
-    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "relaxed_constexpr")
-    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "lambda_constexpr")
+#function(deepfw_cxx_get_feature_list _supported_features _std_flag)
+#    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "rvalue_reference")
+#    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "reference_qualifiers")
+#    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "defaulted_deleted_functions")
+#    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "nullptr")
+#    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "noexcept")
+#    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "constexpr")
+#    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "relaxed_constexpr")
+#    list(APPEND __deepfw_localvar_FEATURE_TEST_LIST "lambda_constexpr")
+#
+#    foreach(_feature ${__deepfw_localvar_FEATURE_TEST_LIST})
+#        try_compile(__deepfw_localvar_COMPILE_RESULT "${CMAKE_BINARY_DIR}"
+#                                                     "${__deepfw_internalvar_DETECTION_DIR}/cxx_feature_${_feature}.cpp"
+#                                                     CMAKE_FLAGS "-DCOMPILE_DEFINITIONS:STRING=${_std_flag}")
+#
+#        if(__deepfw_localvar_COMPILE_RESULT)
+#            list(APPEND __deepfw_localvar_SUPPORTED_FEATURES ${_feature})
+#        endif()
+#    endforeach()
+#
+#    set(${_supported_features} ${__deepfw_localvar_SUPPORTED_FEATURES} PARENT_SCOPE)
+#endfunction()
 
-    foreach(_feature ${__deepfw_localvar_FEATURE_TEST_LIST})
-        try_compile(__deepfw_localvar_COMPILE_RESULT "${CMAKE_BINARY_DIR}"
-                                                     "${__deepfw_internalvar_DETECTION_DIR}/cxx_feature_${_feature}.cpp"
-                                                     CMAKE_FLAGS "-DCOMPILE_DEFINITIONS:STRING=${_std_flag}")
-
-        if(__deepfw_localvar_COMPILE_RESULT)
-            list(APPEND __deepfw_localvar_SUPPORTED_FEATURES ${_feature})
-        endif()
-    endforeach()
-
-    set(${_supported_features} ${__deepfw_localvar_SUPPORTED_FEATURES} PARENT_SCOPE)
-endfunction()
+#function(deepfw_cxx_test_feature _feature _std_flag _is_supported)
+#    cmake_parse_arguments(__deepfw_localvar_ARG "QUIET" "" "" ${ARGN})
+#
+#    #
+#    # Ler CMP0054
+#    #
+#    string(COMPARE EQUAL "${_feature}" "rvalue_reference"            __deepfw_localvar_FEATURE_IS_RVALUE_REFERENCE)
+#    string(COMPARE EQUAL "${_feature}" "reference_qualifiers"        __deepfw_localvar_FEATURE_IS_REFERENCE_QUALIFIERS)
+#    string(COMPARE EQUAL "${_feature}" "defaulted_deleted_functions" __deepfw_localvar_FEATURE_IS_DEFAULTED_DELETED_FUNCTIONS)
+#    string(COMPARE EQUAL "${_feature}" "nullptr"                     __deepfw_localvar_FEATURE_IS_NULLPTR)
+#    string(COMPARE EQUAL "${_feature}" "noexcept"                    __deepfw_localvar_FEATURE_IS_NOEXCEPT)
+#    string(COMPARE EQUAL "${_feature}" "constexpr"                   __deepfw_localvar_FEATURE_IS_CONSTEXPR)
+#
+#    set(__deepfw_localvar_FEATURE_NEED_DATA FALSE)
+#
+#    if(__deepfw_localvar_FEATURE_IS_RVALUE_REFERENCE)
+#        set(__deepfw_localvar_FEATURE_DESCRIPTION "rvalue references")
+#    elseif(__deepfw_localvar_FEATURE_IS_REFERENCE_QUALIFIERS)
+#        set(__deepfw_localvar_FEATURE_DESCRIPTION "reference qualifiers")
+#    elseif(__deepfw_localvar_FEATURE_IS_DEFAULTED_DELETED_FUNCTIONS)
+#        set(__deepfw_localvar_FEATURE_DESCRIPTION "defaulted and deleted functions")
+#    elseif(__deepfw_localvar_FEATURE_IS_NULLPTR)
+#        set(__deepfw_localvar_FEATURE_DESCRIPTION "null pointer constant (nullptr)")
+#    elseif(__deepfw_localvar_FEATURE_IS_NOEXCEPT)
+#        set(__deepfw_localvar_FEATURE_NEED_DATA TRUE)
+#        set(__deepfw_localvar_FEATURE_DESCRIPTION "noexcept and noexcept(<expr>)")
+#    elseif(__deepfw_localvar_FEATURE_IS_CONSTEXPR)
+#        set(__deepfw_localvar_FEATURE_NEED_DATA TRUE)
+#        set(__deepfw_localvar_FEATURE_DESCRIPTION "generalized constant expressions (constexpr)")
+#    else()
+#        message(FATAL_ERROR "Invalid feature specified: ${_feature}")
+#    endif()
+#
+##    if(__deepfw_localvar_FEATURE_NEED_DATA)
+##        list(LENGTH ${__deepfw_localvar_ARG_UNPARSED_ARGUMENTS} __deepfw_localvar_LENGTH)
+##
+##        if(NOT __deepfw_localvar_LENGTH GREATER 0)
+##
+##        endif()
+##    endif()
+#
+#    if(NOT __deepfw_localvar_ARG_QUIET)
+#        message(STATUS "Checking if compiler supports ${__deepfw_localvar_FEATURE_DESCRIPTION}...")
+#    endif()
+#
+#
+#
+#endfunction()
