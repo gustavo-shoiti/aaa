@@ -55,19 +55,9 @@ function(__deepfw_internalfunc_cxx_gcc_get_standard_flag _std _supported _experi
         set(__deepfw_localvar_STD_FLAG_EXPERIMENTAL "-std=c++1y")
         set(__deepfw_localvar_EXPECTED_MACRO_VALUE "201402")
     elseif(${__deepfw_localvar_IS_CXX17})
-        #
-        # TODO: Quando o C++17 for finalizado, será definido um valor para a macro __cplusplus.
-        #       Quando isso acontecer o código abaixo deve ser substituido pelo
-        #       codigo comentado (depois de especificar o valor correto na
-        #       variavel __deepfw_localvar_STD_MACRO_VALUE)
-        #
-        # set(__deepfw_localvar_STD_FLAG "-std=c++17")
-        # set(__deepfw_localvar_STD_FLAG_EXPERIMENTAL "-std=c++1z")
-        # set(__deepfw_localvar_STD_MACRO_VALUE "????")
-        #
-
-        set(__deepfw_localvar_STD_FLAG "-std=c++1z")
-        set(__deepfw_localvar_STD_FLAG_ALWAYS_EXPERIMENTAL TRUE)
+        set(__deepfw_localvar_STD_FLAG "-std=c++17")
+        set(__deepfw_localvar_STD_FLAG_EXPERIMENTAL "-std=c++1z")
+        set(__deepfw_localvar_EXPECTED_MACRO_VALUE "201703") # http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/n4659.pdf § 19.8
     else()
         message(FATAL_ERROR "This function is not implemented for ${_std}")
     endif()
