@@ -12,9 +12,9 @@ cmake/modules/cxx_standard_detection.cpp -text
 cmake/modules/deepfw_cxx_detection.cmake -text
 cmake/modules/deepfw_library.cmake -text
 core/CMakeLists.txt -text
-core/include/deepframework/core.hpp -text
-core/include/deepframework/core/compilerdetection.hpp -text
-core/include/deepframework/core/config.hpp -text
+core/include/deepfw/core.hpp -text
+core/include/deepfw/core/compilerdetection.hpp -text
+core/include/deepfw/core/config.hpp -text
 xml/CMakeLists.txt -text
 xml/include/deepframework/xml.hpp -text
 xml/include/deepframework/xml/detail/config.hpp -text

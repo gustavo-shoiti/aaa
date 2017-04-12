@@ -13,7 +13,7 @@ else()
     set(VERSION ${DEEPFW_VERSION_MAJOR}.${DEEPFW_VERSION_MINOR}.${DEEPFW_VERSION_PATCH})
 endif()
 
-project(deepframework ${__deepfw_cmakecompat_PROJECT_VERSION})
+project(deepfw ${__deepfw_cmakecompat_PROJECT_VERSION})
 
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH}
                       "${CMAKE_SOURCE_DIR}/cmake"
