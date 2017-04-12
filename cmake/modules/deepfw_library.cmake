@@ -69,7 +69,7 @@ function(deepfw_library_add _name)
     cmake_parse_arguments(__deepfw_localvar_ARG "" "OUTPUT_NAME" "" ${ARGN})
 
     if(NOT __deepfw_localvar_ARG_OUTPUT_NAME)
-        set(__deepfw_localvar_ARG_OUTPUT_NAME "${_name}")
+        set(__deepfw_localvar_ARG_OUTPUT_NAME "deepfw-${_name}")
     endif()
 
     string(MAKE_C_IDENTIFIER "DEEPFW_BUILDING_${_name}" __deepfw_localvar_BUILDING_LIBRARY_MACRO)
