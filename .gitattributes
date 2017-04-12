@@ -16,7 +16,9 @@ core/include/deepfw/core.hpp -text
 core/include/deepfw/core/aligned_storage.hpp -text
 core/include/deepfw/core/compilerdetection.hpp -text
 core/include/deepfw/core/config.hpp -text
+core/include/deepfw/core/optional.hpp -text
 core/include/deepfw/core/type_traits.hpp -text
+core/src/optional.cpp -text
 xml/CMakeLists.txt -text
 xml/include/deepframework/xml.hpp -text
 xml/include/deepframework/xml/detail/config.hpp -text

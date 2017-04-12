@@ -6,9 +6,10 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/config.hpp"
                              "include/deepfw/core/compilerdetection.hpp"
                              "include/deepfw/core/type_traits.hpp"
-                             "include/deepfw/core/aligned_storage.hpp")
+                             "include/deepfw/core/aligned_storage.hpp"
+                             "include/deepfw/core/optional.hpp")
 
-set(DEEP_COREPROJECT_SOURCES)
+set(DEEP_COREPROJECT_SOURCES "src/optional.cpp")
 
 deepfw_library_add("core" SOURCES ${DEEP_COREPROJECT_SOURCES} HEADERS ${DEEP_COREPROJECT_HEADERS})
 
