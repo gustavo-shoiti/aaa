@@ -4,8 +4,18 @@ function(__deepfw_internalfunction_library_add_impl _target_name)
     cmake_parse_arguments(__deepfw_localvar_ARG "" "OUTPUT_NAME" "DEFINITIONS" ${ARGN})
 
     target_compile_definitions(${_target_name} PRIVATE ${__deepfw_localvar_ARG_DEFINITIONS})
+
+    #
+    # Ler CMP0054
+    #
+    string(COMPARE EQUAL "${CMAKE_CXX_COMPILER_ID}" "GNU" __deepfw_localvar_IS_GCC)
+
+    if(${__deepfw_localvar_IS_GCC})
+        set(__deepfw_localvar_WARNING_FLAGS "-Werror -Wall -Wextra")
+    endif()
+
     set_target_properties(${_target_name} PROPERTIES OUTPUT_NAME ${__deepfw_localvar_ARG_OUTPUT_NAME})
-    set_target_properties(${_target_name} PROPERTIES COMPILE_FLAGS ${DEEPFW_CXX_STANDARD_FLAG})
+    set_target_properties(${_target_name} PROPERTIES COMPILE_FLAGS "${DEEPFW_CXX_STANDARD_FLAG} ${__deepfw_localvar_WARNING_FLAGS}")
 endfunction()
 
 function(__deepfw_internalfunction_library_add_static_impl _target_name _target_macro)
