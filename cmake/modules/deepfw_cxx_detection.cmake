@@ -152,7 +152,7 @@ function(deepfw_cxx_get_feature_list _supported_features _std_flag)
     foreach(_feature ${__deepfw_localvar_FEATURE_TEST_LIST})
         try_compile(__deepfw_localvar_COMPILE_RESULT "${CMAKE_BINARY_DIR}"
                                                      "${__deepfw_internalvar_DETECTION_DIR}/cxx_feature_${_feature}.cpp"
-                                                     CMAKE_FLAGS "-DCOMPILE_DEFINITIONS:STRING=${_std_flag}" OUTPUT_VARIABLE ahdksahkhdsahdashkdhdas)
+                                                     CMAKE_FLAGS "-DCOMPILE_DEFINITIONS:STRING=${_std_flag}")
 
         if(__deepfw_localvar_COMPILE_RESULT)
             list(APPEND __deepfw_localvar_SUPPORTED_FEATURES ${_feature})
