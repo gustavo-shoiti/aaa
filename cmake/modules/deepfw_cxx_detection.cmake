@@ -30,7 +30,7 @@ function(__deepfw_internalfunc_cxx_test_gcc_standard_flag _success _macro_value 
     endif()
 endfunction()
 
-function(__deepfw_internalfunc_cxx_gcc_get_standard_flag _supported _experimental _flag _std)
+function(__deepfw_internalfunc_cxx_gcc_get_standard_flag _std _supported _experimental _flag)
     #
     # Ler CMP0054
     #
@@ -122,14 +122,14 @@ function(__deepfw_internalfunc_cxx_gcc_get_standard_flag _supported _experimenta
     endif()
 endfunction()
 
-function(deepfw_cxx_get_standard_flag _supported _experimental _flag _std)
+function(deepfw_cxx_get_standard_flag _std _supported _experimental _flag)
     #
     # Ler CMP0054
     #
     string(COMPARE EQUAL "${CMAKE_CXX_COMPILER_ID}" "GNU" __deepfw_localvar_IS_GCC)
 
     if(${__deepfw_localvar_IS_GCC})
-        __deepfw_internalfunc_cxx_gcc_get_standard_flag(__deepfw_localvar_IS_SUPPORTED __deepfw_localvar_IS_EXPERIMENTAL __deepfw_localvar_FLAG ${_std})
+        __deepfw_internalfunc_cxx_gcc_get_standard_flag(${_std} __deepfw_localvar_IS_SUPPORTED __deepfw_localvar_IS_EXPERIMENTAL __deepfw_localvar_FLAG)
     else()
         message(FATAL_ERROR "This function is not implemented for ${CMAKE_CXX_COMPILER_ID}")
     endif()

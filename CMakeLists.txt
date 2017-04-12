@@ -25,7 +25,7 @@ if(NOT DEFINED DEEPFW_CXX_STANDARD_FLAG)
     message(STATUS "Detecting C++ standard version...")
 
     foreach(_std "C++11" "C++03" "C++98")
-        deepfw_cxx_get_standard_flag(__deepfw_localvar_IS_SUPPORTED __deepfw_localvar_IS_EXPERIMENTAL __deepfw_localvar_COMPILER_FLAG ${_std})
+        deepfw_cxx_get_standard_flag(${_std} __deepfw_localvar_IS_SUPPORTED __deepfw_localvar_IS_EXPERIMENTAL __deepfw_localvar_COMPILER_FLAG)
 
         if(__deepfw_localvar_IS_SUPPORTED AND __deepfw_localvar_IS_EXPERIMENTAL)
             message(WARNING "Ignoring experimental ${_std} support")
