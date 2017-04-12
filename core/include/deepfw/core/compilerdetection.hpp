@@ -12,6 +12,8 @@
 #define DEEPFW_DECL_EXPORT __attribute__((visibility("default")))
 #define DEEPFW_DECL_IMPORT __attribute__((visibility("default")))
 #define DEEPFW_DECL_HIDDEN __attribute__((visibility("hidden")))
+
+#define DEEPFW_ALIGNAS(_m_Alignment) __attribute__((aligned(_m_Alignment))) /* [C++11]: use alignas */
 #else
 #error Compiler not supported
 #endif

@@ -13,6 +13,7 @@ cmake/modules/deepfw_cxx_detection.cmake -text
 cmake/modules/deepfw_library.cmake -text
 core/CMakeLists.txt -text
 core/include/deepfw/core.hpp -text
+core/include/deepfw/core/aligned_storage.hpp -text
 core/include/deepfw/core/compilerdetection.hpp -text
 core/include/deepfw/core/config.hpp -text
 core/include/deepfw/core/type_traits.hpp -text
