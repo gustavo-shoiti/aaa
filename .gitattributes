@@ -15,6 +15,7 @@ core/CMakeLists.txt -text
 core/include/deepfw/core.hpp -text
 core/include/deepfw/core/compilerdetection.hpp -text
 core/include/deepfw/core/config.hpp -text
+core/include/deepfw/core/type_traits.hpp -text
 xml/CMakeLists.txt -text
 xml/include/deepframework/xml.hpp -text
 xml/include/deepframework/xml/detail/config.hpp -text

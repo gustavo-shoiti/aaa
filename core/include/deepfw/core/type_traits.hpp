@@ -1,0 +1,26 @@
+#ifndef __DEEPFW_CORE_TYPE_TRAITS_HPP_INCLUDED
+#define __DEEPFW_CORE_TYPE_TRAITS_HPP_INCLUDED
+
+namespace deepfw {
+namespace core {
+
+/* [C++11]: use alignof */
+template <typename T> struct alignment_of
+{
+private:
+    struct __alignment_of_helper {
+        char a;
+        T b;
+    };
+
+public:
+    enum { value = sizeof(__alignment_of_helper) - sizeof(T) };
+};
+
+template <typename T> struct alignment_of<T &> : deepfw::core::alignment_of<T> {};
+template <typename T> struct alignment_of<T[]> : deepfw::core::alignment_of<T> {};
+
+} /* core */
+} /* deepfw */
+
+#endif /* __DEEPFW_CORE_TYPE_TRAITS_HPP_INCLUDED */

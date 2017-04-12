@@ -4,7 +4,8 @@ project(core)
 
 set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/config.hpp"
-                             "include/deepfw/core/compilerdetection.hpp")
+                             "include/deepfw/core/compilerdetection.hpp"
+                             "include/deepfw/core/type_traits.hpp")
 
 set(DEEP_COREPROJECT_SOURCES)
 
