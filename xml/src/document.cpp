@@ -1,50 +1,38 @@
-#include "deepframework/xml/document.hpp"
+#include "deepfw/xml/document.hpp"
+#include "deepfw/xml/detail/backend/backend_base.hpp"
 
-#include <limits>
+deepfw::xml::document::document()
+{
+    deepfw::xml::detail::backend::backend_base *backend = deepfw::xml::detail::backend::get_backend();
 
-deepframework::xml::document::document()
+    /* FIXME: detect backend creation error */
+
+    this->set_backend_service(backend->get_document_service());
+    this->get_backend_service<deepfw::xml::detail::backend::document_service>().construct(this->get_backend_data());
+}
+
+deepfw::xml::document::~document()
 {
 }
 
-deepframework::xml::document::document(const deepframework::xml::document &other)
-    : deepframework::xml::node(other)
+deepfw::xml::document deepfw::xml::load_document(const std::string &file_name)
 {
-}
+    deepfw::xml::document doc;
 
-deepframework::xml::document::~document()
-{
-}
-
-deepframework::xml::document::document(xmlDoc *ptr)
-    : deepframework::xml::node(reinterpret_cast<xmlNode *>(ptr))
-{
-}
-
-deepframework::xml::document deepframework::xml::load_document(const std::string &file_name)
-{
-    xmlDoc * const doc = xmlReadFile(file_name.c_str(), DEEPFW_NULLPTR, 0);
-
-    if(doc == DEEPFW_NULLPTR) {
-        /* FIXME: set error */
+    if(doc.get_backend_service<deepfw::xml::detail::backend::document_service>().load_from_file(doc.get_backend_data(), file_name)) {
+        /* FIXME: error */
     }
 
-    return deepframework::xml::document(doc);
+    return doc;
 }
 
-deepframework::xml::document deepframework::xml::load_document(const char *buffer, std::size_t buffer_size)
+deepfw::xml::document deepfw::xml::load_document(const char *buffer, std::size_t buffer_size)
 {
-    int size;
+    deepfw::xml::document doc;
 
-    if(buffer_size > std::numeric_limits<int>::max())
-        size = std::numeric_limits<int>::max();
-    else
-        size = static_cast<int>(buffer_size);
-
-    xmlDoc * const doc = xmlReadMemory(buffer, size, DEEPFW_NULLPTR, DEEPFW_NULLPTR, 0);
-
-    if(doc == DEEPFW_NULLPTR) {
-        /* FIXME: set error */
+    if(!doc.get_backend_service<deepfw::xml::detail::backend::document_service>().load_from_buffer(doc.get_backend_data(), buffer, buffer_size)) {
+        /* FIXME: error */
     }
 
-    return deepframework::xml::document(doc);
+    return doc;
 }

@@ -1,109 +1,52 @@
-#include "deepframework/xml/node.hpp"
+#include "deepfw/xml/node.hpp"
 
-deepframework::xml::node::node() : m_node(DEEPFW_NULLPTR)
+std::string deepfw::xml::node::name() const
+{
+    return this->service_backend_->get_node_name(this->backend_data_);
+}
+
+std::string deepfw::xml::node::value() const
+{
+    return this->service_backend_->get_node_value(this->backend_data_);
+}
+
+deepfw::xml::node::node() : service_backend_(DEEPFW_NULLPTR)
 {
 }
 
-deepframework::xml::node::node(const deepframework::xml::node &other)
-    : m_node(other.m_node)
+deepfw::xml::node::node(const deepfw::xml::node &other) : service_backend_(other.service_backend_)
 {
+    if(this->service_backend_ != DEEPFW_NULLPTR)
+        this->service_backend_->copy_construct(this->backend_data_, other.backend_data_);
 }
 
-deepframework::xml::node::~node()
+deepfw::xml::node::~node()
 {
+    if(this->service_backend_ != DEEPFW_NULLPTR)
+        this->service_backend_->destruct(this->backend_data_);
 }
 
-void deepframework::xml::node::swap(deepframework::xml::node &other)
+void deepfw::xml::node::set_backend_service(deepfw::xml::detail::backend::service_base &svc)
 {
-    using std::swap;
-    swap(m_node, other.m_node);
+    this->service_backend_ = &svc;
 }
 
-deepframework::xml::node::iterator deepframework::xml::node::begin()
+deepfw::xml::detail::node_storage &deepfw::xml::node::get_backend_data()
 {
-    deepframework::xml::node::iterator it;
-
-    it.m_node = deepframework::xml::node(m_node->children);
-
-    return it;
+    return this->backend_data_;
 }
 
-deepframework::xml::node::iterator deepframework::xml::node::end()
+const deepfw::xml::detail::node_storage &deepfw::xml::node::get_backend_data() const
 {
-    return deepframework::xml::node::iterator();
+    return this->backend_data_;
 }
 
-deepframework::xml::node::reverse_iterator deepframework::xml::node::rbegin()
+deepfw::xml::node &deepfw::xml::node::operator=(const deepfw::xml::node &other)
 {
-    return deepframework::xml::node::reverse_iterator(end());
-}
+    /* FIXME: lançar exception se os backends não forem o mesmo */
 
-deepframework::xml::node::reverse_iterator deepframework::xml::node::rend()
-{
-    return deepframework::xml::node::reverse_iterator(begin());
-}
+    if(this->service_backend_ != DEEPFW_NULLPTR)
+        this->service_backend_->copy_assign(this->backend_data_, other.backend_data_);
 
-std::string deepframework::xml::node::name() const
-{
-    return std::string(reinterpret_cast<const char *>(m_node->name));
-}
-
-deepframework::xml::node::node(xmlNode *ptr)
-    : m_node(ptr)
-{
-}
-
-#if defined(DEEPFW_CXXFEATURE_RVALUEREF)
-deepframework::xml::node::node(deepframework::xml::node &&other)
-{
-    m_node = other.m_node;
-    other.m_node = DEEPFW_NULLPTR;
-}
-
-deepframework::xml::node &deepframework::xml::node::operator=(deepframework::xml::node &&other)
-{
-    m_node = other.m_node;
-    other.m_node = DEEPFW_NULLPTR;
     return *this;
-}
-#endif
-
-deepframework::xml::node::iterator::iterator()
-{
-}
-
-deepframework::xml::node::iterator::iterator(const deepframework::xml::node::iterator &other)
-    : m_node(other.m_node)
-{
-}
-
-deepframework::xml::node::iterator::~iterator()
-{
-}
-
-deepframework::xml::node::iterator &deepframework::xml::node::iterator::operator++()
-{
-    m_node.m_node = m_node.m_node->next;
-    return *this;
-}
-
-deepframework::xml::node::iterator &deepframework::xml::node::iterator::operator=(const deepframework::xml::node::iterator &other)
-{
-    m_node.m_node = other.m_node.m_node;
-    return *this;
-}
-
-deepframework::xml::node::iterator::pointer deepframework::xml::node::iterator::operator->()
-{
-    return &m_node;
-}
-
-bool deepframework::xml::node::iterator::operator==(const deepframework::xml::node::iterator &other) const
-{
-    return m_node.m_node == other.m_node.m_node;
-}
-
-bool deepframework::xml::node::iterator::operator!=(const deepframework::xml::node::iterator &other) const
-{
-    return !(*this == other);
 }
