@@ -12,7 +12,7 @@ set(DEEP_XMLPROJECT_SOURCES "src/document.cpp"
 
 deepfw_library_add("xml" SOURCES ${DEEP_XMLPROJECT_SOURCES} HEADERS ${DEEP_XMLPROJECT_HEADERS})
 
-deepfw_library_add_include_dir("xml" "${PROJECT_SOURCE_DIR}/include")
-deepfw_library_add_include_dir("xml" "${LIBXML2_INCLUDE_DIR}")
+deepfw_library_add_include_dir("xml" "${PROJECT_SOURCE_DIR}/include" PUBLIC)
+deepfw_library_add_include_dir("xml" "${LIBXML2_INCLUDE_DIR}" PRIVATE)
 
-deepfw_library_add_dependency("xml" "core")
+deepfw_library_add_dependency("xml" "core" PUBLIC)
