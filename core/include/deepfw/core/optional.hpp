@@ -2,6 +2,8 @@
 #define __DEEPFW_CORE_OPTIONAL_HPP_INCLUDED
 
 #include "deepfw/core/config.hpp"
+#include "deepfw/core/aligned_storage.hpp"
+#include "deepfw/core/type_traits.hpp"
 
 #include <exception>
 #include <algorithm> /* [C++11]: #include <utility> */
@@ -56,11 +58,11 @@ private:
     void destruct_current_value();
     void construct_with_value(const T &value);
 
+    T &get_data();
+    const T &get_data() const;
+
     bool has_value_;
-    union {
-        char null_storage_;
-        T value_storage_;
-    };
+    typename deepfw::core::aligned_storage<sizeof(T), deepfw::core::alignment_of<T>::value>::type value_storage_;
 };
 
 extern deepfw::core::nullopt_t nullopt;
@@ -78,26 +80,26 @@ inline void swap(deepfw::core::optional<T> &a, deepfw::core::optional<T> &b) {
 }
 
 template <typename T>
-inline deepfw::core::optional<T>::optional() : has_value_(false), null_storage_()
+inline deepfw::core::optional<T>::optional() : has_value_(false)
 {
 }
 
 template <typename T>
-inline deepfw::core::optional<T>::optional(deepfw::core::nullopt_t) : has_value_(false), null_storage_()
+inline deepfw::core::optional<T>::optional(deepfw::core::nullopt_t) : has_value_(false)
 {
 }
 
 template <typename T>
-inline deepfw::core::optional<T>::optional(const T &value) : has_value_(false), null_storage_()
+inline deepfw::core::optional<T>::optional(const T &value) : has_value_(false)
 {
     construct_with_value(value);
 }
 
 template <typename T>
-inline deepfw::core::optional<T>::optional(const deepfw::core::optional<T> &other) : has_value_(false), null_storage_()
+inline deepfw::core::optional<T>::optional(const deepfw::core::optional<T> &other) : has_value_(false)
 {
     if(other.has_value_)
-        construct_with_value(other.value_storage_);
+        construct_with_value(other.get_data());
 }
 
 template <typename T>
@@ -113,13 +115,13 @@ inline void deepfw::core::optional<T>::swap(deepfw::core::optional<T> &other)
         using std::swap;
 
         if(has_value_)
-            swap(value_storage_, other.value_storage_);
+            swap(get_data(), other.get_data());
     } else {
         if(has_value_) {
-            other.construct_with_value(value_storage_);
+            other.construct_with_value(get_data());
             destruct_current_value();
         } else if(other.has_value_) {
-            construct_with_value(other.value_storage_);
+            construct_with_value(other.get_data());
             other.destruct_current_value();
         }
     }
@@ -137,7 +139,7 @@ inline T &deepfw::core::optional<T>::value()
     if(!has_value_)
         throw deepfw::core::bad_optional_access();
 
-    return value_storage_;
+    return reinterpret_cast<T &>(value_storage_);
 }
 
 template <typename T>
@@ -146,31 +148,31 @@ inline const T &deepfw::core::optional<T>::value() const
     if(!has_value_)
         throw deepfw::core::bad_optional_access();
 
-    return value_storage_;
+    return reinterpret_cast<const T &>(value_storage_);
 }
 
 template <typename T>
 inline T *deepfw::core::optional<T>::operator->()
 {
-    return &value_storage_;
+    return reinterpret_cast<T *>(&value_storage_);
 }
 
 template <typename T>
 inline const T *deepfw::core::optional<T>::operator->() const
 {
-    return &value_storage_;
+    return reinterpret_cast<const T *>(&value_storage_);
 }
 
 template <typename T>
 inline T &deepfw::core::optional<T>::operator*()
 {
-    return value_storage_;
+    return reinterpret_cast<T &>(value_storage_);
 }
 
 template <typename T>
 inline const T &deepfw::core::optional<T>::operator*() const
 {
-    return value_storage_;
+    return reinterpret_cast<const T &>(value_storage_);
 }
 
 template <typename T>
@@ -194,7 +196,7 @@ inline deepfw::core::optional<T> &deepfw::core::optional<T>::operator=(const dee
     destruct_current_value();
 
     if(other.has_value_)
-        construct_with_value(other.value_storage_);
+        construct_with_value(other.get_data());
 
     return *this;
 }
@@ -203,7 +205,7 @@ template <typename T>
 inline void deepfw::core::optional<T>::destruct_current_value()
 {
     if(has_value_) {
-        value_storage_.~T();
+        get_data().~T();
         has_value_ = false;
     }
 }
@@ -213,6 +215,18 @@ inline void deepfw::core::optional<T>::construct_with_value(const T &value)
 {
     new (&value_storage_) T(value);
     has_value_ = true;
+}
+
+template <typename T>
+inline T &deepfw::core::optional<T>::get_data()
+{
+    return reinterpret_cast<T &>(value_storage_);
+}
+
+template <typename T>
+inline const T &deepfw::core::optional<T>::get_data() const
+{
+    return reinterpret_cast<const T &>(value_storage_);
 }
 
 #endif /* __DEEPFW_CORE_OPTIONAL_HPP_INCLUDED */
