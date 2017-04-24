@@ -4,6 +4,8 @@
 
 //#include <algorithm> /* [C++11]: #include <utility> (for std::swap) */
 
+/* FIXME: Utilizar xmlInitParser() e xmlCleanupParser() para evitar memory leak */
+
 /*** Document Service ***/
 deepfw::xml::detail::backend::libxml2::document_service::document_service()
 {
