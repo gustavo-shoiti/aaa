@@ -1,38 +1,77 @@
 #include "deepfw/xml/document.hpp"
-#include "deepfw/xml/detail/backend/backend_base.hpp"
+#include "deepfw/xml/element.hpp"
 
 deepfw::xml::document::document()
 {
-    deepfw::xml::detail::backend::backend_base *backend = deepfw::xml::detail::backend::get_backend();
+    this->get_backend().construct(this->storage_);
+}
 
-    /* FIXME: detect backend creation error */
-
-    this->set_backend_service(backend->get_document_service());
-    this->get_backend_service<deepfw::xml::detail::backend::document_service>().construct(this->get_backend_data());
+deepfw::xml::document::document(const deepfw::xml::document &other) : deepfw::xml::node(other.get_backend())
+{
+    this->get_backend().copy_construct(this->storage_, other.storage_);
 }
 
 deepfw::xml::document::~document()
 {
+    this->get_backend().destruct(this->storage_);
+}
+
+std::string deepfw::xml::document::name() const
+{
+    return "#document";
+}
+
+std::string deepfw::xml::document::value() const
+{
+    return std::string();
+}
+
+deepfw::xml::document &deepfw::xml::document::operator=(const deepfw::xml::document &other)
+{
+    /* FIXME: garantir que o backend é o mesmo */
+    this->get_backend().copy_assign(this->storage_, other.storage_);
+
+    return *this;
+}
+
+deepfw::xml::document::document(deepfw::xml::detail::backend::backend_base &b, deepfw::xml::detail::backend::document_storage &s)
+    : deepfw::xml::node(b)
+{
+    this->get_backend().move_construct(this->storage_, s);
 }
 
 deepfw::xml::document deepfw::xml::load_document(const std::string &file_name)
 {
-    deepfw::xml::document doc;
+    deepfw::xml::detail::backend::backend_base *doc_backend = deepfw::xml::detail::backend::get_backend();
 
-    if(doc.get_backend_service<deepfw::xml::detail::backend::document_service>().load_from_file(doc.get_backend_data(), file_name)) {
-        /* FIXME: error */
+    if(doc_backend == DEEPFW_NULLPTR) {
+        /* FIXME: informar erro na criação do backend */
     }
 
-    return doc;
+    deepfw::xml::detail::backend::document_storage doc_storage;
+
+    if(!doc_backend->construct(doc_storage, file_name)) {
+        /* FIXME: informar erro */
+        return deepfw::xml::document();
+    }
+
+    return deepfw::xml::document(*doc_backend, doc_storage);
 }
 
 deepfw::xml::document deepfw::xml::load_document(const char *buffer, std::size_t buffer_size)
 {
-    deepfw::xml::document doc;
+    deepfw::xml::detail::backend::backend_base *doc_backend = deepfw::xml::detail::backend::get_backend();
 
-    if(!doc.get_backend_service<deepfw::xml::detail::backend::document_service>().load_from_buffer(doc.get_backend_data(), buffer, buffer_size)) {
-        /* FIXME: error */
+    if(doc_backend == DEEPFW_NULLPTR) {
+        /* FIXME: informar erro na criação do backend */
     }
 
-    return doc;
+    deepfw::xml::detail::backend::document_storage doc_storage;
+
+    if(!doc_backend->construct(doc_storage, buffer, buffer_size)) {
+        /* FIXME: informar erro */
+        return deepfw::xml::document();
+    }
+
+    return deepfw::xml::document(*doc_backend, doc_storage);
 }

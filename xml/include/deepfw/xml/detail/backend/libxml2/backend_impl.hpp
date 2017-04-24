@@ -3,7 +3,6 @@
 
 #include "deepfw/xml/detail/config.hpp"
 #include "deepfw/xml/detail/backend/backend_base.hpp"
-#include "deepfw/xml/detail/backend/libxml2/services.hpp"
 
 namespace deepfw {
 namespace xml {
@@ -18,12 +17,20 @@ public:
     backend_impl();
     virtual ~backend_impl();
 
-    deepfw::xml::detail::backend::document_service &get_document_service(); /* [C++11]: override */
-    deepfw::xml::detail::backend::element_service &get_element_service(); /* [C++11]: override */
+    void construct(deepfw::xml::detail::backend::document_storage &storage); /* [C++11]: override */
+    bool construct(deepfw::xml::detail::backend::document_storage &storage, const std::string &file_name); /* [C++11]: override */
+    bool construct(deepfw::xml::detail::backend::document_storage &storage, const char *buffer, std::size_t buffer_size); /* [C++11]: override */
+    void destruct(deepfw::xml::detail::backend::document_storage &storage); /* [C++11]: override */
+    void copy_construct(deepfw::xml::detail::backend::document_storage &target, const deepfw::xml::detail::backend::document_storage &source); /* [C++11]: override */
+    void copy_assign(deepfw::xml::detail::backend::document_storage &target, const deepfw::xml::detail::backend::document_storage &source); /* [C++11]: override */
+    void move_construct(deepfw::xml::detail::backend::document_storage &target, deepfw::xml::detail::backend::document_storage &source); /* [C++11]: override */
 
-private:
-    deepfw::xml::detail::backend::libxml2::document_service document_service_;
-    deepfw::xml::detail::backend::libxml2::element_service element_service_;
+    void construct(deepfw::xml::detail::backend::element_storage &storage, const std::string &name); /* [C++11]: override */
+    void destruct(deepfw::xml::detail::backend::element_storage &storage); /* [C++11]: override */
+    void copy_construct(deepfw::xml::detail::backend::element_storage &target, const deepfw::xml::detail::backend::element_storage &source); /* [C++11]: override */
+    void copy_assign(deepfw::xml::detail::backend::element_storage &target, const deepfw::xml::detail::backend::element_storage &source); /* [C++11]: override */
+    void move_construct(deepfw::xml::detail::backend::element_storage &target, deepfw::xml::detail::backend::element_storage &source); /* [C++11]: override */
+    std::string get_name(const deepfw::xml::detail::backend::element_storage &storage); /* [C++11]: override */
 };
 
 } /* libxml2 */

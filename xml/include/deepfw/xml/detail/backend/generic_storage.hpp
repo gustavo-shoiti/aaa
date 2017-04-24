@@ -1,14 +1,15 @@
-#ifndef __DEEPFW_XML_DETAIL_NODE_STORAGE_HPP_INCLUDED
-#define __DEEPFW_XML_DETAIL_NODE_STORAGE_HPP_INCLUDED
+#ifndef __DEEPFW_XML_DETAIL_BACKEND_GENERIC_STORAGE_HPP_INCLUDED
+#define __DEEPFW_XML_DETAIL_BACKEND_GENERIC_STORAGE_HPP_INCLUDED
 
-#include "deepfw/core/type_traits.hpp"
 #include "deepfw/core/aligned_storage.hpp"
+#include "deepfw/core/type_traits.hpp"
 
 namespace deepfw {
 namespace xml {
 namespace detail {
+namespace backend {
 
-class node_storage
+class generic_storage
 {
     typedef deepfw::core::aligned_storage<sizeof(void *) * 2, deepfw::core::alignment_of<void *>::value>::type __data_type;
 
@@ -34,81 +35,85 @@ private:
 };
 
 template <typename T, bool CanStoreAsPointer>
-struct node_storage::impl<T, false, CanStoreAsPointer>
+struct generic_storage::impl<T, false, CanStoreAsPointer>
 {
     template <typename Arg>
-    static inline T &activate(node_storage::__data_type &data, const Arg &a) {
+    static inline T &activate(generic_storage::__data_type &data, const Arg &a) {
         new (&data) T(a);
-        return node_storage::impl<T>::as(data);
+        return generic_storage::impl<T>::as(data);
     }
 
-    static inline void deactivate(node_storage::__data_type &data) {
+    static inline void deactivate(generic_storage::__data_type &data) {
         reinterpret_cast<T *>(&data)->~T();
     }
 
-    static inline T &as(node_storage::__data_type &data) {
+    static inline T &as(generic_storage::__data_type &data) {
         return *reinterpret_cast<T *>(&data);
     }
 
-    static inline const T &as(const node_storage::__data_type &data) {
+    static inline const T &as(const generic_storage::__data_type &data) {
         return *reinterpret_cast<const T *>(&data);
     }
 };
 
 template <typename T>
-struct node_storage::impl<T, true, true>
+struct generic_storage::impl<T, true, true>
 {
     typedef T * __pointer_type;
 
     template <typename Arg>
-    static inline T &activate(node_storage::__data_type &data, const Arg &a) {
+    static inline T &activate(generic_storage::__data_type &data, const Arg &a) {
         __pointer_type ptr = new T(a);
         new (&data) __pointer_type(ptr);
-        return node_storage::impl<T>::as(data);
+        return generic_storage::impl<T>::as(data);
     }
 
-    static inline void deactivate(node_storage::__data_type &data) {
+    static inline void deactivate(generic_storage::__data_type &data) {
         __pointer_type ptr = *reinterpret_cast<__pointer_type *>(&data);
 
         reinterpret_cast<__pointer_type *>(&data)->~__pointer_type();
         delete ptr;
     }
 
-    static inline T &as(node_storage::__data_type &data) {
+    static inline T &as(generic_storage::__data_type &data) {
         return **reinterpret_cast<__pointer_type *>(&data);
     }
 
-    static inline const T &as(const node_storage::__data_type &data) {
+    static inline const T &as(const generic_storage::__data_type &data) {
         return **reinterpret_cast<const __pointer_type *>(&data);
     }
 };
 
+struct document_storage : deepfw::xml::detail::backend::generic_storage {};
+struct element_storage : deepfw::xml::detail::backend::generic_storage {};
+
+} /* backend */
 } /* detail */
 } /* xml */
 } /* deepfw */
 
 template <typename T, typename Arg>
-inline T &deepfw::xml::detail::node_storage::activate(const Arg &a)
+inline T &deepfw::xml::detail::backend::generic_storage::activate(const Arg &a)
 {
-    return deepfw::xml::detail::node_storage::impl<T>::activate(data_, a);
+    return deepfw::xml::detail::backend::generic_storage::impl<T>::activate(data_, a);
 }
 
 template <typename T>
-inline void deepfw::xml::detail::node_storage::deactivate()
+inline void deepfw::xml::detail::backend::generic_storage::deactivate()
 {
-    return deepfw::xml::detail::node_storage::impl<T>::deactivate(data_);
+    return deepfw::xml::detail::backend::generic_storage::impl<T>::deactivate(data_);
 }
 
 template <typename T>
-inline T &deepfw::xml::detail::node_storage::as()
+inline T &deepfw::xml::detail::backend::generic_storage::as()
 {
-    return deepfw::xml::detail::node_storage::impl<T>::as(data_);
+    return deepfw::xml::detail::backend::generic_storage::impl<T>::as(data_);
 }
 
 template <typename T>
-inline const T &deepfw::xml::detail::node_storage::as() const
+inline const T &deepfw::xml::detail::backend::generic_storage::as() const
 {
-    return deepfw::xml::detail::node_storage::impl<T>::as(data_);
+    return deepfw::xml::detail::backend::generic_storage::impl<T>::as(data_);
 }
 
-#endif /* __DEEPFW_XML_DETAIL_NODE_STORAGE_HPP_INCLUDED */
+#endif /* __DEEPFW_XML_DETAIL_BACKEND_GENERIC_STORAGE_HPP_INCLUDED */
