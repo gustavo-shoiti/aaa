@@ -29,6 +29,7 @@ public:
     virtual void copy_construct(deepfw::xml::detail::backend::document_storage &target, const deepfw::xml::detail::backend::document_storage &source) = 0;
     virtual void copy_assign(deepfw::xml::detail::backend::document_storage &target, const deepfw::xml::detail::backend::document_storage &source) = 0;
     virtual void move_construct(deepfw::xml::detail::backend::document_storage &target, deepfw::xml::detail::backend::document_storage &source) = 0; /* [C++11]: noexcept */
+    virtual bool get_root_element(deepfw::xml::detail::backend::element_storage &es, const deepfw::xml::detail::backend::document_storage &ds) = 0;
 
     /* element support */
     virtual void construct(deepfw::xml::detail::backend::element_storage &storage, const std::string &name) = 0;

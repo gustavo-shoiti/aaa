@@ -10,6 +10,8 @@
 namespace deepfw {
 namespace xml {
 
+class document;
+
 class DEEPFW_XMLLIBRARY_PUBLIC element /* [C++11]: final */ : public deepfw::xml::node
 {
 public:
@@ -25,6 +27,10 @@ public:
     element &operator=(const element &other);
 
 private:
+    friend class deepfw::xml::document;
+
+    element(deepfw::xml::detail::backend::backend_base &b, deepfw::xml::detail::backend::element_storage &s);
+
     deepfw::xml::detail::backend::element_storage storage_;
 };
 

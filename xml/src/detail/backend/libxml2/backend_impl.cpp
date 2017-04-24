@@ -89,6 +89,23 @@ void deepfw::xml::detail::backend::libxml2::backend_impl::move_construct(deepfw:
     swap(target_doc, source_doc);
 }
 
+bool deepfw::xml::detail::backend::libxml2::backend_impl::get_root_element(deepfw::xml::detail::backend::element_storage &es, const deepfw::xml::detail::backend::document_storage &ds)
+{
+    const xmlDocPtr &doc = ds.as<xmlDocPtr>();
+
+    if(doc == DEEPFW_NULLPTR)
+        return false;
+
+    xmlNodePtr node = xmlDocGetRootElement(doc);
+
+    if(node == DEEPFW_NULLPTR)
+        return false;
+
+    es.activate<xmlNodePtr>(node);
+
+    return true;
+}
+
 void deepfw::xml::detail::backend::libxml2::backend_impl::construct(deepfw::xml::detail::backend::element_storage &storage, const std::string &name)
 {
     xmlNodePtr element_ptr = xmlNewNode(DEEPFW_NULLPTR, reinterpret_cast<const xmlChar *>(name.c_str())); /* FIXME: criar uma função segura para executar o cast do xmlChar */

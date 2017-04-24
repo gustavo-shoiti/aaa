@@ -24,6 +24,7 @@ public:
     void copy_construct(deepfw::xml::detail::backend::document_storage &target, const deepfw::xml::detail::backend::document_storage &source); /* [C++11]: override */
     void copy_assign(deepfw::xml::detail::backend::document_storage &target, const deepfw::xml::detail::backend::document_storage &source); /* [C++11]: override */
     void move_construct(deepfw::xml::detail::backend::document_storage &target, deepfw::xml::detail::backend::document_storage &source); /* [C++11]: override */
+    bool get_root_element(deepfw::xml::detail::backend::element_storage &es, const deepfw::xml::detail::backend::document_storage &ds); /* [C++11]: override */
 
     void construct(deepfw::xml::detail::backend::element_storage &storage, const std::string &name); /* [C++11]: override */
     void destruct(deepfw::xml::detail::backend::element_storage &storage); /* [C++11]: override */

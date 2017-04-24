@@ -32,3 +32,9 @@ deepfw::xml::element &deepfw::xml::element::operator=(const deepfw::xml::element
 
     return *this;
 }
+
+deepfw::xml::element::element(deepfw::xml::detail::backend::backend_base &b, deepfw::xml::detail::backend::element_storage &s)
+    : deepfw::xml::node(b)
+{
+    this->get_backend().move_construct(this->storage_, s);
+}
