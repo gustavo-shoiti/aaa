@@ -21,8 +21,7 @@ public:
 
 private:
     template <typename T> struct must_use_heap {
-        static const bool value = sizeof(__data_type) < sizeof(T) ||
-                                  static_cast<int>(deepfw::core::alignment_of<__data_type>::value) < static_cast<int>(deepfw::core::alignment_of<T>::value);
+        static const bool value = sizeof(__data_type) < sizeof(T) || deepfw::core::alignment_of<__data_type>::value < deepfw::core::alignment_of<T>::value;
     };
 
     template <typename T> struct can_store_as_pointer {

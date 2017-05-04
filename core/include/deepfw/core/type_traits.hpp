@@ -14,7 +14,7 @@ private:
     };
 
 public:
-    enum { value = sizeof(__alignment_of_helper) - sizeof(T) };
+    static const unsigned value = sizeof(__alignment_of_helper) - sizeof(T);
 };
 
 template <typename T> struct alignment_of<T &> : deepfw::core::alignment_of<T> {};
