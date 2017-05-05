@@ -1,40 +1,30 @@
 #include "deepfw/xml/element.hpp"
+#include "deepfw/xml/detail/backend/backend_context.hpp"
 
-deepfw::xml::element::element(const std::string &name)
+deepfw::xml::element::element(const std::string &name) : deepfw::xml::node(deepfw::xml::detail::backend::get_context())
 {
-    this->get_backend().construct(this->storage_, name);
+    this->get_context().get_element_handler().construct(this->get_storage(), name);
 }
 
-deepfw::xml::element::element(const deepfw::xml::element &other) : deepfw::xml::node(other.get_backend())
+deepfw::xml::element::element(const deepfw::xml::element &other) : deepfw::xml::node(other.get_context())
 {
-    this->get_backend().copy_construct(this->storage_, other.storage_);
+    this->get_context().get_element_handler().copy_construct(this->get_storage(), other.get_storage());
 }
 
 deepfw::xml::element::~element()
 {
-    this->get_backend().destruct(this->storage_);
-}
-
-std::string deepfw::xml::element::name() const
-{
-    return this->get_backend().get_name(this->storage_);
-}
-
-std::string deepfw::xml::element::value() const
-{
-    return std::string();
+    this->get_context().get_element_handler().destruct(this->get_storage());
 }
 
 deepfw::xml::element &deepfw::xml::element::operator=(const deepfw::xml::element &other)
 {
-    /* FIXME: garantir que o backend é o mesmo */
-    this->get_backend().copy_assign(this->storage_, other.storage_);
-
+    this->get_context().get_element_handler().copy_assign(this->get_storage(), other.get_storage());
     return *this;
 }
 
-deepfw::xml::element::element(deepfw::xml::detail::backend::backend_base &b, deepfw::xml::detail::backend::element_storage &s)
-    : deepfw::xml::node(b)
+deepfw::xml::element::element(deepfw::xml::detail::backend::backend_context &c, deepfw::xml::detail::backend::generic_storage &s)
+    : deepfw::xml::node(c)
 {
-    this->get_backend().move_construct(this->storage_, s);
+    this->get_context().get_element_handler().move_construct(this->get_storage(), s);
+    this->get_context().get_element_handler().destruct(s);
 }

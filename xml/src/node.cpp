@@ -1,13 +1,17 @@
 #include "deepfw/xml/node.hpp"
+#include "deepfw/xml/detail/backend/backend_context.hpp"
 
-deepfw::xml::node::node()
+std::string deepfw::xml::node::name() const
 {
-    /* FIXME: detect backend creation error */
-    this->backend_ = deepfw::xml::detail::backend::get_backend();
+    return this->ctx_.get_node_handler().get_name(this->storage_);
 }
 
-deepfw::xml::node::node(deepfw::xml::detail::backend::backend_base &b)
-    : backend_(&b)
+std::string deepfw::xml::node::value() const
+{
+    return this->ctx_.get_node_handler().get_value(this->storage_);
+}
+
+deepfw::xml::node::node(deepfw::xml::detail::backend::backend_context &c) : ctx_(c)
 {
 }
 
@@ -15,7 +19,17 @@ deepfw::xml::node::~node()
 {
 }
 
-deepfw::xml::detail::backend::backend_base &deepfw::xml::node::get_backend() const
+deepfw::xml::detail::backend::backend_context &deepfw::xml::node::get_context() const
 {
-    return *this->backend_;
+    return this->ctx_;
+}
+
+deepfw::xml::detail::backend::generic_storage &deepfw::xml::node::get_storage()
+{
+    return this->storage_;
+}
+
+const deepfw::xml::detail::backend::generic_storage &deepfw::xml::node::get_storage() const
+{
+    return this->storage_;
 }

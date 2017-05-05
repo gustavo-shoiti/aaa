@@ -1,0 +1,63 @@
+#ifndef __DEEPFW_XML_DETAIL_BACKEND_LIBXML2_BACKEND_HPP_INCLUDED
+#define __DEEPFW_XML_DETAIL_BACKEND_LIBXML2_BACKEND_HPP_INCLUDED
+
+#include "deepfw/xml/detail/config.hpp"
+
+namespace deepfw {
+namespace xml {
+namespace detail {
+namespace backend {
+namespace libxml2 {
+
+struct node_handler;
+struct document_handler;
+struct element_handler;
+
+class DEEPFW_XMLLIBRARY_PRIVATE backend
+{
+public:
+    typedef deepfw::xml::detail::backend::libxml2::node_handler node_handler_type;
+    typedef deepfw::xml::detail::backend::libxml2::document_handler document_handler_type;
+    typedef deepfw::xml::detail::backend::libxml2::element_handler element_handler_type;
+
+    node_handler_type get_node_handler(); /* [C++11]: noexcept */
+    document_handler_type get_document_handler(); /* [C++11]: noexcept */
+    element_handler_type get_element_handler(); /* [C++11]: noexcept */
+
+    bool on_global_initialize();
+    void on_global_finalize();
+    bool on_thread_initialize();
+    void on_thread_finalize();
+};
+
+} /* libxml2 */
+} /* backend */
+} /* detail */
+} /* xml */
+} /* backend */
+
+/*
+* A inclusão destes arquivos é feita aqui para evitar problemas com
+* recursividade e para permitir a dependencia circular.
+*/
+#include "deepfw/xml/detail/backend/libxml2/node_handler.hpp"
+#include "deepfw/xml/detail/backend/libxml2/document_handler.hpp"
+#include "deepfw/xml/detail/backend/libxml2/element_handler.hpp"
+/* */
+
+inline deepfw::xml::detail::backend::libxml2::backend::node_handler_type deepfw::xml::detail::backend::libxml2::backend::get_node_handler()
+{
+    return deepfw::xml::detail::backend::libxml2::backend::node_handler_type(*this);
+}
+
+inline deepfw::xml::detail::backend::libxml2::backend::document_handler_type deepfw::xml::detail::backend::libxml2::backend::get_document_handler()
+{
+    return deepfw::xml::detail::backend::libxml2::backend::document_handler_type(*this);
+}
+
+inline deepfw::xml::detail::backend::libxml2::backend::element_handler_type deepfw::xml::detail::backend::libxml2::backend::get_element_handler()
+{
+    return deepfw::xml::detail::backend::libxml2::backend::element_handler_type();
+}
+
+#endif /* __DEEPFW_XML_DETAIL_BACKEND_LIBXML2_BACKEND_HPP_INCLUDED */

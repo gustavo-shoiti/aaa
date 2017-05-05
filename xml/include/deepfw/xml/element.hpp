@@ -9,6 +9,9 @@
 
 namespace deepfw {
 namespace xml {
+namespace detail {
+    class node_ref;
+}
 
 class document;
 
@@ -19,19 +22,15 @@ public:
     element(const element &other);
     ~element();
 
-    std::string name() const; /* [C++11]: override */
-    std::string value() const; /* [C++11]: override */
-
     //void set_attribute(const std::string &name, const std::string &value);
 
     element &operator=(const element &other);
 
 private:
     friend class deepfw::xml::document;
+    friend class deepfw::xml::detail::node_ref;
 
-    element(deepfw::xml::detail::backend::backend_base &b, deepfw::xml::detail::backend::element_storage &s);
-
-    deepfw::xml::detail::backend::element_storage storage_;
+    element(deepfw::xml::detail::backend::backend_context &c, deepfw::xml::detail::backend::generic_storage &s);
 };
 
 } /* xml */

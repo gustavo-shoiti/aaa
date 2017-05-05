@@ -14,6 +14,7 @@ class generic_storage
     typedef deepfw::core::aligned_storage<sizeof(void *) * 2, deepfw::core::alignment_of<void *>::value>::type __data_type;
 
 public:
+    template <typename T> T &activate();
     template <typename T, typename Arg> T &activate(const Arg &a);
     template <typename T> void deactivate();
     template <typename T> T &as();
@@ -36,6 +37,11 @@ private:
 template <typename T, bool CanStoreAsPointer>
 struct generic_storage::impl<T, false, CanStoreAsPointer>
 {
+    static inline T &activate(generic_storage::__data_type &data) {
+        new (&data) T();
+        return generic_storage::impl<T>::as(data);
+    }
+
     template <typename Arg>
     static inline T &activate(generic_storage::__data_type &data, const Arg &a) {
         new (&data) T(a);
@@ -60,6 +66,12 @@ struct generic_storage::impl<T, true, true>
 {
     typedef T * __pointer_type;
 
+    static inline T &activate(generic_storage::__data_type &data) {
+        __pointer_type ptr = new T();
+        new (&data) __pointer_type(ptr);
+        return generic_storage::impl<T>::as(data);
+    }
+
     template <typename Arg>
     static inline T &activate(generic_storage::__data_type &data, const Arg &a) {
         __pointer_type ptr = new T(a);
@@ -83,13 +95,16 @@ struct generic_storage::impl<T, true, true>
     }
 };
 
-struct document_storage : deepfw::xml::detail::backend::generic_storage {};
-struct element_storage : deepfw::xml::detail::backend::generic_storage {};
-
 } /* backend */
 } /* detail */
 } /* xml */
 } /* deepfw */
+
+template <typename T>
+inline T &deepfw::xml::detail::backend::generic_storage::activate()
+{
+    return deepfw::xml::detail::backend::generic_storage::impl<T>::activate(data_);
+}
 
 template <typename T, typename Arg>
 inline T &deepfw::xml::detail::backend::generic_storage::activate(const Arg &a)
