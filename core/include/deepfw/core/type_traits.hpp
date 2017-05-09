@@ -20,6 +20,15 @@ public:
 template <typename T> struct alignment_of<T &> : deepfw::core::alignment_of<T> {};
 template <typename T> struct alignment_of<T[]> : deepfw::core::alignment_of<T> {};
 
+/* [C++11]: std::conditional */
+template <bool B, typename T, typename U> struct conditional {
+    typedef U type;
+};
+
+template <typename T, typename U> struct conditional<true, T, U> {
+    typedef T type;
+};
+
 } /* core */
 } /* deepfw */
 
