@@ -8,7 +8,8 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/type_traits.hpp"
                              "include/deepfw/core/aligned_storage.hpp"
                              "include/deepfw/core/optional.hpp"
-                             "include/deepfw/core/enum.hpp")
+                             "include/deepfw/core/enum.hpp"
+                             "include/deepfw/core/static_assert.hpp")
 
 set(DEEP_COREPROJECT_SOURCES "src/optional.cpp")
 
