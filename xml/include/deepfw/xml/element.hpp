@@ -3,15 +3,11 @@
 
 #include "deepfw/xml/node.hpp"
 #include "deepfw/xml/detail/config.hpp"
-#include "deepfw/xml/detail/backend/generic_storage.hpp"
 
 #include <string>
 
 namespace deepfw {
 namespace xml {
-namespace detail {
-    class node_ref;
-}
 
 class document;
 
@@ -28,9 +24,8 @@ public:
 
 private:
     friend class deepfw::xml::document;
-    friend class deepfw::xml::detail::node_ref;
 
-    element(deepfw::xml::detail::backend::backend_context &c, deepfw::xml::detail::backend::generic_storage &s);
+    element(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
 };
 
 } /* xml */

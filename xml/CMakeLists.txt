@@ -11,17 +11,15 @@ set(DEEP_XMLPROJECT_HEADERS "include/deepfw/xml.hpp"
                             # detail
                             "include/deepfw/xml/detail/config.hpp"
                             "include/deepfw/xml/detail/context_impl.hpp"
-                            "include/deepfw/xml/detail/node_ref.hpp"
+                            "include/deepfw/xml/detail/backend.hpp"
+                            "include/deepfw/xml/detail/backend_storage.hpp"
 
                             # detail/backend
-                            "include/deepfw/xml/detail/backend/backend_context.hpp"
-                            "include/deepfw/xml/detail/backend/generic_storage.hpp"
                             "include/deepfw/xml/detail/backend/node_type.hpp"
 
                             # detail/backend/libxml2
-                            "include/deepfw/xml/detail/backend/libxml2/backend.hpp"
+                            "include/deepfw/xml/detail/backend/libxml2/backend_impl.hpp"
                             "include/deepfw/xml/detail/backend/libxml2/backend_data.hpp"
-                            "include/deepfw/xml/detail/backend/libxml2/shared_data.hpp"
                             "include/deepfw/xml/detail/backend/libxml2/node_handler.hpp"
                             "include/deepfw/xml/detail/backend/libxml2/document_handler.hpp"
                             "include/deepfw/xml/detail/backend/libxml2/element_handler.hpp")
@@ -31,12 +29,10 @@ set(DEEP_XMLPROJECT_SOURCES "src/node.cpp"
                             "src/element.cpp"
                             "src/context.cpp"
 
-                            # detail
-                            "src/detail/node_ref.cpp"
-
                             # detail/backend/libxml2
-                            "src/detail/backend/libxml2/backend.cpp"
-                            "src/detail/backend/libxml2/shared_data.cpp")
+                            "src/detail/backend/libxml2/backend_impl.cpp"
+                            "src/detail/backend/libxml2/document_handler.cpp"
+                            "src/detail/backend/libxml2/element_handler.cpp")
 
 deepfw_library_add("xml" SOURCES ${DEEP_XMLPROJECT_SOURCES} HEADERS ${DEEP_XMLPROJECT_HEADERS})
 

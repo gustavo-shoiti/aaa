@@ -3,18 +3,16 @@
 
 #include "deepfw/xml/detail/config.hpp"
 #include "deepfw/xml/detail/context_impl.hpp"
-#include "deepfw/xml/detail/backend/generic_storage.hpp"
+#include "deepfw/xml/detail/backend_storage.hpp"
 
 #include <string>
 
 namespace deepfw {
 namespace xml {
 namespace detail {
-namespace backend {
 
 class backend_context;
 
-}
 }
 
 class DEEPFW_XMLLIBRARY_PUBLIC node
@@ -27,17 +25,17 @@ public:
     std::string value() const;
 
 protected:
-    explicit node(deepfw::xml::detail::backend::backend_context &c); /* [C++11]: noexcept */
+    explicit node(deepfw::xml::detail::backend_context &c); /* [C++11]: noexcept */
     virtual ~node();
 
-    deepfw::xml::detail::backend::backend_context &get_context() const; /* [C++11]: noexcept */
+    deepfw::xml::detail::backend_context &get_context() const; /* [C++11]: noexcept */
 
-    deepfw::xml::detail::backend::generic_storage &get_storage(); /* [C++11]: noexcept */
-    const deepfw::xml::detail::backend::generic_storage &get_storage() const; /* [C++11]: noexcept */
+    deepfw::xml::detail::backend_storage &get_storage(); /* [C++11]: noexcept */
+    const deepfw::xml::detail::backend_storage &get_storage() const; /* [C++11]: noexcept */
 
 private:
-    deepfw::xml::detail::backend::backend_context &ctx_;
-    deepfw::xml::detail::backend::generic_storage storage_;
+    deepfw::xml::detail::backend_context &ctx_;
+    deepfw::xml::detail::backend_storage storage_;
 };
 
 /*
