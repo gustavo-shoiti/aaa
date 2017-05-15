@@ -5,5 +5,6 @@
 #include "deepfw/xml/document.hpp"
 #include "deepfw/xml/element.hpp"
 #include "deepfw/xml/context.hpp"
+#include "deepfw/xml/node_ref.hpp"
 
 #endif /* __DEEPFW_XML_HPP_INCLUDED */
