@@ -2,8 +2,8 @@
 #define __DEEPFW_XML_DETAIL_BACKEND_LIBXML2_BACKEND_DATA_HPP_INCLUDED
 
 #include "deepfw/xml/detail/config.hpp"
+#include "deepfw/xml/node_type.hpp"
 #include "deepfw/xml/detail/backend_storage.hpp"
-#include "deepfw/xml/detail/backend/node_type.hpp"
 
 #include "deepfw/core/type_traits.hpp"
 
@@ -18,14 +18,14 @@ namespace libxml2 {
 class DEEPFW_XMLLIBRARY_PRIVATE backend_data
 {
 public:
-    explicit backend_data(deepfw::xml::detail::backend::node_type t) : foreign_(false), type_(t), node_(DEEPFW_NULLPTR), ref_(1) {}
+    explicit backend_data(deepfw::xml::node_type t) : foreign_(false), type_(t), node_(DEEPFW_NULLPTR), ref_(1) {}
 
     /* FIXME: estas operações tem que ser atomica */
     void ref() { this->ref_++; }
     unsigned int deref() { return --this->ref_; }
 
     bool foreign_;
-    const deepfw::xml::detail::backend::node_type type_;
+    const deepfw::xml::node_type type_;
 
     union {
         xmlNode *node_;

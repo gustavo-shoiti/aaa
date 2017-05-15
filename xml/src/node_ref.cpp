@@ -51,11 +51,11 @@ deepfw::xml::node_ref::node_ref()
 deepfw::xml::node_ref::node_ref(deepfw::xml::detail::backend_storage &storage, deepfw::xml::detail::backend_context &ctx)
 {
     switch(DEEPFW_SCOPEDENUM_GET(ctx.get_node_handler().get_node_type(storage))) {
-    case deepfw::xml::detail::backend::node_type::document:
+    case deepfw::xml::node_type::document:
         this->func_ = deepfw::xml::node_ref::impl::construct_obj<deepfw::xml::document>(this->obj_, storage, ctx);
         break;
 
-    case deepfw::xml::detail::backend::node_type::element:
+    case deepfw::xml::node_type::element:
         this->func_ = deepfw::xml::node_ref::impl::construct_obj<deepfw::xml::element>(this->obj_, storage, ctx);
         break;
     }

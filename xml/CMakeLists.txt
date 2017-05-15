@@ -8,15 +8,13 @@ set(DEEP_XMLPROJECT_HEADERS "include/deepfw/xml.hpp"
                             "include/deepfw/xml/element.hpp"
                             "include/deepfw/xml/context.hpp"
                             "include/deepfw/xml/node_ref.hpp"
+                            "include/deepfw/xml/node_type.hpp"
 
                             # detail
                             "include/deepfw/xml/detail/config.hpp"
                             "include/deepfw/xml/detail/context_impl.hpp"
                             "include/deepfw/xml/detail/backend.hpp"
                             "include/deepfw/xml/detail/backend_storage.hpp"
-
-                            # detail/backend
-                            "include/deepfw/xml/detail/backend/node_type.hpp"
 
                             # detail/backend/libxml2
                             "include/deepfw/xml/detail/backend/libxml2/backend_impl.hpp"

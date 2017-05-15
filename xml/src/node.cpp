@@ -81,11 +81,11 @@ std::string deepfw::xml::node::name() const
 {
     /* Informações obtidas do link: https://www.w3.org/TR/2004/REC-DOM-Level-3-Core-20040407/core.html#ID-1841493061 */
 
-    switch(DEEPFW_SCOPEDENUM_GET(this->ctx_.get_node_handler().get_node_type(this->storage_))) {
-    case deepfw::xml::detail::backend::node_type::document:
+    switch(DEEPFW_SCOPEDENUM_GET(this->type())) {
+    case deepfw::xml::node_type::document:
         return "#document";
 
-    case deepfw::xml::detail::backend::node_type::element:
+    case deepfw::xml::node_type::element:
         return this->ctx_.get_element_handler().get_name(this->storage_);
     }
 
@@ -98,6 +98,11 @@ std::string deepfw::xml::node::value() const
     /* Informações obtidas do link: https://www.w3.org/TR/2004/REC-DOM-Level-3-Core-20040407/core.html#ID-1841493061 */
 
     return std::string();
+}
+
+deepfw::xml::node_type deepfw::xml::node::type() const
+{
+    return this->ctx_.get_node_handler().get_node_type(this->storage_);
 }
 
 deepfw::xml::node::node(deepfw::xml::detail::backend_context &c) : ctx_(c)

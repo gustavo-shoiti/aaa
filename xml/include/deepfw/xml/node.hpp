@@ -2,6 +2,7 @@
 #define __DEEPFW_XML_NODE_HPP_INCLUDED
 
 #include "deepfw/xml/node_ref.hpp"
+#include "deepfw/xml/node_type.hpp"
 #include "deepfw/xml/detail/config.hpp"
 #include "deepfw/xml/detail/context_impl.hpp"
 #include "deepfw/xml/detail/backend_storage.hpp"
@@ -48,6 +49,7 @@ public:
 
     std::string name() const;
     std::string value() const;
+    deepfw::xml::node_type type() const;
 
 protected:
     explicit node(deepfw::xml::detail::backend_context &c); /* [C++11]: noexcept */

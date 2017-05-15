@@ -127,7 +127,7 @@ inline void deepfw::xml::detail::backend::libxml2::element_handler::construct(de
 
 inline void deepfw::xml::detail::backend::libxml2::element_handler::construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, xmlNode *node)
 {
-    storage = new deepfw::xml::detail::backend::libxml2::backend_data(deepfw::xml::detail::backend::node_type::element);
+    storage = new deepfw::xml::detail::backend::libxml2::backend_data(deepfw::xml::node_type::element);
     storage->node_ = node;
 }
 

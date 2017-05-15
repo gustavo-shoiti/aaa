@@ -162,7 +162,7 @@ inline bool deepfw::xml::detail::backend::libxml2::document_handler::get_root_el
 
 inline void deepfw::xml::detail::backend::libxml2::document_handler::construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, xmlDoc *doc)
 {
-    storage = new deepfw::xml::detail::backend::libxml2::backend_data(deepfw::xml::detail::backend::node_type::document);
+    storage = new deepfw::xml::detail::backend::libxml2::backend_data(deepfw::xml::node_type::document);
     storage->document_ = doc;
 }
 
