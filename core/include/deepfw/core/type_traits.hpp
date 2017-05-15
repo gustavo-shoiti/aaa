@@ -28,6 +28,10 @@ template <typename T> struct is_const<const T> : deepfw::core::true_type {};
 template <typename T, typename U> struct is_same : deepfw::core::false_type {};
 template <typename T> struct is_same<T, T> : deepfw::core::true_type {};
 
+/* [C++11]: std::is_lvalue_reference */
+template <typename T> struct is_lvalue_reference : deepfw::core::false_type {};
+template <typename T> struct is_lvalue_reference<T &> : deepfw::core::true_type {};
+
 /* [C++11]: use alignof */
 template <typename T> struct alignment_of
 {
