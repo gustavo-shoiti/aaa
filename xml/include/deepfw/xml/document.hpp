@@ -38,6 +38,30 @@ private:
     mutable deepfw::xml::element *root_element_; /* TODO: utilizar deepfw::xml::optional */
 };
 
+/*** node_cast support ***/
+
+namespace detail {
+
+template <>
+inline deepfw::xml::document *node_cast_impl(deepfw::xml::node *n)
+{
+    if(n->type() == deepfw::xml::node_type::document)
+        return static_cast<deepfw::xml::document *>(n);
+
+    return DEEPFW_NULLPTR;
+}
+
+template <>
+inline const deepfw::xml::document *node_cast_impl(const deepfw::xml::node *n)
+{
+    if(n->type() == deepfw::xml::node_type::document)
+        return static_cast<const deepfw::xml::document *>(n);
+
+    return DEEPFW_NULLPTR;
+}
+
+} /* detail */
+
 } /* xml */
 } /* deepfw */
 

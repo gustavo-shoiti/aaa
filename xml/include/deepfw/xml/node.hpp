@@ -20,6 +20,9 @@ class backend_context;
 
 }
 
+class document;
+class element;
+
 class DEEPFW_XMLLIBRARY_PUBLIC node
 {
     node(const node &); /* [C++11]: = delete */
@@ -144,12 +147,58 @@ DEEPFW_XMLLIBRARY_PUBLIC bool operator!=(const deepfw::xml::node::const_iterator
 DEEPFW_XMLLIBRARY_PUBLIC bool operator==(const deepfw::xml::node::const_iterator &a, const deepfw::xml::node::const_iterator &b);
 DEEPFW_XMLLIBRARY_PUBLIC bool operator!=(const deepfw::xml::node::const_iterator &a, const deepfw::xml::node::const_iterator &b);
 
-/*
-* TODO: template <typename T> T &node_cast(deepfw::xml::node &)
-*       template <typename T> const T &node_cast(const deepfw::xml::node &)
-*       template <typename T> T *node_cast(deepfw::xml::node *) noexcept
-*       template <typename T> const T *node_cast(const deepfw::xml::node *) noexcept
-*/
+/*** node_cast support  ***/
+
+namespace detail {
+
+template <typename T> T *node_cast_impl(deepfw::xml::node *);
+template <typename T> const T *node_cast_impl(const deepfw::xml::node *);
+
+template <>
+inline deepfw::xml::node *node_cast_impl(deepfw::xml::node *p) { return p; }
+
+template <>
+inline const deepfw::xml::node *node_cast_impl(const deepfw::xml::node *p) { return p; }
+
+} /* detail */
+
+template <typename T>
+inline typename deepfw::core::enable_if<deepfw::core::is_pointer<T>::value, T>::type node_cast(deepfw::xml::node *n)
+{
+    if(n == DEEPFW_NULLPTR)
+        return DEEPFW_NULLPTR;
+
+    return deepfw::xml::detail::node_cast_impl<typename deepfw::core::remove_cv<typename deepfw::core::remove_pointer<T>::type>::type>(n);
+}
+
+template <typename T>
+inline typename deepfw::core::enable_if<deepfw::core::is_pointer<T>::value &&
+                                        deepfw::core::is_const<typename deepfw::core::remove_pointer<T>::type>::value,
+                                        T
+       >::type node_cast(const deepfw::xml::node *n)
+{
+    if(n == DEEPFW_NULLPTR)
+        return DEEPFW_NULLPTR;
+
+    return deepfw::xml::detail::node_cast_impl<typename deepfw::core::remove_cv<typename deepfw::core::remove_pointer<T>::type>::type>(n);
+}
+
+template <typename T>
+inline typename deepfw::core::enable_if<deepfw::core::is_lvalue_reference<T>::value, T>::type node_cast(deepfw::xml::node &n)
+{
+    /* FIXME: throw bad_cast */
+    return *deepfw::xml::node_cast<typename deepfw::core::remove_reference<T>::type *>(&n);
+}
+
+template <typename T>
+inline typename deepfw::core::enable_if<deepfw::core::is_lvalue_reference<T>::value &&
+                                        deepfw::core::is_const<typename deepfw::core::remove_reference<T>::type>::value,
+                                        T
+       >::type node_cast(const deepfw::xml::node &n)
+{
+    /* FIXME: throw bad_cast */
+    return *deepfw::xml::node_cast<const typename deepfw::core::remove_reference<T>::type *>(&n);
+}
 
 } /* xml */
 } /* deepfw */

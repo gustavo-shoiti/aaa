@@ -30,6 +30,30 @@ private:
     element(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
 };
 
+/*** node_cast support ***/
+
+namespace detail {
+
+template <>
+inline deepfw::xml::element *node_cast_impl(deepfw::xml::node *n)
+{
+    if(n->type() == deepfw::xml::node_type::element)
+        return static_cast<deepfw::xml::element *>(n);
+
+    return DEEPFW_NULLPTR;
+}
+
+template <>
+inline const deepfw::xml::element *node_cast_impl(const deepfw::xml::node *n)
+{
+    if(n->type() == deepfw::xml::node_type::element)
+        return static_cast<const deepfw::xml::element *>(n);
+
+    return DEEPFW_NULLPTR;
+}
+
+} /* detail */
+
 } /* xml */
 } /* deepfw */
 
