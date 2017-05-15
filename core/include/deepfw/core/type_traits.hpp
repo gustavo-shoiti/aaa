@@ -88,6 +88,15 @@ template <typename T> struct remove_cv {
     typedef typename deepfw::core::remove_const<typename deepfw::core::remove_volatile<T>::type>::type type;
 };
 
+/* [C++11]: std::remove_reference */
+template <typename T> struct remove_reference {
+    typedef T type;
+};
+
+template <typename T> struct remove_reference<T &> {
+    typedef T type;
+};
+
 } /* core */
 } /* deepfw */
 
