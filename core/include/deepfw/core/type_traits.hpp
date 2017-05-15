@@ -29,6 +29,15 @@ template <typename T, typename U> struct conditional<true, T, U> {
     typedef T type;
 };
 
+/* [C++11]: std::is_const */
+template <typename T> struct is_const {
+    static const bool value = false;
+};
+
+template <typename T> struct is_const<const T> {
+    static const bool value = true;
+};
+
 } /* core */
 } /* deepfw */
 
