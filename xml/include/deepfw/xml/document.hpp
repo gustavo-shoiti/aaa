@@ -9,6 +9,7 @@ namespace deepfw {
 namespace xml {
 
 class document;
+class node_ref;
 
 DEEPFW_XMLLIBRARY_PUBLIC deepfw::xml::document load_document(const std::string &file_name);
 DEEPFW_XMLLIBRARY_PUBLIC deepfw::xml::document load_document(const char *buffer, std::size_t buffer_size);
@@ -27,6 +28,7 @@ public:
     document &operator=(const document &other);
 
 private:
+    friend class deepfw::xml::node_ref;
     friend document deepfw::xml::load_document(const std::string &);
     friend document deepfw::xml::load_document(const char *, std::size_t);
     friend bool deepfw::xml::save_document(const document &, const std::string &);

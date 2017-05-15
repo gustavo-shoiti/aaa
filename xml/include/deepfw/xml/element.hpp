@@ -10,6 +10,7 @@ namespace deepfw {
 namespace xml {
 
 class document;
+class node_ref;
 
 class DEEPFW_XMLLIBRARY_PUBLIC element /* [C++11]: final */ : public deepfw::xml::node
 {
@@ -24,6 +25,7 @@ public:
 
 private:
     friend class deepfw::xml::document;
+    friend class deepfw::xml::node_ref;
 
     element(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
 };

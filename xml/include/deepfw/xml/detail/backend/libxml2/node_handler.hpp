@@ -13,7 +13,7 @@ namespace libxml2 {
 
 struct DEEPFW_XMLLIBRARY_PRIVATE node_handler
 {
-    deepfw::xml::detail::backend::node_type get_node_type(deepfw::xml::detail::backend::libxml2::backend_data_helper<const deepfw::xml::detail::backend_storage &> storage); /* [C++11]: noexcept */
+    deepfw::xml::detail::backend::node_type get_node_type(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage); /* [C++11]: noexcept */
 };
 
 } /* libxml2 */
@@ -22,7 +22,7 @@ struct DEEPFW_XMLLIBRARY_PRIVATE node_handler
 } /* xml */
 } /* deepfw */
 
-inline deepfw::xml::detail::backend::node_type deepfw::xml::detail::backend::libxml2::node_handler::get_node_type(deepfw::xml::detail::backend::libxml2::backend_data_helper<const deepfw::xml::detail::backend_storage &> storage)
+inline deepfw::xml::detail::backend::node_type deepfw::xml::detail::backend::libxml2::node_handler::get_node_type(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage)
 {
     return storage->type_;
 }

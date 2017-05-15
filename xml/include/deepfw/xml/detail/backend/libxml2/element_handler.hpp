@@ -17,20 +17,20 @@ namespace libxml2 {
 class DEEPFW_XMLLIBRARY_PRIVATE element_handler
 {
 public:
-    void construct(deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> storage, const std::string &name);
-    void destruct(deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> storage); /* [C++11]: noexcept */
-    void copy_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> target, deepfw::xml::detail::backend::libxml2::backend_data_helper<const deepfw::xml::detail::backend_storage &> source);
-    void copy_assign(deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> target, deepfw::xml::detail::backend::libxml2::backend_data_helper<const deepfw::xml::detail::backend_storage &> source);
-    void shared_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> target, deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> source);
+    void construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const std::string &name);
+    void destruct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage); /* [C++11]: noexcept */
+    void copy_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source);
+    void copy_assign(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source);
+    void shared_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::backend_data_helper source);
 
-    void adopt(deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> storage, xmlNode *node);
-    std::string get_name(deepfw::xml::detail::backend::libxml2::backend_data_helper<const deepfw::xml::detail::backend_storage &> storage);
+    void adopt(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, xmlNode *node);
+    std::string get_name(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage);
 
 private:
     static deepfw::xml::detail::backend::libxml2::backend_data shared_static_data_;
 
-    void construct(deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> storage);
-    void construct(deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> storage, xmlNode *node);
+    void construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage);
+    void construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, xmlNode *node);
 };
 
 } /* libxml2 */
@@ -39,7 +39,7 @@ private:
 } /* xml */
 } /* deepfw */
 
-inline void deepfw::xml::detail::backend::libxml2::element_handler::construct(deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> storage, const std::string &name)
+inline void deepfw::xml::detail::backend::libxml2::element_handler::construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const std::string &name)
 {
     xmlNode *node = xmlNewNode(DEEPFW_NULLPTR, reinterpret_cast<const xmlChar *>(name.c_str())); /* FIXME: criar uma função segura para executar o cast do xmlChar */
 
@@ -51,7 +51,7 @@ inline void deepfw::xml::detail::backend::libxml2::element_handler::construct(de
     }
 }
 
-inline void deepfw::xml::detail::backend::libxml2::element_handler::destruct(deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> storage)
+inline void deepfw::xml::detail::backend::libxml2::element_handler::destruct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage)
 {
     if(storage == &deepfw::xml::detail::backend::libxml2::element_handler::shared_static_data_)
         return;
@@ -75,7 +75,7 @@ inline void deepfw::xml::detail::backend::libxml2::element_handler::destruct(dee
     storage = &deepfw::xml::detail::backend::libxml2::element_handler::shared_static_data_;
 }
 
-inline void deepfw::xml::detail::backend::libxml2::element_handler::copy_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> target, deepfw::xml::detail::backend::libxml2::backend_data_helper<const deepfw::xml::detail::backend_storage &> source)
+inline void deepfw::xml::detail::backend::libxml2::element_handler::copy_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source)
 {
     if(source == &deepfw::xml::detail::backend::libxml2::element_handler::shared_static_data_) {
         target = &deepfw::xml::detail::backend::libxml2::element_handler::shared_static_data_;
@@ -91,13 +91,13 @@ inline void deepfw::xml::detail::backend::libxml2::element_handler::copy_constru
     }
 }
 
-inline void deepfw::xml::detail::backend::libxml2::element_handler::copy_assign(deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> target, deepfw::xml::detail::backend::libxml2::backend_data_helper<const deepfw::xml::detail::backend_storage &> source)
+inline void deepfw::xml::detail::backend::libxml2::element_handler::copy_assign(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source)
 {
     this->destruct(target);
     this->copy_construct(target, source);
 }
 
-inline void deepfw::xml::detail::backend::libxml2::element_handler::shared_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> target, deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> source)
+inline void deepfw::xml::detail::backend::libxml2::element_handler::shared_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::backend_data_helper source)
 {
     target = source.get();
 
@@ -105,13 +105,13 @@ inline void deepfw::xml::detail::backend::libxml2::element_handler::shared_const
         target->ref();
 }
 
-inline void deepfw::xml::detail::backend::libxml2::element_handler::adopt(deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> storage, xmlNode *node)
+inline void deepfw::xml::detail::backend::libxml2::element_handler::adopt(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, xmlNode *node)
 {
     this->construct(storage, node);
     storage->foreign_ = true;
 }
 
-inline std::string deepfw::xml::detail::backend::libxml2::element_handler::get_name(deepfw::xml::detail::backend::libxml2::backend_data_helper<const deepfw::xml::detail::backend_storage &> storage)
+inline std::string deepfw::xml::detail::backend::libxml2::element_handler::get_name(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage)
 {
     if(storage->node_->name == DEEPFW_NULLPTR) {
         /* FIXME: set error */
@@ -120,12 +120,12 @@ inline std::string deepfw::xml::detail::backend::libxml2::element_handler::get_n
     return reinterpret_cast<const char *>(storage->node_->name); /* TODO: criar função para executar o typecast do xmlChar */
 }
 
-inline void deepfw::xml::detail::backend::libxml2::element_handler::construct(deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> storage)
+inline void deepfw::xml::detail::backend::libxml2::element_handler::construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage)
 {
     storage = &deepfw::xml::detail::backend::libxml2::element_handler::shared_static_data_;
 }
 
-inline void deepfw::xml::detail::backend::libxml2::element_handler::construct(deepfw::xml::detail::backend::libxml2::backend_data_helper<deepfw::xml::detail::backend_storage &> storage, xmlNode *node)
+inline void deepfw::xml::detail::backend::libxml2::element_handler::construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, xmlNode *node)
 {
     storage = new deepfw::xml::detail::backend::libxml2::backend_data(deepfw::xml::detail::backend::node_type::element);
     storage->node_ = node;

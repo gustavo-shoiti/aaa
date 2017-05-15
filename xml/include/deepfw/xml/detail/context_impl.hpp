@@ -14,6 +14,7 @@ public:
     typedef typename Backend::node_handler_type node_handler_type;
     typedef typename Backend::document_handler_type document_handler_type;
     typedef typename Backend::element_handler_type element_handler_type;
+    typedef typename Backend::iterator_handler_type iterator_handler_type;
 
     context_impl();
     ~context_impl();
@@ -26,6 +27,7 @@ public:
     node_handler_type get_node_handler();
     document_handler_type get_document_handler();
     element_handler_type get_element_handler();
+    iterator_handler_type get_iterator_handler();
 
 private:
     Backend backend_;
@@ -85,6 +87,12 @@ template <typename Backend>
 inline typename deepfw::xml::detail::context_impl<Backend>::element_handler_type deepfw::xml::detail::context_impl<Backend>::get_element_handler()
 {
     return this->backend_.get_element_handler();
+}
+
+template <typename Backend>
+inline typename deepfw::xml::detail::context_impl<Backend>::iterator_handler_type deepfw::xml::detail::context_impl<Backend>::get_iterator_handler()
+{
+    return this->backend_.get_iterator_handler();
 }
 
 #endif /* __DEEPFW_XML_DETAIL_CONTEXT_IMPL_HPP_INCLUDED */

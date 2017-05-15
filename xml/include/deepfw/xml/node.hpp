@@ -1,11 +1,15 @@
 #ifndef __DEEPFW_XML_NODE_HPP_INCLUDED
 #define __DEEPFW_XML_NODE_HPP_INCLUDED
 
+#include "deepfw/xml/node_ref.hpp"
 #include "deepfw/xml/detail/config.hpp"
 #include "deepfw/xml/detail/context_impl.hpp"
 #include "deepfw/xml/detail/backend_storage.hpp"
 
+#include "deepfw/core/type_traits.hpp"
+
 #include <string>
+#include <iterator>
 
 namespace deepfw {
 namespace xml {
@@ -21,6 +25,27 @@ class DEEPFW_XMLLIBRARY_PUBLIC node
     node &operator=(const node &); /* [C++11]: = delete */
 
 public:
+    class iterator;
+    class const_iterator;
+    typedef std::reverse_iterator<iterator> reverse_iterator;
+    typedef std::reverse_iterator<const_iterator> const_reverse_iterator;
+
+    iterator begin();
+    const_iterator begin() const;
+    const_iterator cbegin() const;
+
+    iterator end();
+    const_iterator end() const;
+    const_iterator cend() const;
+
+    reverse_iterator rbegin();
+    const_reverse_iterator rbegin() const;
+    const_reverse_iterator crbegin() const;
+
+    reverse_iterator rend();
+    const_reverse_iterator rend() const;
+    const_reverse_iterator crend() const;
+
     std::string name() const;
     std::string value() const;
 
@@ -37,6 +62,85 @@ private:
     deepfw::xml::detail::backend_context &ctx_;
     deepfw::xml::detail::backend_storage storage_;
 };
+
+class DEEPFW_XMLLIBRARY_PUBLIC node::iterator
+{
+public:
+    typedef int difference_type;
+    typedef deepfw::xml::node_ref value_type;
+    typedef void pointer;
+    typedef deepfw::xml::node_ref reference;
+    typedef std::bidirectional_iterator_tag iterator_category;
+
+    iterator();
+    iterator(const iterator &other);
+    ~iterator();
+
+    iterator &operator++();
+    iterator operator++(int);
+    iterator &operator--();
+    iterator operator--(int);
+    iterator &operator=(const iterator &other);
+
+    reference operator*() const;
+
+private:
+    friend class deepfw::xml::node;
+    friend bool operator==(const iterator &, const iterator &);
+    friend bool operator==(const iterator &, const deepfw::xml::node::const_iterator &);
+    friend bool operator==(const deepfw::xml::node::const_iterator &, const iterator &);
+
+    iterator(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_iterator_storage &s);
+
+    deepfw::xml::detail::backend_context *ctx_;
+    deepfw::xml::detail::backend_iterator_storage storage_;
+};
+
+class DEEPFW_XMLLIBRARY_PUBLIC node::const_iterator
+{
+public:
+    typedef int difference_type;
+    typedef deepfw::xml::const_node_ref value_type;
+    typedef void pointer;
+    typedef deepfw::xml::const_node_ref reference;
+    typedef std::bidirectional_iterator_tag iterator_category;
+
+    const_iterator();
+    const_iterator(const deepfw::xml::node::iterator &i);
+    const_iterator(const const_iterator &other);
+    ~const_iterator();
+
+    const_iterator &operator++();
+    const_iterator operator++(int);
+    const_iterator &operator--();
+    const_iterator operator--(int);
+    const_iterator &operator=(const deepfw::xml::node::iterator &i);
+    const_iterator &operator=(const const_iterator &other);
+
+    reference operator*() const;
+
+private:
+    friend class deepfw::xml::node;
+    friend bool operator==(const const_iterator &, const const_iterator &);
+    friend bool operator==(const const_iterator &, const deepfw::xml::node::iterator &);
+    friend bool operator==(const deepfw::xml::node::iterator &, const const_iterator &);
+
+    const_iterator(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_iterator_storage &s);
+
+    deepfw::xml::node::iterator it_;
+};
+
+DEEPFW_XMLLIBRARY_PUBLIC bool operator==(const deepfw::xml::node::iterator &a, const deepfw::xml::node::iterator &b);
+DEEPFW_XMLLIBRARY_PUBLIC bool operator!=(const deepfw::xml::node::iterator &a, const deepfw::xml::node::iterator &b);
+
+DEEPFW_XMLLIBRARY_PUBLIC bool operator==(const deepfw::xml::node::iterator &a, const deepfw::xml::node::const_iterator &b);
+DEEPFW_XMLLIBRARY_PUBLIC bool operator!=(const deepfw::xml::node::iterator &a, const deepfw::xml::node::const_iterator &b);
+
+DEEPFW_XMLLIBRARY_PUBLIC bool operator==(const deepfw::xml::node::const_iterator &a, const deepfw::xml::node::iterator &b);
+DEEPFW_XMLLIBRARY_PUBLIC bool operator!=(const deepfw::xml::node::const_iterator &a, const deepfw::xml::node::iterator &b);
+
+DEEPFW_XMLLIBRARY_PUBLIC bool operator==(const deepfw::xml::node::const_iterator &a, const deepfw::xml::node::const_iterator &b);
+DEEPFW_XMLLIBRARY_PUBLIC bool operator!=(const deepfw::xml::node::const_iterator &a, const deepfw::xml::node::const_iterator &b);
 
 /*
 * TODO: template <typename T> T &node_cast(deepfw::xml::node &)

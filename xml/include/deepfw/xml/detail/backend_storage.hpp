@@ -14,6 +14,13 @@ struct backend_storage
     void *data_;
 };
 
+struct backend_iterator_storage
+{
+    backend_iterator_storage() : data_(DEEPFW_NULLPTR) {}
+
+    void *data_;
+};
+
 } /* detail */
 } /* xml */
 } /* deepfw */
