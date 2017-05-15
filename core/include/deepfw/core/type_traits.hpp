@@ -4,6 +4,30 @@
 namespace deepfw {
 namespace core {
 
+/* [C++11]: std::integral_constant */
+template <typename T, T V> struct integral_constant {
+    typedef T value_type;
+    typedef integral_constant type;
+
+    static const T value = V;
+
+    operator value_type() const /* [C++11]: noexcept, constexpr */ {
+        return value;
+    }
+};
+
+/* [C++11]: std::true_type and std::false_type */
+typedef deepfw::core::integral_constant<bool, true> true_type;
+typedef deepfw::core::integral_constant<bool, false> false_type;
+
+/* [C++11]: std::is_const */
+template <typename T> struct is_const : deepfw::core::false_type {};
+template <typename T> struct is_const<const T> : deepfw::core::true_type {};
+
+/* [C++11]: std::is_same */
+template <typename T, typename U> struct is_same : deepfw::core::false_type {};
+template <typename T> struct is_same<T, T> : deepfw::core::true_type {};
+
 /* [C++11]: use alignof */
 template <typename T> struct alignment_of
 {
@@ -27,24 +51,6 @@ template <bool B, typename T, typename U> struct conditional {
 
 template <typename T, typename U> struct conditional<true, T, U> {
     typedef T type;
-};
-
-/* [C++11]: std::is_const */
-template <typename T> struct is_const {
-    static const bool value = false;
-};
-
-template <typename T> struct is_const<const T> {
-    static const bool value = true;
-};
-
-/* [C++11]: std::is_same */
-template <typename T, typename U> struct is_same {
-    static const bool value = false;
-};
-
-template <typename T> struct is_same<T, T> {
-    static const bool value = true;
 };
 
 /* [C++11]: std::enable_if */
