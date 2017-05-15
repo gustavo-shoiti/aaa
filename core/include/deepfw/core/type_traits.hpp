@@ -55,6 +55,29 @@ template <typename T> struct enable_if<true, T> {
     typedef T type;
 };
 
+/* [C++11]: std::remove_const */
+template <typename T> struct remove_const {
+    typedef T type;
+};
+
+template <typename T> struct remove_const<const T> {
+    typedef T type;
+};
+
+/* [C++11]: std::remove_volatile */
+template <typename T> struct remove_volatile {
+    typedef T type;
+};
+
+template <typename T> struct remove_volatile<volatile T> {
+    typedef T type;
+};
+
+/* [C++11]: std::remove_cv */
+template <typename T> struct remove_cv {
+    typedef typename deepfw::core::remove_const<typename deepfw::core::remove_volatile<T>::type>::type type;
+};
+
 } /* core */
 } /* deepfw */
 
