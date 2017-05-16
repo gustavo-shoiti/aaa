@@ -14,6 +14,7 @@ class document_handler;
 class element_handler;
 class iterator_handler;
 class text_handler;
+class cdata_section_handler;
 
 class DEEPFW_XMLLIBRARY_PRIVATE backend_impl
 {
@@ -23,12 +24,14 @@ public:
     typedef deepfw::xml::detail::backend::libxml2::element_handler element_handler_type;
     typedef deepfw::xml::detail::backend::libxml2::iterator_handler iterator_handler_type;
     typedef deepfw::xml::detail::backend::libxml2::text_handler text_handler_type;
+    typedef deepfw::xml::detail::backend::libxml2::cdata_section_handler cdata_section_handler_type;
 
     node_handler_type get_node_handler(); /* [C++11]: noexcept */
     document_handler_type get_document_handler(); /* [C++11]: noexcept */
     element_handler_type get_element_handler(); /* [C++11]: noexcept */
     iterator_handler_type get_iterator_handler(); /* [C++11]: noexcept */
     text_handler_type get_text_handler(); /* [C++11]: noexcept */
+    cdata_section_handler get_cdata_section_handler(); /* [C++11]: noexcept */
 
     bool on_global_initialize();
     void on_global_finalize();
@@ -51,6 +54,7 @@ public:
 #include "deepfw/xml/detail/backend/libxml2/element_handler.hpp"
 #include "deepfw/xml/detail/backend/libxml2/iterator_handler.hpp"
 #include "deepfw/xml/detail/backend/libxml2/text_handler.hpp"
+#include "deepfw/xml/detail/backend/libxml2/cdata_section_handler.hpp"
 /* */
 
 inline deepfw::xml::detail::backend::libxml2::backend_impl::node_handler_type deepfw::xml::detail::backend::libxml2::backend_impl::get_node_handler()
@@ -76,6 +80,11 @@ inline deepfw::xml::detail::backend::libxml2::backend_impl::iterator_handler_typ
 inline deepfw::xml::detail::backend::libxml2::backend_impl::text_handler_type deepfw::xml::detail::backend::libxml2::backend_impl::get_text_handler()
 {
     return deepfw::xml::detail::backend::libxml2::backend_impl::text_handler_type();
+}
+
+inline deepfw::xml::detail::backend::libxml2::cdata_section_handler deepfw::xml::detail::backend::libxml2::backend_impl::get_cdata_section_handler()
+{
+    return deepfw::xml::detail::backend::libxml2::backend_impl::cdata_section_handler_type();
 }
 
 #endif /* __DEEPFW_XML_DETAIL_BACKEND_LIBXML2_BACKEND_IMPL_HPP_INCLUDED */

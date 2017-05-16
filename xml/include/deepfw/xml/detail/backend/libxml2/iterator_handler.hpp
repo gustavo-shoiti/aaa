@@ -6,6 +6,7 @@
 #include "deepfw/xml/detail/backend/libxml2/element_handler.hpp"
 #include "deepfw/xml/detail/backend/libxml2/document_handler.hpp"
 #include "deepfw/xml/detail/backend/libxml2/text_handler.hpp"
+#include "deepfw/xml/detail/backend/libxml2/cdata_section_handler.hpp"
 
 #include <libxml/tree.h>
 
@@ -140,8 +141,11 @@ inline void deepfw::xml::detail::backend::libxml2::iterator_handler::get_node(de
         this->ctx_.get_text_handler().adopt(node_storage, it_storage->current_);
         return;
 
-    case XML_ATTRIBUTE_NODE:
     case XML_CDATA_SECTION_NODE:
+        this->ctx_.get_cdata_section_handler().adopt(node_storage, it_storage->current_);
+        return;
+
+    case XML_ATTRIBUTE_NODE:
     case XML_ENTITY_REF_NODE:
     case XML_ENTITY_NODE:
     case XML_PI_NODE:

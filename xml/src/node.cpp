@@ -90,6 +90,9 @@ std::string deepfw::xml::node::name() const
 
     case deepfw::xml::node_type::text:
         return "#text";
+
+    case deepfw::xml::node_type::cdata_section:
+        return "#cdata-section";
     }
 
     /* FIXME: utilizar assert/__builtin_unreachable */
@@ -107,6 +110,9 @@ std::string deepfw::xml::node::value() const
 
     case deepfw::xml::node_type::text:
         return this->ctx_.get_text_handler().get_contents(this->storage_);
+
+    case deepfw::xml::node_type::cdata_section:
+        return this->ctx_.get_cdata_section_handler().get_contents(this->storage_);
     }
 
     return std::string();

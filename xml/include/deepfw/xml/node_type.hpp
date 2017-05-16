@@ -9,7 +9,8 @@ namespace xml {
 DEEPFW_SCOPEDENUM_BEGIN(node_type)
     document,
     element,
-    text
+    text,
+    cdata_section
 DEEPFW_SCOPEDENUM_END(node_type)
 
 } /* xml */

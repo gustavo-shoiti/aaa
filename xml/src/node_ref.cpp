@@ -3,6 +3,7 @@
 #include "deepfw/xml/document.hpp"
 #include "deepfw/xml/element.hpp"
 #include "deepfw/xml/text.hpp"
+#include "deepfw/xml/cdata_section.hpp"
 #include "deepfw/xml/detail/backend.hpp"
 
 #include "deepfw/core/type_traits.hpp"
@@ -62,6 +63,10 @@ deepfw::xml::node_ref::node_ref(deepfw::xml::detail::backend_storage &storage, d
 
     case deepfw::xml::node_type::text:
         this->func_ = deepfw::xml::node_ref::impl::construct_obj<deepfw::xml::text>(this->obj_, storage, ctx);
+        break;
+
+    case deepfw::xml::node_type::cdata_section:
+        this->func_ = deepfw::xml::node_ref::impl::construct_obj<deepfw::xml::cdata_section>(this->obj_, storage, ctx);
         break;
     }
 }
