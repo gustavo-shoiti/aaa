@@ -101,6 +101,13 @@ template <typename T> struct remove_reference<T &> {
     typedef T type;
 };
 
+/* [C++11]: std::remove_pointer */
+template <typename T> struct remove_pointer { typedef T type; };
+template <typename T> struct remove_pointer<T *> { typedef T type; };
+template <typename T> struct remove_pointer<T * const> { typedef T type; };
+template <typename T> struct remove_pointer<T * volatile> { typedef T type; };
+template <typename T> struct remove_pointer<T * const volatile> { typedef T type; };
+
 } /* core */
 } /* deepfw */
 
