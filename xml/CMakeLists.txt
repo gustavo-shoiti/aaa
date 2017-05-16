@@ -9,6 +9,7 @@ set(DEEP_XMLPROJECT_HEADERS "include/deepfw/xml.hpp"
                             "include/deepfw/xml/context.hpp"
                             "include/deepfw/xml/node_ref.hpp"
                             "include/deepfw/xml/node_type.hpp"
+                            "include/deepfw/xml/text.hpp"
 
                             # detail
                             "include/deepfw/xml/detail/config.hpp"
@@ -22,18 +23,21 @@ set(DEEP_XMLPROJECT_HEADERS "include/deepfw/xml.hpp"
                             "include/deepfw/xml/detail/backend/libxml2/node_handler.hpp"
                             "include/deepfw/xml/detail/backend/libxml2/document_handler.hpp"
                             "include/deepfw/xml/detail/backend/libxml2/element_handler.hpp"
-                            "include/deepfw/xml/detail/backend/libxml2/iterator_handler.hpp")
+                            "include/deepfw/xml/detail/backend/libxml2/iterator_handler.hpp"
+                            "include/deepfw/xml/detail/backend/libxml2/text_handler.hpp")
 
 set(DEEP_XMLPROJECT_SOURCES "src/node.cpp"
                             "src/document.cpp"
                             "src/element.cpp"
                             "src/context.cpp"
                             "src/node_ref.cpp"
+                            "src/text.cpp"
 
                             # detail/backend/libxml2
                             "src/detail/backend/libxml2/backend_impl.cpp"
                             "src/detail/backend/libxml2/document_handler.cpp"
-                            "src/detail/backend/libxml2/element_handler.cpp")
+                            "src/detail/backend/libxml2/element_handler.cpp"
+                            "src/detail/backend/libxml2/text_handler.cpp")
 
 deepfw_library_add("xml" SOURCES ${DEEP_XMLPROJECT_SOURCES} HEADERS ${DEEP_XMLPROJECT_HEADERS})
 
