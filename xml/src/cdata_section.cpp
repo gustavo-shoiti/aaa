@@ -27,7 +27,14 @@ deepfw::xml::cdata_section &deepfw::xml::cdata_section::operator=(const deepfw::
     return *this;
 }
 
-deepfw::xml::cdata_section::cdata_section(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s)
+deepfw::xml::cdata_section::cdata_section(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s)
+    : deepfw::xml::node(c)
+{
+    this->get_context().get_cdata_section_handler().move_construct(this->get_storage(), s);
+    this->get_context().get_cdata_section_handler().destruct(s);
+}
+
+deepfw::xml::cdata_section::cdata_section(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s)
     : deepfw::xml::node(c)
 {
     this->get_context().get_cdata_section_handler().shared_construct(this->get_storage(), s);

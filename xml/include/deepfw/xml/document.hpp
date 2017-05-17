@@ -33,7 +33,8 @@ private:
     friend document deepfw::xml::load_document(const char *, std::size_t);
     friend bool deepfw::xml::save_document(const document &, const std::string &);
 
-    explicit document(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
+    explicit document(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
+    explicit document(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
 
     mutable deepfw::xml::element *root_element_; /* TODO: utilizar deepfw::xml::optional */
 };

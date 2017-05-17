@@ -25,10 +25,8 @@ deepfw::xml::element *deepfw::xml::document::get_root_element()
     if(this->root_element_ == DEEPFW_NULLPTR) {
         deepfw::xml::detail::backend_storage storage;
 
-        if(this->get_context().get_document_handler().get_root_element(storage, this->get_storage())) {
-            this->root_element_ = new deepfw::xml::element(this->get_context(), storage);
-            this->get_context().get_element_handler().destruct(storage);
-        }
+        if(this->get_context().get_document_handler().get_root_element(storage, this->get_storage()))
+            this->root_element_ = new deepfw::xml::element(deepfw::xml::detail::adopt_storage_t(), this->get_context(), storage);
     }
 
     return this->root_element_;
@@ -50,7 +48,15 @@ deepfw::xml::document &deepfw::xml::document::operator=(const deepfw::xml::docum
     return *this;
 }
 
-deepfw::xml::document::document(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s)
+deepfw::xml::document::document(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s)
+    : deepfw::xml::node(c),
+      root_element_(DEEPFW_NULLPTR)
+{
+    this->get_context().get_document_handler().move_construct(this->get_storage(), s);
+    this->get_context().get_document_handler().destruct(s);
+}
+
+deepfw::xml::document::document(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s)
     : deepfw::xml::node(c),
       root_element_(DEEPFW_NULLPTR)
 {
@@ -67,11 +73,7 @@ deepfw::xml::document deepfw::xml::load_document(const std::string &file_name)
         return deepfw::xml::document();
     }
 
-    deepfw::xml::document doc(ctx, storage);
-
-    ctx.get_document_handler().destruct(storage);
-
-    return doc;
+    return deepfw::xml::document(deepfw::xml::detail::adopt_storage_t(), ctx, storage);
 }
 
 deepfw::xml::document deepfw::xml::load_document(const char *buffer, std::size_t buffer_size)
@@ -84,9 +86,5 @@ deepfw::xml::document deepfw::xml::load_document(const char *buffer, std::size_t
         return deepfw::xml::document();
     }
 
-    deepfw::xml::document doc(ctx, storage);
-
-    ctx.get_document_handler().destruct(storage);
-
-    return doc;
+    return deepfw::xml::document(deepfw::xml::detail::adopt_storage_t(), ctx, storage);
 }

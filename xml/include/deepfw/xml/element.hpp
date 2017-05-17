@@ -27,7 +27,8 @@ private:
     friend class deepfw::xml::document;
     friend class deepfw::xml::node_ref;
 
-    element(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
+    explicit element(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
+    explicit element(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
 };
 
 /*** node_cast support ***/

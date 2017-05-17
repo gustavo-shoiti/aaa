@@ -23,7 +23,8 @@ public:
 private:
     friend class deepfw::xml::node_ref;
 
-    cdata_section(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
+    explicit cdata_section(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
+    explicit cdata_section(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
 };
 
 /*** node_cast support ***/

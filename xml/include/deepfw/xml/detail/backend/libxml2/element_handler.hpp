@@ -21,6 +21,7 @@ public:
     void destruct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage); /* [C++11]: noexcept */
     void copy_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source);
     void copy_assign(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source);
+    void move_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::backend_data_helper source);
     void shared_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::backend_data_helper source);
 
     void adopt(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, xmlNode *node);
@@ -95,6 +96,13 @@ inline void deepfw::xml::detail::backend::libxml2::element_handler::copy_assign(
 {
     this->destruct(target);
     this->copy_construct(target, source);
+}
+
+inline void deepfw::xml::detail::backend::libxml2::element_handler::move_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target,
+                                                                                   deepfw::xml::detail::backend::libxml2::backend_data_helper source)
+{
+    target = source.get();
+    source = &deepfw::xml::detail::backend::libxml2::element_handler::shared_static_data_;
 }
 
 inline void deepfw::xml::detail::backend::libxml2::element_handler::shared_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::backend_data_helper source)

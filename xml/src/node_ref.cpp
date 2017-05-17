@@ -17,7 +17,7 @@ public:
                                                                     deepfw::xml::detail::backend_storage &storage,
                                                                     deepfw::xml::detail::backend_context &ctx)
     {
-        new (&obj) T(ctx, storage);
+        new (&obj) T(deepfw::xml::detail::adopt_storage_t(), ctx, storage);
 
         deepfw::xml::node_ref::__func_table ft;
 
@@ -35,7 +35,7 @@ private:
 
     template <typename T>
     static void copy_obj(deepfw::xml::node_ref::__storage_type *t,  deepfw::xml::node_ref::__storage_type *s) {
-        new (t) T(reinterpret_cast<T *>(s)->get_context(), reinterpret_cast<T *>(s)->get_storage());
+        new (t) T(deepfw::xml::detail::share_storage_t(), reinterpret_cast<T *>(s)->get_context(), reinterpret_cast<T *>(s)->get_storage());
     }
 };
 

@@ -18,6 +18,9 @@ namespace detail {
 
 class backend_context;
 
+struct adopt_storage_t {};
+struct share_storage_t {};
+
 }
 
 class document;

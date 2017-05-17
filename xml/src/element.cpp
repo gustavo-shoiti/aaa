@@ -22,7 +22,14 @@ deepfw::xml::element &deepfw::xml::element::operator=(const deepfw::xml::element
     return *this;
 }
 
-deepfw::xml::element::element(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s)
+deepfw::xml::element::element(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s)
+    : deepfw::xml::node(c)
+{
+    this->get_context().get_element_handler().move_construct(this->get_storage(), s);
+    this->get_context().get_element_handler().destruct(s);
+}
+
+deepfw::xml::element::element(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s)
     : deepfw::xml::node(c)
 {
     this->get_context().get_element_handler().shared_construct(this->get_storage(), s);
