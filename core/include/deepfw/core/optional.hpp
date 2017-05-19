@@ -1,7 +1,7 @@
 #ifndef __DEEPFW_CORE_OPTIONAL_HPP_INCLUDED
 #define __DEEPFW_CORE_OPTIONAL_HPP_INCLUDED
 
-#include "deepfw/core/config.hpp"
+#include "deepfw/core/detail/config.hpp"
 #include "deepfw/core/aligned_storage.hpp"
 #include "deepfw/core/type_traits.hpp"
 

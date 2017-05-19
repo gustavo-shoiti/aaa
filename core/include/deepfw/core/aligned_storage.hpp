@@ -1,7 +1,7 @@
 #ifndef __DEEPFW_CORE_ALIGNED_STORAGE_HPP_INCLUDED
 #define __DEEPFW_CORE_ALIGNED_STORAGE_HPP_INCLUDED
 
-#include "deepfw/core/compilerdetection.hpp"
+#include "deepfw/core/detail/config.hpp"
 
 namespace deepfw {
 namespace core {

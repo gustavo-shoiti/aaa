@@ -1,7 +1,7 @@
 #ifndef __DEEPFW_XML_DETAIL_CONFIG_HPP_INCLUDED
 #define __DEEPFW_XML_DETAIL_CONFIG_HPP_INCLUDED
 
-#include "deepfw/core/compilerdetection.hpp"
+#include "deepfw/core/detail/config.hpp"
 
 #if defined(DEEPFW_STATIC_LIBRARY)
     #define DEEPFW_XMLLIBRARY_PUBLIC
