@@ -84,6 +84,34 @@ template <typename T> struct remove_pointer<T * const> { typedef T type; };
 template <typename T> struct remove_pointer<T * volatile> { typedef T type; };
 template <typename T> struct remove_pointer<T * const volatile> { typedef T type; };
 
+namespace detail {
+
+/*
+* FIXME: Adicionar todos os tipos inteiros que os compiladores
+*        utilizados suportam (long long, __int64 e __int128, por exemplo).
+*/
+template <typename T> struct is_integral_impl               : deepfw::core::false_type {};
+template <> struct is_integral_impl<bool>                   : deepfw::core::true_type {};
+template <> struct is_integral_impl<char>                   : deepfw::core::true_type {};
+template <> struct is_integral_impl<signed char>            : deepfw::core::true_type {};
+template <> struct is_integral_impl<unsigned char>          : deepfw::core::true_type {};
+//template <> struct is_integral_impl<char16_t>               : deepfw::core::true_type {};
+//template <> struct is_integral_impl<char32_t>               : deepfw::core::true_type {};
+template <> struct is_integral_impl<wchar_t>                : deepfw::core::true_type {};
+template <> struct is_integral_impl<short int>              : deepfw::core::true_type {};
+template <> struct is_integral_impl<unsigned short int>     : deepfw::core::true_type {};
+template <> struct is_integral_impl<int>                    : deepfw::core::true_type {};
+template <> struct is_integral_impl<unsigned int>           : deepfw::core::true_type {};
+template <> struct is_integral_impl<long int>               : deepfw::core::true_type {};
+template <> struct is_integral_impl<unsigned long int>      : deepfw::core::true_type {};
+//template <> struct is_integral_impl<long long int>          : deepfw::core::true_type {};
+//template <> struct is_integral_impl<unsigned long long int> : deepfw::core::true_type {};
+
+} /* detail */
+
+/* [C++11]: std::is_integral */
+template <typename T> struct is_integral : deepfw::core::detail::is_integral_impl<typename deepfw::core::remove_cv<T>::type> {};
+
 } /* core */
 } /* deepfw */
 
