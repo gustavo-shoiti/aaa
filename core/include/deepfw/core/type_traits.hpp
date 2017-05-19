@@ -53,39 +53,20 @@ template <typename T> struct alignment_of<T &> : deepfw::core::alignment_of<T> {
 template <typename T> struct alignment_of<T[]> : deepfw::core::alignment_of<T> {};
 
 /* [C++11]: std::conditional */
-template <bool B, typename T, typename U> struct conditional {
-    typedef U type;
-};
-
-template <typename T, typename U> struct conditional<true, T, U> {
-    typedef T type;
-};
+template <bool B, typename T, typename U> struct conditional { typedef U type; };
+template <typename T, typename U> struct conditional<true, T, U> { typedef T type; };
 
 /* [C++11]: std::enable_if */
-template <bool B, typename T = void> struct enable_if {
-};
-
-template <typename T> struct enable_if<true, T> {
-    typedef T type;
-};
+template <bool B, typename T = void> struct enable_if {};
+template <typename T> struct enable_if<true, T> { typedef T type; };
 
 /* [C++11]: std::remove_const */
-template <typename T> struct remove_const {
-    typedef T type;
-};
-
-template <typename T> struct remove_const<const T> {
-    typedef T type;
-};
+template <typename T> struct remove_const { typedef T type; };
+template <typename T> struct remove_const<const T> { typedef T type; };
 
 /* [C++11]: std::remove_volatile */
-template <typename T> struct remove_volatile {
-    typedef T type;
-};
-
-template <typename T> struct remove_volatile<volatile T> {
-    typedef T type;
-};
+template <typename T> struct remove_volatile { typedef T type; };
+template <typename T> struct remove_volatile<volatile T> { typedef T type; };
 
 /* [C++11]: std::remove_cv */
 template <typename T> struct remove_cv {
@@ -93,13 +74,8 @@ template <typename T> struct remove_cv {
 };
 
 /* [C++11]: std::remove_reference */
-template <typename T> struct remove_reference {
-    typedef T type;
-};
-
-template <typename T> struct remove_reference<T &> {
-    typedef T type;
-};
+template <typename T> struct remove_reference { typedef T type; };
+template <typename T> struct remove_reference<T &> { typedef T type; };
 
 /* [C++11]: std::remove_pointer */
 template <typename T> struct remove_pointer { typedef T type; };
