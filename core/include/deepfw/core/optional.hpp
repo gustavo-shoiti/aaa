@@ -13,7 +13,7 @@ namespace core {
 
 struct nullopt_t {};
 
-class bad_optional_access : public std::exception
+class DEEPFW_CORELIBRARY_PUBLIC bad_optional_access : public std::exception
 {
 public:
     bad_optional_access();
