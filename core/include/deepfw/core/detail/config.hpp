@@ -73,4 +73,17 @@ inline deepfw::core::detail::nullptr_t get_nullptr() /* [C++11]: noexcept, const
 #define DEEPFW_NULLPTR deepfw::core::detail::get_nullptr()
 #define DEEPFW_NULLPTR_T deepfw::core::detail::nullptr_t
 
+#if defined(DEEPFW_STATIC_LIBRARY)
+    #define DEEPFW_CORELIBRARY_PUBLIC
+    #define DEEPFW_CORELIBRARY_PRIVATE
+#else
+    #if defined(DEEPFW_BUILDING_CORE)
+        #define DEEPFW_CORELIBRARY_PUBLIC  DEEPFW_DECL_EXPORT
+        #define DEEPFW_CORELIBRARY_PRIVATE DEEPFW_DECL_HIDDEN
+    #else
+        #define DEEPFW_CORELIBRARY_PUBLIC  DEEPFW_DECL_IMPORT
+        #define DEEPFW_CORELIBRARY_PRIVATE DEEPFW_DECL_HIDDEN
+    #endif
+#endif
+
 #endif /* __DEEPFW_CORE_DETAIL_CONFIG_HPP_INCLUDED */
