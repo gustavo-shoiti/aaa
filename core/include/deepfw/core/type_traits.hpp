@@ -113,6 +113,9 @@ template <> struct is_floating_point_impl<long double> : deepfw::core::true_type
 template <typename T> struct is_pointer_impl      : deepfw::core::false_type {};
 template <typename T> struct is_pointer_impl<T *> : deepfw::core::true_type {};
 
+template <typename T> struct is_member_pointer_impl                     : deepfw::core::false_type {};
+template <typename T, typename U> struct is_member_pointer_impl<T U::*> : deepfw::core::true_type {};
+
 } /* detail */
 
 /* [C++11]: std::is_integral */
@@ -148,6 +151,9 @@ template <typename T> struct is_enum : deepfw::core::integral_constant<bool, __i
 
 /* [C++11]: std::is_pointer */
 template <typename T> struct is_pointer : deepfw::core::detail::is_pointer_impl<typename deepfw::core::remove_cv<T>::type> {};
+
+/* [C++11]: std::is_member_pointer */
+template <typename T> struct is_member_pointer : deepfw::core::detail::is_member_pointer_impl<typename deepfw::core::remove_cv<T>::type> {};
 
 } /* core */
 } /* deepfw */
