@@ -162,6 +162,11 @@ template <typename T> struct is_scalar : deepfw::core::integral_constant<bool, d
                                                                                deepfw::core::is_member_pointer<T>::value ||
                                                                                deepfw::core::is_same<DEEPFW_NULLPTR_T, typename deepfw::core::remove_cv<T>::type>::value> {};
 
+/* [C++11]: std::is_array */
+template <typename T> struct is_array                   : deepfw::core::false_type {};
+template <typename T> struct is_array<T[]>              : deepfw::core::true_type {};
+template <typename T, unsigned N> struct is_array<T[N]> : deepfw::core::true_type {};
+
 } /* core */
 } /* deepfw */
 
