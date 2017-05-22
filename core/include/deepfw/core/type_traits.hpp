@@ -155,6 +155,13 @@ template <typename T> struct is_pointer : deepfw::core::detail::is_pointer_impl<
 /* [C++11]: std::is_member_pointer */
 template <typename T> struct is_member_pointer : deepfw::core::detail::is_member_pointer_impl<typename deepfw::core::remove_cv<T>::type> {};
 
+/* [C++11]: std::is_scalar */
+template <typename T> struct is_scalar : deepfw::core::integral_constant<bool, deepfw::core::is_arithmetic<T>::value ||
+                                                                               deepfw::core::is_enum<T>::value ||
+                                                                               deepfw::core::is_pointer<T>::value ||
+                                                                               deepfw::core::is_member_pointer<T>::value ||
+                                                                               deepfw::core::is_same<DEEPFW_NULLPTR_T, typename deepfw::core::remove_cv<T>::type>::value> {};
+
 } /* core */
 } /* deepfw */
 
