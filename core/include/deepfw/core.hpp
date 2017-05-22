@@ -6,5 +6,6 @@
 #include "deepfw/core/optional.hpp"
 #include "deepfw/core/enum.hpp"
 #include "deepfw/core/static_assert.hpp"
+#include "deepfw/core/reference_wrapper.hpp"
 
 #endif /* __DEEPFW_CORE_HPP_INCLUDED */

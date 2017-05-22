@@ -8,6 +8,7 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/optional.hpp"
                              "include/deepfw/core/enum.hpp"
                              "include/deepfw/core/static_assert.hpp"
+                             "include/deepfw/core/reference_wrapper.hpp"
 
                              #detail
                              "include/deepfw/core/detail/config.hpp"
