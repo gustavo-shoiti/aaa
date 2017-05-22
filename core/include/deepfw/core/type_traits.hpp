@@ -107,10 +107,18 @@ template <> struct is_integral_impl<unsigned long int>      : deepfw::core::true
 //template <> struct is_integral_impl<long long int>          : deepfw::core::true_type {};
 //template <> struct is_integral_impl<unsigned long long int> : deepfw::core::true_type {};
 
+template <typename T> struct is_floating_point_impl    : deepfw::core::false_type {};
+template <> struct is_floating_point_impl<float>       : deepfw::core::true_type {};
+template <> struct is_floating_point_impl<double>      : deepfw::core::true_type {};
+template <> struct is_floating_point_impl<long double> : deepfw::core::true_type {};
+
 } /* detail */
 
 /* [C++11]: std::is_integral */
 template <typename T> struct is_integral : deepfw::core::detail::is_integral_impl<typename deepfw::core::remove_cv<T>::type> {};
+
+/* [C++11]: std::is_floating_point */
+template <typename T> struct is_floating_point : deepfw::core::detail::is_floating_point_impl<typename deepfw::core::remove_cv<T>::type> {};
 
 } /* core */
 } /* deepfw */
