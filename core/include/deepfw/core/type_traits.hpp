@@ -181,6 +181,12 @@ template <typename T> struct is_class : deepfw::core::integral_constant<bool, __
 /* FIXME: implementar is_class */
 #endif
 
+/* [C++11]: std::is_object */
+template <typename T> struct is_object : deepfw::core::integral_constant<bool, deepfw::core::is_scalar<T>::value ||
+                                                                               deepfw::core::is_array<T>::value ||
+                                                                               deepfw::core::is_union<T>::value ||
+                                                                               deepfw::core::is_class<T>::value> {};
+
 } /* core */
 } /* deepfw */
 
