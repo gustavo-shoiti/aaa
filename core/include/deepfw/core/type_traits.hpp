@@ -167,6 +167,13 @@ template <typename T> struct is_array                   : deepfw::core::false_ty
 template <typename T> struct is_array<T[]>              : deepfw::core::true_type {};
 template <typename T, unsigned N> struct is_array<T[N]> : deepfw::core::true_type {};
 
+/* [C++11]: std::is_union */
+#if defined(DEEPFW_COMPILER_GCC) && DEEPFW_GCC_VERSION >= DEEPFW_GCC_MAKEVERSION(4, 3, 0)
+template <typename T> struct is_union : deepfw::core::integral_constant<bool, __is_union(T)> {};
+#else
+/* FIXME: implementar is_union */
+#endif
+
 } /* core */
 } /* deepfw */
 
