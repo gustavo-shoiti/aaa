@@ -120,6 +120,10 @@ template <typename T> struct is_integral : deepfw::core::detail::is_integral_imp
 /* [C++11]: std::is_floating_point */
 template <typename T> struct is_floating_point : deepfw::core::detail::is_floating_point_impl<typename deepfw::core::remove_cv<T>::type> {};
 
+/* [C++11]: std::is_arithmetic */
+template <typename T> struct is_arithmetic : deepfw::core::integral_constant<bool, deepfw::core::is_integral<T>::value ||
+                                                                                   deepfw::core::is_floating_point<T>::value> {};
+
 } /* core */
 } /* deepfw */
 
