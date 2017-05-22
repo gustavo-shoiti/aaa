@@ -174,6 +174,13 @@ template <typename T> struct is_union : deepfw::core::integral_constant<bool, __
 /* FIXME: implementar is_union */
 #endif
 
+/* [C++11]: std::is_class */
+#if defined(DEEPFW_COMPILER_GCC) && DEEPFW_GCC_VERSION >= DEEPFW_GCC_MAKEVERSION(4, 3, 0)
+template <typename T> struct is_class : deepfw::core::integral_constant<bool, __is_class(T)> {};
+#else
+/* FIXME: implementar is_class */
+#endif
+
 } /* core */
 } /* deepfw */
 
