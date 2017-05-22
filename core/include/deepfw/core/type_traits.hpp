@@ -1,6 +1,8 @@
 #ifndef __DEEPFW_CORE_TYPE_TRAITS_HPP_INCLUDED
 #define __DEEPFW_CORE_TYPE_TRAITS_HPP_INCLUDED
 
+#include "deepfw/core/detail/config.hpp"
+
 namespace deepfw {
 namespace core {
 
@@ -123,6 +125,27 @@ template <typename T> struct is_floating_point : deepfw::core::detail::is_floati
 /* [C++11]: std::is_arithmetic */
 template <typename T> struct is_arithmetic : deepfw::core::integral_constant<bool, deepfw::core::is_integral<T>::value ||
                                                                                    deepfw::core::is_floating_point<T>::value> {};
+
+/* [C++11]: std::is_enum */
+#if defined(DEEPFW_COMPILER_GCC) && DEEPFW_GCC_VERSION >= DEEPFW_GCC_MAKEVERSION(4, 3, 0)
+template <typename T> struct is_enum : deepfw::core::integral_constant<bool, __is_enum(T)> {};
+#else
+/*
+* FIXME: implementar is_enum. Alguma coisa parecida com essa deve funcionar:
+*
+* template <class _Tp> struct is_enum : public integral_constant<bool, !is_void<_Tp>::value             &&
+*                                                                      !is_integral<_Tp>::value         &&
+*                                                                      !is_floating_point<_Tp>::value   &&
+*                                                                      !is_array<_Tp>::value            &&
+*                                                                      !is_pointer<_Tp>::value          &&
+*                                                                      !is_reference<_Tp>::value        &&
+*                                                                      !is_member_pointer<_Tp>::value   &&
+*                                                                      !is_union<_Tp>::value            &&
+*                                                                      !is_class<_Tp>::value            &&
+*                                                                      !is_function<_Tp>::value         > {};
+*
+*/
+#endif
 
 } /* core */
 } /* deepfw */
