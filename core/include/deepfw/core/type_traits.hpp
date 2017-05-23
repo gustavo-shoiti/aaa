@@ -82,6 +82,11 @@ template <typename T> struct remove_pointer<T * const> { typedef T type; };
 template <typename T> struct remove_pointer<T * volatile> { typedef T type; };
 template <typename T> struct remove_pointer<T * const volatile> { typedef T type; };
 
+/* [C++11]: std::remove_extent */
+template <typename T> struct remove_extent { typedef T type; };
+template <typename T> struct remove_extent<T[]> { typedef T type; };
+template <typename T, unsigned N> struct remove_extent<T[N]> { typedef T type; };
+
 namespace detail {
 
 /*
