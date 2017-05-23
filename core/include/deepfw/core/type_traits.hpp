@@ -90,6 +90,9 @@ template <typename T> struct remove_extent { typedef T type; };
 template <typename T> struct remove_extent<T[]> { typedef T type; };
 template <typename T, unsigned N> struct remove_extent<T[N]> { typedef T type; };
 
+/* [C++11]: std::is_void */
+template <typename T> struct is_void : deepfw::core::is_same<void, typename deepfw::core::remove_cv<T>::type> {};
+
 namespace detail {
 
 /*
