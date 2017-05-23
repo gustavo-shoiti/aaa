@@ -5,6 +5,23 @@
 
 namespace deepfw {
 namespace core {
+namespace detail {
+
+struct no_type { char c[1]; };
+struct yes_type { char c[2]; };
+struct ref_gen_failed {};
+
+template <typename T> T &try_gen_ref(int);
+template <typename T> deepfw::core::detail::ref_gen_failed try_gen_ref(...);
+
+template <typename T> deepfw::core::detail::no_type ref_was_generated(deepfw::core::detail::ref_gen_failed);
+template <typename T> deepfw::core::detail::yes_type ref_was_generated(...);
+
+template <typename T> deepfw::core::detail::yes_type ref_may_be_a_function(T *);
+template <typename T> deepfw::core::detail::yes_type ref_may_be_a_function(deepfw::core::detail::ref_gen_failed);
+template <typename T> deepfw::core::detail::no_type ref_may_be_a_function(...);
+
+} /* detail */
 
 /* [C++11]: std::integral_constant */
 template <typename T, T V> struct integral_constant {
@@ -197,6 +214,29 @@ template <typename T> struct is_object : deepfw::core::integral_constant<bool, d
                                                                                deepfw::core::is_array<T>::value ||
                                                                                deepfw::core::is_union<T>::value ||
                                                                                deepfw::core::is_class<T>::value> {};
+
+namespace detail {
+
+template <typename T, bool = !deepfw::core::is_class<T>::value &&
+                             !deepfw::core::is_union<T>::value &&
+                             !deepfw::core::is_reference<T>::value &&
+                             !deepfw::core::is_void<T>::value &&
+                             !deepfw::core::is_same<DEEPFW_NULLPTR_T, typename deepfw::core::remove_cv<T>::type>::value
+          > struct is_function_impl : deepfw::core::false_type
+{
+};
+
+template <typename T> struct is_function_impl<T, true>
+        : deepfw::core::integral_constant<bool,
+                                          sizeof(deepfw::core::detail::ref_may_be_a_function<T>(deepfw::core::detail::try_gen_ref<T>(0))) ==
+                                          sizeof(deepfw::core::detail::yes_type)>
+{
+};
+
+} /* detail */
+
+/* [C++11]: std::is_function */
+template <typename T> struct is_function : deepfw::core::detail::is_function_impl<T> {};
 
 } /* core */
 } /* deepfw */
