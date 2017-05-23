@@ -238,6 +238,35 @@ template <typename T> struct is_function_impl<T, true>
 /* [C++11]: std::is_function */
 template <typename T> struct is_function : deepfw::core::detail::is_function_impl<T> {};
 
+namespace detail {
+
+/* http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/n4659.pdf#subsection.20.3.18 */
+/*
+* FIXME: O GCC permitie a criação de referências para funções qualificadas com const/volatile
+*        utilizando templates nas versões anteriores à 4.9.0 (aparentemente o Clang também possui este
+*        comportamento em versões ateriores à 3.5).
+*/
+template <typename T> struct is_referenceable
+        : deepfw::core::integral_constant<bool, sizeof(deepfw::core::detail::ref_was_generated<T>(deepfw::core::detail::try_gen_ref<T>(0))) ==
+                                                sizeof(deepfw::core::detail::yes_type)>
+{
+};
+
+template <typename T, bool = deepfw::core::is_void<T>::value ||
+                             deepfw::core::detail::is_referenceable<T>::value>
+struct add_pointer_impl {
+    typedef typename deepfw::core::remove_reference<T>::type * type;
+};
+
+template <typename T> struct add_pointer_impl<T, false> {
+    typedef T type;
+};
+
+} /* detail */
+
+/* [C++11]: std::add_pointer */
+template <typename T> struct add_pointer : deepfw::core::detail::add_pointer_impl<T> {};
+
 } /* core */
 } /* deepfw */
 
