@@ -34,6 +34,9 @@ template <typename T> struct is_same<T, T> : deepfw::core::true_type {};
 template <typename T> struct is_lvalue_reference : deepfw::core::false_type {};
 template <typename T> struct is_lvalue_reference<T &> : deepfw::core::true_type {};
 
+/* [C++11]: std::is_reference */
+template <typename T> struct is_reference : deepfw::core::integral_constant<bool, deepfw::core::is_lvalue_reference<T>::value> {};
+
 /* [C++11]: use alignof */
 template <typename T> struct alignment_of
 {
