@@ -283,6 +283,26 @@ public:
             >::type type;
 };
 
+namespace detail {
+
+template <typename T, bool CanAddConst = !deepfw::core::is_reference<T>::value &&
+                                         !deepfw::core::is_function<T>::value &&
+                                         !deepfw::core::is_const<T>::value>
+struct add_const_impl {
+    typedef const T type;
+};
+
+template <typename T> struct add_const_impl<T, false> {
+    typedef T type;
+};
+
+}
+
+/* [C++11]: add_const */
+template <typename T> struct add_const {
+    typedef typename deepfw::core::detail::add_const_impl<T>::type type;
+};
+
 } /* core */
 } /* deepfw */
 
