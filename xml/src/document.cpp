@@ -2,63 +2,62 @@
 #include "deepfw/xml/element.hpp"
 #include "deepfw/xml/detail/backend.hpp"
 
-deepfw::xml::document::document() : deepfw::xml::node(deepfw::xml::detail::get_context()), root_element_(DEEPFW_NULLPTR)
+deepfw::xml::document::document() : deepfw::xml::node(deepfw::xml::detail::get_context())
 {
     this->get_context().get_document_handler().construct(this->get_storage());
 }
 
-deepfw::xml::document::document(const deepfw::xml::document &other) : deepfw::xml::node(other.get_context()), root_element_(DEEPFW_NULLPTR)
+deepfw::xml::document::document(const deepfw::xml::document &other) : deepfw::xml::node(other.get_context())
 {
     this->get_context().get_document_handler().copy_construct(this->get_storage(), other.get_storage());
 }
 
 deepfw::xml::document::~document()
 {
-    if(this->root_element_ != DEEPFW_NULLPTR)
-        delete this->root_element_;
-
     this->get_context().get_document_handler().destruct(this->get_storage());
 }
 
-deepfw::xml::element *deepfw::xml::document::get_root_element()
+deepfw::core::optional<deepfw::xml::element> deepfw::xml::document::get_root_element()
 {
-    if(this->root_element_ == DEEPFW_NULLPTR) {
-        deepfw::xml::detail::backend_storage storage;
+    deepfw::xml::detail::backend_storage storage;
 
-        if(this->get_context().get_document_handler().get_root_element(storage, this->get_storage()))
-            this->root_element_ = new deepfw::xml::element(deepfw::xml::detail::adopt_storage_t(), this->get_context(), storage);
+    if(this->get_context().get_document_handler().get_root_element(storage, this->get_storage())) {
+        return deepfw::core::make_optional<deepfw::xml::element>(deepfw::xml::detail::adopt_storage_t(),
+                                                                 deepfw::core::ref(this->get_context()),
+                                                                 deepfw::core::ref(storage));
     }
 
-    return this->root_element_;
+    return deepfw::core::nullopt;
 }
 
-const deepfw::xml::element *deepfw::xml::document::get_root_element() const
+deepfw::core::optional<const deepfw::xml::element> deepfw::xml::document::get_root_element() const
 {
-    return const_cast<deepfw::xml::document *>(this)->get_root_element();
+    deepfw::xml::detail::backend_storage storage;
+
+    if(this->get_context().get_document_handler().get_root_element(storage, this->get_storage())) {
+        return deepfw::core::make_optional<const deepfw::xml::element>(deepfw::xml::detail::adopt_storage_t(),
+                                                                       deepfw::core::ref(this->get_context()),
+                                                                       deepfw::core::ref(storage));
+    }
+
+    return deepfw::core::nullopt;
 }
 
 deepfw::xml::document &deepfw::xml::document::operator=(const deepfw::xml::document &other)
 {
-    if(this->root_element_ != DEEPFW_NULLPTR) {
-        delete this->root_element_;
-        this->root_element_ = DEEPFW_NULLPTR;
-    }
-
     this->get_context().get_document_handler().copy_assign(this->get_storage(), other.get_storage());
     return *this;
 }
 
 deepfw::xml::document::document(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s)
-    : deepfw::xml::node(c),
-      root_element_(DEEPFW_NULLPTR)
+    : deepfw::xml::node(c)
 {
     this->get_context().get_document_handler().move_construct(this->get_storage(), s);
     this->get_context().get_document_handler().destruct(s);
 }
 
 deepfw::xml::document::document(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s)
-    : deepfw::xml::node(c),
-      root_element_(DEEPFW_NULLPTR)
+    : deepfw::xml::node(c)
 {
     this->get_context().get_document_handler().shared_construct(this->get_storage(), s);
 }

@@ -67,6 +67,8 @@ protected:
     const deepfw::xml::detail::backend_storage &get_storage() const; /* [C++11]: noexcept */
 
 private:
+    friend class deepfw::xml::node_ref;
+
     deepfw::xml::detail::backend_context &ctx_;
     deepfw::xml::detail::backend_storage storage_;
 };

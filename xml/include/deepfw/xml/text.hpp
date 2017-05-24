@@ -13,18 +13,14 @@ class DEEPFW_XMLLIBRARY_PUBLIC text : public deepfw::xml::node
 {
 public:
     explicit text(const std::string &c);
+    explicit text(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
+    explicit text(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
     text(const text &other);
     ~text();
 
     std::string contents() const;
 
     text &operator=(const text &other);
-
-private:
-    friend class deepfw::xml::node_ref;
-
-    explicit text(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
-    explicit text(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
 };
 
 /*** node_cast support ***/
