@@ -17,27 +17,25 @@ deepfw::xml::document::~document()
     this->get_context().get_document_handler().destruct(this->get_storage());
 }
 
-deepfw::core::optional<deepfw::xml::element> deepfw::xml::document::get_root_element()
+deepfw::core::optional<deepfw::xml::node_ref<deepfw::xml::element> > deepfw::xml::document::get_root_element()
 {
     deepfw::xml::detail::backend_storage storage;
 
     if(this->get_context().get_document_handler().get_root_element(storage, this->get_storage())) {
-        return deepfw::core::make_optional<deepfw::xml::element>(deepfw::xml::detail::adopt_storage_t(),
-                                                                 deepfw::core::ref(this->get_context()),
-                                                                 deepfw::core::ref(storage));
+        return deepfw::core::make_optional<deepfw::xml::node_ref<deepfw::xml::element> >(deepfw::core::ref(storage),
+                                                                                         deepfw::core::ref(this->get_context()));
     }
 
     return deepfw::core::nullopt;
 }
 
-deepfw::core::optional<const deepfw::xml::element> deepfw::xml::document::get_root_element() const
+deepfw::core::optional<deepfw::xml::node_ref<const deepfw::xml::element> > deepfw::xml::document::get_root_element() const
 {
     deepfw::xml::detail::backend_storage storage;
 
     if(this->get_context().get_document_handler().get_root_element(storage, this->get_storage())) {
-        return deepfw::core::make_optional<const deepfw::xml::element>(deepfw::xml::detail::adopt_storage_t(),
-                                                                       deepfw::core::ref(this->get_context()),
-                                                                       deepfw::core::ref(storage));
+        return deepfw::core::make_optional<deepfw::xml::node_ref<const deepfw::xml::element> >(deepfw::core::ref(storage),
+                                                                                               deepfw::core::ref(this->get_context()));
     }
 
     return deepfw::core::nullopt;

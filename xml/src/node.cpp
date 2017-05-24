@@ -217,7 +217,7 @@ deepfw::xml::node::iterator::reference deepfw::xml::node::iterator::operator*() 
 
     this->ctx_->get_iterator_handler().get_node(node_storage, this->storage_);
 
-    return deepfw::xml::node_ref(node_storage, *this->ctx_);
+    return deepfw::xml::node_ref<deepfw::xml::node>(node_storage, *this->ctx_);
 }
 
 deepfw::xml::node::iterator::iterator(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_iterator_storage &s)

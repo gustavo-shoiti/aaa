@@ -3,6 +3,7 @@
 
 #include "deepfw/xml/node.hpp"
 #include "deepfw/xml/element.hpp"
+#include "deepfw/xml/node_ref.hpp"
 #include "deepfw/xml/detail/config.hpp"
 
 #include "deepfw/core/optional.hpp"
@@ -19,8 +20,8 @@ public:
     document(const document &other);
     ~document();
 
-    deepfw::core::optional<deepfw::xml::element> get_root_element();
-    deepfw::core::optional<const deepfw::xml::element> get_root_element() const;
+    deepfw::core::optional<deepfw::xml::node_ref<deepfw::xml::element> > get_root_element();
+    deepfw::core::optional<deepfw::xml::node_ref<const deepfw::xml::element> > get_root_element() const;
 
     document &operator=(const document &other);
 };

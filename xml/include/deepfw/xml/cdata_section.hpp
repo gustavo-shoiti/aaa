@@ -13,18 +13,14 @@ class DEEPFW_XMLLIBRARY_PUBLIC cdata_section : public deepfw::xml::node
 {
 public:
     explicit cdata_section(const std::string &c);
+    explicit cdata_section(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
+    explicit cdata_section(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
     cdata_section(const cdata_section &other);
     ~cdata_section();
 
     std::string contents() const;
 
     cdata_section &operator=(const cdata_section &other);
-
-private:
-    friend class deepfw::xml::node_ref;
-
-    explicit cdata_section(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
-    explicit cdata_section(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
 };
 
 /*** node_cast support ***/

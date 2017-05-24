@@ -67,7 +67,7 @@ protected:
     const deepfw::xml::detail::backend_storage &get_storage() const; /* [C++11]: noexcept */
 
 private:
-    friend class deepfw::xml::node_ref;
+    friend class deepfw::xml::detail::node_ref_base;
 
     deepfw::xml::detail::backend_context &ctx_;
     deepfw::xml::detail::backend_storage storage_;
@@ -77,9 +77,9 @@ class DEEPFW_XMLLIBRARY_PUBLIC node::iterator
 {
 public:
     typedef int difference_type;
-    typedef deepfw::xml::node_ref value_type;
+    typedef deepfw::xml::node_ref<deepfw::xml::node> value_type;
     typedef void pointer;
-    typedef deepfw::xml::node_ref reference;
+    typedef deepfw::xml::node_ref<deepfw::xml::node> reference;
     typedef std::bidirectional_iterator_tag iterator_category;
 
     iterator();
@@ -110,9 +110,9 @@ class DEEPFW_XMLLIBRARY_PUBLIC node::const_iterator
 {
 public:
     typedef int difference_type;
-    typedef deepfw::xml::const_node_ref value_type;
+    typedef deepfw::xml::node_ref<const deepfw::xml::node> value_type;
     typedef void pointer;
-    typedef deepfw::xml::const_node_ref reference;
+    typedef deepfw::xml::node_ref<const deepfw::xml::node> reference;
     typedef std::bidirectional_iterator_tag iterator_category;
 
     const_iterator();
