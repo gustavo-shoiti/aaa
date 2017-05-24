@@ -267,6 +267,22 @@ template <typename T> struct add_pointer_impl<T, false> {
 /* [C++11]: std::add_pointer */
 template <typename T> struct add_pointer : deepfw::core::detail::add_pointer_impl<T> {};
 
+/* [C++11]: std::decay */
+template <typename T> struct decay
+{
+private:
+    typedef typename deepfw::core::remove_reference<T>::type U;
+
+public:
+    typedef typename deepfw::core::conditional<deepfw::core::is_array<U>::value,
+                                               typename deepfw::core::remove_extent<U>::type *,
+                                               typename deepfw::core::conditional<deepfw::core::is_function<U>::value,
+                                                                                  typename deepfw::core::add_pointer<U>::type,
+                                                                                  typename deepfw::core::remove_cv<U>::type
+                                               >::type
+            >::type type;
+};
+
 } /* core */
 } /* deepfw */
 
