@@ -97,7 +97,8 @@ public:
 
     template <typename U>
     node_ref(const node_ref<U> &other, typename deepfw::core::enable_if<
-                                           deepfw::core::is_same<U, typename deepfw::core::remove_const<T>::type>::value
+                                           deepfw::core::is_base_of<T, U>::value &&
+                                           (deepfw::core::is_const<T>::value || !deepfw::core::is_const<U>::value)
                                        >::type * = DEEPFW_NULLPTR)
         : deepfw::xml::detail::node_ref_base(other)
     {
