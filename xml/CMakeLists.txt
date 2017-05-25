@@ -11,6 +11,7 @@ set(DEEP_XMLPROJECT_HEADERS "include/deepfw/xml.hpp"
                             "include/deepfw/xml/node_type.hpp"
                             "include/deepfw/xml/text.hpp"
                             "include/deepfw/xml/cdata_section.hpp"
+                            "include/deepfw/xml/attribute.hpp"
 
                             # detail
                             "include/deepfw/xml/detail/config.hpp"
@@ -35,6 +36,7 @@ set(DEEP_XMLPROJECT_SOURCES "src/node.cpp"
                             "src/node_ref.cpp"
                             "src/text.cpp"
                             "src/cdata_section.cpp"
+                            "src/attribute.cpp"
 
                             # detail/backend/libxml2
                             "src/detail/backend/libxml2/backend_impl.cpp"
