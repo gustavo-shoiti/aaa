@@ -42,8 +42,8 @@ public:
 private:
     class impl;
 
-    struct __func_table {
-        __func_table() : copy_(DEEPFW_NULLPTR), deleter_(DEEPFW_NULLPTR) {}
+    struct DEEPFW_XMLLIBRARY_PRIVATE __func_table {
+        __func_table();
 
         void (*copy_)(__storage_type *, __storage_type *);
         void (*deleter_)(__storage_type *);

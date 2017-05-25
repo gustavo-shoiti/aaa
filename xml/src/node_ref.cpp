@@ -9,7 +9,7 @@
 #include "deepfw/core/type_traits.hpp"
 #include "deepfw/core/static_assert.hpp"
 
-class deepfw::xml::detail::node_ref_base::impl
+class DEEPFW_XMLLIBRARY_PRIVATE deepfw::xml::detail::node_ref_base::impl
 {
 public:
     template <typename T>
@@ -119,4 +119,9 @@ deepfw::xml::detail::node_ref_base &deepfw::xml::detail::node_ref_base::operator
     this->func_.copy_(&this->obj_, &other.obj_);
 
     return *this;
+}
+
+deepfw::xml::detail::node_ref_base::__func_table::__func_table()
+    : copy_(DEEPFW_NULLPTR), deleter_(DEEPFW_NULLPTR)
+{
 }
