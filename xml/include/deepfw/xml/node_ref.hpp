@@ -90,6 +90,7 @@ template <> struct node_base_initializer<deepfw::xml::cdata_section> {
 template <typename T> class node_ref : private deepfw::xml::detail::node_ref_base
 {
     DEEPFW_STATIC_ASSERT_CLSBODY((deepfw::core::is_base_of<deepfw::xml::node, T>::value), "T precisa ser uma subclasse de deepfw::xml::node");
+    DEEPFW_STATIC_ASSERT_CLSBODY((!deepfw::core::is_pointer<T>::value && !deepfw::core::is_reference<T>::value), "T não pode ser um ponteiro ou referencia");
 
 public:
     node_ref(deepfw::xml::detail::backend_storage &storage, deepfw::xml::detail::backend_context &ctx);
