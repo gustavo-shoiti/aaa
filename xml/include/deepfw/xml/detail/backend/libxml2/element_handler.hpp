@@ -7,6 +7,7 @@
 #include <libxml/tree.h>
 
 #include <string>
+#include <vector>
 
 namespace deepfw {
 namespace xml {
@@ -26,6 +27,10 @@ public:
 
     void adopt(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, xmlNode *node);
     std::string get_name(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage);
+    void set_attribute(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const std::string &name, const std::string &value);
+    void unset_attribute(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const std::string &name);
+    bool get_attribute_value(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage, const std::string &name, std::string *value);
+    std::vector<std::pair<std::string, std::string> > get_attributes(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage);
 
 private:
     static deepfw::xml::detail::backend::libxml2::backend_data shared_static_data_;
@@ -126,6 +131,81 @@ inline std::string deepfw::xml::detail::backend::libxml2::element_handler::get_n
     }
 
     return reinterpret_cast<const char *>(storage->node_->name); /* TODO: criar função para executar o typecast do xmlChar */
+}
+
+inline void deepfw::xml::detail::backend::libxml2::element_handler::set_attribute(deepfw::xml::detail::backend::libxml2::backend_data_helper storage,
+                                                                                  const std::string &name,
+                                                                                  const std::string &value)
+{
+    /* TODO: criar função para executar o typecast do xmlChar */
+    if(xmlSetNsProp(storage->node_,
+                    DEEPFW_NULLPTR,
+                    reinterpret_cast<const xmlChar *>(name.c_str()),
+                    reinterpret_cast<const xmlChar *>(value.c_str())) == DEEPFW_NULLPTR)
+    {
+        /* FIXME: set error */
+    }
+}
+
+inline void deepfw::xml::detail::backend::libxml2::element_handler::unset_attribute(deepfw::xml::detail::backend::libxml2::backend_data_helper storage,
+                                                                                    const std::string &name)
+{
+    /* TODO: criar função para executar o typecast do xmlChar */
+    xmlUnsetProp(storage->node_, reinterpret_cast<const xmlChar *>(name.c_str()));
+}
+
+inline bool deepfw::xml::detail::backend::libxml2::element_handler::get_attribute_value(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage,
+                                                                                        const std::string &name,
+                                                                                        std::string *value)
+{
+    /* TODO: criar função para executar o typecast do xmlChar */
+    xmlAttr * const attr = xmlHasNsProp(storage->node_, reinterpret_cast<const xmlChar *>(name.c_str()), DEEPFW_NULLPTR);
+
+    if(attr == DEEPFW_NULLPTR)
+        return false;
+
+    /*
+    * A função xmlHasNsProp também obtem os atributos definidos no DTD caso
+    * eles não estejam presentes no elemento (quando isso acontecer o tipo
+    * do nó retornado será XML_ATTRIBUTE_DECL). Esta verificação é necessária porque,
+    * por enquanto, esta função deve retornar somente os atributos declarados no elemento.
+    */
+    if(attr->type == XML_ATTRIBUTE_DECL)
+        return false;
+
+    if(value != DEEPFW_NULLPTR) {
+        /* FIXME: em caso de exception o pointeiro de 'contents' não é desalocado */
+        xmlChar * const contents = xmlNodeGetContent(reinterpret_cast<xmlNode *>(attr));
+
+        if(contents != DEEPFW_NULLPTR) {
+            *value = reinterpret_cast<char *>(contents); /* TODO: criar função para executar o typecast do xmlChar */
+            xmlFree(contents);
+        }
+    }
+
+    return true;
+}
+
+inline std::vector<std::pair<std::string, std::string> > deepfw::xml::detail::backend::libxml2::element_handler::get_attributes(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage)
+{
+    xmlAttr *attr = storage->node_->properties;
+    std::vector<std::pair<std::string, std::string> > attributes;
+
+    while(attr != DEEPFW_NULLPTR) {
+        /* FIXME: em caso de exception o pointeiro de 'contents' não é desalocado */
+        xmlChar * const contents = xmlNodeGetContent(reinterpret_cast<xmlNode *>(attr));
+
+        if(contents != DEEPFW_NULLPTR) {
+            /* TODO: criar função para executar o typecast do xmlChar */
+            attributes.push_back(std::make_pair<std::string, std::string>(reinterpret_cast<const char *>(attr->name),
+                                                                          reinterpret_cast<const char *>(contents)));
+            xmlFree(contents);
+        }
+
+        attr = attr->next;
+    }
+
+    return attributes;
 }
 
 inline void deepfw::xml::detail::backend::libxml2::element_handler::construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage)

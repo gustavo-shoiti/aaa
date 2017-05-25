@@ -2,9 +2,13 @@
 #define __DEEPFW_XML_ELEMENT_HPP_INCLUDED
 
 #include "deepfw/xml/node.hpp"
+#include "deepfw/xml/attribute.hpp"
 #include "deepfw/xml/detail/config.hpp"
 
+#include "deepfw/core/optional.hpp"
+
 #include <string>
+#include <vector>
 
 namespace deepfw {
 namespace xml {
@@ -18,7 +22,12 @@ public:
     explicit element(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
     ~element();
 
-    //void set_attribute(const std::string &name, const std::string &value);
+    void set_attribute(const deepfw::xml::attribute &attr);
+    void unset_attribute(const std::string &name);
+
+    bool has_attribute(const std::string &name) const;
+    std::vector<deepfw::xml::attribute> get_attributes() const;
+    deepfw::core::optional<deepfw::xml::attribute> get_attribute(const std::string &name) const;
 
     element &operator=(const element &other);
 };
