@@ -31,6 +31,7 @@ public:
     void unset_attribute(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const std::string &name);
     bool get_attribute_value(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage, const std::string &name, std::string *value);
     std::vector<std::pair<std::string, std::string> > get_attributes(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage);
+    void append_child(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, deepfw::xml::detail::backend::libxml2::backend_data_helper child);
 
 private:
     static deepfw::xml::detail::backend::libxml2::backend_data shared_static_data_;
@@ -206,6 +207,26 @@ inline std::vector<std::pair<std::string, std::string> > deepfw::xml::detail::ba
     }
 
     return attributes;
+}
+
+inline void deepfw::xml::detail::backend::libxml2::element_handler::append_child(deepfw::xml::detail::backend::libxml2::backend_data_helper storage,
+                                                                                 deepfw::xml::detail::backend::libxml2::backend_data_helper child)
+{
+    if(child->node_ == DEEPFW_NULLPTR) {
+        /* FIXME: set error */
+        return;
+    }
+
+    if(storage == &deepfw::xml::detail::backend::libxml2::element_handler::shared_static_data_) {
+        /* FIXME: set error */
+        return;
+    }
+
+    if(xmlAddChild(storage->node_, child->node_) != DEEPFW_NULLPTR) {
+        child->foreign_ = true;
+    } else {
+        /* FIXME: set error */
+    }
 }
 
 inline void deepfw::xml::detail::backend::libxml2::element_handler::construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage)

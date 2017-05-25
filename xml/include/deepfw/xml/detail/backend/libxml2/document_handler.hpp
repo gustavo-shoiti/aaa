@@ -35,6 +35,7 @@ public:
     bool save_to_file(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage, const std::string &file);
 
     bool get_root_element(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source);
+    void append_child(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, deepfw::xml::detail::backend::libxml2::backend_data_helper child);
 
 private:
     static deepfw::xml::detail::backend::libxml2::backend_data shared_static_data_;
@@ -182,6 +183,32 @@ inline bool deepfw::xml::detail::backend::libxml2::document_handler::get_root_el
     this->ctx_.get_element_handler().adopt(target, node);
 
     return true;
+}
+
+inline void deepfw::xml::detail::backend::libxml2::document_handler::append_child(deepfw::xml::detail::backend::libxml2::backend_data_helper storage,
+                                                                                  deepfw::xml::detail::backend::libxml2::backend_data_helper child)
+{
+    if(child->node_ == DEEPFW_NULLPTR) {
+        /* FIXME: set error */
+        return;
+    }
+
+    if(storage == &deepfw::xml::detail::backend::libxml2::document_handler::shared_static_data_) {
+        xmlDoc * const doc = xmlNewDoc(DEEPFW_NULLPTR);
+
+        if(doc == DEEPFW_NULLPTR) {
+            /* FIXME: set error */
+            return;
+        }
+
+        this->construct(storage, doc);
+    }
+
+    if(xmlAddChild(storage->node_, child->node_) != DEEPFW_NULLPTR) {
+        child->foreign_ = true;
+    } else {
+        /* FIXME: set error */
+    }
 }
 
 inline void deepfw::xml::detail::backend::libxml2::document_handler::construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, xmlDoc *doc)

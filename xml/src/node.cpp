@@ -123,6 +123,32 @@ deepfw::xml::node_type deepfw::xml::node::type() const
     return this->ctx_.get_node_handler().get_node_type(this->storage_);
 }
 
+void deepfw::xml::node::append_node(deepfw::xml::node_ref<deepfw::xml::node> n)
+{
+    /*
+    * FIXME: realizar as verificações para não tentar adicionar nós que
+    *        não faça sentido (adicionar documento no elemento, por exemplo).
+    */
+
+    switch(DEEPFW_SCOPEDENUM_GET(this->ctx_.get_node_handler().get_node_type(this->storage_))) {
+    case deepfw::xml::node_type::document:
+        this->ctx_.get_document_handler().append_child(this->get_storage(), n.get().get_storage());
+        break;
+
+    case deepfw::xml::node_type::element:
+        this->ctx_.get_element_handler().append_child(this->get_storage(), n.get().get_storage());
+        break;
+
+    case deepfw::xml::node_type::text:
+        /* FIXME: concatenar o conteudo caso o nó adicionado for um text */
+        break;
+
+    case deepfw::xml::node_type::cdata_section:
+        /* FIXME: concatenar o conteudo caso o nó adicionado for um cdata_section */
+        break;
+    }
+}
+
 deepfw::xml::node::node(deepfw::xml::detail::backend_context &c) : ctx_(c)
 {
 }

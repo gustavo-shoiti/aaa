@@ -57,6 +57,8 @@ public:
     std::string value() const;
     deepfw::xml::node_type type() const;
 
+    void append_node(deepfw::xml::node_ref<deepfw::xml::node> n);
+
 protected:
     explicit node(deepfw::xml::detail::backend_context &c); /* [C++11]: noexcept */
     virtual ~node();
