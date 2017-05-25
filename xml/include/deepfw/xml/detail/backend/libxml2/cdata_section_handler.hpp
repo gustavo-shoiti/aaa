@@ -4,6 +4,8 @@
 #include "deepfw/xml/detail/config.hpp"
 #include "deepfw/xml/detail/backend/libxml2/backend_data.hpp"
 
+#include <string>
+
 namespace deepfw {
 namespace xml {
 namespace detail {
