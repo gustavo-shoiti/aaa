@@ -97,6 +97,15 @@ public:
     node_ref(const node_ref &other);
 
     template <typename U>
+    explicit node_ref(U &n, typename deepfw::core::enable_if<
+                                deepfw::core::is_base_of<T, U>::value &&
+                                (deepfw::core::is_const<T>::value || !deepfw::core::is_const<U>::value)
+                            >::type * = DEEPFW_NULLPTR)
+    {
+        deepfw::xml::detail::node_base_initializer<typename deepfw::core::decay<T>::type>::run(this, n.get_storage(), n.get_context());
+    }
+
+    template <typename U>
     node_ref(const node_ref<U> &other, typename deepfw::core::enable_if<
                                            deepfw::core::is_base_of<T, U>::value &&
                                            (deepfw::core::is_const<T>::value || !deepfw::core::is_const<U>::value)
