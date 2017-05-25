@@ -6,6 +6,7 @@
 
 #include "deepfw/core/aligned_storage.hpp"
 #include "deepfw/core/type_traits.hpp"
+#include "deepfw/core/static_assert.hpp"
 
 namespace deepfw {
 namespace xml {
@@ -88,6 +89,8 @@ template <> struct node_base_initializer<deepfw::xml::cdata_section> {
 
 template <typename T> class node_ref : private deepfw::xml::detail::node_ref_base
 {
+    DEEPFW_STATIC_ASSERT_CLSBODY((deepfw::core::is_base_of<deepfw::xml::node, T>::value), "T precisa ser uma subclasse de deepfw::xml::node");
+
 public:
     node_ref(deepfw::xml::detail::backend_storage &storage, deepfw::xml::detail::backend_context &ctx);
     node_ref(const node_ref &other);
