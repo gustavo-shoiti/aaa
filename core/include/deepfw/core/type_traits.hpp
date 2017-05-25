@@ -209,6 +209,13 @@ template <typename T> struct is_class : deepfw::core::integral_constant<bool, __
 /* FIXME: implementar is_class */
 #endif
 
+/* [C++11]: std::is_base_of */
+#if defined(DEEPFW_COMPILER_GCC) && DEEPFW_GCC_VERSION >= DEEPFW_GCC_MAKEVERSION(4, 3, 0)
+template <typename B, typename D> struct is_base_of : deepfw::core::integral_constant<bool, __is_base_of(B, D)> {};
+#else
+/* FIXME: implementar is_base_of */
+#endif
+
 /* [C++11]: std::is_object */
 template <typename T> struct is_object : deepfw::core::integral_constant<bool, deepfw::core::is_scalar<T>::value ||
                                                                                deepfw::core::is_array<T>::value ||
