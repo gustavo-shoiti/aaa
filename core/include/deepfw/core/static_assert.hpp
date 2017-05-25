@@ -20,7 +20,7 @@ template <> struct static_assert_helper<true> {
 
 #define DEEPFW_STATIC_ASSERT_FUNC( _m_Cond, _m_Message ) \
     do { \
-        deepfw::core::detail::static_assert_helper<_m_Cond>::type __deepfw_static_asserion_failed; \
+        typename deepfw::core::detail::static_assert_helper<_m_Cond>::type __deepfw_static_asserion_failed; \
         (void) __deepfw_static_asserion_failed; \
     } while(false)
 
