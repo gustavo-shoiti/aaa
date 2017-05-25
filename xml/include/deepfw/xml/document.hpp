@@ -11,6 +11,10 @@
 namespace deepfw {
 namespace xml {
 
+class document;
+
+DEEPFW_XMLLIBRARY_PUBLIC bool save_document(const deepfw::xml::document &doc, const std::string &file_name);
+
 class DEEPFW_XMLLIBRARY_PUBLIC document /* [C++11]: final */ : public deepfw::xml::node
 {
 public:
@@ -24,11 +28,13 @@ public:
     deepfw::core::optional<deepfw::xml::node_ref<const deepfw::xml::element> > get_root_element() const;
 
     document &operator=(const document &other);
+
+private:
+    friend bool deepfw::xml::save_document(const deepfw::xml::document &, const std::string &);
 };
 
 DEEPFW_XMLLIBRARY_PUBLIC deepfw::xml::document load_document(const std::string &file_name);
 DEEPFW_XMLLIBRARY_PUBLIC deepfw::xml::document load_document(const char *buffer, std::size_t buffer_size);
-DEEPFW_XMLLIBRARY_PUBLIC bool save_document(const deepfw::xml::document &doc, const std::string &file_name);
 
 /*** node_cast support ***/
 

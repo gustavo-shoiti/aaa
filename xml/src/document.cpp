@@ -85,3 +85,8 @@ deepfw::xml::document deepfw::xml::load_document(const char *buffer, std::size_t
 
     return deepfw::xml::document(deepfw::xml::detail::adopt_storage_t(), ctx, storage);
 }
+
+bool deepfw::xml::save_document(const deepfw::xml::document &doc, const std::string &file_name)
+{
+    return doc.get_context().get_document_handler().save_to_file(doc.get_storage(), file_name);
+}

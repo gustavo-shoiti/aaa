@@ -32,6 +32,7 @@ public:
     void adopt(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, xmlDoc *doc);
     bool construct_from_file(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const std::string &file);
     bool construct_from_buffer(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const char *buffer, std::size_t buffer_size);
+    bool save_to_file(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage, const std::string &file);
 
     bool get_root_element(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source);
 
@@ -149,6 +150,21 @@ inline bool deepfw::xml::detail::backend::libxml2::document_handler::construct_f
     }
 
     this->construct(storage, doc);
+
+    return true;
+}
+
+inline bool deepfw::xml::detail::backend::libxml2::document_handler::save_to_file(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage, const std::string &file)
+{
+    if(storage == &deepfw::xml::detail::backend::libxml2::document_handler::shared_static_data_) {
+        /* FIXME: set error */
+        return false;
+    }
+
+    if(xmlSaveFile(file.c_str(), storage->document_) == -1) {
+        /* FIXME: set error */
+        return false;
+    }
 
     return true;
 }
