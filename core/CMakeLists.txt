@@ -11,6 +11,7 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/reference_wrapper.hpp"
                              "include/deepfw/core/date.hpp"
                              "include/deepfw/core/time.hpp"
+                             "include/deepfw/core/datetime.hpp"
 
                              #detail
                              "include/deepfw/core/detail/config.hpp"
@@ -19,7 +20,8 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
 
 set(DEEP_COREPROJECT_SOURCES "src/optional.cpp"
                              "src/date.cpp"
-                             "src/time.cpp")
+                             "src/time.cpp"
+                             "src/datetime.cpp")
 
 deepfw_library_add("core" SOURCES ${DEEP_COREPROJECT_SOURCES} HEADERS ${DEEP_COREPROJECT_HEADERS})
 

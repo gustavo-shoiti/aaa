@@ -9,5 +9,6 @@
 #include "deepfw/core/reference_wrapper.hpp"
 #include "deepfw/core/date.hpp"
 #include "deepfw/core/time.hpp"
+#include "deepfw/core/datetime.hpp"
 
 #endif /* __DEEPFW_CORE_HPP_INCLUDED */
