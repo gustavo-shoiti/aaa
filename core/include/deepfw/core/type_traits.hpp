@@ -156,6 +156,18 @@ template <typename T> struct is_floating_point : deepfw::core::detail::is_floati
 template <typename T> struct is_arithmetic : deepfw::core::integral_constant<bool, deepfw::core::is_integral<T>::value ||
                                                                                    deepfw::core::is_floating_point<T>::value> {};
 
+namespace detail {
+
+template <typename T, bool = deepfw::core::is_arithmetic<T>::value>
+struct is_signed_impl : deepfw::core::integral_constant<bool, (T(-1) < T(0))> {};
+
+template <typename T> struct is_signed_impl<T, false> : deepfw::core::false_type {};
+
+}
+
+/* [C++11]: std::is_signed */
+template <typename T> struct is_signed : deepfw::core::integral_constant<bool, deepfw::core::detail::is_signed_impl<T>::value> {};
+
 /* [C++11]: std::is_enum */
 #if defined(DEEPFW_COMPILER_GCC) && DEEPFW_GCC_VERSION >= DEEPFW_GCC_MAKEVERSION(4, 3, 0)
 template <typename T> struct is_enum : deepfw::core::integral_constant<bool, __is_enum(T)> {};
