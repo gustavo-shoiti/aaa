@@ -12,7 +12,8 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
 
                              #detail
                              "include/deepfw/core/detail/config.hpp"
-                             "include/deepfw/core/detail/compilerdetection.hpp")
+                             "include/deepfw/core/detail/compilerdetection.hpp"
+                             "include/deepfw/core/detail/integral_to_string.hpp")
 
 set(DEEP_COREPROJECT_SOURCES "src/optional.cpp")
 
