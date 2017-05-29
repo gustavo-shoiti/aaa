@@ -10,6 +10,7 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/static_assert.hpp"
                              "include/deepfw/core/reference_wrapper.hpp"
                              "include/deepfw/core/date.hpp"
+                             "include/deepfw/core/time.hpp"
 
                              #detail
                              "include/deepfw/core/detail/config.hpp"
@@ -17,7 +18,8 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/detail/integral_to_string.hpp")
 
 set(DEEP_COREPROJECT_SOURCES "src/optional.cpp"
-                             "src/date.cpp")
+                             "src/date.cpp"
+                             "src/time.cpp")
 
 deepfw_library_add("core" SOURCES ${DEEP_COREPROJECT_SOURCES} HEADERS ${DEEP_COREPROJECT_HEADERS})
 

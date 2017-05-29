@@ -1,0 +1,64 @@
+#include "deepfw/core/time.hpp"
+#include "deepfw/core/detail/integral_to_string.hpp"
+
+deepfw::core::time::time(deepfw::core::time::hour_type h, deepfw::core::time::minute_type m, deepfw::core::time::second_type s, deepfw::core::time::millisecond_type ms)
+    : hour_(h),
+      minute_(m),
+      second_(s),
+      millisecond_(ms)
+{
+}
+
+void deepfw::core::time::set_hour(deepfw::core::time::hour_type h)
+{
+    this->hour_ = h;
+}
+
+deepfw::core::time::hour_type deepfw::core::time::get_hour() const
+{
+    return this->hour_;
+}
+
+void deepfw::core::time::set_minute(deepfw::core::time::minute_type m)
+{
+    this->minute_ = m;
+}
+
+deepfw::core::time::minute_type deepfw::core::time::get_minute() const
+{
+    return this->minute_;
+}
+
+void deepfw::core::time::set_second(deepfw::core::time::second_type s)
+{
+    this->second_ = s;
+}
+
+deepfw::core::time::second_type deepfw::core::time::get_second() const
+{
+    return this->second_;
+}
+
+void deepfw::core::time::set_milliseconds(deepfw::core::time::millisecond_type ms)
+{
+    this->millisecond_ = ms;
+}
+
+deepfw::core::time::millisecond_type deepfw::core::time::get_milliseconds() const
+{
+    return this->millisecond_;
+}
+
+std::string deepfw::core::time::to_string() const
+{
+    std::string str = deepfw::core::detail::integral_to_string(this->hour_, 2) + ':' +
+                      deepfw::core::detail::integral_to_string(this->minute_, 2) + ':' +
+                      deepfw::core::detail::integral_to_string(this->second_, 2);
+
+    if(this->millisecond_ > 0) {
+        str += '.';
+        str += deepfw::core::detail::integral_to_string(this->millisecond_, 3);
+    }
+
+    return str;
+}
