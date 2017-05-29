@@ -12,6 +12,7 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/date.hpp"
                              "include/deepfw/core/time.hpp"
                              "include/deepfw/core/datetime.hpp"
+                             "include/deepfw/core/minmax.hpp"
 
                              #detail
                              "include/deepfw/core/detail/config.hpp"

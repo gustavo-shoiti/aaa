@@ -10,5 +10,6 @@
 #include "deepfw/core/date.hpp"
 #include "deepfw/core/time.hpp"
 #include "deepfw/core/datetime.hpp"
+#include "deepfw/core/minmax.hpp"
 
 #endif /* __DEEPFW_CORE_HPP_INCLUDED */
