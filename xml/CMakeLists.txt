@@ -45,15 +45,15 @@ set(DEEP_XMLPROJECT_SOURCES "src/node.cpp"
                             "src/detail/backend/libxml2/text_handler.cpp"
                             "src/detail/backend/libxml2/cdata_section_handler.cpp")
 
-deepfw_library_add("xml" SOURCES ${DEEP_XMLPROJECT_SOURCES} HEADERS ${DEEP_XMLPROJECT_HEADERS})
+deep_library_add("xml" SOURCES ${DEEP_XMLPROJECT_SOURCES} HEADERS ${DEEP_XMLPROJECT_HEADERS})
 
-deepfw_library_add_include_dir("xml" "${PROJECT_SOURCE_DIR}/include" PUBLIC)
-deepfw_library_add_include_dir("xml" "${LIBXML2_INCLUDE_DIR}" PRIVATE)
+deep_library_add_include_dir("xml" "${PROJECT_SOURCE_DIR}/include" PUBLIC)
+deep_library_add_include_dir("xml" "${LIBXML2_INCLUDE_DIR}" PRIVATE)
 
-deepfw_library_add_dependency("xml" "core" PUBLIC)
+deep_library_add_dependency("xml" "core" PUBLIC)
 
 #
-# FIXME: create deepfw_library_add_external_dependency
+# FIXME: create deep_library_add_external_dependency
 #
 target_link_libraries("xml_shared" PRIVATE ${LIBXML2_LIBRARIES})
 

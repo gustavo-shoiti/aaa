@@ -3,11 +3,11 @@
 
 #include "deepfw/core/detail/config.hpp"
 
-#if defined(DEEPFW_STATIC_LIBRARY)
+#if defined(DEEP_STATIC_LIBRARY)
     #define DEEPFW_XMLLIBRARY_PUBLIC
     #define DEEPFW_XMLLIBRARY_PRIVATE
 #else
-    #if defined(DEEPFW_BUILDING_XML)
+    #if defined(DEEP_BUILDING_XML)
         #define DEEPFW_XMLLIBRARY_PUBLIC  DEEPFW_DECL_EXPORT
         #define DEEPFW_XMLLIBRARY_PRIVATE DEEPFW_DECL_HIDDEN
     #else

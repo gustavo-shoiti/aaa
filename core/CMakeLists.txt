@@ -1,4 +1,4 @@
-include(deepfw_library)
+include(deep_library)
 
 project(core)
 
@@ -25,6 +25,6 @@ set(DEEP_COREPROJECT_SOURCES "src/optional.cpp"
                              "src/time.cpp"
                              "src/datetime.cpp")
 
-deepfw_library_add("core" SOURCES ${DEEP_COREPROJECT_SOURCES} HEADERS ${DEEP_COREPROJECT_HEADERS})
+deep_library_add("core" SOURCES ${DEEP_COREPROJECT_SOURCES} HEADERS ${DEEP_COREPROJECT_HEADERS})
 
-deepfw_library_add_include_dir("core" "${PROJECT_SOURCE_DIR}/include" PUBLIC)
+deep_library_add_include_dir("core" "${PROJECT_SOURCE_DIR}/include" PUBLIC)
