@@ -1,6 +1,8 @@
 #ifndef __DEEPFW_CORE_ENUM_HPP_INCLUDED
 #define __DEEPFW_CORE_ENUM_HPP_INCLUDED
 
+#include "deepfw/core/type_traits.hpp"
+
 #if __cplusplus >= 201103L
 #define DEEPFW_SCOPEDENUM_BEGIN(_m_Name) enum class _m_Name {
 #define DEEPFW_SCOPEDENUM_END(_m_Name) };
@@ -9,8 +11,6 @@
 #define DEEPFW_SCOPEDENUM_BEGIN(_m_Name) \
     class _m_Name \
     { \
-        template <typename> struct __enable_cast_operator {}; \
-    \
     public: \
         enum __e {
 
@@ -33,7 +33,7 @@
         } \
     \
         template <typename __T_ARG> inline operator __T_ARG() const { \
-            typename __enable_cast_operator<__T_ARG>::type __v_tmp; \
+            typename deepfw::core::enable_if<deepfw::core::is_same<__e, typename deepfw::core::decay<__T_ARG>::type>::value, char>::type __v_tmp; \
             (void) __v_tmp; \
             return this->__e_val; \
         } \
@@ -116,9 +116,7 @@
         } \
     \
         __e __e_val; \
-    }; \
-    \
-    template <> struct _m_Name::__enable_cast_operator<_m_Name::__e> { typedef _m_Name::__e type; };
+    };
 
 #define DEEPFW_SCOPEDENUM_GET(_m_Expr) (_m_Expr).__get_value()
 #endif
