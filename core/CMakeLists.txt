@@ -14,6 +14,7 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/datetime.hpp"
                              "include/deepfw/core/minmax.hpp"
                              "include/deepfw/core/variant.hpp"
+                             "include/deepfw/core/cxx_compatibility.hpp"
 
                              #detail
                              "include/deepfw/core/detail/config.hpp"

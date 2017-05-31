@@ -12,5 +12,6 @@
 #include "deepfw/core/datetime.hpp"
 #include "deepfw/core/minmax.hpp"
 #include "deepfw/core/variant.hpp"
+#include "deepfw/core/cxx_compatibility.hpp"
 
 #endif /* __DEEPFW_CORE_HPP_INCLUDED */
