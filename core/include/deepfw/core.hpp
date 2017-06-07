@@ -13,5 +13,6 @@
 #include "deepfw/core/minmax.hpp"
 #include "deepfw/core/variant.hpp"
 #include "deepfw/core/cxx_compatibility.hpp"
+#include "deepfw/core/decimal.hpp"
 
 #endif /* __DEEPFW_CORE_HPP_INCLUDED */
