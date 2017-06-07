@@ -123,6 +123,11 @@ deepfw::xml::node_type deepfw::xml::node::type() const
     return this->ctx_.get_node_handler().get_node_type(this->storage_);
 }
 
+void deepfw::xml::node::append_node(deepfw::xml::node &n)
+{
+    this->append_node(deepfw::xml::node_ref<deepfw::xml::node>(n));
+}
+
 void deepfw::xml::node::append_node(deepfw::xml::node_ref<deepfw::xml::node> n)
 {
     /*

@@ -57,6 +57,7 @@ public:
     std::string value() const;
     deepfw::xml::node_type type() const;
 
+    void append_node(deepfw::xml::node &n);
     void append_node(deepfw::xml::node_ref<deepfw::xml::node> n);
 
 protected:
