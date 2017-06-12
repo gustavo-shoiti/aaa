@@ -104,7 +104,7 @@ template <typename Head, typename Tail> struct get_strictest_alignment<deepfw::c
     static const unsigned int value = deepfw::core::max<
                                           unsigned int,
                                           deepfw::core::alignment_of<Head>::value,
-                                          deepfw::core::detail::type_list_utilities::get_greater_type_size<Tail>::value
+                                          deepfw::core::detail::type_list_utilities::get_strictest_alignment<Tail>::value
                                       >::value;
 };
 
