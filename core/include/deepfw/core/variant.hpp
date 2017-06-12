@@ -104,7 +104,7 @@ template <typename Head, typename Tail> struct get_strictest_alignment<deepfw::c
     static const unsigned int value = deepfw::core::max<
                                           unsigned int,
                                           deepfw::core::alignment_of<Head>::value,
-                                          deepfw::core::detail::type_list_utilities::get_greater_type_size<Tail>::value
+                                          deepfw::core::detail::type_list_utilities::get_strictest_alignment<Tail>::value
                                       >::value;
 };
 
@@ -196,16 +196,16 @@ class variant
     template <typename T, typename Func, unsigned int N = 0> struct v_visit_type_list;
 
     template <typename Head, typename Func, unsigned int N> struct v_visit_type_list<deepfw::core::detail::type_list<Head, deepfw::core::detail::last_item_tag>, Func, N> {
-        static void run(Func f, void *storage, unsigned int current_index) {
+        static void run(Func f, const void *storage, unsigned int current_index) {
             if(current_index == N)
-                f(*reinterpret_cast<Head *>(storage));
+                f(*reinterpret_cast<const Head *>(storage));
         }
     };
 
     template <typename Head, typename Tail, typename Func, unsigned int N> struct v_visit_type_list<deepfw::core::detail::type_list<Head, Tail>, Func, N> {
-        static void run(Func f, void *storage, unsigned int current_index) {
+        static void run(Func f, const void *storage, unsigned int current_index) {
             if(current_index == N)
-                f(*reinterpret_cast<Head *>(storage));
+                f(*reinterpret_cast<const Head *>(storage));
             else
                 variant::v_visit_type_list<Tail, Func, N + 1>::run(f, storage, current_index);
         }
@@ -238,7 +238,7 @@ public:
     }
 
     template <typename F>
-    inline void visit(F func) {
+    inline void visit(F func) const {
         variant::v_visit_type_list<v_type_list, F>::run(func, &this->storage_, this->index_);
     }
 
