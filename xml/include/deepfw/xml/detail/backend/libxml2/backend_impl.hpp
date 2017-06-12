@@ -31,7 +31,7 @@ public:
     element_handler_type get_element_handler(); /* [C++11]: noexcept */
     iterator_handler_type get_iterator_handler(); /* [C++11]: noexcept */
     text_handler_type get_text_handler(); /* [C++11]: noexcept */
-    cdata_section_handler get_cdata_section_handler(); /* [C++11]: noexcept */
+    cdata_section_handler_type get_cdata_section_handler(); /* [C++11]: noexcept */
 
     bool on_global_initialize();
     void on_global_finalize();
@@ -82,7 +82,7 @@ inline deepfw::xml::detail::backend::libxml2::backend_impl::text_handler_type de
     return deepfw::xml::detail::backend::libxml2::backend_impl::text_handler_type();
 }
 
-inline deepfw::xml::detail::backend::libxml2::cdata_section_handler deepfw::xml::detail::backend::libxml2::backend_impl::get_cdata_section_handler()
+inline deepfw::xml::detail::backend::libxml2::backend_impl::cdata_section_handler_type deepfw::xml::detail::backend::libxml2::backend_impl::get_cdata_section_handler()
 {
     return deepfw::xml::detail::backend::libxml2::backend_impl::cdata_section_handler_type();
 }
