@@ -1,9 +1,23 @@
 #include "deepfw/xml/element.hpp"
 #include "deepfw/xml/detail/backend.hpp"
+#include "deepfw/xml/text.hpp"
+
+void deepfw::xml::element::init(const std::string &name)
+{
+    this->get_context().get_element_handler().construct(this->get_storage(), name);
+}
 
 deepfw::xml::element::element(const std::string &name) : deepfw::xml::node(deepfw::xml::detail::get_context())
 {
-    this->get_context().get_element_handler().construct(this->get_storage(), name);
+    this->init(name);
+}
+
+deepfw::xml::element::element(const std::string &name, const std::string &text) : deepfw::xml::node(deepfw::xml::detail::get_context())
+{ 
+    this->init(name);
+    
+    deepfw::xml::text content(text);
+    this->append_node(content);
 }
 
 deepfw::xml::element::element(const deepfw::xml::element &other) : deepfw::xml::node(other.get_context())

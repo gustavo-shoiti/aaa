@@ -17,6 +17,7 @@ class DEEPFW_XMLLIBRARY_PUBLIC element /* [C++11]: final */ : public deepfw::xml
 {
 public:
     explicit element(const std::string &name);
+    explicit element(const std::string &name, const std::string &text);
     element(const element &other);
     explicit element(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
     explicit element(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
@@ -30,6 +31,9 @@ public:
     deepfw::core::optional<deepfw::xml::attribute> get_attribute(const std::string &name) const;
 
     element &operator=(const element &other);
+
+private:
+    void init(const std::string &name);
 };
 
 /*** node_cast support ***/
