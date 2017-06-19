@@ -3,11 +3,6 @@
 
 #include "deepfw/core/type_traits.hpp"
 
-#if __cplusplus >= 201103L
-#define DEEPFW_SCOPEDENUM_BEGIN(_m_Name) enum class _m_Name {
-#define DEEPFW_SCOPEDENUM_END(_m_Name) };
-#define DEEPFW_SCOPEDENUM_GET(_m_Expr) _m_Expr
-#else
 #define DEEPFW_SCOPEDENUM_BEGIN(_m_Name) \
     class _m_Name \
     { \
@@ -119,6 +114,5 @@
     };
 
 #define DEEPFW_SCOPEDENUM_GET(_m_Expr) (_m_Expr).__get_value()
-#endif
 
 #endif /* __DEEPFW_CORE_ENUM_HPP_INCLUDED */
