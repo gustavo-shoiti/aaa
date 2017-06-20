@@ -15,14 +15,14 @@ namespace {
 template <typename T> struct internal_node_data_getter;
 
 template <>
-struct internal_node_data_getter<deepfw::xml::detail::backend_storage> {
-    static inline deepfw::xml::detail::backend_storage &get(deepfw::xml::node &n) {
-        return *reinterpret_cast<deepfw::xml::detail::backend_storage *>(deepfw::xml::gambi::get_internal_data(n, 1));
+struct internal_node_data_getter<deepfw::xml::detail::node_storage> {
+    static inline deepfw::xml::detail::node_storage &get(deepfw::xml::node &n) {
+        return *reinterpret_cast<deepfw::xml::detail::node_storage *>(deepfw::xml::gambi::get_internal_data(n, 1));
     }
 
     /* Se der alguma falha de segmentação por aqui verifique se não é por causa do const_cast :) */
-    static inline const deepfw::xml::detail::backend_storage &get(const deepfw::xml::node &n) {
-        return *reinterpret_cast<deepfw::xml::detail::backend_storage *>(deepfw::xml::gambi::get_internal_data(const_cast<deepfw::xml::node &>(n), 1));
+    static inline const deepfw::xml::detail::node_storage &get(const deepfw::xml::node &n) {
+        return *reinterpret_cast<deepfw::xml::detail::node_storage *>(deepfw::xml::gambi::get_internal_data(const_cast<deepfw::xml::node &>(n), 1));
     }
 };
 
@@ -130,15 +130,15 @@ void *deepfw::xml::gambi::get_internal_data(deepfw::xml::node &n, int d)
 
 std::string deepfw::xml::gambi::canonicalizar_documento(const deepfw::xml::document &doc, const deepfw::xml::element &include_tree, const deepfw::xml::element *exclude_tree)
 {
-    deepfw::xml::detail::backend::libxml2::const_backend_data_helper doc_data(internal_node_data_getter<deepfw::xml::detail::backend_storage>::get(doc));
-    deepfw::xml::detail::backend::libxml2::const_backend_data_helper inctree_data(internal_node_data_getter<deepfw::xml::detail::backend_storage>::get(include_tree));
+    deepfw::xml::detail::backend::libxml2::const_backend_data_helper doc_data(internal_node_data_getter<deepfw::xml::detail::node_storage>::get(doc));
+    deepfw::xml::detail::backend::libxml2::const_backend_data_helper inctree_data(internal_node_data_getter<deepfw::xml::detail::node_storage>::get(include_tree));
 
     deepfw_gambi_nodeset node_set;
 
     node_set.include_ = xmlXPathNodeSetCreate(inctree_data->node_);
 
     if(exclude_tree != DEEPFW_NULLPTR) {
-        deepfw::xml::detail::backend::libxml2::const_backend_data_helper exctree_data(internal_node_data_getter<deepfw::xml::detail::backend_storage>::get(*exclude_tree));
+        deepfw::xml::detail::backend::libxml2::const_backend_data_helper exctree_data(internal_node_data_getter<deepfw::xml::detail::node_storage>::get(*exclude_tree));
 
         node_set.exclude_ = xmlXPathNodeSetCreate(exctree_data->node_);
     } else {

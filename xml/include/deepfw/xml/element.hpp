@@ -19,8 +19,8 @@ public:
     explicit element(const std::string &name);
     explicit element(const std::string &name, const std::string &text);
     element(const element &other);
-    explicit element(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
-    explicit element(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
+    explicit element(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::node_storage &s);
+    explicit element(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, const deepfw::xml::detail::node_storage &s);
     ~element();
 
     void set_attribute(const deepfw::xml::attribute &attr);
