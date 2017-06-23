@@ -16,6 +16,7 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/variant.hpp"
                              "include/deepfw/core/cxx_compatibility.hpp"
                              "include/deepfw/core/decimal.hpp"
+                             "include/deepfw/core/byte_array.hpp"
 
                              #detail
                              "include/deepfw/core/detail/config.hpp"
@@ -26,7 +27,8 @@ set(DEEP_COREPROJECT_SOURCES "src/optional.cpp"
                              "src/date.cpp"
                              "src/time.cpp"
                              "src/datetime.cpp"
-                             "src/decimal.cpp")
+                             "src/decimal.cpp"
+                             "src/byte_array.cpp")
 
 deep_library_add("core" SOURCES ${DEEP_COREPROJECT_SOURCES} HEADERS ${DEEP_COREPROJECT_HEADERS})
 
