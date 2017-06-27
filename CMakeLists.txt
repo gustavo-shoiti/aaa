@@ -45,5 +45,6 @@ option(DEEP_BUILD_STATIC_LIBS "Build static libraries" ON)
 
 add_subdirectory(core)
 add_subdirectory(xml)
+add_subdirectory(cryptography)
 
 # https://cmake.org/cmake/help/git-master/manual/cmake-packages.7.html#creating-packages
