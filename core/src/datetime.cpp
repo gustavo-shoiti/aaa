@@ -1,5 +1,5 @@
 #include "deepfw/core/datetime.hpp"
-#include "deepfw/core/detail/integral_to_string.hpp"
+#include "deepfw/core/utility.hpp"
 
 deepfw::core::datetime::datetime(const deepfw::core::date &d, const deepfw::core::time &t, int offset)
     : offset_(offset),
@@ -56,9 +56,9 @@ std::string deepfw::core::datetime::to_string() const
             uoff = static_cast<unsigned int>(this->offset_);
         }
 
-        str += deepfw::core::detail::integral_to_string(uoff / 60, 2);
+        str += deepfw::core::integral_to_string(uoff / 60, 2);
         str += ':';
-        str += deepfw::core::detail::integral_to_string(uoff % 60, 2);
+        str += deepfw::core::integral_to_string(uoff % 60, 2);
     }
 
     return str;

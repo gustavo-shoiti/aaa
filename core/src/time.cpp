@@ -1,5 +1,5 @@
 #include "deepfw/core/time.hpp"
-#include "deepfw/core/detail/integral_to_string.hpp"
+#include "deepfw/core/utility.hpp"
 
 deepfw::core::time::time(deepfw::core::time::hour_type h, deepfw::core::time::minute_type m, deepfw::core::time::second_type s, deepfw::core::time::millisecond_type ms)
     : hour_(h),
@@ -51,13 +51,13 @@ deepfw::core::time::millisecond_type deepfw::core::time::get_milliseconds() cons
 
 std::string deepfw::core::time::to_string() const
 {
-    std::string str = deepfw::core::detail::integral_to_string(this->hour_, 2) + ':' +
-                      deepfw::core::detail::integral_to_string(this->minute_, 2) + ':' +
-                      deepfw::core::detail::integral_to_string(this->second_, 2);
+    std::string str = deepfw::core::integral_to_string(this->hour_, 2) + ':' +
+                      deepfw::core::integral_to_string(this->minute_, 2) + ':' +
+                      deepfw::core::integral_to_string(this->second_, 2);
 
     if(this->millisecond_ > 0) {
         str += '.';
-        str += deepfw::core::detail::integral_to_string(this->millisecond_, 3);
+        str += deepfw::core::integral_to_string(this->millisecond_, 3);
     }
 
     return str;
