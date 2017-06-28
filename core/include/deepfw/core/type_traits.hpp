@@ -131,7 +131,7 @@ template <> struct is_integral_impl<unsigned int>           : deepfw::core::true
 template <> struct is_integral_impl<long int>               : deepfw::core::true_type {};
 template <> struct is_integral_impl<unsigned long int>      : deepfw::core::true_type {};
 //template <> struct is_integral_impl<long long int>          : deepfw::core::true_type {};
-//template <> struct is_integral_impl<unsigned long long int> : deepfw::core::true_type {};
+template <> struct is_integral_impl<unsigned long long int> : deepfw::core::true_type {};
 
 template <typename T> struct is_floating_point_impl    : deepfw::core::false_type {};
 template <> struct is_floating_point_impl<float>       : deepfw::core::true_type {};
