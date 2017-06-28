@@ -18,6 +18,7 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/decimal.hpp"
                              "include/deepfw/core/byte_array.hpp"
                              "include/deepfw/core/utility.hpp"
+                             "include/deepfw/core/adjust_integral.hpp"
 
                              #detail
                              "include/deepfw/core/detail/config.hpp"

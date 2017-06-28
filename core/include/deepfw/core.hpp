@@ -15,5 +15,6 @@
 #include "deepfw/core/cxx_compatibility.hpp"
 #include "deepfw/core/decimal.hpp"
 #include "deepfw/core/byte_array.hpp"
+#include "deepfw/core/adjust_integral.hpp"
 
 #endif /* __DEEPFW_CORE_HPP_INCLUDED */
