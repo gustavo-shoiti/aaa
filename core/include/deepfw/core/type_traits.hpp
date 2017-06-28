@@ -338,6 +338,78 @@ template <typename T> struct add_const {
     typedef typename deepfw::core::detail::add_const_impl<T>::type type;
 };
 
+namespace detail {
+
+template <typename T, bool IsIntegral = deepfw::core::is_integral<T>::value && !deepfw::core::is_same<T, bool>::value,
+                      bool IsUnsigned = deepfw::core::is_unsigned<T>::value,
+                      bool IsEnum = deepfw::core::is_enum<T>::value> struct make_unsigned_impl;
+
+/*
+* FIXME: Adicionar todos os tipos inteiros que os compiladores
+*        utilizados suportam (long long, __int64 e __int128, por exemplo).
+*/
+template <> struct make_unsigned_impl<char, true, false, false> { typedef unsigned char type; };
+template <> struct make_unsigned_impl<signed char, true, false, false> { typedef unsigned char type; };
+template <> struct make_unsigned_impl<signed short int, true, false, false> { typedef unsigned short int type; };
+template <> struct make_unsigned_impl<signed int, true, false, false> { typedef unsigned int type; };
+template <> struct make_unsigned_impl<signed long int, true, false, false> { typedef unsigned long int type; };
+//template <> struct make_unsigned_impl<signed long long int, true, true, false> { typedef unsigned long long int type; };
+
+template <typename T> struct make_unsigned_impl<T, true, true, false> {
+    typedef T type;
+};
+
+/*
+* FIXME: implementar para enum
+*
+* template <typename T> struct make_unsigned_impl<T, false, false, true>
+*/
+
+template <typename Target, typename Source, bool IsConst = deepfw::core::is_const<Source>::value,
+                                            bool IsVolatile = deepfw::core::is_volatile<Source>::value> struct copy_cv;
+
+template <typename Target, typename Source> struct copy_cv<Target, Source, true, true> {
+    typedef const volatile Target type;
+};
+
+template <typename Target, typename Source> struct copy_cv<Target, Source, false, false> {
+    typedef Target type;
+};
+
+template <typename Target, typename Source> struct copy_cv<Target, Source, true, false> {
+    typedef const Target type;
+};
+
+template <typename Target, typename Source> struct copy_cv<Target, Source, false, true> {
+    typedef volatile Target type;
+};
+
+template <typename Target, typename Source> struct copy_cv<Target, Source &, true, true> {
+    typedef const volatile Target & type;
+};
+
+template <typename Target, typename Source> struct copy_cv<Target, Source &, false, false> {
+    typedef Target & type;
+};
+
+template <typename Target, typename Source> struct copy_cv<Target, Source &, true, false> {
+    typedef const Target & type;
+};
+
+template <typename Target, typename Source> struct copy_cv<Target, Source &, false, true> {
+    typedef volatile Target & type;
+};
+
+} /* detail */
+
+/* [C++11]: std::make_unsigned */
+template <typename T> struct make_unsigned {
+    typedef typename deepfw::core::detail::copy_cv<
+                typename deepfw::core::detail::make_unsigned_impl<typename deepfw::core::decay<T>::type>::type,
+                T
+            >::type type;
+};
+
 } /* core */
 } /* deepfw */
 
