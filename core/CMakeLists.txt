@@ -17,11 +17,11 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/cxx_compatibility.hpp"
                              "include/deepfw/core/decimal.hpp"
                              "include/deepfw/core/byte_array.hpp"
+                             "include/deepfw/core/utility.hpp"
 
                              #detail
                              "include/deepfw/core/detail/config.hpp"
-                             "include/deepfw/core/detail/compilerdetection.hpp"
-                             "include/deepfw/core/detail/integral_to_string.hpp")
+                             "include/deepfw/core/detail/compilerdetection.hpp")
 
 set(DEEP_COREPROJECT_SOURCES "src/optional.cpp"
                              "src/date.cpp"
