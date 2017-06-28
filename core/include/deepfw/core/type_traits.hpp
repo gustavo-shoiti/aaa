@@ -43,6 +43,10 @@ typedef deepfw::core::integral_constant<bool, false> false_type;
 template <typename T> struct is_const : deepfw::core::false_type {};
 template <typename T> struct is_const<const T> : deepfw::core::true_type {};
 
+/* [C++11]: std::is_volatile */
+template <typename T> struct is_volatile : deepfw::core::false_type {};
+template <typename T> struct is_volatile<volatile T> : deepfw::core::true_type {};
+
 /* [C++11]: std::is_same */
 template <typename T, typename U> struct is_same : deepfw::core::false_type {};
 template <typename T> struct is_same<T, T> : deepfw::core::true_type {};
