@@ -6,7 +6,6 @@
 #include <locale>
 #include <sstream>
 #include <iomanip>
-#include <iostream>
 
 namespace {
 

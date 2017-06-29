@@ -12,7 +12,7 @@ template <typename T> typename deepfw::core::enable_if<deepfw::core::is_integral
                                         deepfw::core::is_unsigned<T>::value,
                                         std::string>::type integral_to_string(T n, unsigned int minimum_digit_count = 0)
 {
-     if(n == 0 && minimum_digit_count == 0)
+    if(n == 0 && minimum_digit_count == 0)
         return "0";
 
     std::string str;
