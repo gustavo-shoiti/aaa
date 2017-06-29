@@ -162,7 +162,7 @@ inline bool deepfw::xml::detail::backend::libxml2::document_handler::save_to_fil
         return false;
     }
 
-    if(xmlSaveFile(file.c_str(), storage->document_) == -1) {
+    if(xmlSaveFileEnc(file.c_str(), storage->document_, "UTF-8") == -1) {
         /* FIXME: set error */
         return false;
     }
