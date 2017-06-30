@@ -19,17 +19,31 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/byte_array.hpp"
                              "include/deepfw/core/utility.hpp"
                              "include/deepfw/core/adjust_integral.hpp"
+                             "include/deepfw/core/binary_encoding.hpp"
 
-                             #detail
+                             # detail
                              "include/deepfw/core/detail/config.hpp"
-                             "include/deepfw/core/detail/compilerdetection.hpp")
+                             "include/deepfw/core/detail/compilerdetection.hpp"
+                             "include/deepfw/core/detail/binary_encoding_algorithms.hpp"
+
+                             # detail/binary_encoding_algorithms
+                             "include/deepfw/core/detail/binary_encoding_algorithms/hex.hpp"
+                             "include/deepfw/core/detail/binary_encoding_algorithms/base64.hpp")
 
 set(DEEP_COREPROJECT_SOURCES "src/optional.cpp"
                              "src/date.cpp"
                              "src/time.cpp"
                              "src/datetime.cpp"
                              "src/decimal.cpp"
-                             "src/byte_array.cpp")
+                             "src/byte_array.cpp"
+                             "src/binary_encoding.cpp"
+
+                             # detail
+                             "src/detail/binary_encoding_algorithms.cpp"
+
+                             # detail/binary_encoding_algorithms
+                             "src/detail/binary_encoding_algorithms/hex.cpp"
+                             "src/detail/binary_encoding_algorithms/base64.cpp")
 
 deep_library_add("core" SOURCES ${DEEP_COREPROJECT_SOURCES} HEADERS ${DEEP_COREPROJECT_HEADERS})
 
