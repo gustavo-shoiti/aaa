@@ -53,6 +53,7 @@ std::string deepfw::core::datetime::to_string() const
             str += '-';
             uoff = static_cast<unsigned int>(-this->offset_);
         } else {
+            str += '+';
             uoff = static_cast<unsigned int>(this->offset_);
         }
 
