@@ -28,6 +28,7 @@ public:
     void reset();
     void reset(algorithm alg);
     void update(const std::string &str);
+    void update(const deepfw::core::byte_array &ba);
     void update(const unsigned char *data, unsigned long size);
     deepfw::core::byte_array finish();
 
