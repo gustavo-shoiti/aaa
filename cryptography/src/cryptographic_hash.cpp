@@ -9,7 +9,7 @@ public:
     impl(const impl &other);
     ~impl();
 
-    void digest_update(const char *data, unsigned int size);
+    void digest_update(const unsigned char *data, unsigned int size);
     deepfw::core::byte_array digest_final();
 
     deepfw::cryptography::cryptographic_hash::algorithm get_algorithm() const; /* [C++11]: noexcept */
@@ -70,7 +70,7 @@ void deepfw::cryptography::cryptographic_hash::reset(deepfw::cryptography::crypt
     this->impl_ = new deepfw::cryptography::cryptographic_hash::impl(alg);
 }
 
-void deepfw::cryptography::cryptographic_hash::update(const char *data, unsigned int size)
+void deepfw::cryptography::cryptographic_hash::update(const unsigned char *data, unsigned int size)
 {
     if(this->impl_ == DEEPFW_NULLPTR)
         this->reset();
@@ -118,7 +118,7 @@ deepfw::cryptography::cryptographic_hash::impl::~impl()
     this->destroy_context();
 }
 
-void deepfw::cryptography::cryptographic_hash::impl::digest_update(const char *data, unsigned int size)
+void deepfw::cryptography::cryptographic_hash::impl::digest_update(const unsigned char *data, unsigned int size)
 {
     if(EVP_DigestUpdate(this->ctx_, data, size) != 1) {
         /* FIXME: set error (exception??) */

@@ -23,7 +23,7 @@ public:
 
     void reset();
     void reset(algorithm alg);
-    void update(const char *data, unsigned int size);
+    void update(const unsigned char *data, unsigned int size);
     deepfw::core::byte_array finish();
 
     algorithm get_algorithm() const; /* [C++11]: noexcept */
