@@ -8,6 +8,8 @@
 #include "deepfw/core/type_traits.hpp"
 #include "deepfw/core/adjust_integral.hpp"
 
+#include <string>
+
 namespace deepfw {
 namespace cryptography {
 
@@ -25,6 +27,7 @@ public:
 
     void reset();
     void reset(algorithm alg);
+    void update(const std::string &str);
     void update(const unsigned char *data, unsigned long size);
     deepfw::core::byte_array finish();
 

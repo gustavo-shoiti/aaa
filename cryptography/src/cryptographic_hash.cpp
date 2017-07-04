@@ -70,6 +70,11 @@ void deepfw::cryptography::cryptographic_hash::reset(deepfw::cryptography::crypt
     this->impl_ = new deepfw::cryptography::cryptographic_hash::impl(alg);
 }
 
+void deepfw::cryptography::cryptographic_hash::update(const std::string &str)
+{
+    this->update(reinterpret_cast<const unsigned char *>(str.c_str()), str.length());
+}
+
 void deepfw::cryptography::cryptographic_hash::update(const unsigned char *data, unsigned long size)
 {
     if(this->impl_ == DEEPFW_NULLPTR)
