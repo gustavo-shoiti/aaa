@@ -5,6 +5,8 @@
 
 #include "deepfw/core/enum.hpp"
 #include "deepfw/core/byte_array.hpp"
+#include "deepfw/core/type_traits.hpp"
+#include "deepfw/core/adjust_integral.hpp"
 
 namespace deepfw {
 namespace cryptography {
@@ -23,12 +25,33 @@ public:
 
     void reset();
     void reset(algorithm alg);
-    void update(const unsigned char *data, unsigned int size);
+    void update(const unsigned char *data, unsigned long size);
     deepfw::core::byte_array finish();
 
     algorithm get_algorithm() const; /* [C++11]: noexcept */
 
     cryptographic_hash &operator=(const cryptographic_hash &other);
+
+    template <typename T>
+    inline typename deepfw::core::enable_if<
+               deepfw::core::is_integral<
+                   typename deepfw::core::decay<T>::type
+               >::value
+           >::type update(const unsigned char *data, T size)
+    {
+        T updated_size = 0;
+
+        while(updated_size < size) {
+            const unsigned long block_size = deepfw::core::adjust_integral<unsigned long>(size - updated_size);
+
+            if(block_size == 0)
+                break;
+
+            this->update(data + updated_size, block_size);
+
+            updated_size += block_size;
+        }
+    }
 
 private:
     class impl;
