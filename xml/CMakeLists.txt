@@ -13,6 +13,9 @@ set(DEEP_XMLPROJECT_HEADERS "include/deepfw/xml.hpp"
                             "include/deepfw/xml/cdata_section.hpp"
                             "include/deepfw/xml/attribute.hpp"
 
+                            # D:
+                            "include/deepfw/xml/gambi/gambi.hpp"
+
                             # detail
                             "include/deepfw/xml/detail/config.hpp"
                             "include/deepfw/xml/detail/context_impl.hpp"
@@ -37,6 +40,9 @@ set(DEEP_XMLPROJECT_SOURCES "src/node.cpp"
                             "src/text.cpp"
                             "src/cdata_section.cpp"
                             "src/attribute.cpp"
+
+                            # D:
+                            "src/gambi/gambi.cpp"
 
                             # detail/backend/libxml2
                             "src/detail/backend/libxml2/backend_impl.cpp"
