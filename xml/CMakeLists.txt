@@ -57,6 +57,7 @@ deep_library_add_include_dir("xml" "${PROJECT_SOURCE_DIR}/include" PUBLIC)
 deep_library_add_include_dir("xml" "${LIBXML2_INCLUDE_DIR}" PRIVATE)
 
 deep_library_add_dependency("xml" "core" PUBLIC)
+deep_library_add_dependency("xml" "cryptography" PUBLIC)
 
 #
 # FIXME: create deep_library_add_external_dependency
