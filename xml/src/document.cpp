@@ -90,3 +90,8 @@ bool deepfw::xml::save_document(const deepfw::xml::document &doc, const std::str
 {
     return doc.get_context().get_document_handler().save_to_file(doc.get_storage(), file_name);
 }
+
+bool deepfw::xml::save_document(const deepfw::xml::document &doc, deepfw::core::byte_array &buffer)
+{
+    return doc.get_context().get_document_handler().save_to_buffer(doc.get_storage(), buffer);
+}

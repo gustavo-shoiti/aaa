@@ -4,6 +4,7 @@
 #include "deepfw/xml/node.hpp"
 #include "deepfw/xml/element.hpp"
 #include "deepfw/xml/node_ref.hpp"
+#include "deepfw/core/byte_array.hpp"
 #include "deepfw/xml/detail/config.hpp"
 
 #include "deepfw/core/optional.hpp"
@@ -14,6 +15,7 @@ namespace xml {
 class document;
 
 DEEPFW_XMLLIBRARY_PUBLIC bool save_document(const deepfw::xml::document &doc, const std::string &file_name);
+DEEPFW_XMLLIBRARY_PUBLIC bool save_document(const deepfw::xml::document &doc, deepfw::core::byte_array &buffer);
 
 class DEEPFW_XMLLIBRARY_PUBLIC document final : public deepfw::xml::node
 {
@@ -31,6 +33,7 @@ public:
 
 private:
     friend bool deepfw::xml::save_document(const deepfw::xml::document &, const std::string &);
+    friend bool deepfw::xml::save_document(const deepfw::xml::document &, deepfw::core::byte_array &);
 };
 
 DEEPFW_XMLLIBRARY_PUBLIC deepfw::xml::document load_document(const std::string &file_name);
