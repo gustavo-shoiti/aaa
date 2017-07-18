@@ -21,6 +21,7 @@ set(DEEP_XMLPROJECT_HEADERS "include/deepfw/xml.hpp"
                             "include/deepfw/xml/detail/context_impl.hpp"
                             "include/deepfw/xml/detail/backend.hpp"
                             "include/deepfw/xml/detail/backend_storage.hpp"
+                            "include/deepfw/xml/detail/node_storage.hpp"
 
                             # detail/backend/libxml2
                             "include/deepfw/xml/detail/backend/libxml2/backend_impl.hpp"
@@ -44,12 +45,11 @@ set(DEEP_XMLPROJECT_SOURCES "src/node.cpp"
                             # D:
                             "src/gambi/gambi.cpp"
 
+                            # detail
+                            "src/detail/node_storage.cpp"
+
                             # detail/backend/libxml2
-                            "src/detail/backend/libxml2/backend_impl.cpp"
-                            "src/detail/backend/libxml2/document_handler.cpp"
-                            "src/detail/backend/libxml2/element_handler.cpp"
-                            "src/detail/backend/libxml2/text_handler.cpp"
-                            "src/detail/backend/libxml2/cdata_section_handler.cpp")
+                            "src/detail/backend/libxml2/backend_impl.cpp")
 
 deep_library_add("xml" SOURCES ${DEEP_XMLPROJECT_SOURCES} HEADERS ${DEEP_XMLPROJECT_HEADERS})
 
@@ -57,6 +57,7 @@ deep_library_add_include_dir("xml" "${PROJECT_SOURCE_DIR}/include" PUBLIC)
 deep_library_add_include_dir("xml" "${LIBXML2_INCLUDE_DIR}" PRIVATE)
 
 deep_library_add_dependency("xml" "core" PUBLIC)
+deep_library_add_dependency("xml" "cryptography" PUBLIC)
 
 #
 # FIXME: create deep_library_add_external_dependency

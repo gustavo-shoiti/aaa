@@ -12,12 +12,38 @@
 class DEEPFW_XMLLIBRARY_PRIVATE deepfw::xml::detail::node_ref_base::impl
 {
 public:
-    template <typename T>
-    static inline deepfw::xml::detail::node_ref_base::__func_table construct_obj(deepfw::xml::detail::node_ref_base::__storage_type &obj,
-                                                                                 deepfw::xml::detail::backend_storage &storage,
+    template <typename U, typename NodeStorage>
+    static inline deepfw::xml::detail::node_ref_base::__func_table construct_obj(U u,
+                                                                                 deepfw::xml::detail::node_ref_base::__storage_type &obj,
+                                                                                 NodeStorage &storage,
                                                                                  deepfw::xml::detail::backend_context &ctx)
     {
-        new (&obj) T(deepfw::xml::detail::adopt_storage_t(), ctx, storage);
+        switch(DEEPFW_SCOPEDENUM_GET(ctx.get_node_handler().get_node_type(storage))) {
+        case deepfw::xml::node_type::document:
+            return deepfw::xml::detail::node_ref_base::impl::construct_obj_impl<deepfw::xml::document>(u, obj, storage, ctx);
+
+        case deepfw::xml::node_type::element:
+            return deepfw::xml::detail::node_ref_base::impl::construct_obj_impl<deepfw::xml::element>(u, obj, storage, ctx);
+
+        case deepfw::xml::node_type::text:
+            return deepfw::xml::detail::node_ref_base::impl::construct_obj_impl<deepfw::xml::text>(u, obj, storage, ctx);
+
+        case deepfw::xml::node_type::cdata_section:
+            return deepfw::xml::detail::node_ref_base::impl::construct_obj_impl<deepfw::xml::cdata_section>(u, obj, storage, ctx);
+        }
+
+        /* FIXME: throw exception */
+        return deepfw::xml::detail::node_ref_base::__func_table();
+    }
+
+private:
+    template <typename T, typename U, typename NodeStorage>
+    static inline deepfw::xml::detail::node_ref_base::__func_table construct_obj_impl(U u,
+                                                                                      deepfw::xml::detail::node_ref_base::__storage_type &obj,
+                                                                                      NodeStorage &storage,
+                                                                                      deepfw::xml::detail::backend_context &ctx)
+    {
+        new (&obj) T(u, ctx, storage);
 
         deepfw::xml::detail::node_ref_base::__func_table ft;
 
@@ -27,7 +53,6 @@ public:
         return ft;
     }
 
-private:
     template <typename T>
     static void destruct_obj(deepfw::xml::detail::node_ref_base::__storage_type *p) {
         reinterpret_cast<T *>(p)->~T();
@@ -41,6 +66,8 @@ private:
 
 deepfw::xml::detail::node_ref_base::node_ref_base()
 {
+    /* FIXME: deixar o type_list da variant public e utiliza-lo aqui. Fazer dar erro quando não estiverem todos os tipos listados. */
+
     static const bool has_enough_size = sizeof(deepfw::xml::detail::node_ref_base::__storage_type) >= sizeof(deepfw::xml::document) &&
                                         sizeof(deepfw::xml::detail::node_ref_base::__storage_type) >= sizeof(deepfw::xml::element) &&
                                         sizeof(deepfw::xml::detail::node_ref_base::__storage_type) >= sizeof(deepfw::xml::text) &&
@@ -71,34 +98,32 @@ deepfw::xml::detail::node_ref_base::~node_ref_base()
         this->func_.deleter_(&this->obj_);
 }
 
-void deepfw::xml::detail::node_ref_base::initialize(deepfw::xml::detail::backend_storage &storage, deepfw::xml::detail::backend_context &ctx)
+void deepfw::xml::detail::node_ref_base::initialize(deepfw::xml::detail::adopt_storage_t as, deepfw::xml::detail::node_storage &storage, deepfw::xml::detail::backend_context &ctx)
 {
-    switch(DEEPFW_SCOPEDENUM_GET(ctx.get_node_handler().get_node_type(storage))) {
-    case deepfw::xml::node_type::document:
-        this->func_ = deepfw::xml::detail::node_ref_base::impl::construct_obj<deepfw::xml::document>(this->obj_, storage, ctx);
-        break;
-
-    case deepfw::xml::node_type::element:
-        this->func_ = deepfw::xml::detail::node_ref_base::impl::construct_obj<deepfw::xml::element>(this->obj_, storage, ctx);
-        break;
-
-    case deepfw::xml::node_type::text:
-        this->func_ = deepfw::xml::detail::node_ref_base::impl::construct_obj<deepfw::xml::text>(this->obj_, storage, ctx);
-        break;
-
-    case deepfw::xml::node_type::cdata_section:
-        this->func_ = deepfw::xml::detail::node_ref_base::impl::construct_obj<deepfw::xml::cdata_section>(this->obj_, storage, ctx);
-        break;
-    }
+    this->func_ = deepfw::xml::detail::node_ref_base::impl::construct_obj(as, this->obj_, storage, ctx);
 }
 
-void deepfw::xml::detail::node_ref_base::initialize(deepfw::xml::node_type expected, deepfw::xml::detail::backend_storage &storage, deepfw::xml::detail::backend_context &ctx)
+void deepfw::xml::detail::node_ref_base::initialize(deepfw::xml::detail::share_storage_t ss, const deepfw::xml::detail::node_storage &storage, deepfw::xml::detail::backend_context &ctx)
+{
+    this->func_ = deepfw::xml::detail::node_ref_base::impl::construct_obj(ss, this->obj_, storage, ctx);
+}
+
+void deepfw::xml::detail::node_ref_base::initialize(deepfw::xml::detail::adopt_storage_t as, deepfw::xml::node_type expected, deepfw::xml::detail::node_storage &storage, deepfw::xml::detail::backend_context &ctx)
 {
     if(ctx.get_node_handler().get_node_type(storage) != expected) {
         /* FIXME: throw */
     }
 
-    this->initialize(storage, ctx);
+    this->initialize(as, storage, ctx);
+}
+
+void deepfw::xml::detail::node_ref_base::initialize(deepfw::xml::detail::share_storage_t ss, deepfw::xml::node_type expected, const deepfw::xml::detail::node_storage &storage, deepfw::xml::detail::backend_context &ctx)
+{
+    if(ctx.get_node_handler().get_node_type(storage) != expected) {
+        /* FIXME: throw */
+    }
+
+    this->initialize(ss, storage, ctx);
 }
 
 deepfw::xml::detail::node_ref_base::__storage_type &deepfw::xml::detail::node_ref_base::get_obj()

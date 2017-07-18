@@ -5,7 +5,7 @@
 #include "deepfw/xml/node_type.hpp"
 #include "deepfw/xml/detail/config.hpp"
 #include "deepfw/xml/detail/context_impl.hpp"
-#include "deepfw/xml/detail/backend_storage.hpp"
+#include "deepfw/xml/detail/node_storage.hpp"
 
 #include "deepfw/core/type_traits.hpp"
 
@@ -17,9 +17,6 @@ namespace xml {
 namespace detail {
 
 class backend_context;
-
-struct adopt_storage_t {};
-struct share_storage_t {};
 
 }
 
@@ -74,8 +71,8 @@ protected:
 
     deepfw::xml::detail::backend_context &get_context() const; /* [C++11]: noexcept */
 
-    deepfw::xml::detail::backend_storage &get_storage(); /* [C++11]: noexcept */
-    const deepfw::xml::detail::backend_storage &get_storage() const; /* [C++11]: noexcept */
+    deepfw::xml::detail::node_storage &get_storage(); /* [C++11]: noexcept */
+    const deepfw::xml::detail::node_storage &get_storage() const; /* [C++11]: noexcept */
 
 private:
     template <typename T>
@@ -83,8 +80,8 @@ private:
     friend class deepfw::xml::detail::node_ref_base;
     friend void *deepfw::xml::gambi::get_internal_data(deepfw::xml::node &, int);
 
+    deepfw::xml::detail::node_storage storage_;
     deepfw::xml::detail::backend_context &ctx_;
-    deepfw::xml::detail::backend_storage storage_;
 };
 
 class DEEPFW_XMLLIBRARY_PUBLIC node::iterator
@@ -114,10 +111,10 @@ private:
     friend bool operator==(const iterator &, const deepfw::xml::node::const_iterator &);
     friend bool operator==(const deepfw::xml::node::const_iterator &, const iterator &);
 
-    iterator(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_iterator_storage &s);
+    iterator(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::node_iterator_storage &s);
 
     deepfw::xml::detail::backend_context *ctx_;
-    deepfw::xml::detail::backend_iterator_storage storage_;
+    deepfw::xml::detail::node_iterator_storage storage_;
 };
 
 class DEEPFW_XMLLIBRARY_PUBLIC node::const_iterator
@@ -149,7 +146,7 @@ private:
     friend bool operator==(const const_iterator &, const deepfw::xml::node::iterator &);
     friend bool operator==(const deepfw::xml::node::iterator &, const const_iterator &);
 
-    const_iterator(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_iterator_storage &s);
+    const_iterator(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::node_iterator_storage &s);
 
     deepfw::xml::node::iterator it_;
 };

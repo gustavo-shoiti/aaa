@@ -13,9 +13,9 @@ deepfw::xml::element::element(const std::string &name) : deepfw::xml::node(deepf
 }
 
 deepfw::xml::element::element(const std::string &name, const std::string &text) : deepfw::xml::node(deepfw::xml::detail::get_context())
-{ 
+{
     this->init(name);
-    
+
     deepfw::xml::text content(text);
     this->append_node(content);
 }
@@ -72,14 +72,14 @@ deepfw::xml::element &deepfw::xml::element::operator=(const deepfw::xml::element
     return *this;
 }
 
-deepfw::xml::element::element(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s)
+deepfw::xml::element::element(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::node_storage &s)
     : deepfw::xml::node(c)
 {
     this->get_context().get_element_handler().move_construct(this->get_storage(), s);
     this->get_context().get_element_handler().destruct(s);
 }
 
-deepfw::xml::element::element(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s)
+deepfw::xml::element::element(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, const deepfw::xml::detail::node_storage &s)
     : deepfw::xml::node(c)
 {
     this->get_context().get_element_handler().shared_construct(this->get_storage(), s);

@@ -19,8 +19,8 @@ class DEEPFW_XMLLIBRARY_PUBLIC document /* [C++11]: final */ : public deepfw::xm
 {
 public:
     document();
-    explicit document(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
-    explicit document(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s);
+    explicit document(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::node_storage &s);
+    explicit document(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, const deepfw::xml::detail::node_storage &s);
     document(const document &other);
     ~document();
 

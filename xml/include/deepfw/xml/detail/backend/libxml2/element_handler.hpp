@@ -4,6 +4,8 @@
 #include "deepfw/xml/detail/config.hpp"
 #include "deepfw/xml/detail/backend/libxml2/backend_data.hpp"
 
+#include "deepfw/core/reference_wrapper.hpp"
+
 #include <libxml/tree.h>
 
 #include <string>
@@ -23,7 +25,7 @@ public:
     void copy_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source);
     void copy_assign(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source);
     void move_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::backend_data_helper source);
-    void shared_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::backend_data_helper source);
+    void shared_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source);
 
     void adopt(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, xmlNode *node);
     std::string get_name(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage);
@@ -34,9 +36,6 @@ public:
     void append_child(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, deepfw::xml::detail::backend::libxml2::backend_data_helper child);
 
 private:
-    static deepfw::xml::detail::backend::libxml2::backend_data shared_static_data_;
-
-    void construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage);
     void construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, xmlNode *node);
 };
 
@@ -48,23 +47,19 @@ private:
 
 inline void deepfw::xml::detail::backend::libxml2::element_handler::construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const std::string &name)
 {
-    xmlNode *node = xmlNewNode(DEEPFW_NULLPTR, reinterpret_cast<const xmlChar *>(name.c_str())); /* FIXME: criar uma função segura para executar o cast do xmlChar */
+    xmlNode * const node = xmlNewNode(DEEPFW_NULLPTR, reinterpret_cast<const xmlChar *>(name.c_str())); /* FIXME: criar uma função segura para executar o cast do xmlChar */
 
-    if(node != DEEPFW_NULLPTR) {
-        this->construct(storage, node);
-    } else {
-        this->construct(storage);
+    if(node == DEEPFW_NULLPTR) {
         /* FIXME: set error */
     }
+
+    this->construct(storage, node);
 }
 
 inline void deepfw::xml::detail::backend::libxml2::element_handler::destruct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage)
 {
-    if(storage == &deepfw::xml::detail::backend::libxml2::element_handler::shared_static_data_)
-        return;
-
     if(storage->deref() == 0) {
-        if(storage->node_ != DEEPFW_NULLPTR && !storage->foreign_) {
+        if(storage->node_ != DEEPFW_NULLPTR && !storage->is_foreign()) {
             /*
             * FIXME: Ao utilizar a xmlFreeNode() todos os nós filhos também são excluidos
             *        e isso vai causar falha de segmentação ou corrupção de memória quando
@@ -76,26 +71,25 @@ inline void deepfw::xml::detail::backend::libxml2::element_handler::destruct(dee
             xmlFreeNode(storage->node_);
         }
 
-        delete storage.get();
+        storage->node_ = DEEPFW_NULLPTR;
     }
 
-    storage = &deepfw::xml::detail::backend::libxml2::element_handler::shared_static_data_;
+    storage.destruct();
 }
 
 inline void deepfw::xml::detail::backend::libxml2::element_handler::copy_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source)
 {
-    if(source == &deepfw::xml::detail::backend::libxml2::element_handler::shared_static_data_) {
-        target = &deepfw::xml::detail::backend::libxml2::element_handler::shared_static_data_;
-    } else {
-        xmlNode * const node = xmlCopyNode(source->node_, 1);
+    xmlNode *node = DEEPFW_NULLPTR;
 
-        if(node != DEEPFW_NULLPTR) {
-            this->construct(target, node);
-        } else {
-            this->construct(target);
+    if(source->node_ != DEEPFW_NULLPTR) {
+        node = xmlCopyNode(source->node_, 1);
+
+        if(node == DEEPFW_NULLPTR) {
             /* FIXME: set error */
         }
     }
+
+    this->construct(target, node);
 }
 
 inline void deepfw::xml::detail::backend::libxml2::element_handler::copy_assign(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source)
@@ -107,22 +101,18 @@ inline void deepfw::xml::detail::backend::libxml2::element_handler::copy_assign(
 inline void deepfw::xml::detail::backend::libxml2::element_handler::move_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target,
                                                                                    deepfw::xml::detail::backend::libxml2::backend_data_helper source)
 {
-    target = source.get();
-    source = &deepfw::xml::detail::backend::libxml2::element_handler::shared_static_data_;
+    target.construct(deepfw::xml::detail::backend::libxml2::move_backend_data_t(), deepfw::core::ref(*source));
 }
 
-inline void deepfw::xml::detail::backend::libxml2::element_handler::shared_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::backend_data_helper source)
+inline void deepfw::xml::detail::backend::libxml2::element_handler::shared_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source)
 {
-    target = source.get();
-
-    if(target != &deepfw::xml::detail::backend::libxml2::element_handler::shared_static_data_)
-        target->ref();
+    target.construct(deepfw::core::ref(*source));
 }
 
 inline void deepfw::xml::detail::backend::libxml2::element_handler::adopt(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, xmlNode *node)
 {
     this->construct(storage, node);
-    storage->foreign_ = true;
+    storage->make_foreign();
 }
 
 inline std::string deepfw::xml::detail::backend::libxml2::element_handler::get_name(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage)
@@ -217,26 +207,24 @@ inline void deepfw::xml::detail::backend::libxml2::element_handler::append_child
         return;
     }
 
-    if(storage == &deepfw::xml::detail::backend::libxml2::element_handler::shared_static_data_) {
+    if(storage->node_ == DEEPFW_NULLPTR) {
         /* FIXME: set error */
         return;
     }
 
-    if(xmlAddChild(storage->node_, child->node_) != DEEPFW_NULLPTR) {
-        child->foreign_ = true;
+    xmlNode *inserted_node = xmlAddChild(storage->node_, child->node_);
+
+    if(inserted_node != DEEPFW_NULLPTR) {
+        child->node_ = inserted_node;
+        child->make_foreign();
     } else {
         /* FIXME: set error */
     }
 }
 
-inline void deepfw::xml::detail::backend::libxml2::element_handler::construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage)
-{
-    storage = &deepfw::xml::detail::backend::libxml2::element_handler::shared_static_data_;
-}
-
 inline void deepfw::xml::detail::backend::libxml2::element_handler::construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, xmlNode *node)
 {
-    storage = new deepfw::xml::detail::backend::libxml2::backend_data(deepfw::xml::node_type::element);
+    storage.construct(deepfw::xml::node_type::element);
     storage->node_ = node;
 }
 

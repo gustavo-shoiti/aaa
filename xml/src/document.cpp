@@ -19,7 +19,7 @@ deepfw::xml::document::~document()
 
 deepfw::core::optional<deepfw::xml::node_ref<deepfw::xml::element> > deepfw::xml::document::get_root_element()
 {
-    deepfw::xml::detail::backend_storage storage;
+    deepfw::xml::detail::node_storage storage;
 
     if(this->get_context().get_document_handler().get_root_element(storage, this->get_storage())) {
         return deepfw::core::make_optional<deepfw::xml::node_ref<deepfw::xml::element> >(deepfw::core::ref(storage),
@@ -31,7 +31,7 @@ deepfw::core::optional<deepfw::xml::node_ref<deepfw::xml::element> > deepfw::xml
 
 deepfw::core::optional<deepfw::xml::node_ref<const deepfw::xml::element> > deepfw::xml::document::get_root_element() const
 {
-    deepfw::xml::detail::backend_storage storage;
+    deepfw::xml::detail::node_storage storage;
 
     if(this->get_context().get_document_handler().get_root_element(storage, this->get_storage())) {
         return deepfw::core::make_optional<deepfw::xml::node_ref<const deepfw::xml::element> >(deepfw::core::ref(storage),
@@ -47,14 +47,14 @@ deepfw::xml::document &deepfw::xml::document::operator=(const deepfw::xml::docum
     return *this;
 }
 
-deepfw::xml::document::document(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s)
+deepfw::xml::document::document(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::node_storage &s)
     : deepfw::xml::node(c)
 {
     this->get_context().get_document_handler().move_construct(this->get_storage(), s);
     this->get_context().get_document_handler().destruct(s);
 }
 
-deepfw::xml::document::document(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s)
+deepfw::xml::document::document(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, const deepfw::xml::detail::node_storage &s)
     : deepfw::xml::node(c)
 {
     this->get_context().get_document_handler().shared_construct(this->get_storage(), s);
@@ -63,7 +63,7 @@ deepfw::xml::document::document(deepfw::xml::detail::share_storage_t, deepfw::xm
 deepfw::xml::document deepfw::xml::load_document(const std::string &file_name)
 {
     deepfw::xml::detail::backend_context &ctx = deepfw::xml::detail::get_context();
-    deepfw::xml::detail::backend_storage storage;
+    deepfw::xml::detail::node_storage storage;
 
     if(!ctx.get_document_handler().construct_from_file(storage, file_name)) {
         /* FIXME: set error */
@@ -76,7 +76,7 @@ deepfw::xml::document deepfw::xml::load_document(const std::string &file_name)
 deepfw::xml::document deepfw::xml::load_document(const char *buffer, std::size_t buffer_size)
 {
     deepfw::xml::detail::backend_context &ctx = deepfw::xml::detail::get_context();
-    deepfw::xml::detail::backend_storage storage;
+    deepfw::xml::detail::node_storage storage;
 
     if(!ctx.get_document_handler().construct_from_buffer(storage, buffer, buffer_size)) {
         /* FIXME: set error */

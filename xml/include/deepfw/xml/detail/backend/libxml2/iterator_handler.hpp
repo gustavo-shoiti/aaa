@@ -8,6 +8,8 @@
 #include "deepfw/xml/detail/backend/libxml2/text_handler.hpp"
 #include "deepfw/xml/detail/backend/libxml2/cdata_section_handler.hpp"
 
+#include "deepfw/core/reference_wrapper.hpp"
+
 #include <libxml/tree.h>
 
 #include <stdexcept>
@@ -61,7 +63,7 @@ inline deepfw::xml::detail::backend::libxml2::iterator_handler::iterator_handler
 inline void deepfw::xml::detail::backend::libxml2::iterator_handler::construct_begin(deepfw::xml::detail::backend::libxml2::backend_iterator_data_helper it_storage,
                                                                                      deepfw::xml::detail::backend::libxml2::const_backend_data_helper node_storage)
 {
-    it_storage = new deepfw::xml::detail::backend::libxml2::backend_iterator_data;
+    it_storage.construct();
     it_storage->previous_ = DEEPFW_NULLPTR;
 
     if(node_storage->node_ == DEEPFW_NULLPTR)
@@ -73,7 +75,7 @@ inline void deepfw::xml::detail::backend::libxml2::iterator_handler::construct_b
 inline void deepfw::xml::detail::backend::libxml2::iterator_handler::construct_end(deepfw::xml::detail::backend::libxml2::backend_iterator_data_helper it_storage,
                                                                                    deepfw::xml::detail::backend::libxml2::const_backend_data_helper node_storage)
 {
-    it_storage = new deepfw::xml::detail::backend::libxml2::backend_iterator_data;
+    it_storage.construct();
     it_storage->current_ = DEEPFW_NULLPTR;
 
     if(node_storage->node_ == DEEPFW_NULLPTR)
@@ -84,14 +86,13 @@ inline void deepfw::xml::detail::backend::libxml2::iterator_handler::construct_e
 
 inline void deepfw::xml::detail::backend::libxml2::iterator_handler::destruct(deepfw::xml::detail::backend::libxml2::backend_iterator_data_helper storage)
 {
-    delete storage.get();
-    storage = DEEPFW_NULLPTR;
+    storage.destruct();
 }
 
 inline void deepfw::xml::detail::backend::libxml2::iterator_handler::copy_construct(deepfw::xml::detail::backend::libxml2::backend_iterator_data_helper target,
                                                                                     deepfw::xml::detail::backend::libxml2::const_backend_iterator_data_helper source)
 {
-    target = new deepfw::xml::detail::backend::libxml2::backend_iterator_data;
+    target.construct();
     target->current_ = source->current_;
     target->previous_ = source->previous_;
 }

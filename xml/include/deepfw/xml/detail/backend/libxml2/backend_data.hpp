@@ -15,16 +15,68 @@ namespace detail {
 namespace backend {
 namespace libxml2 {
 
+struct move_backend_data_t {};
+
 class DEEPFW_XMLLIBRARY_PRIVATE backend_data
 {
+    struct ref_type {
+        ref_type() : foreign_(false), count_(1) {}
+
+        bool foreign_;
+        unsigned int count_;
+    };
+
 public:
-    explicit backend_data(deepfw::xml::node_type t) : foreign_(false), type_(t), node_(DEEPFW_NULLPTR), ref_(1) {}
+    inline explicit backend_data(deepfw::xml::node_type t) : type_(t), node_(DEEPFW_NULLPTR), ref_(DEEPFW_NULLPTR) {}
+    inline explicit backend_data(deepfw::xml::detail::backend::libxml2::move_backend_data_t, deepfw::xml::detail::backend::libxml2::backend_data &d)
+        : type_(d.type_), node_(d.node_), ref_(d.ref_)
+    {
+        d.node_ = DEEPFW_NULLPTR;
+        d.ref_ = DEEPFW_NULLPTR;
+    }
+
+    inline backend_data(const backend_data &other)
+        : type_(other.type_), node_(other.node_), ref_(DEEPFW_NULLPTR)
+    {
+        if(this->node_ != DEEPFW_NULLPTR) {
+            other.ref();
+            this->ref_ = other.ref_;
+        }
+    }
+
+    inline ~backend_data() {
+        if(this->ref_ != DEEPFW_NULLPTR && this->ref_->count_ == 0) {
+            delete this->ref_;
+            this->ref_ = DEEPFW_NULLPTR;
+        }
+    }
 
     /* FIXME: estas operações tem que ser atomica */
-    void ref() { this->ref_++; }
-    unsigned int deref() { return --this->ref_; }
+    inline void ref() const {
+        if(this->ref_ == DEEPFW_NULLPTR)
+            this->ref_ = new deepfw::xml::detail::backend::libxml2::backend_data::ref_type;
 
-    bool foreign_;
+        this->ref_->count_++;
+    }
+
+    inline unsigned int deref() const {
+        if(this->ref_ == DEEPFW_NULLPTR)
+            return 0;
+
+        return --this->ref_->count_;
+    }
+
+    inline bool is_foreign() const {
+        return this->ref_ != DEEPFW_NULLPTR && this->ref_->foreign_;
+    }
+
+    inline void make_foreign() {
+        if(this->ref_ == DEEPFW_NULLPTR)
+            this->ref_ = new deepfw::xml::detail::backend::libxml2::backend_data::ref_type;
+
+        this->ref_->foreign_ = true;
+    }
+
     const deepfw::xml::node_type type_;
 
     union {
@@ -33,7 +85,7 @@ public:
     };
 
 private:
-    unsigned int ref_;
+    mutable ref_type *ref_;
 };
 
 struct DEEPFW_XMLLIBRARY_PRIVATE backend_iterator_data
@@ -42,92 +94,11 @@ struct DEEPFW_XMLLIBRARY_PRIVATE backend_iterator_data
     xmlNode *previous_;
 };
 
-template <typename S, typename D> class backend_data_helper_impl
-{
-public:
-    typedef D data_type;
-    typedef S storage_type;
+typedef deepfw::xml::detail::backend_storage<deepfw::xml::detail::backend::libxml2::backend_data, deepfw::xml::detail::node_storage> backend_data_helper;
+typedef deepfw::xml::detail::backend_storage<const deepfw::xml::detail::backend::libxml2::backend_data, const deepfw::xml::detail::node_storage> const_backend_data_helper;
 
-    inline backend_data_helper_impl(S &s) /* [C++11]: noexcept */ : storage_(&s) {}
-
-    inline D *get() const /* [C++11]: noexcept */ {
-        return reinterpret_cast<D *>(this->storage_->data_);
-    }
-
-    inline D *operator->() const /* [C++11]: noexcept */ {
-        return this->get();
-    }
-
-    inline D &operator*() const /* [C++11]: noexcept */ {
-        return *this->get();
-    }
-
-    /* Utilizando template aqui para instanciar o operator= somente quando for requisitado */
-    template <typename U>
-    inline typename deepfw::core::enable_if<!deepfw::core::is_const<S>::value && deepfw::core::is_same<typename deepfw::core::remove_cv<U>::type,
-                                                                                                       typename deepfw::core::remove_cv<D>::type>::value,
-                                            backend_data_helper_impl &
-    >::type operator=(U *p) /* [C++11]: noexcept */ {
-        this->storage_->data_ = p;
-        return *this;
-    }
-
-    inline backend_data_helper_impl &operator=(DEEPFW_NULLPTR_T) /* [C++11]: noexcept */ {
-        this->storage_->data_ = DEEPFW_NULLPTR;
-        return *this;
-    }
-
-private:
-    S *storage_;
-};
-
-template <typename S1, typename S2, typename D>
-inline bool operator==(const deepfw::xml::detail::backend::libxml2::backend_data_helper_impl<S1, D> &a,
-                       const deepfw::xml::detail::backend::libxml2::backend_data_helper_impl<S2, D> &b) /* [C++11]: noexcept */
-{
-    return a.operator->() == b.operator->();
-}
-
-template <typename S, typename D>
-inline bool operator==(const deepfw::xml::detail::backend::libxml2::backend_data_helper_impl<S, D> &a,
-                       const typename deepfw::xml::detail::backend::libxml2::backend_data_helper_impl<S, D>::data_type *b) /* [C++11]: noexcept */
-{
-    return a.operator->() == b;
-}
-
-template <typename S, typename D>
-inline bool operator==(const typename deepfw::xml::detail::backend::libxml2::backend_data_helper_impl<S, D>::data_type *a,
-                       const deepfw::xml::detail::backend::libxml2::backend_data_helper_impl<S, D> &b) /* [C++11]: noexcept */
-{
-    return a == b.operator->();
-}
-
-template <typename S1, typename S2, typename D>
-inline bool operator!=(const deepfw::xml::detail::backend::libxml2::backend_data_helper_impl<S1, D> &a,
-                       const deepfw::xml::detail::backend::libxml2::backend_data_helper_impl<S2, D> &b) /* [C++11]: noexcept */
-{
-    return !(a == b);
-}
-
-template <typename S, typename D>
-inline bool operator!=(const deepfw::xml::detail::backend::libxml2::backend_data_helper_impl<S, D> &a,
-                       const typename deepfw::xml::detail::backend::libxml2::backend_data_helper_impl<S, D>::data_type *b) /* [C++11]: noexcept */
-{
-    return !(a == b);
-}
-
-template <typename S, typename D>
-inline bool operator!=(const typename deepfw::xml::detail::backend::libxml2::backend_data_helper_impl<S, D>::data_type *a,
-                       const deepfw::xml::detail::backend::libxml2::backend_data_helper_impl<S, D> &b) /* [C++11]: noexcept */
-{
-    return !(a == b);
-}
-
-typedef backend_data_helper_impl<deepfw::xml::detail::backend_storage, deepfw::xml::detail::backend::libxml2::backend_data> backend_data_helper;
-typedef backend_data_helper_impl<const deepfw::xml::detail::backend_storage, const deepfw::xml::detail::backend::libxml2::backend_data> const_backend_data_helper;
-
-typedef backend_data_helper_impl<deepfw::xml::detail::backend_iterator_storage, deepfw::xml::detail::backend::libxml2::backend_iterator_data> backend_iterator_data_helper;
-typedef backend_data_helper_impl<const deepfw::xml::detail::backend_iterator_storage, const deepfw::xml::detail::backend::libxml2::backend_iterator_data> const_backend_iterator_data_helper;
+typedef deepfw::xml::detail::backend_storage<deepfw::xml::detail::backend::libxml2::backend_iterator_data, deepfw::xml::detail::node_iterator_storage> backend_iterator_data_helper;
+typedef deepfw::xml::detail::backend_storage<const deepfw::xml::detail::backend::libxml2::backend_iterator_data, const deepfw::xml::detail::node_iterator_storage> const_backend_iterator_data_helper;
 
 } /* libxml2 */
 } /* backend */

@@ -13,7 +13,7 @@ deepfw::xml::node::const_iterator deepfw::xml::node::begin() const
 
 deepfw::xml::node::const_iterator deepfw::xml::node::cbegin() const
 {
-    deepfw::xml::detail::backend_iterator_storage it_storage;
+    deepfw::xml::detail::node_iterator_storage it_storage;
 
     this->ctx_.get_iterator_handler().construct_begin(it_storage, this->storage_);
 
@@ -36,7 +36,7 @@ deepfw::xml::node::const_iterator deepfw::xml::node::end() const
 
 deepfw::xml::node::const_iterator deepfw::xml::node::cend() const
 {
-    deepfw::xml::detail::backend_iterator_storage it_storage;
+    deepfw::xml::detail::node_iterator_storage it_storage;
 
     this->ctx_.get_iterator_handler().construct_end(it_storage, this->storage_);
 
@@ -167,12 +167,12 @@ deepfw::xml::detail::backend_context &deepfw::xml::node::get_context() const
     return this->ctx_;
 }
 
-deepfw::xml::detail::backend_storage &deepfw::xml::node::get_storage()
+deepfw::xml::detail::node_storage &deepfw::xml::node::get_storage()
 {
     return this->storage_;
 }
 
-const deepfw::xml::detail::backend_storage &deepfw::xml::node::get_storage() const
+const deepfw::xml::detail::node_storage &deepfw::xml::node::get_storage() const
 {
     return this->storage_;
 }
@@ -244,14 +244,14 @@ deepfw::xml::node::iterator &deepfw::xml::node::iterator::operator=(const deepfw
 
 deepfw::xml::node::iterator::reference deepfw::xml::node::iterator::operator*() const
 {
-    deepfw::xml::detail::backend_storage node_storage;
+    deepfw::xml::detail::node_storage node_storage;
 
     this->ctx_->get_iterator_handler().get_node(node_storage, this->storage_);
 
     return deepfw::xml::node_ref<deepfw::xml::node>(node_storage, *this->ctx_);
 }
 
-deepfw::xml::node::iterator::iterator(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_iterator_storage &s)
+deepfw::xml::node::iterator::iterator(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::node_iterator_storage &s)
     : ctx_(&c)
 {
     this->ctx_->get_iterator_handler().copy_construct(this->storage_, s);
@@ -313,7 +313,7 @@ deepfw::xml::node::const_iterator::reference deepfw::xml::node::const_iterator::
     return *this->it_;
 }
 
-deepfw::xml::node::const_iterator::const_iterator(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_iterator_storage &s)
+deepfw::xml::node::const_iterator::const_iterator(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::node_iterator_storage &s)
     : it_(c, s)
 {
 }

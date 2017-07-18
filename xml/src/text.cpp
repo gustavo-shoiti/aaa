@@ -27,14 +27,14 @@ deepfw::xml::text &deepfw::xml::text::operator=(const deepfw::xml::text &other)
     return *this;
 }
 
-deepfw::xml::text::text(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s)
+deepfw::xml::text::text(deepfw::xml::detail::adopt_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::node_storage &s)
     : deepfw::xml::node(c)
 {
     this->get_context().get_text_handler().move_construct(this->get_storage(), s);
     this->get_context().get_text_handler().destruct(s);
 }
 
-deepfw::xml::text::text(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, deepfw::xml::detail::backend_storage &s)
+deepfw::xml::text::text(deepfw::xml::detail::share_storage_t, deepfw::xml::detail::backend_context &c, const deepfw::xml::detail::node_storage &s)
     : deepfw::xml::node(c)
 {
     this->get_context().get_text_handler().shared_construct(this->get_storage(), s);
