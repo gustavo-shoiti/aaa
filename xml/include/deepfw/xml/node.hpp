@@ -23,6 +23,14 @@ struct share_storage_t {};
 
 }
 
+class node;
+
+namespace gambi {
+
+DEEPFW_XMLLIBRARY_PRIVATE void *get_internal_data(deepfw::xml::node &, int);
+
+}
+
 class document;
 class element;
 
@@ -73,6 +81,7 @@ private:
     template <typename T>
     friend class deepfw::xml::node_ref;
     friend class deepfw::xml::detail::node_ref_base;
+    friend void *deepfw::xml::gambi::get_internal_data(deepfw::xml::node &, int);
 
     deepfw::xml::detail::backend_context &ctx_;
     deepfw::xml::detail::backend_storage storage_;
