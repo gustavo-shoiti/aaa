@@ -227,7 +227,16 @@ private:
 static bool deepfw_gambi_read_pkcs12(const deepfw::core::byte_array &pkcs12_data, const std::string &pkcs12_password, std::string &certificate_as_base64, deepfw_gambi_private_key &raii_private_key)
 {
     bool success = false;
+
+    /*
+    * Antes da versão 1.0.2g o primeiro parâmetro da função BIO_new_mem_buf era 'void *'
+    * e não 'const void *'.
+    */
+#if OPENSSL_VERSION_NUMBER >= 0x1000207fL
     BIO *bio = BIO_new_mem_buf(pkcs12_data.data(), deepfw::core::adjust_integral<int>(pkcs12_data.size()));
+#else
+    BIO *bio = BIO_new_mem_buf(const_cast<deepfw::core::byte_array::pointer>(pkcs12_data.data()), deepfw::core::adjust_integral<int>(pkcs12_data.size()));
+#endif
 
     if(bio != nullptr) {
         PKCS12 *p12 = d2i_PKCS12_bio(bio, nullptr);
