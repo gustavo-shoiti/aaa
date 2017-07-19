@@ -1,9 +1,8 @@
 #ifndef __DEEPFW_CORE_ADJUST_INTEGRAL_HPP_INCLUDED
 #define __DEEPFW_CORE_ADJUST_INTEGRAL_HPP_INCLUDED
 
-#include "deepfw/core/type_traits.hpp"
-
 #include <climits>
+#include <type_traits>
 
 namespace deepfw {
 namespace core {
@@ -22,11 +21,11 @@ private:
     /* [C++11]: use std::numeric_limits */
     template <typename T> struct integral_limits;
 
-    template <typename LHS, typename RHS, bool LHSIsSigned = deepfw::core::is_signed<LHS>::value,
-                                          bool RHSIsSigned = deepfw::core::is_signed<RHS>::value> struct safe_less_than;
+    template <typename LHS, typename RHS, bool LHSIsSigned = std::is_signed<LHS>::value,
+                                          bool RHSIsSigned = std::is_signed<RHS>::value> struct safe_less_than;
 
-    template <typename LHS, typename RHS, bool LHSIsSigned = deepfw::core::is_signed<LHS>::value,
-                                          bool RHSIsSigned = deepfw::core::is_signed<RHS>::value> struct safe_greater_than;
+    template <typename LHS, typename RHS, bool LHSIsSigned = std::is_signed<LHS>::value,
+                                          bool RHSIsSigned = std::is_signed<RHS>::value> struct safe_greater_than;
 
 public:
     template <typename Target, typename Source> struct source_type_property_getter;
@@ -121,7 +120,7 @@ struct deepfw::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, true
         if(a < 0)
             return true;
 
-        return static_cast<typename deepfw::core::make_unsigned<LHS>::type>(a) < b;
+        return static_cast<typename std::make_unsigned<LHS>::type>(a) < b;
     }
 };
 
@@ -132,7 +131,7 @@ struct deepfw::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, fals
         if(b < 0)
             return false;
 
-        return a < static_cast<typename deepfw::core::make_unsigned<RHS>::type>(b);
+        return a < static_cast<typename std::make_unsigned<RHS>::type>(b);
     }
 };
 
@@ -159,7 +158,7 @@ struct deepfw::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, t
         if(a < 0)
             return false;
 
-        return static_cast<typename deepfw::core::make_unsigned<LHS>::type>(a) > b;
+        return static_cast<typename std::make_unsigned<LHS>::type>(a) > b;
     }
 };
 
@@ -170,7 +169,7 @@ struct deepfw::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, f
         if(b < 0)
             return true;
 
-        return a > static_cast<typename deepfw::core::make_unsigned<RHS>::type>(b);
+        return a > static_cast<typename std::make_unsigned<RHS>::type>(b);
     }
 };
 
@@ -188,7 +187,7 @@ private:
 
     template <typename Dummy>
     struct source_can_be_less_impl<false, Dummy> {
-        static const bool value = deepfw::core::is_signed<Source>::value;
+        static const bool value = std::is_signed<Source>::value;
     };
 
     /*
@@ -196,24 +195,24 @@ private:
     *
     * warning: comparison between signed and unsigned integer expressions
     */
-    static const bool source_can_be_greater = static_cast<typename deepfw::core::make_unsigned<Source>::type>(
+    static const bool source_can_be_greater = static_cast<typename std::make_unsigned<Source>::type>(
                                                   deepfw::core::detail::adjust_integral_impl::integral_limits<Source>::largest_value
                                               )
                                               >
-                                              static_cast<typename deepfw::core::make_unsigned<Target>::type>(
+                                              static_cast<typename std::make_unsigned<Target>::type>(
                                                   deepfw::core::detail::adjust_integral_impl::integral_limits<Target>::largest_value
                                               );
 
-    static const bool source_can_be_less = source_can_be_less_impl<deepfw::core::is_unsigned<Target>::value == deepfw::core::is_unsigned<Source>::value>::value;
+    static const bool source_can_be_less = source_can_be_less_impl<std::is_unsigned<Target>::value == std::is_unsigned<Source>::value>::value;
 
 public:
-    typedef typename deepfw::core::conditional<
+    typedef typename std::conditional<
                 source_can_be_less && source_can_be_greater,
                 deepfw::core::detail::adjust_integral_impl::source_type_property::can_be_less_and_greater,
-                typename deepfw::core::conditional<
+                typename std::conditional<
                     source_can_be_greater,
                     deepfw::core::detail::adjust_integral_impl::source_type_property::can_be_greater,
-                    typename deepfw::core::conditional<
+                    typename std::conditional<
                         source_can_be_less,
                         deepfw::core::detail::adjust_integral_impl::source_type_property::can_be_less,
                         deepfw::core::detail::adjust_integral_impl::source_type_property::always_fit
@@ -260,9 +259,9 @@ inline Target deepfw::core::detail::adjust_integral_impl::execute(Source n, deep
 } /* detail */
 
 template <typename Target, typename Source>
-inline typename deepfw::core::enable_if<
-                    deepfw::core::is_integral<Target>::value &&
-                    deepfw::core::is_integral<Source>::value,
+inline typename std::enable_if<
+                    std::is_integral<Target>::value &&
+                    std::is_integral<Source>::value,
                     Target
                 >::type adjust_integral(Source n)
 {

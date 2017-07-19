@@ -1,9 +1,9 @@
 #ifndef __DEEPFW_CORE_VARIANT_HPP_INCLUDED
 #define __DEEPFW_CORE_VARIANT_HPP_INCLUDED
 
-#include "deepfw/core/type_traits.hpp"
-#include "deepfw/core/aligned_storage.hpp"
 #include "deepfw/core/minmax.hpp"
+
+#include <type_traits>
 
 namespace deepfw {
 namespace core {
@@ -97,13 +97,13 @@ template <typename Head, typename Tail> struct get_greater_type_size<deepfw::cor
 template <typename List> struct get_strictest_alignment;
 
 template <typename Head> struct get_strictest_alignment<deepfw::core::detail::type_list<Head, deepfw::core::detail::last_item_tag> > {
-    static const unsigned int value = deepfw::core::alignment_of<Head>::value;
+    static const unsigned int value = alignof(Head);
 };
 
 template <typename Head, typename Tail> struct get_strictest_alignment<deepfw::core::detail::type_list<Head, Tail> > {
     static const unsigned int value = deepfw::core::max<
                                           unsigned int,
-                                          deepfw::core::alignment_of<Head>::value,
+                                          alignof(Head),
                                           deepfw::core::detail::type_list_utilities::get_strictest_alignment<Tail>::value
                                       >::value;
 };
@@ -213,12 +213,12 @@ class variant
 
 public:
     template <typename U>
-    inline variant(U u, typename deepfw::core::enable_if<
+    inline variant(U u, typename std::enable_if<
                             deepfw::core::detail::type_list_utilities::has_type<
                                 v_type_list,
                                 U
                             >::value
-                        >::type * = DEEPFW_NULLPTR)
+                        >::type * = nullptr)
     {
         this->index_ = deepfw::core::detail::type_list_utilities::get_index<v_type_list, U>::value;
         this->func_table_ = this->generate_function_table<U>();
@@ -233,7 +233,7 @@ public:
     }
 
     inline ~variant() {
-        if(this->func_table_.destruct_ != DEEPFW_NULLPTR)
+        if(this->func_table_.destruct_ != nullptr)
             this->func_table_.destruct_(&this->storage_);
     }
 
@@ -248,7 +248,7 @@ public:
 //    }
 
     inline variant &operator=(const variant &other) {
-        if(this->func_table_.destruct_ != DEEPFW_NULLPTR)
+        if(this->func_table_.destruct_ != nullptr)
             this->func_table_.destruct_(&this->storage_);
 
         this->index_ = other.index_;
@@ -285,7 +285,7 @@ private:
     unsigned int index_;
     v_func_table func_table_;
 
-    typename deepfw::core::aligned_storage<
+    typename std::aligned_storage<
         deepfw::core::detail::type_list_utilities::get_greater_type_size<v_type_list>::value,
         deepfw::core::detail::type_list_utilities::get_strictest_alignment<v_type_list>::value
     >::type storage_;

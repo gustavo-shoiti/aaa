@@ -30,28 +30,28 @@ private:
 const deepfw::cryptography::cryptographic_hash::algorithm
     deepfw::cryptography::cryptographic_hash::cryptographic_hash::impl::DEFAULT_HASH_ALGORITM = deepfw::cryptography::cryptographic_hash::algorithm::sha1;
 
-deepfw::cryptography::cryptographic_hash::cryptographic_hash() : impl_(DEEPFW_NULLPTR)
+deepfw::cryptography::cryptographic_hash::cryptographic_hash() : impl_(nullptr)
 {
 }
 
 deepfw::cryptography::cryptographic_hash::cryptographic_hash(deepfw::cryptography::cryptographic_hash::algorithm alg)
-    : impl_(DEEPFW_NULLPTR)
+    : impl_(nullptr)
 {
     this->reset(alg);
 }
 
 deepfw::cryptography::cryptographic_hash::cryptographic_hash(const deepfw::cryptography::cryptographic_hash &other)
-    : impl_(DEEPFW_NULLPTR)
+    : impl_(nullptr)
 {
-    if(other.impl_ != DEEPFW_NULLPTR)
+    if(other.impl_ != nullptr)
         this->impl_ = new deepfw::cryptography::cryptographic_hash::impl(*other.impl_);
 }
 
 deepfw::cryptography::cryptographic_hash::~cryptographic_hash()
 {
-    if(this->impl_ != DEEPFW_NULLPTR) {
+    if(this->impl_ != nullptr) {
         delete this->impl_;
-        this->impl_ = DEEPFW_NULLPTR;
+        this->impl_ = nullptr;
     }
 }
 
@@ -62,9 +62,9 @@ void deepfw::cryptography::cryptographic_hash::reset()
 
 void deepfw::cryptography::cryptographic_hash::reset(deepfw::cryptography::cryptographic_hash::algorithm alg)
 {
-    if(this->impl_ != DEEPFW_NULLPTR) {
+    if(this->impl_ != nullptr) {
         delete this->impl_;
-        this->impl_ = DEEPFW_NULLPTR;
+        this->impl_ = nullptr;
     }
 
     this->impl_ = new deepfw::cryptography::cryptographic_hash::impl(alg);
@@ -82,7 +82,7 @@ void deepfw::cryptography::cryptographic_hash::update(const deepfw::core::byte_a
 
 void deepfw::cryptography::cryptographic_hash::update(const unsigned char *data, unsigned long size)
 {
-    if(this->impl_ == DEEPFW_NULLPTR)
+    if(this->impl_ == nullptr)
         this->reset();
 
     this->impl_->digest_update(data, size);
@@ -90,7 +90,7 @@ void deepfw::cryptography::cryptographic_hash::update(const unsigned char *data,
 
 deepfw::core::byte_array deepfw::cryptography::cryptographic_hash::finish()
 {
-    if(this->impl_ == DEEPFW_NULLPTR)
+    if(this->impl_ == nullptr)
         this->reset();
 
     return this->impl_->digest_final();
@@ -98,7 +98,7 @@ deepfw::core::byte_array deepfw::cryptography::cryptographic_hash::finish()
 
 deepfw::cryptography::cryptographic_hash::algorithm deepfw::cryptography::cryptographic_hash::get_algorithm() const
 {
-    if(this->impl_ == DEEPFW_NULLPTR)
+    if(this->impl_ == nullptr)
         return deepfw::cryptography::cryptographic_hash::impl::DEFAULT_HASH_ALGORITM;
 
     return this->impl_->get_algorithm();
@@ -106,10 +106,10 @@ deepfw::cryptography::cryptographic_hash::algorithm deepfw::cryptography::crypto
 
 /*** impl ***/
 deepfw::cryptography::cryptographic_hash::impl::impl(deepfw::cryptography::cryptographic_hash::algorithm alg)
-    : ctx_(DEEPFW_NULLPTR),
+    : ctx_(nullptr),
       algorithm_(alg)
 {
-    switch(DEEPFW_SCOPEDENUM_GET(alg)) {
+    switch(alg) {
     case deepfw::cryptography::cryptographic_hash::algorithm::sha1:
         this->create_context(EVP_sha1());
         break;
@@ -117,7 +117,7 @@ deepfw::cryptography::cryptographic_hash::impl::impl(deepfw::cryptography::crypt
 }
 
 deepfw::cryptography::cryptographic_hash::impl::impl(const deepfw::cryptography::cryptographic_hash::impl &other)
-    : ctx_(DEEPFW_NULLPTR),
+    : ctx_(nullptr),
       algorithm_(other.algorithm_)
 {
     this->create_context(other.ctx_);
@@ -167,23 +167,23 @@ void deepfw::cryptography::cryptographic_hash::impl::create_context(const EVP_MD
 {
     this->ctx_ = EVP_MD_CTX_create();
 
-    if(this->ctx_ == DEEPFW_NULLPTR) {
+    if(this->ctx_ == nullptr) {
         /* FIXME: set error (exception??) */
     }
 
-    if(EVP_DigestInit_ex(this->ctx_, md, DEEPFW_NULLPTR) != 1) {
+    if(EVP_DigestInit_ex(this->ctx_, md, nullptr) != 1) {
         /* FIXME: set error (exception??) */
     }
 }
 
 void deepfw::cryptography::cryptographic_hash::impl::create_context(const EVP_MD_CTX *c)
 {
-    if(c == DEEPFW_NULLPTR) {
-        this->ctx_ = DEEPFW_NULLPTR;
+    if(c == nullptr) {
+        this->ctx_ = nullptr;
     } else {
         this->ctx_ = EVP_MD_CTX_create();
 
-        if(this->ctx_ == DEEPFW_NULLPTR) {
+        if(this->ctx_ == nullptr) {
             /* FIXME: set error (exception??) */
         }
 
@@ -195,8 +195,8 @@ void deepfw::cryptography::cryptographic_hash::impl::create_context(const EVP_MD
 
 void deepfw::cryptography::cryptographic_hash::impl::destroy_context()
 {
-    if(this->ctx_ != DEEPFW_NULLPTR) {
+    if(this->ctx_ != nullptr) {
         EVP_MD_CTX_destroy(this->ctx_);
-        this->ctx_ = DEEPFW_NULLPTR;
+        this->ctx_ = nullptr;
     }
 }

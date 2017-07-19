@@ -8,11 +8,10 @@
 #include "deepfw/xml/detail/backend/libxml2/text_handler.hpp"
 #include "deepfw/xml/detail/backend/libxml2/cdata_section_handler.hpp"
 
-#include "deepfw/core/reference_wrapper.hpp"
-
 #include <libxml/tree.h>
 
 #include <stdexcept>
+#include <functional>
 
 namespace deepfw {
 namespace xml {
@@ -64,10 +63,10 @@ inline void deepfw::xml::detail::backend::libxml2::iterator_handler::construct_b
                                                                                      deepfw::xml::detail::backend::libxml2::const_backend_data_helper node_storage)
 {
     it_storage.construct();
-    it_storage->previous_ = DEEPFW_NULLPTR;
+    it_storage->previous_ = nullptr;
 
-    if(node_storage->node_ == DEEPFW_NULLPTR)
-        it_storage->current_ = DEEPFW_NULLPTR;
+    if(node_storage->node_ == nullptr)
+        it_storage->current_ = nullptr;
     else
         it_storage->current_ = node_storage->node_->children;
 }
@@ -76,10 +75,10 @@ inline void deepfw::xml::detail::backend::libxml2::iterator_handler::construct_e
                                                                                    deepfw::xml::detail::backend::libxml2::const_backend_data_helper node_storage)
 {
     it_storage.construct();
-    it_storage->current_ = DEEPFW_NULLPTR;
+    it_storage->current_ = nullptr;
 
-    if(node_storage->node_ == DEEPFW_NULLPTR)
-        it_storage->previous_ = DEEPFW_NULLPTR;
+    if(node_storage->node_ == nullptr)
+        it_storage->previous_ = nullptr;
     else
         it_storage->previous_ = node_storage->node_->last;
 }
@@ -106,7 +105,7 @@ inline void deepfw::xml::detail::backend::libxml2::iterator_handler::copy_assign
 
 inline void deepfw::xml::detail::backend::libxml2::iterator_handler::to_next(deepfw::xml::detail::backend::libxml2::backend_iterator_data_helper storage)
 {
-    if(storage->current_ != DEEPFW_NULLPTR) {
+    if(storage->current_ != nullptr) {
         storage->previous_ = storage->current_;
         storage->current_ = storage->current_->next;
     }
@@ -114,7 +113,7 @@ inline void deepfw::xml::detail::backend::libxml2::iterator_handler::to_next(dee
 
 inline void deepfw::xml::detail::backend::libxml2::iterator_handler::to_previous(deepfw::xml::detail::backend::libxml2::backend_iterator_data_helper storage)
 {
-    if(storage->previous_ != DEEPFW_NULLPTR) {
+    if(storage->previous_ != nullptr) {
         storage->current_ = storage->previous_;
         storage->previous_ = storage->previous_->prev;
     }

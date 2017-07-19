@@ -81,7 +81,7 @@ std::string deepfw::xml::node::name() const
 {
     /* Informações obtidas do link: https://www.w3.org/TR/2004/REC-DOM-Level-3-Core-20040407/core.html#ID-1841493061 */
 
-    switch(DEEPFW_SCOPEDENUM_GET(this->type())) {
+    switch(this->type()) {
     case deepfw::xml::node_type::document:
         return "#document";
 
@@ -103,7 +103,7 @@ std::string deepfw::xml::node::value() const
 {
     /* Informações obtidas do link: https://www.w3.org/TR/2004/REC-DOM-Level-3-Core-20040407/core.html#ID-1841493061 */
 
-    switch(DEEPFW_SCOPEDENUM_GET(this->ctx_.get_node_handler().get_node_type(this->storage_))) {
+    switch(this->ctx_.get_node_handler().get_node_type(this->storage_)) {
     case deepfw::xml::node_type::document:
     case deepfw::xml::node_type::element:
         break;
@@ -135,7 +135,7 @@ void deepfw::xml::node::append_node(deepfw::xml::node_ref<deepfw::xml::node> n)
     *        não faça sentido (adicionar documento no elemento, por exemplo).
     */
 
-    switch(DEEPFW_SCOPEDENUM_GET(this->ctx_.get_node_handler().get_node_type(this->storage_))) {
+    switch(this->ctx_.get_node_handler().get_node_type(this->storage_)) {
     case deepfw::xml::node_type::document:
         this->ctx_.get_document_handler().append_child(this->get_storage(), n.get().get_storage());
         break;
@@ -178,7 +178,7 @@ const deepfw::xml::detail::node_storage &deepfw::xml::node::get_storage() const
 }
 
 /*** iterator ***/
-deepfw::xml::node::iterator::iterator() : ctx_(DEEPFW_NULLPTR)
+deepfw::xml::node::iterator::iterator() : ctx_(nullptr)
 {
 }
 
@@ -189,7 +189,7 @@ deepfw::xml::node::iterator::iterator(const deepfw::xml::node::iterator &other) 
 
 deepfw::xml::node::iterator::~iterator()
 {
-    if(this->ctx_ != DEEPFW_NULLPTR)
+    if(this->ctx_ != nullptr)
         this->ctx_->get_iterator_handler().destruct(this->storage_);
 }
 
@@ -225,17 +225,17 @@ deepfw::xml::node::iterator deepfw::xml::node::iterator::operator--(int)
 
 deepfw::xml::node::iterator &deepfw::xml::node::iterator::operator=(const deepfw::xml::node::iterator &other)
 {
-    if(this->ctx_ != DEEPFW_NULLPTR && other.ctx_ != DEEPFW_NULLPTR) {
+    if(this->ctx_ != nullptr && other.ctx_ != nullptr) {
         this->ctx_->get_iterator_handler().copy_assign(this->storage_, other.storage_);
-    } else if(this->ctx_ == DEEPFW_NULLPTR) {
-        if(other.ctx_ != DEEPFW_NULLPTR) {
+    } else if(this->ctx_ == nullptr) {
+        if(other.ctx_ != nullptr) {
             this->ctx_ = other.ctx_;
             this->ctx_->get_iterator_handler().copy_construct(this->storage_, other.storage_);
         }
-    } else /* if(other.ctx_ == DEEPFW_NULLPTR) */ {
-        if(this->ctx_ != DEEPFW_NULLPTR) {
+    } else /* if(other.ctx_ == nullptr) */ {
+        if(this->ctx_ != nullptr) {
             this->ctx_->get_iterator_handler().destruct(this->storage_);
-            this->ctx_ = DEEPFW_NULLPTR;
+            this->ctx_ = nullptr;
         }
     }
 
@@ -323,7 +323,7 @@ bool deepfw::xml::operator==(const deepfw::xml::node::iterator &a, const deepfw:
 {
     if(a.ctx_ != b.ctx_)
         return false;
-    else if(a.ctx_ == DEEPFW_NULLPTR)
+    else if(a.ctx_ == nullptr)
         return true;
 
     return a.ctx_->get_iterator_handler().is_equals(a.storage_, b.storage_);

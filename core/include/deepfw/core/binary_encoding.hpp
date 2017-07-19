@@ -2,12 +2,11 @@
 #define __DEEPFW_CORE_BINARY_ENCODING_HPP_INCLUDED
 
 #include "deepfw/core/detail/config.hpp"
-#include "deepfw/core/enum.hpp"
 #include "deepfw/core/byte_array.hpp"
-#include "deepfw/core/type_traits.hpp"
 #include "deepfw/core/adjust_integral.hpp"
 
 #include <string>
+#include <type_traits>
 
 namespace deepfw {
 namespace core {
@@ -17,10 +16,10 @@ class binary_encoding_algorithm_base;
 
 }
 
-DEEPFW_SCOPEDENUM_BEGIN(binary_encoding)
+enum class binary_encoding {
     hex,
     base64 /* https://tools.ietf.org/html/rfc4648 */
-DEEPFW_SCOPEDENUM_END(binary_encoding)
+};
 
 class DEEPFW_CORELIBRARY_PUBLIC binary_encoder
 {
@@ -36,9 +35,9 @@ public:
     binary_encoder &operator=(const binary_encoder &other);
 
     template <typename T>
-    inline typename deepfw::core::enable_if<
-               deepfw::core::is_integral<
-                   typename deepfw::core::decay<T>::type
+    inline typename std::enable_if<
+               std::is_integral<
+                   typename std::decay<T>::type
                >::value
            >::type add_data(const unsigned char *data, T size)
     {
@@ -57,9 +56,9 @@ public:
     static std::string encode(deepfw::core::binary_encoding enc, const unsigned char *data, unsigned long size);
 
     template <typename T>
-    static inline typename deepfw::core::enable_if<
-                      deepfw::core::is_integral<
-                          typename deepfw::core::decay<T>::type
+    static inline typename std::enable_if<
+                      std::is_integral<
+                          typename std::decay<T>::type
                       >::value,
                       std::string
                   >::type encode(deepfw::core::binary_encoding enc, const unsigned char *data, T size)

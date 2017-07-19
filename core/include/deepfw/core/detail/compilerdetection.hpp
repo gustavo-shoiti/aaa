@@ -24,8 +24,6 @@
 *                                  EXPORTSYMBOL - Exporta uma função/variável/tipo (usado em DLL/DSO)
 *                                  IMPORTSYMBOL - Importa uma função/variável/tipo (usado em DLL/DSO)
 *                                  HIDESYMBOL - Marca uma função/variável/tipo como parte da API interna de uma DLL/DSO
-*                                  ALIGNAS - Define o alinhamento de uma função/variável/tipo para o valor
-*                                            especificado no parâmetro.
 */
 
 #if defined(__GNUC__)
@@ -37,8 +35,6 @@
 #define DEEPFW_COMPIMPL_EXPORTSYMBOL __attribute__((visibility("default")))
 #define DEEPFW_COMPIMPL_IMPORTSYMBOL __attribute__((visibility("default")))
 #define DEEPFW_COMPIMPL_HIDESYMBOL __attribute__((visibility("hidden")))
-
-#define DEEPFW_COMPIMPL_ALIGNAS(_m_Alignment) __attribute__((aligned(_m_Alignment)))
 #else
 #error Compiler not supported
 #endif

@@ -42,7 +42,7 @@ void deepfw::xml::element::unset_attribute(const std::string &name)
 
 bool deepfw::xml::element::has_attribute(const std::string &name) const
 {
-    return this->get_context().get_element_handler().get_attribute_value(this->get_storage(), name, DEEPFW_NULLPTR);
+    return this->get_context().get_element_handler().get_attribute_value(this->get_storage(), name, nullptr);
 }
 
 std::vector<deepfw::xml::attribute> deepfw::xml::element::get_attributes() const

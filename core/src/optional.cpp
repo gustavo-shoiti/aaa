@@ -7,11 +7,11 @@ deepfw::core::bad_optional_access::bad_optional_access()
 {
 }
 
-deepfw::core::bad_optional_access::~bad_optional_access() DEEPFW_NOEXCEPT
+deepfw::core::bad_optional_access::~bad_optional_access() noexcept
 {
 }
 
-const char *deepfw::core::bad_optional_access::what() const DEEPFW_NOEXCEPT
+const char *deepfw::core::bad_optional_access::what() const noexcept
 {
     return "bad_optional_access";
 }

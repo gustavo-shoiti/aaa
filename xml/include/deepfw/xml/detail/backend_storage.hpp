@@ -9,13 +9,13 @@ namespace xml {
 namespace detail {
 
 template <typename BackendData, typename NodeStorage, bool UsePointer = (sizeof(BackendData) > sizeof(typename NodeStorage::object_type)) ||
-                                                                        (deepfw::core::alignment_of<BackendData>::value > deepfw::core::alignment_of<typename NodeStorage::object_type>::value)>
+                                                                        (alignof(BackendData) > alignof(typename NodeStorage::object_type))>
 class backend_storage_impl;
 
 template <typename BackendData, typename NodeStorage>
 class backend_storage_impl<BackendData, NodeStorage, true>
 {
-    typedef typename deepfw::core::aligned_storage<sizeof(BackendData), deepfw::core::alignment_of<BackendData>::value>::type pointer_type;
+    typedef typename std::aligned_storage<sizeof(BackendData), alignof(BackendData)>::type pointer_type;
 
 protected:
     typedef BackendData backend_data_type;
@@ -24,7 +24,7 @@ protected:
     inline backend_storage_impl(node_storage_type *ns) : storage_(ns) {}
 
     inline void *allocate() {
-        if(this->storage_->ptr_ != DEEPFW_NULLPTR) {
+        if(this->storage_->ptr_ != nullptr) {
             /* FIXME: throw exception */
         }
 
@@ -34,17 +34,17 @@ protected:
     }
 
     inline void deallocate() {
-        if(this->storage_->ptr_ == DEEPFW_NULLPTR) {
+        if(this->storage_->ptr_ == nullptr) {
             /* FIXME: throw exception */
         }
 
         delete reinterpret_cast<pointer_type *>(this->storage_->ptr_);
 
-        this->storage_->ptr_ = DEEPFW_NULLPTR;
+        this->storage_->ptr_ = nullptr;
     }
 
     inline void *get_ptr() const {
-        if(this->storage_->ptr_ == DEEPFW_NULLPTR) {
+        if(this->storage_->ptr_ == nullptr) {
             /* FIXME: throw exception */
         }
 

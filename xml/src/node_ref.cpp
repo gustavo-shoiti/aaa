@@ -6,8 +6,7 @@
 #include "deepfw/xml/cdata_section.hpp"
 #include "deepfw/xml/detail/backend.hpp"
 
-#include "deepfw/core/type_traits.hpp"
-#include "deepfw/core/static_assert.hpp"
+#include <type_traits>
 
 class DEEPFW_XMLLIBRARY_PRIVATE deepfw::xml::detail::node_ref_base::impl
 {
@@ -18,7 +17,7 @@ public:
                                                                                  NodeStorage &storage,
                                                                                  deepfw::xml::detail::backend_context &ctx)
     {
-        switch(DEEPFW_SCOPEDENUM_GET(ctx.get_node_handler().get_node_type(storage))) {
+        switch(ctx.get_node_handler().get_node_type(storage)) {
         case deepfw::xml::node_type::document:
             return deepfw::xml::detail::node_ref_base::impl::construct_obj_impl<deepfw::xml::document>(u, obj, storage, ctx);
 
@@ -73,12 +72,12 @@ deepfw::xml::detail::node_ref_base::node_ref_base()
                                         sizeof(deepfw::xml::detail::node_ref_base::__storage_type) >= sizeof(deepfw::xml::text) &&
                                         sizeof(deepfw::xml::detail::node_ref_base::__storage_type) >= sizeof(deepfw::xml::cdata_section);
 
-    static const bool has_enough_alignment = deepfw::core::alignment_of<deepfw::xml::detail::node_ref_base::__storage_type>::value >= deepfw::core::alignment_of<deepfw::xml::document>::value &&
-                                             deepfw::core::alignment_of<deepfw::xml::detail::node_ref_base::__storage_type>::value >= deepfw::core::alignment_of<deepfw::xml::element>::value &&
-                                             deepfw::core::alignment_of<deepfw::xml::detail::node_ref_base::__storage_type>::value >= deepfw::core::alignment_of<deepfw::xml::text>::value &&
-                                             deepfw::core::alignment_of<deepfw::xml::detail::node_ref_base::__storage_type>::value >= deepfw::core::alignment_of<deepfw::xml::cdata_section>::value;
+    static const bool has_enough_alignment = alignof(deepfw::xml::detail::node_ref_base::__storage_type) >= alignof(deepfw::xml::document) &&
+                                             alignof(deepfw::xml::detail::node_ref_base::__storage_type) >= alignof(deepfw::xml::element) &&
+                                             alignof(deepfw::xml::detail::node_ref_base::__storage_type) >= alignof(deepfw::xml::text) &&
+                                             alignof(deepfw::xml::detail::node_ref_base::__storage_type) >= alignof(deepfw::xml::cdata_section);
 
-    DEEPFW_STATIC_ASSERT_FUNC(has_enough_size && has_enough_alignment, "O tamanho ou alinhamento de deepfw::xml::detail::node_ref_base::__storage_type precisa ser maior");
+    static_assert(has_enough_size && has_enough_alignment, "O tamanho ou alinhamento de deepfw::xml::detail::node_ref_base::__storage_type precisa ser maior");
 }
 
 deepfw::xml::detail::node_ref_base::node_ref_base(const deepfw::xml::detail::node_ref_base &other)
@@ -94,7 +93,7 @@ deepfw::xml::detail::node_ref_base::~node_ref_base()
     * acontecer de lançar uma exceção durante a construção do node_ref<>, então,
     * este atributo estaria nullptr.
     */
-    if(this->func_.deleter_ != DEEPFW_NULLPTR)
+    if(this->func_.deleter_ != nullptr)
         this->func_.deleter_(&this->obj_);
 }
 
@@ -147,6 +146,6 @@ deepfw::xml::detail::node_ref_base &deepfw::xml::detail::node_ref_base::operator
 }
 
 deepfw::xml::detail::node_ref_base::__func_table::__func_table()
-    : copy_(DEEPFW_NULLPTR), deleter_(DEEPFW_NULLPTR)
+    : copy_(nullptr), deleter_(nullptr)
 {
 }

@@ -4,9 +4,8 @@
 #include "deepfw/xml/detail/config.hpp"
 #include "deepfw/xml/detail/backend/libxml2/backend_data.hpp"
 
-#include "deepfw/core/reference_wrapper.hpp"
-
 #include <string>
+#include <functional>
 
 namespace deepfw {
 namespace xml {
@@ -43,7 +42,7 @@ inline void deepfw::xml::detail::backend::libxml2::text_handler::construct(deepf
     /* FIXME: integer overflow */
     xmlNode *node = xmlNewTextLen(reinterpret_cast<const xmlChar *>(contents.data()), static_cast<int>(contents.size()));
 
-    if(node == DEEPFW_NULLPTR) {
+    if(node == nullptr) {
         /* FIXME: set error */
     }
 
@@ -53,7 +52,7 @@ inline void deepfw::xml::detail::backend::libxml2::text_handler::construct(deepf
 inline void deepfw::xml::detail::backend::libxml2::text_handler::destruct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage)
 {
     if(storage->deref() == 0) {
-        if(storage->node_ != DEEPFW_NULLPTR && !storage->is_foreign()) {
+        if(storage->node_ != nullptr && !storage->is_foreign()) {
             /*
             * FIXME: Ao utilizar a xmlFreeNode() todos os nós filhos também são excluidos
             *        e isso vai causar falha de segmentação ou corrupção de memória quando
@@ -65,7 +64,7 @@ inline void deepfw::xml::detail::backend::libxml2::text_handler::destruct(deepfw
             xmlFreeNode(storage->node_);
         }
 
-        storage->node_ = DEEPFW_NULLPTR;
+        storage->node_ = nullptr;
     }
 
     storage.destruct();
@@ -74,12 +73,12 @@ inline void deepfw::xml::detail::backend::libxml2::text_handler::destruct(deepfw
 inline void deepfw::xml::detail::backend::libxml2::text_handler::copy_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target,
                                                                                 deepfw::xml::detail::backend::libxml2::const_backend_data_helper source)
 {
-    xmlNode *node = DEEPFW_NULLPTR;
+    xmlNode *node = nullptr;
 
-    if(source->node_ != DEEPFW_NULLPTR) {
+    if(source->node_ != nullptr) {
         node = xmlCopyNode(source->node_, 1);
 
-        if(node == DEEPFW_NULLPTR) {
+        if(node == nullptr) {
             /* FIXME: set error */
         }
     }
@@ -96,12 +95,12 @@ inline void deepfw::xml::detail::backend::libxml2::text_handler::copy_assign(dee
 inline void deepfw::xml::detail::backend::libxml2::text_handler::move_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target,
                                                                                 deepfw::xml::detail::backend::libxml2::backend_data_helper source)
 {
-    target.construct(deepfw::xml::detail::backend::libxml2::move_backend_data_t(), deepfw::core::ref(*source));
+    target.construct(deepfw::xml::detail::backend::libxml2::move_backend_data_t(), std::ref(*source));
 }
 
 inline void deepfw::xml::detail::backend::libxml2::text_handler::shared_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source)
 {
-    target.construct(deepfw::core::ref(*source));
+    target.construct(std::ref(*source));
 }
 
 inline void deepfw::xml::detail::backend::libxml2::text_handler::adopt(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, xmlNode *node)
@@ -112,10 +111,10 @@ inline void deepfw::xml::detail::backend::libxml2::text_handler::adopt(deepfw::x
 
 inline std::string deepfw::xml::detail::backend::libxml2::text_handler::get_contents(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage)
 {
-    if(storage->node_ != DEEPFW_NULLPTR) {
+    if(storage->node_ != nullptr) {
         xmlChar *p = xmlNodeGetContent(storage->node_); /* FIXME: utilizar RAII para executar o xmlFree no valor retornado */
 
-        if(p != DEEPFW_NULLPTR) {
+        if(p != nullptr) {
             std::string str(reinterpret_cast<char *>(p)); /* FIXME: criar uma função segura para executar o cast do xmlChar */
 
             xmlFree(p);

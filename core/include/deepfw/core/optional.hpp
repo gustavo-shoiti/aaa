@@ -2,11 +2,10 @@
 #define __DEEPFW_CORE_OPTIONAL_HPP_INCLUDED
 
 #include "deepfw/core/detail/config.hpp"
-#include "deepfw/core/aligned_storage.hpp"
-#include "deepfw/core/type_traits.hpp"
-#include "deepfw/core/reference_wrapper.hpp"
 
 #include <exception>
+#include <type_traits>
+#include <functional>
 
 namespace deepfw {
 namespace core {
@@ -18,17 +17,13 @@ class DEEPFW_CORELIBRARY_PUBLIC bad_optional_access : public std::exception
 {
 public:
     bad_optional_access();
-    ~bad_optional_access() DEEPFW_NOEXCEPT;
+    ~bad_optional_access() noexcept;
 
-    const char *what() const DEEPFW_NOEXCEPT;
+    const char *what() const noexcept;
 };
 
 template <typename T> class optional
 {
-    /* https://en.wikibooks.org/wiki/More_C%2B%2B_Idioms/Safe_bool */
-    /* [C++11]: use explicit operator bool() */
-    typedef bool(optional::* __safe_bool)() const;
-
 public:
     optional();
     optional(nullopt_t);
@@ -61,8 +56,8 @@ public:
     optional &operator=(const T &value);
     optional &operator=(const optional &other);
 
-    inline operator __safe_bool() const {
-        return has_value_ ? &optional::has_value : DEEPFW_NULLPTR;
+    inline explicit operator bool() const {
+        return this->has_value_;
     }
 
 private:
@@ -77,11 +72,11 @@ private:
     const T &get_data() const;
 
     bool has_value_;
-    typename deepfw::core::aligned_storage<sizeof(T), deepfw::core::alignment_of<T>::value>::type value_storage_;
+    typename std::aligned_storage<sizeof(T), alignof(T)>::type value_storage_;
 };
 
 template <typename T>
-deepfw::core::optional<typename deepfw::core::decay<T>::type> make_optional(const T &value);
+deepfw::core::optional<typename std::decay<T>::type> make_optional(const T &value);
 
 template <typename T, typename Arg0>
 deepfw::core::optional<T> make_optional(Arg0 a0);
@@ -114,14 +109,14 @@ inline deepfw::core::optional<T>::optional(deepfw::core::nullopt_t) : has_value_
 template <typename T>
 inline deepfw::core::optional<T>::optional(const T &value) : has_value_(false)
 {
-    this->construct_data<const T &>(deepfw::core::cref(value));
+    this->construct_data<const T &>(std::cref(value));
 }
 
 template <typename T>
 inline deepfw::core::optional<T>::optional(const deepfw::core::optional<T> &other) : has_value_(false)
 {
     if(other.has_value_)
-        this->construct_data<const T &>(deepfw::core::cref(other.get_data()));
+        this->construct_data<const T &>(std::cref(other.get_data()));
 }
 
 template <typename T>
@@ -217,7 +212,7 @@ template <typename T>
 inline deepfw::core::optional<T> &deepfw::core::optional<T>::operator=(const T &value)
 {
     this->destruct_data();
-    this->construct_data<const T &>(deepfw::core::cref(value));
+    this->construct_data<const T &>(std::cref(value));
 
     return *this;
 }
@@ -287,9 +282,9 @@ inline const T &deepfw::core::optional<T>::get_data() const
 }
 
 template <typename T>
-inline deepfw::core::optional<typename deepfw::core::decay<T>::type> deepfw::core::make_optional(const T &value)
+inline deepfw::core::optional<typename std::decay<T>::type> deepfw::core::make_optional(const T &value)
 {
-    return deepfw::core::optional<typename deepfw::core::decay<T>::type>(value);
+    return deepfw::core::optional<typename std::decay<T>::type>(value);
 }
 
 template <typename T, typename Arg0>

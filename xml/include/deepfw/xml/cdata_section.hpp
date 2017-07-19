@@ -33,7 +33,7 @@ inline deepfw::xml::cdata_section *node_cast_impl(deepfw::xml::node *n)
     if(n->type() == deepfw::xml::node_type::cdata_section)
         return static_cast<deepfw::xml::cdata_section *>(n);
 
-    return DEEPFW_NULLPTR;
+    return nullptr;
 }
 
 template <>
@@ -42,7 +42,7 @@ inline const deepfw::xml::cdata_section *node_cast_impl(const deepfw::xml::node 
     if(n->type() == deepfw::xml::node_type::cdata_section)
         return static_cast<const deepfw::xml::cdata_section *>(n);
 
-    return DEEPFW_NULLPTR;
+    return nullptr;
 }
 
 } /* detail */

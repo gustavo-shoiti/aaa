@@ -57,14 +57,14 @@ class deepfw_gambi_private_key
     deepfw_gambi_private_key &operator=(const deepfw_gambi_private_key &);
 
 public:
-    deepfw_gambi_private_key() : key_(DEEPFW_NULLPTR) {}
+    deepfw_gambi_private_key() : key_(nullptr) {}
     ~deepfw_gambi_private_key() {
-        if(this->key_ != DEEPFW_NULLPTR)
+        if(this->key_ != nullptr)
             EVP_PKEY_free(this->key_);
     }
 
     void set_ptr(EVP_PKEY *pkey) {
-        if(this->key_ != DEEPFW_NULLPTR)
+        if(this->key_ != nullptr)
             EVP_PKEY_free(this->key_);
 
         this->key_ = pkey;
@@ -174,7 +174,7 @@ public:
         /* set namespace */
         deepfw::xml::detail::backend::libxml2::backend_data_helper sign_data(internal_node_data_getter<deepfw::xml::detail::node_storage>::get(*this->signature_element_));
 
-        xmlSetNs(sign_data->node_, xmlNewNs(sign_data->node_, reinterpret_cast<const xmlChar *>("http://www.w3.org/2000/09/xmldsig#"), DEEPFW_NULLPTR));
+        xmlSetNs(sign_data->node_, xmlNewNs(sign_data->node_, reinterpret_cast<const xmlChar *>("http://www.w3.org/2000/09/xmldsig#"), nullptr));
 
         root_element.append_node(*this->signature_element_);
     }
@@ -229,29 +229,29 @@ static bool deepfw_gambi_read_pkcs12(const deepfw::core::byte_array &pkcs12_data
     bool success = false;
     BIO *bio = BIO_new_mem_buf(pkcs12_data.data(), deepfw::core::adjust_integral<int>(pkcs12_data.size()));
 
-    if(bio != DEEPFW_NULLPTR) {
-        PKCS12 *p12 = d2i_PKCS12_bio(bio, DEEPFW_NULLPTR);
+    if(bio != nullptr) {
+        PKCS12 *p12 = d2i_PKCS12_bio(bio, nullptr);
 
-        if(p12 != DEEPFW_NULLPTR) {
+        if(p12 != nullptr) {
             if(PKCS12_verify_mac(p12, pkcs12_password.c_str(), deepfw::core::adjust_integral<int>(pkcs12_password.length())) == 1) {
-                EVP_PKEY *private_key = DEEPFW_NULLPTR;
-                X509 *certificate = DEEPFW_NULLPTR;
-                STACK_OF(X509) *certificate_chain = DEEPFW_NULLPTR;
+                EVP_PKEY *private_key = nullptr;
+                X509 *certificate = nullptr;
+                STACK_OF(X509) *certificate_chain = nullptr;
 
                 if(PKCS12_parse(p12, pkcs12_password.c_str(), &private_key, &certificate, &certificate_chain) >= 0) {
                     BIO *bio_cert = BIO_new(BIO_s_mem());
 
-                    if(bio_cert != DEEPFW_NULLPTR) {
+                    if(bio_cert != nullptr) {
                         if(i2d_X509_bio(bio_cert, certificate) == 1) {
                             //BIO_flush(bio_cert)
-                            if(BIO_ctrl(bio_cert, BIO_CTRL_FLUSH, 0, DEEPFW_NULLPTR) == 1) {
+                            if(BIO_ctrl(bio_cert, BIO_CTRL_FLUSH, 0, nullptr) == 1) {
                                 unsigned char *cert_data;
                                 long cert_data_size = BIO_ctrl(bio_cert, BIO_CTRL_INFO, 0, reinterpret_cast<void *>(&cert_data)); //BIO_get_mem_data(bio_cert, &cert_data);
 
                                 raii_private_key.set_ptr(private_key);
 
                                 success = true;
-                                private_key = DEEPFW_NULLPTR;
+                                private_key = nullptr;
                                 certificate_as_base64 = deepfw::core::binary_encoder::encode(deepfw::core::binary_encoding::base64, cert_data, cert_data_size);
                             } else {
                                 /* FIXME: set error */
@@ -265,7 +265,7 @@ static bool deepfw_gambi_read_pkcs12(const deepfw::core::byte_array &pkcs12_data
                         /* FIXME: set error */
                     }
 
-                    if(private_key != DEEPFW_NULLPTR)
+                    if(private_key != nullptr)
                         EVP_PKEY_free(private_key);
 
                     X509_free(certificate);
@@ -296,8 +296,8 @@ static bool deepfw_gambi_sign_xml(const std::string &xml, const deepfw_gambi_pri
     bool success = false;
     EVP_MD_CTX *ctx = EVP_MD_CTX_create();
 
-    if(ctx != DEEPFW_NULLPTR) {
-        if(EVP_SignInit_ex(ctx, EVP_sha1(), DEEPFW_NULLPTR) == 1) {
+    if(ctx != nullptr) {
+        if(EVP_SignInit_ex(ctx, EVP_sha1(), nullptr) == 1) {
             if(EVP_SignUpdate(ctx, xml.c_str(), xml.length()) == 1) {
                 unsigned int size = 0;
                 deepfw::core::byte_array ba;
@@ -339,7 +339,7 @@ static bool deepfw_gambi_c14n_is_visible_callback_impl(xmlNodeSet *set, xmlNode 
         std::memcpy(&ns, node, sizeof(ns));
 
         /* this is a libxml hack! check xpath.c for details */
-        if((parent != DEEPFW_NULLPTR) && (parent->type == XML_ATTRIBUTE_NODE)) {
+        if((parent != nullptr) && (parent->type == XML_ATTRIBUTE_NODE)) {
             ns.next = reinterpret_cast<xmlNs *>(parent->parent);
         } else {
             ns.next = reinterpret_cast<xmlNs *>(parent);
@@ -355,7 +355,7 @@ static bool deepfw_gambi_c14n_is_visible_callback_impl(xmlNodeSet *set, xmlNode 
     if(in_set)
         return !invert;
 
-    if(parent != DEEPFW_NULLPTR && parent->type == XML_ELEMENT_NODE)
+    if(parent != nullptr && parent->type == XML_ELEMENT_NODE)
         return deepfw_gambi_c14n_is_visible_callback_impl(set, parent, parent->parent, invert);
 
     return invert;
@@ -369,7 +369,7 @@ static int deepfw_gambi_c14n_is_visible_callback(void *ptr, xmlNode *node, xmlNo
         return 0;
 
     if(deepfw_gambi_c14n_is_visible_callback_impl(node_set->include_, node, parent, false)) {
-        if(node_set->exclude_ == DEEPFW_NULLPTR || deepfw_gambi_c14n_is_visible_callback_impl(node_set->exclude_, node, parent, true))
+        if(node_set->exclude_ == nullptr || deepfw_gambi_c14n_is_visible_callback_impl(node_set->exclude_, node, parent, true))
             return 1;
     }
 
@@ -409,7 +409,7 @@ void *deepfw::xml::gambi::get_internal_data(deepfw::xml::node &n, int d)
     else if(d == 2)
         return &n.ctx_;
 
-    return DEEPFW_NULLPTR;
+    return nullptr;
 }
 
 bool deepfw::xml::gambi::assinar_documento(deepfw::xml::document &doc, const std::string &element_name, const deepfw::core::byte_array &pkcs12_data, const std::string &pkcs12_password)
@@ -464,7 +464,7 @@ bool deepfw::xml::gambi::assinar_documento(deepfw::xml::document &doc, const std
     sign_tree.set_digest_value(deepfw::core::binary_encoder::encode(deepfw::core::binary_encoding::base64, crypto_hash.finish()));
 
     std::string signed_as_base64;
-    const std::string c14n_sign = deepfw::xml::gambi::canonicalizar_documento(doc, sign_tree.get_signed_info_element(), DEEPFW_NULLPTR);
+    const std::string c14n_sign = deepfw::xml::gambi::canonicalizar_documento(doc, sign_tree.get_signed_info_element(), nullptr);
 
     if(!deepfw_gambi_sign_xml(c14n_sign, private_key, signed_as_base64))
         return false;
@@ -483,24 +483,24 @@ std::string deepfw::xml::gambi::canonicalizar_documento(const deepfw::xml::docum
 
     node_set.include_ = xmlXPathNodeSetCreate(inctree_data->node_);
 
-    if(exclude_tree != DEEPFW_NULLPTR) {
+    if(exclude_tree != nullptr) {
         deepfw::xml::detail::backend::libxml2::const_backend_data_helper exctree_data(internal_node_data_getter<deepfw::xml::detail::node_storage>::get(*exclude_tree));
 
         node_set.exclude_ = xmlXPathNodeSetCreate(exctree_data->node_);
     } else {
-        node_set.exclude_ = DEEPFW_NULLPTR;
+        node_set.exclude_ = nullptr;
     }
 
     std::string str;
 
-    xmlOutputBuffer *ob = xmlOutputBufferCreateIO(&deepfw_gambi_buffer_write_callback, &deepfw_gambi_buffer_close_callback, &str, DEEPFW_NULLPTR);
+    xmlOutputBuffer *ob = xmlOutputBufferCreateIO(&deepfw_gambi_buffer_write_callback, &deepfw_gambi_buffer_close_callback, &str, nullptr);
 
-    const int c14n_result = xmlC14NExecute(doc_data->document_, &deepfw_gambi_c14n_is_visible_callback, &node_set, XML_C14N_1_0, DEEPFW_NULLPTR, 0, ob);
+    const int c14n_result = xmlC14NExecute(doc_data->document_, &deepfw_gambi_c14n_is_visible_callback, &node_set, XML_C14N_1_0, nullptr, 0, ob);
 
     xmlOutputBufferClose(ob);
     xmlXPathFreeNodeSet(node_set.include_);
 
-    if(node_set.exclude_ != DEEPFW_NULLPTR)
+    if(node_set.exclude_ != nullptr)
         xmlXPathFreeNodeSet(node_set.exclude_);
 
     if(c14n_result < 0)

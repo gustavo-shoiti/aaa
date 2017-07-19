@@ -2,9 +2,9 @@
 #define __DEEPFW_CORE_BYTE_ARRAY_HPP_INCLUDED
 
 #include "deepfw/core/detail/config.hpp"
-#include "deepfw/core/type_traits.hpp"
 
 #include <vector>
+#include <type_traits>
 
 namespace deepfw {
 namespace core {
@@ -47,8 +47,8 @@ public:
     ~byte_array();
 
     template <typename InputIterator>
-    inline byte_array(InputIterator first, typename deepfw::core::enable_if<
-                                               deepfw::core::is_base_of<
+    inline byte_array(InputIterator first, typename std::enable_if<
+                                               std::is_base_of<
                                                    std::input_iterator_tag,
                                                    typename std::iterator_traits<InputIterator>::iterator_category
                                                >::value,

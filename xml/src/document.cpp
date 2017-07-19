@@ -22,8 +22,8 @@ deepfw::core::optional<deepfw::xml::node_ref<deepfw::xml::element> > deepfw::xml
     deepfw::xml::detail::node_storage storage;
 
     if(this->get_context().get_document_handler().get_root_element(storage, this->get_storage())) {
-        return deepfw::core::make_optional<deepfw::xml::node_ref<deepfw::xml::element> >(deepfw::core::ref(storage),
-                                                                                         deepfw::core::ref(this->get_context()));
+        return deepfw::core::make_optional<deepfw::xml::node_ref<deepfw::xml::element> >(std::ref(storage),
+                                                                                         std::ref(this->get_context()));
     }
 
     return deepfw::core::nullopt;
@@ -34,8 +34,8 @@ deepfw::core::optional<deepfw::xml::node_ref<const deepfw::xml::element> > deepf
     deepfw::xml::detail::node_storage storage;
 
     if(this->get_context().get_document_handler().get_root_element(storage, this->get_storage())) {
-        return deepfw::core::make_optional<deepfw::xml::node_ref<const deepfw::xml::element> >(deepfw::core::ref(storage),
-                                                                                               deepfw::core::ref(this->get_context()));
+        return deepfw::core::make_optional<deepfw::xml::node_ref<const deepfw::xml::element> >(std::ref(storage),
+                                                                                               std::ref(this->get_context()));
     }
 
     return deepfw::core::nullopt;

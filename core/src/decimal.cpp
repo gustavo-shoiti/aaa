@@ -1,7 +1,5 @@
 #include "deepfw/core/decimal.hpp"
 
-#include "deepfw/core/cxx_compatibility.hpp"
-
 #include <cmath>
 #include <locale>
 #include <sstream>
@@ -16,7 +14,7 @@ public:
     {}
 
 protected:
-    char do_decimal_point() const DEEPFW_OVERRIDE
+    char do_decimal_point() const override
     {
         return this->separator_;
     }

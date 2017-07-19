@@ -7,10 +7,9 @@
 #include "deepfw/xml/detail/context_impl.hpp"
 #include "deepfw/xml/detail/node_storage.hpp"
 
-#include "deepfw/core/type_traits.hpp"
-
 #include <string>
 #include <iterator>
+#include <type_traits>
 
 namespace deepfw {
 namespace xml {
@@ -179,41 +178,41 @@ inline const deepfw::xml::node *node_cast_impl(const deepfw::xml::node *p) { ret
 } /* detail */
 
 template <typename T>
-inline typename deepfw::core::enable_if<deepfw::core::is_pointer<T>::value, T>::type node_cast(deepfw::xml::node *n)
+inline typename std::enable_if<std::is_pointer<T>::value, T>::type node_cast(deepfw::xml::node *n)
 {
-    if(n == DEEPFW_NULLPTR)
-        return DEEPFW_NULLPTR;
+    if(n == nullptr)
+        return nullptr;
 
-    return deepfw::xml::detail::node_cast_impl<typename deepfw::core::remove_cv<typename deepfw::core::remove_pointer<T>::type>::type>(n);
+    return deepfw::xml::detail::node_cast_impl<typename std::remove_cv<typename std::remove_pointer<T>::type>::type>(n);
 }
 
 template <typename T>
-inline typename deepfw::core::enable_if<deepfw::core::is_pointer<T>::value &&
-                                        deepfw::core::is_const<typename deepfw::core::remove_pointer<T>::type>::value,
-                                        T
+inline typename std::enable_if<std::is_pointer<T>::value &&
+                               std::is_const<typename std::remove_pointer<T>::type>::value,
+                               T
        >::type node_cast(const deepfw::xml::node *n)
 {
-    if(n == DEEPFW_NULLPTR)
-        return DEEPFW_NULLPTR;
+    if(n == nullptr)
+        return nullptr;
 
-    return deepfw::xml::detail::node_cast_impl<typename deepfw::core::remove_cv<typename deepfw::core::remove_pointer<T>::type>::type>(n);
+    return deepfw::xml::detail::node_cast_impl<typename std::remove_cv<typename std::remove_pointer<T>::type>::type>(n);
 }
 
 template <typename T>
-inline typename deepfw::core::enable_if<deepfw::core::is_lvalue_reference<T>::value, T>::type node_cast(deepfw::xml::node &n)
+inline typename std::enable_if<std::is_lvalue_reference<T>::value, T>::type node_cast(deepfw::xml::node &n)
 {
     /* FIXME: throw bad_cast */
-    return *deepfw::xml::node_cast<typename deepfw::core::remove_reference<T>::type *>(&n);
+    return *deepfw::xml::node_cast<typename std::remove_reference<T>::type *>(&n);
 }
 
 template <typename T>
-inline typename deepfw::core::enable_if<deepfw::core::is_lvalue_reference<T>::value &&
-                                        deepfw::core::is_const<typename deepfw::core::remove_reference<T>::type>::value,
-                                        T
+inline typename std::enable_if<std::is_lvalue_reference<T>::value &&
+                               std::is_const<typename std::remove_reference<T>::type>::value,
+                               T
        >::type node_cast(const deepfw::xml::node &n)
 {
     /* FIXME: throw bad_cast */
-    return *deepfw::xml::node_cast<const typename deepfw::core::remove_reference<T>::type *>(&n);
+    return *deepfw::xml::node_cast<const typename std::remove_reference<T>::type *>(&n);
 }
 
 } /* xml */

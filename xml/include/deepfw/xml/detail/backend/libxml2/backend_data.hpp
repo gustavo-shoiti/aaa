@@ -5,9 +5,9 @@
 #include "deepfw/xml/node_type.hpp"
 #include "deepfw/xml/detail/backend_storage.hpp"
 
-#include "deepfw/core/type_traits.hpp"
-
 #include <libxml/tree.h>
+
+#include <type_traits>
 
 namespace deepfw {
 namespace xml {
@@ -27,51 +27,51 @@ class DEEPFW_XMLLIBRARY_PRIVATE backend_data
     };
 
 public:
-    inline explicit backend_data(deepfw::xml::node_type t) : type_(t), node_(DEEPFW_NULLPTR), ref_(DEEPFW_NULLPTR) {}
+    inline explicit backend_data(deepfw::xml::node_type t) : type_(t), node_(nullptr), ref_(nullptr) {}
     inline explicit backend_data(deepfw::xml::detail::backend::libxml2::move_backend_data_t, deepfw::xml::detail::backend::libxml2::backend_data &d)
         : type_(d.type_), node_(d.node_), ref_(d.ref_)
     {
-        d.node_ = DEEPFW_NULLPTR;
-        d.ref_ = DEEPFW_NULLPTR;
+        d.node_ = nullptr;
+        d.ref_ = nullptr;
     }
 
     inline backend_data(const backend_data &other)
-        : type_(other.type_), node_(other.node_), ref_(DEEPFW_NULLPTR)
+        : type_(other.type_), node_(other.node_), ref_(nullptr)
     {
-        if(this->node_ != DEEPFW_NULLPTR) {
+        if(this->node_ != nullptr) {
             other.ref();
             this->ref_ = other.ref_;
         }
     }
 
     inline ~backend_data() {
-        if(this->ref_ != DEEPFW_NULLPTR && this->ref_->count_ == 0) {
+        if(this->ref_ != nullptr && this->ref_->count_ == 0) {
             delete this->ref_;
-            this->ref_ = DEEPFW_NULLPTR;
+            this->ref_ = nullptr;
         }
     }
 
     /* FIXME: estas operações tem que ser atomica */
     inline void ref() const {
-        if(this->ref_ == DEEPFW_NULLPTR)
+        if(this->ref_ == nullptr)
             this->ref_ = new deepfw::xml::detail::backend::libxml2::backend_data::ref_type;
 
         this->ref_->count_++;
     }
 
     inline unsigned int deref() const {
-        if(this->ref_ == DEEPFW_NULLPTR)
+        if(this->ref_ == nullptr)
             return 0;
 
         return --this->ref_->count_;
     }
 
     inline bool is_foreign() const {
-        return this->ref_ != DEEPFW_NULLPTR && this->ref_->foreign_;
+        return this->ref_ != nullptr && this->ref_->foreign_;
     }
 
     inline void make_foreign() {
-        if(this->ref_ == DEEPFW_NULLPTR)
+        if(this->ref_ == nullptr)
             this->ref_ = new deepfw::xml::detail::backend::libxml2::backend_data::ref_type;
 
         this->ref_->foreign_ = true;

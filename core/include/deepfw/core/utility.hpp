@@ -1,15 +1,14 @@
 #ifndef __DEEPFW_CORE_UTILITY_HPP_INCLUDED
 #define __DEEPFW_CORE_UTILITY_HPP_INCLUDED
 
-#include "deepfw/core/type_traits.hpp"
-
 #include <string>
+#include <type_traits>
 
 namespace deepfw {
 namespace core {
 
-template <typename T> typename deepfw::core::enable_if<deepfw::core::is_integral<T>::value &&
-                                        deepfw::core::is_unsigned<T>::value,
+template <typename T> typename std::enable_if<std::is_integral<T>::value &&
+                                        std::is_unsigned<T>::value,
                                         std::string>::type integral_to_string(T n, unsigned int minimum_digit_count = 0)
 {
     if(n == 0 && minimum_digit_count == 0)

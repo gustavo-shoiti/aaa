@@ -3,12 +3,11 @@
 
 #include "deepfw/cryptography/detail/config.hpp"
 
-#include "deepfw/core/enum.hpp"
 #include "deepfw/core/byte_array.hpp"
-#include "deepfw/core/type_traits.hpp"
 #include "deepfw/core/adjust_integral.hpp"
 
 #include <string>
+#include <type_traits>
 
 namespace deepfw {
 namespace cryptography {
@@ -16,9 +15,9 @@ namespace cryptography {
 class DEEPFW_CRYPTOGRAPHYLIBRARY_PUBLIC cryptographic_hash
 {
 public:
-    DEEPFW_SCOPEDENUM_BEGIN(algorithm)
+    enum class algorithm {
         sha1
-    DEEPFW_SCOPEDENUM_END(algorithm)
+    };
 
     cryptographic_hash(); /* [C++11]: noexcept */
     cryptographic_hash(algorithm alg);
@@ -37,9 +36,9 @@ public:
     cryptographic_hash &operator=(const cryptographic_hash &other);
 
     template <typename T>
-    inline typename deepfw::core::enable_if<
-               deepfw::core::is_integral<
-                   typename deepfw::core::decay<T>::type
+    inline typename std::enable_if<
+               std::is_integral<
+                   typename std::decay<T>::type
                >::value
            >::type update(const unsigned char *data, T size)
     {

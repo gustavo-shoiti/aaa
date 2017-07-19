@@ -5,11 +5,10 @@
 #include "deepfw/xml/detail/backend/libxml2/backend_data.hpp"
 #include "deepfw/xml/detail/backend/libxml2/element_handler.hpp"
 
-#include "deepfw/core/reference_wrapper.hpp"
-
 #include <libxml/tree.h>
 
 #include <string>
+#include <functional>
 
 namespace deepfw {
 namespace xml {
@@ -65,16 +64,16 @@ inline deepfw::xml::detail::backend::libxml2::document_handler::document_handler
 
 inline void deepfw::xml::detail::backend::libxml2::document_handler::construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage)
 {
-    this->construct(storage, DEEPFW_NULLPTR);
+    this->construct(storage, nullptr);
 }
 
 inline void deepfw::xml::detail::backend::libxml2::document_handler::destruct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage)
 {
     if(storage->deref() == 0) {
-        if(storage->document_ != DEEPFW_NULLPTR && !storage->is_foreign())
+        if(storage->document_ != nullptr && !storage->is_foreign())
             xmlFreeDoc(storage->document_);
 
-        storage->document_ = DEEPFW_NULLPTR;
+        storage->document_ = nullptr;
     }
 
     storage.destruct();
@@ -82,12 +81,12 @@ inline void deepfw::xml::detail::backend::libxml2::document_handler::destruct(de
 
 inline void deepfw::xml::detail::backend::libxml2::document_handler::copy_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source)
 {
-    xmlDoc * doc = DEEPFW_NULLPTR;
+    xmlDoc * doc = nullptr;
 
-    if(source->document_ != DEEPFW_NULLPTR) {
+    if(source->document_ != nullptr) {
         doc = xmlCopyDoc(source->document_, 1);
 
-        if(doc == DEEPFW_NULLPTR) {
+        if(doc == nullptr) {
             /* FIXME: set error */
         }
     }
@@ -104,12 +103,12 @@ inline void deepfw::xml::detail::backend::libxml2::document_handler::copy_assign
 inline void deepfw::xml::detail::backend::libxml2::document_handler::move_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target,
                                                                                     deepfw::xml::detail::backend::libxml2::backend_data_helper source)
 {
-    target.construct(deepfw::xml::detail::backend::libxml2::move_backend_data_t(), deepfw::core::ref(*source));
+    target.construct(deepfw::xml::detail::backend::libxml2::move_backend_data_t(), std::ref(*source));
 }
 
 inline void deepfw::xml::detail::backend::libxml2::document_handler::shared_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source)
 {
-    target.construct(deepfw::core::ref(*source));
+    target.construct(std::ref(*source));
 }
 
 inline void deepfw::xml::detail::backend::libxml2::document_handler::adopt(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, xmlDoc *doc)
@@ -120,9 +119,9 @@ inline void deepfw::xml::detail::backend::libxml2::document_handler::adopt(deepf
 
 inline bool deepfw::xml::detail::backend::libxml2::document_handler::construct_from_file(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const std::string &file)
 {
-    xmlDoc * const doc = xmlReadFile(file.c_str(), DEEPFW_NULLPTR, 0);
+    xmlDoc * const doc = xmlReadFile(file.c_str(), nullptr, 0);
 
-    if(doc == DEEPFW_NULLPTR) {
+    if(doc == nullptr) {
         /* FIXME: set error */
         return false;
     }
@@ -135,9 +134,9 @@ inline bool deepfw::xml::detail::backend::libxml2::document_handler::construct_f
 inline bool deepfw::xml::detail::backend::libxml2::document_handler::construct_from_buffer(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const char *buffer, std::size_t buffer_size)
 {
     /* FIXME: integer overflow */
-    xmlDoc * const doc = xmlReadMemory(buffer, static_cast<int>(buffer_size), DEEPFW_NULLPTR, DEEPFW_NULLPTR, 0);
+    xmlDoc * const doc = xmlReadMemory(buffer, static_cast<int>(buffer_size), nullptr, nullptr, 0);
 
-    if(doc == DEEPFW_NULLPTR) {
+    if(doc == nullptr) {
         /* FIXME: set error */
         return false;
     }
@@ -149,7 +148,7 @@ inline bool deepfw::xml::detail::backend::libxml2::document_handler::construct_f
 
 inline bool deepfw::xml::detail::backend::libxml2::document_handler::save_to_file(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage, const std::string &file)
 {
-    if(storage->document_ == DEEPFW_NULLPTR) {
+    if(storage->document_ == nullptr) {
         /* FIXME: set error */
         return false;
     }
@@ -164,12 +163,12 @@ inline bool deepfw::xml::detail::backend::libxml2::document_handler::save_to_fil
 
 inline bool deepfw::xml::detail::backend::libxml2::document_handler::get_root_element(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source)
 {
-    if(source->document_ == DEEPFW_NULLPTR)
+    if(source->document_ == nullptr)
         return false;
 
     xmlNode * const node = xmlDocGetRootElement(source->document_);
 
-    if(node == DEEPFW_NULLPTR)
+    if(node == nullptr)
         return false;
 
     this->ctx_.get_element_handler().adopt(target, node);
@@ -180,15 +179,15 @@ inline bool deepfw::xml::detail::backend::libxml2::document_handler::get_root_el
 inline void deepfw::xml::detail::backend::libxml2::document_handler::append_child(deepfw::xml::detail::backend::libxml2::backend_data_helper storage,
                                                                                   deepfw::xml::detail::backend::libxml2::backend_data_helper child)
 {
-    if(child->node_ == DEEPFW_NULLPTR) {
+    if(child->node_ == nullptr) {
         /* FIXME: set error */
         return;
     }
 
-    if(storage->document_ == DEEPFW_NULLPTR) {
-        xmlDoc * const doc = xmlNewDoc(DEEPFW_NULLPTR);
+    if(storage->document_ == nullptr) {
+        xmlDoc * const doc = xmlNewDoc(nullptr);
 
-        if(doc == DEEPFW_NULLPTR) {
+        if(doc == nullptr) {
             /* FIXME: set error */
             return;
         }
@@ -198,7 +197,7 @@ inline void deepfw::xml::detail::backend::libxml2::document_handler::append_chil
 
     xmlNode *inserted_node = xmlAddChild(storage->node_, child->node_);
 
-    if(inserted_node != DEEPFW_NULLPTR) {
+    if(inserted_node != nullptr) {
         child->node_ = inserted_node;
         child->make_foreign();
     } else {

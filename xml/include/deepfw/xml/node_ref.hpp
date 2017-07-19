@@ -5,9 +5,7 @@
 #include "deepfw/xml/detail/node_storage.hpp"
 #include "deepfw/xml/node_type.hpp"
 
-#include "deepfw/core/aligned_storage.hpp"
-#include "deepfw/core/type_traits.hpp"
-#include "deepfw/core/static_assert.hpp"
+#include <type_traits>
 
 namespace deepfw {
 namespace xml {
@@ -24,7 +22,7 @@ class backend_context;
 
 class DEEPFW_XMLLIBRARY_PUBLIC node_ref_base
 {
-    typedef deepfw::core::aligned_storage<sizeof(void *) * 4, deepfw::core::alignment_of<void *>::value>::type __storage_type;
+    typedef std::aligned_storage<sizeof(void *) * 4, alignof(void *)>::type __storage_type;
 
 public:
     node_ref_base();
@@ -99,27 +97,27 @@ template <> struct node_base_initializer<deepfw::xml::node> {
 
 template <typename T> class node_ref : private deepfw::xml::detail::node_ref_base
 {
-    DEEPFW_STATIC_ASSERT_CLSBODY((deepfw::core::is_base_of<deepfw::xml::node, T>::value), "T precisa ser uma subclasse de deepfw::xml::node");
-    DEEPFW_STATIC_ASSERT_CLSBODY((!deepfw::core::is_pointer<T>::value && !deepfw::core::is_reference<T>::value), "T não pode ser um ponteiro ou referencia");
+    static_assert(std::is_base_of<deepfw::xml::node, T>::value, "T precisa ser uma subclasse de deepfw::xml::node");
+    static_assert(!std::is_pointer<T>::value && !std::is_reference<T>::value, "T não pode ser um ponteiro ou referencia");
 
 public:
     node_ref(deepfw::xml::detail::node_storage &storage, deepfw::xml::detail::backend_context &ctx);
     node_ref(const node_ref &other);
 
     template <typename U>
-    explicit node_ref(U &n, typename deepfw::core::enable_if<
-                                deepfw::core::is_base_of<T, U>::value &&
-                                (deepfw::core::is_const<T>::value || !deepfw::core::is_const<U>::value)
-                            >::type * = DEEPFW_NULLPTR)
+    explicit node_ref(U &n, typename std::enable_if<
+                                std::is_base_of<T, U>::value &&
+                                (std::is_const<T>::value || !std::is_const<U>::value)
+                            >::type * = nullptr)
     {
-        deepfw::xml::detail::node_base_initializer<typename deepfw::core::decay<T>::type>::run(deepfw::xml::detail::share_storage_t(), this, n.get_storage(), n.get_context());
+        deepfw::xml::detail::node_base_initializer<typename std::decay<T>::type>::run(deepfw::xml::detail::share_storage_t(), this, n.get_storage(), n.get_context());
     }
 
     template <typename U>
-    node_ref(const node_ref<U> &other, typename deepfw::core::enable_if<
-                                           deepfw::core::is_base_of<T, U>::value &&
-                                           (deepfw::core::is_const<T>::value || !deepfw::core::is_const<U>::value)
-                                       >::type * = DEEPFW_NULLPTR)
+    node_ref(const node_ref<U> &other, typename std::enable_if<
+                                           std::is_base_of<T, U>::value &&
+                                           (std::is_const<T>::value || !std::is_const<U>::value)
+                                       >::type * = nullptr)
         : deepfw::xml::detail::node_ref_base(other)
     {
     }
@@ -142,7 +140,7 @@ private:
 template <typename T>
 inline deepfw::xml::node_ref<T>::node_ref(deepfw::xml::detail::node_storage &storage, deepfw::xml::detail::backend_context &ctx)
 {
-    deepfw::xml::detail::node_base_initializer<typename deepfw::core::decay<T>::type>::run(deepfw::xml::detail::adopt_storage_t(), this, storage, ctx);
+    deepfw::xml::detail::node_base_initializer<typename std::decay<T>::type>::run(deepfw::xml::detail::adopt_storage_t(), this, storage, ctx);
 }
 
 template <typename T>

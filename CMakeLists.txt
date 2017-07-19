@@ -23,19 +23,21 @@ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH}
 include(deep_cxx_detection)
 
 if(NOT DEFINED DEEP_CXX_STANDARD_FLAG)
-    message(STATUS "Detecting C++ standard version...")
+    message(STATUS "Detecting C++11 support...")
 
-    foreach(_std "C++03" "C++98")
-        deep_cxx_get_standard_flag(${_std} __deepfw_localvar_IS_SUPPORTED __deepfw_localvar_IS_EXPERIMENTAL __deepfw_localvar_COMPILER_FLAG)
+    deep_cxx_get_standard_flag("C++11" __deepfw_localvar_IS_SUPPORTED __deepfw_localvar_IS_EXPERIMENTAL __deepfw_localvar_COMPILER_FLAG)
 
-        if(__deepfw_localvar_IS_SUPPORTED AND __deepfw_localvar_IS_EXPERIMENTAL)
-            message(WARNING "Ignoring experimental ${_std} support")
-        elseif(__deepfw_localvar_IS_SUPPORTED)
-            message(STATUS "Detected ${_std} support (compiler flag: ${__deepfw_localvar_COMPILER_FLAG})")
-            set(DEEP_CXX_STANDARD_FLAG "${__deepfw_localvar_COMPILER_FLAG}" CACHE STRING "C++ compiler standard flag" FORCE)
-            break()
+    if(__deepfw_localvar_IS_SUPPORTED)
+        if(__deepfw_localvar_IS_EXPERIMENTAL)
+            message(WARNING "This compiler has experimental support for C++11.")
         endif()
-    endforeach()
+
+        message(STATUS "Detected C++11 support (compiler flag: ${__deepfw_localvar_COMPILER_FLAG})")
+
+        set(DEEP_CXX_STANDARD_FLAG "${__deepfw_localvar_COMPILER_FLAG}" CACHE STRING "C++ compiler standard flag" FORCE)
+    else()
+        message(FATAL_ERROR "This compiler does not support C++11.")
+    endif()
 endif()
 
 set(DEEP_LIBRARY_PREFIX "deepfw-")

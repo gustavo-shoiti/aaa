@@ -17,7 +17,7 @@ deepfw::core::detail::binary_encoding_algorithm_base::~binary_encoding_algorithm
 
 deepfw::core::detail::binary_encoding_algorithm_base &deepfw::core::detail::get_binary_encoding_algorithm(deepfw::core::binary_encoding enc)
 {
-    switch(DEEPFW_SCOPEDENUM_GET(enc)) {
+    switch(enc) {
     case deepfw::core::binary_encoding::hex:
         return hex_binary_alg_instance;
 

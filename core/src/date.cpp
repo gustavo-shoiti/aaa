@@ -1,5 +1,4 @@
 #include "deepfw/core/date.hpp"
-#include "deepfw/core/type_traits.hpp"
 #include "deepfw/core/utility.hpp"
 
 deepfw::core::date::date(deepfw::core::date::day_type d, deepfw::core::date::month_type m, deepfw::core::date::year_type y)
