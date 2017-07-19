@@ -114,7 +114,7 @@ public:
     }
 
     inline void destruct() {
-        this->get()->backend_base_type::backend_data_type::~backend_data_type();
+        this->get()->backend_storage_impl<BackendData, NodeStorage>::backend_data_type::~backend_data_type();
         this->deallocate();
     }
 
