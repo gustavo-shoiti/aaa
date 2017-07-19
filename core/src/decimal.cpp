@@ -1,4 +1,5 @@
 #include "deepfw/core/decimal.hpp"
+#include "deepfw/core/adjust_integral.hpp"
 
 #include <cmath>
 #include <locale>
@@ -57,6 +58,8 @@ std::string deepfw::core::decimal::to_string(unsigned int len_integer, unsigned 
     str.imbue(std::locale(str.getloc(), new ::lc_separator(separator)));
 
     str << std::fixed;
+
+    len_fractional = deepfw::core::adjust_integral<unsigned int>(std::abs(this->factor_));
 
     if(len_integer > 0 && zero_left)
         str << std::setw(len_integer + len_fractional + 1) << std::setfill('0');

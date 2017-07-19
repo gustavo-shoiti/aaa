@@ -517,3 +517,9 @@ std::string deepfw::xml::gambi::canonicalizar_documento(const deepfw::xml::docum
 
     return str;
 }
+
+void deepfw::xml::gambi::set_namespace(deepfw::xml::element& element, const std::string& uri)
+{
+    deepfw::xml::detail::backend::libxml2::backend_data_helper element_data(internal_node_data_getter<deepfw::xml::detail::node_storage>::get(element));
+    xmlSetNs(element_data->node_, xmlNewNs(element_data->node_, reinterpret_cast<const xmlChar *>(uri.data()), nullptr));
+}
