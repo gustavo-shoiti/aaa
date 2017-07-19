@@ -32,14 +32,14 @@ class element;
 
 class DEEPFW_XMLLIBRARY_PUBLIC node
 {
-    node(const node &); /* [C++11]: = delete */
-    node &operator=(const node &); /* [C++11]: = delete */
-
 public:
     class iterator;
     class const_iterator;
     typedef std::reverse_iterator<iterator> reverse_iterator;
     typedef std::reverse_iterator<const_iterator> const_reverse_iterator;
+
+    node(const node &) = delete;
+    node &operator=(const node &) = delete;
 
     iterator begin();
     const_iterator begin() const;

@@ -31,7 +31,7 @@ public:
     void set_attribute(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const std::string &name, const std::string &value);
     void unset_attribute(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const std::string &name);
     bool get_attribute_value(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage, const std::string &name, std::string *value);
-    std::vector<std::pair<std::string, std::string> > get_attributes(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage);
+    std::vector<std::pair<std::string, std::string>> get_attributes(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage);
     void append_child(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, deepfw::xml::detail::backend::libxml2::backend_data_helper child);
 
 private:
@@ -176,10 +176,10 @@ inline bool deepfw::xml::detail::backend::libxml2::element_handler::get_attribut
     return true;
 }
 
-inline std::vector<std::pair<std::string, std::string> > deepfw::xml::detail::backend::libxml2::element_handler::get_attributes(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage)
+inline std::vector<std::pair<std::string, std::string>> deepfw::xml::detail::backend::libxml2::element_handler::get_attributes(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage)
 {
     xmlAttr *attr = storage->node_->properties;
-    std::vector<std::pair<std::string, std::string> > attributes;
+    std::vector<std::pair<std::string, std::string>> attributes;
 
     while(attr != nullptr) {
         /* FIXME: em caso de exception o pointeiro de 'contents' não é desalocado */

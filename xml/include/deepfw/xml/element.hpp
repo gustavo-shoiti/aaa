@@ -13,7 +13,7 @@
 namespace deepfw {
 namespace xml {
 
-class DEEPFW_XMLLIBRARY_PUBLIC element /* [C++11]: final */ : public deepfw::xml::node
+class DEEPFW_XMLLIBRARY_PUBLIC element final : public deepfw::xml::node
 {
 public:
     explicit element(const std::string &name);

@@ -420,7 +420,7 @@ bool deepfw::xml::gambi::assinar_documento(deepfw::xml::document &doc, const std
     if(!deepfw_gambi_read_pkcs12(pkcs12_data, pkcs12_password, certificate_data, private_key))
         return false;
 
-    deepfw::core::optional<deepfw::xml::node_ref<deepfw::xml::element> > opt_root_element = doc.get_root_element();
+    deepfw::core::optional<deepfw::xml::node_ref<deepfw::xml::element>> opt_root_element = doc.get_root_element();
 
     if(!opt_root_element.has_value()) {
         /* FIXME: set error, documento inválido */
@@ -429,7 +429,7 @@ bool deepfw::xml::gambi::assinar_documento(deepfw::xml::document &doc, const std
 
     deepfw::xml::element &root_element = opt_root_element.value().get();
 
-    deepfw::core::optional<deepfw::xml::node_ref<deepfw::xml::element> > opt_element_to_be_signed;
+    deepfw::core::optional<deepfw::xml::node_ref<deepfw::xml::element>> opt_element_to_be_signed;
 
     for(deepfw::xml::node::iterator it = root_element.begin(); it != root_element.end(); ++it) {
         if((*it).get().type() == deepfw::xml::node_type::element && (*it).get().name() == element_name) {

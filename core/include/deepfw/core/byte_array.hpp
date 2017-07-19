@@ -99,16 +99,8 @@ public:
     iterator insert(const_iterator pos, size_type count, byte_type value);
 
     template <typename InputIterator>
-    inline iterator insert(const_iterator pos, InputIterator first, InputIterator last) /* [C++11]: just call insert() from vector */ {
-        const deepfw::core::byte_array::difference_type diff = std::distance(this->cbegin(), pos);
-
-        this->vector_.insert(this->remove_const_from_iterator(pos), first, last);
-
-        deepfw::core::byte_array::iterator it = this->begin();
-
-        std::advance(it, diff);
-
-        return it;
+    inline iterator insert(const_iterator pos, InputIterator first, InputIterator last) {
+        return this->vector_.insert(pos, first, last);
     }
 
     iterator erase(const_iterator pos);
@@ -130,8 +122,6 @@ public:
     const_reference operator[](size_type pos) const;
 
 private:
-    iterator remove_const_from_iterator(const_iterator it); /* const_iterator --> iterator unsing erase */
-
     vector_type vector_;
 };
 

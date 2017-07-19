@@ -48,7 +48,7 @@ bool deepfw::xml::element::has_attribute(const std::string &name) const
 std::vector<deepfw::xml::attribute> deepfw::xml::element::get_attributes() const
 {
     std::vector<deepfw::xml::attribute> attrs;
-    const std::vector<std::pair<std::string, std::string> > backend_attrs = this->get_context().get_element_handler().get_attributes(this->get_storage());
+    const std::vector<std::pair<std::string, std::string>> backend_attrs = this->get_context().get_element_handler().get_attributes(this->get_storage());
 
     for(unsigned n = 0; n < backend_attrs.size(); ++n)
         attrs.push_back(deepfw::xml::attribute(backend_attrs[n].first, backend_attrs[n].second));

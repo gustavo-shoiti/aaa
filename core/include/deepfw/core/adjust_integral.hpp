@@ -1,7 +1,7 @@
 #ifndef __DEEPFW_CORE_ADJUST_INTEGRAL_HPP_INCLUDED
 #define __DEEPFW_CORE_ADJUST_INTEGRAL_HPP_INCLUDED
 
-#include <climits>
+#include <limits>
 #include <type_traits>
 
 namespace deepfw {
@@ -18,9 +18,6 @@ private:
         struct can_be_less_and_greater {};
     };
 
-    /* [C++11]: use std::numeric_limits */
-    template <typename T> struct integral_limits;
-
     template <typename LHS, typename RHS, bool LHSIsSigned = std::is_signed<LHS>::value,
                                           bool RHSIsSigned = std::is_signed<RHS>::value> struct safe_less_than;
 
@@ -31,76 +28,22 @@ public:
     template <typename Target, typename Source> struct source_type_property_getter;
 
     template <typename Target, typename Source>
-    static Target execute(Source n, source_type_property::always_fit); /* [C++11]: noexcept */
+    static Target execute(Source n, source_type_property::always_fit) noexcept;
 
     template <typename Target, typename Source>
-    static Target execute(Source n, source_type_property::can_be_less); /* [C++11]: noexcept */
+    static Target execute(Source n, source_type_property::can_be_less) noexcept;
 
     template <typename Target, typename Source>
-    static Target execute(Source n, source_type_property::can_be_greater); /* [C++11]: noexcept */
+    static Target execute(Source n, source_type_property::can_be_greater) noexcept;
 
     template <typename Target, typename Source>
-    static Target execute(Source n, source_type_property::can_be_less_and_greater); /* [C++11]: noexcept */
-};
-
-template <>
-struct deepfw::core::detail::adjust_integral_impl::integral_limits<char> {
-    static const char lowest_value = CHAR_MIN;
-    static const char largest_value = CHAR_MAX;
-};
-
-template <>
-struct deepfw::core::detail::adjust_integral_impl::integral_limits<signed char> {
-    static const signed char lowest_value = SCHAR_MIN;
-    static const signed char largest_value = SCHAR_MAX;
-};
-
-template <>
-struct deepfw::core::detail::adjust_integral_impl::integral_limits<unsigned char> {
-    static const unsigned char lowest_value = 0;
-    static const unsigned char largest_value = UCHAR_MAX;
-};
-
-template <>
-struct deepfw::core::detail::adjust_integral_impl::integral_limits<signed short int> {
-    static const signed short int lowest_value = SHRT_MIN;
-    static const signed short int largest_value = SHRT_MAX;
-};
-
-template <>
-struct deepfw::core::detail::adjust_integral_impl::integral_limits<unsigned short int> {
-    static const unsigned short int lowest_value = 0;
-    static const unsigned short int largest_value = USHRT_MAX;
-};
-
-template <>
-struct deepfw::core::detail::adjust_integral_impl::integral_limits<signed int> {
-    static const signed int lowest_value = INT_MIN;
-    static const signed int largest_value = INT_MAX;
-};
-
-template <>
-struct deepfw::core::detail::adjust_integral_impl::integral_limits<unsigned int> {
-    static const unsigned int lowest_value = 0;
-    static const unsigned int largest_value = UINT_MAX;
-};
-
-template <>
-struct deepfw::core::detail::adjust_integral_impl::integral_limits<signed long int> {
-    static const signed long int lowest_value = LONG_MIN;
-    static const signed long int largest_value = LONG_MAX;
-};
-
-template <>
-struct deepfw::core::detail::adjust_integral_impl::integral_limits<unsigned long int> {
-    static const unsigned long int lowest_value = 0;
-    static const unsigned long int largest_value = ULONG_MAX;
+    static Target execute(Source n, source_type_property::can_be_less_and_greater) noexcept;
 };
 
 template <typename LHS, typename RHS>
 struct deepfw::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, true, true>
 {
-    static inline bool execute(LHS a, RHS b) /* [C++11]: noexcept */ {
+    static inline bool execute(LHS a, RHS b) noexcept {
         return a < b;
     }
 };
@@ -108,7 +51,7 @@ struct deepfw::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, true
 template <typename LHS, typename RHS>
 struct deepfw::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, false, false>
 {
-    static inline bool execute(LHS a, RHS b) /* [C++11]: noexcept */ {
+    static inline bool execute(LHS a, RHS b) noexcept {
         return a < b;
     }
 };
@@ -116,7 +59,7 @@ struct deepfw::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, fals
 template <typename LHS, typename RHS>
 struct deepfw::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, true, false>
 {
-    static inline bool execute(LHS a, RHS b) /* [C++11]: noexcept */ {
+    static inline bool execute(LHS a, RHS b) noexcept {
         if(a < 0)
             return true;
 
@@ -127,7 +70,7 @@ struct deepfw::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, true
 template <typename LHS, typename RHS>
 struct deepfw::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, false, true>
 {
-    static inline bool execute(LHS a, RHS b) /* [C++11]: noexcept */ {
+    static inline bool execute(LHS a, RHS b) noexcept {
         if(b < 0)
             return false;
 
@@ -138,7 +81,7 @@ struct deepfw::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, fals
 template <typename LHS, typename RHS>
 struct deepfw::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, true, true>
 {
-    static inline bool execute(LHS a, RHS b) /* [C++11]: noexcept */ {
+    static inline bool execute(LHS a, RHS b) noexcept {
         return a > b;
     }
 };
@@ -146,7 +89,7 @@ struct deepfw::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, t
 template <typename LHS, typename RHS>
 struct deepfw::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, false, false>
 {
-    static inline bool execute(LHS a, RHS b) /* [C++11]: noexcept */ {
+    static inline bool execute(LHS a, RHS b) noexcept {
         return a > b;
     }
 };
@@ -154,7 +97,7 @@ struct deepfw::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, f
 template <typename LHS, typename RHS>
 struct deepfw::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, true, false>
 {
-    static inline bool execute(LHS a, RHS b) /* [C++11]: noexcept */ {
+    static inline bool execute(LHS a, RHS b) noexcept {
         if(a < 0)
             return false;
 
@@ -165,7 +108,7 @@ struct deepfw::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, t
 template <typename LHS, typename RHS>
 struct deepfw::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, false, true>
 {
-    static inline bool execute(LHS a, RHS b) /* [C++11]: noexcept */ {
+    static inline bool execute(LHS a, RHS b) noexcept {
         if(b < 0)
             return true;
 
@@ -181,8 +124,7 @@ private:
 
     template <typename Dummy>
     struct source_can_be_less_impl<true, Dummy> {
-        static const bool value = deepfw::core::detail::adjust_integral_impl::integral_limits<Source>::lowest_value <
-                                  deepfw::core::detail::adjust_integral_impl::integral_limits<Target>::lowest_value;
+        static const bool value = std::numeric_limits<Source>::lowest() < std::numeric_limits<Target>::lowest();
     };
 
     template <typename Dummy>
@@ -190,20 +132,8 @@ private:
         static const bool value = std::is_signed<Source>::value;
     };
 
-    /*
-    * Utilizando o static_cast aqui para silenciar o warning do GCC 4.4.7:
-    *
-    * warning: comparison between signed and unsigned integer expressions
-    */
-    static const bool source_can_be_greater = static_cast<typename std::make_unsigned<Source>::type>(
-                                                  deepfw::core::detail::adjust_integral_impl::integral_limits<Source>::largest_value
-                                              )
-                                              >
-                                              static_cast<typename std::make_unsigned<Target>::type>(
-                                                  deepfw::core::detail::adjust_integral_impl::integral_limits<Target>::largest_value
-                                              );
-
     static const bool source_can_be_less = source_can_be_less_impl<std::is_unsigned<Target>::value == std::is_unsigned<Source>::value>::value;
+    static const bool source_can_be_greater = std::numeric_limits<Source>::max() > std::numeric_limits<Target>::max();
 
 public:
     typedef typename std::conditional<
@@ -222,36 +152,36 @@ public:
 };
 
 template <typename Target, typename Source>
-inline Target deepfw::core::detail::adjust_integral_impl::execute(Source n, deepfw::core::detail::adjust_integral_impl::source_type_property::always_fit)
+inline Target deepfw::core::detail::adjust_integral_impl::execute(Source n, deepfw::core::detail::adjust_integral_impl::source_type_property::always_fit) noexcept
 {
     return n;
 }
 
 template <typename Target, typename Source>
-inline Target deepfw::core::detail::adjust_integral_impl::execute(Source n, deepfw::core::detail::adjust_integral_impl::source_type_property::can_be_less)
+inline Target deepfw::core::detail::adjust_integral_impl::execute(Source n, deepfw::core::detail::adjust_integral_impl::source_type_property::can_be_less) noexcept
 {
-    if(deepfw::core::detail::adjust_integral_impl::safe_less_than<Source, Target>::execute(n, deepfw::core::detail::adjust_integral_impl::integral_limits<Target>::lowest_value))
-        return deepfw::core::detail::adjust_integral_impl::integral_limits<Target>::lowest_value;
+    if(deepfw::core::detail::adjust_integral_impl::safe_less_than<Source, Target>::execute(n, std::numeric_limits<Target>::lowest()))
+        return std::numeric_limits<Target>::lowest();
 
     return static_cast<Target>(n);
 }
 
 template <typename Target, typename Source>
-inline Target deepfw::core::detail::adjust_integral_impl::execute(Source n, deepfw::core::detail::adjust_integral_impl::source_type_property::can_be_greater)
+inline Target deepfw::core::detail::adjust_integral_impl::execute(Source n, deepfw::core::detail::adjust_integral_impl::source_type_property::can_be_greater) noexcept
 {
-    if(deepfw::core::detail::adjust_integral_impl::safe_greater_than<Source, Target>::execute(n, deepfw::core::detail::adjust_integral_impl::integral_limits<Target>::largest_value))
-        return deepfw::core::detail::adjust_integral_impl::integral_limits<Target>::largest_value;
+    if(deepfw::core::detail::adjust_integral_impl::safe_greater_than<Source, Target>::execute(n, std::numeric_limits<Target>::max()))
+        return std::numeric_limits<Target>::max();
 
     return static_cast<Target>(n);
 }
 
 template <typename Target, typename Source>
-inline Target deepfw::core::detail::adjust_integral_impl::execute(Source n, deepfw::core::detail::adjust_integral_impl::source_type_property::can_be_less_and_greater)
+inline Target deepfw::core::detail::adjust_integral_impl::execute(Source n, deepfw::core::detail::adjust_integral_impl::source_type_property::can_be_less_and_greater) noexcept
 {
-    if(deepfw::core::detail::adjust_integral_impl::safe_less_than<Source, Target>::execute(n, deepfw::core::detail::adjust_integral_impl::integral_limits<Target>::lowest_value))
-        return deepfw::core::detail::adjust_integral_impl::integral_limits<Target>::lowest_value;
-    else if(deepfw::core::detail::adjust_integral_impl::safe_greater_than<Source, Target>::execute(n, deepfw::core::detail::adjust_integral_impl::integral_limits<Target>::largest_value))
-        return deepfw::core::detail::adjust_integral_impl::integral_limits<Target>::largest_value;
+    if(deepfw::core::detail::adjust_integral_impl::safe_less_than<Source, Target>::execute(n, std::numeric_limits<Target>::lowest()))
+        return std::numeric_limits<Target>::lowest();
+    else if(deepfw::core::detail::adjust_integral_impl::safe_greater_than<Source, Target>::execute(n, std::numeric_limits<Target>::max()))
+        return std::numeric_limits<Target>::max();
 
     return static_cast<Target>(n);
 }
@@ -263,7 +193,7 @@ inline typename std::enable_if<
                     std::is_integral<Target>::value &&
                     std::is_integral<Source>::value,
                     Target
-                >::type adjust_integral(Source n)
+                >::type adjust_integral(Source n) noexcept
 {
     return deepfw::core::detail::adjust_integral_impl::execute<Target, Source>(n, typename deepfw::core::detail::adjust_integral_impl::source_type_property_getter<
                                                                                       Target,

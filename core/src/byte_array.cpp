@@ -35,7 +35,7 @@ deepfw::core::byte_array::const_iterator deepfw::core::byte_array::begin() const
 
 deepfw::core::byte_array::const_iterator deepfw::core::byte_array::cbegin() const
 {
-    return this->vector_.begin(); /* [C++11]: call cbegin() */
+    return this->vector_.cbegin();
 }
 
 deepfw::core::byte_array::iterator deepfw::core::byte_array::end()
@@ -50,7 +50,7 @@ deepfw::core::byte_array::const_iterator deepfw::core::byte_array::end() const
 
 deepfw::core::byte_array::const_iterator deepfw::core::byte_array::cend() const
 {
-    return this->vector_.end(); /* [C++11]: call cend() */
+    return this->vector_.cend();
 }
 
 deepfw::core::byte_array::reverse_iterator deepfw::core::byte_array::rbegin()
@@ -65,7 +65,7 @@ deepfw::core::byte_array::const_reverse_iterator deepfw::core::byte_array::rbegi
 
 deepfw::core::byte_array::const_reverse_iterator deepfw::core::byte_array::crbegin() const
 {
-    return this->vector_.rbegin(); /* [C++11]: call crbegin() */
+    return this->vector_.crbegin();
 }
 
 deepfw::core::byte_array::reverse_iterator deepfw::core::byte_array::rend()
@@ -80,7 +80,7 @@ deepfw::core::byte_array::const_reverse_iterator deepfw::core::byte_array::rend(
 
 deepfw::core::byte_array::const_reverse_iterator deepfw::core::byte_array::crend() const
 {
-    return this->vector_.rend(); /* [C++11]: call crend() */
+    return this->vector_.crend();
 }
 
 void deepfw::core::byte_array::assign(deepfw::core::byte_array::size_type count, deepfw::core::byte_array::byte_type value)
@@ -100,12 +100,12 @@ deepfw::core::byte_array::const_reference deepfw::core::byte_array::at(deepfw::c
 
 deepfw::core::byte_array::pointer deepfw::core::byte_array::data()
 {
-    return &this->vector_.front(); /* [C++11]: call data() */
+    return this->vector_.data();
 }
 
 deepfw::core::byte_array::const_pointer deepfw::core::byte_array::data() const
 {
-    return &this->vector_.front(); /* [C++11]: call data() */
+    return this->vector_.data();
 }
 
 deepfw::core::byte_array::reference deepfw::core::byte_array::front()
@@ -140,33 +140,23 @@ void deepfw::core::byte_array::reserve(deepfw::core::byte_array::size_type new_c
 
 deepfw::core::byte_array::iterator deepfw::core::byte_array::insert(deepfw::core::byte_array::const_iterator pos, deepfw::core::byte_array::byte_type value)
 {
-    return this->vector_.insert(this->remove_const_from_iterator(pos), value);
+    return this->vector_.insert(pos, value);
 }
 
 deepfw::core::byte_array::iterator deepfw::core::byte_array::insert(deepfw::core::byte_array::const_iterator pos, deepfw::core::byte_array::size_type count,
                                                                     deepfw::core::byte_array::byte_type value)
 {
-    /* [C++11]: just call insert() from vector */
-
-    const deepfw::core::byte_array::difference_type diff = std::distance(this->cbegin(), pos);
-
-    this->vector_.insert(this->remove_const_from_iterator(pos), count, value);
-
-    deepfw::core::byte_array::iterator it = this->begin();
-
-    std::advance(it, diff);
-
-    return it;
+    return this->vector_.insert(pos, count, value);
 }
 
 deepfw::core::byte_array::iterator deepfw::core::byte_array::erase(deepfw::core::byte_array::const_iterator pos)
 {
-    return this->vector_.erase(this->remove_const_from_iterator(pos));
+    return this->vector_.erase(pos);
 }
 
 deepfw::core::byte_array::iterator deepfw::core::byte_array::erase(deepfw::core::byte_array::const_iterator first, deepfw::core::byte_array::const_iterator last)
 {
-    return this->vector_.erase(this->remove_const_from_iterator(first), this->remove_const_from_iterator(last));
+    return this->vector_.erase(first, last);
 }
 
 void deepfw::core::byte_array::push_back(deepfw::core::byte_array::byte_type value)
@@ -228,13 +218,4 @@ deepfw::core::byte_array::reference deepfw::core::byte_array::operator[](deepfw:
 deepfw::core::byte_array::const_reference deepfw::core::byte_array::operator[](deepfw::core::byte_array::size_type pos) const
 {
     return this->vector_[pos];
-}
-
-deepfw::core::byte_array::iterator deepfw::core::byte_array::remove_const_from_iterator(deepfw::core::byte_array::const_iterator it)
-{
-    deepfw::core::byte_array::iterator non_const_it = this->begin();
-
-    std::advance(non_const_it, std::distance(this->cbegin(), it));
-
-    return non_const_it;
 }

@@ -17,13 +17,13 @@ template <typename Head> struct type_list<Head, deepfw::core::detail::last_item_
     typedef Head type;
 
     struct append {
-        template <typename T> struct type : deepfw::core::detail::type_list<Head, deepfw::core::detail::type_list<T> > {
-            typedef deepfw::core::detail::type_list<Head, deepfw::core::detail::type_list<T> > result;
+        template <typename T> struct type : deepfw::core::detail::type_list<Head, deepfw::core::detail::type_list<T>> {
+            typedef deepfw::core::detail::type_list<Head, deepfw::core::detail::type_list<T>> result;
         };
     };
 };
 
-template <typename Head, typename Next, typename Tail> struct type_list<Head, deepfw::core::detail::type_list<Next, Tail> > {
+template <typename Head, typename Next, typename Tail> struct type_list<Head, deepfw::core::detail::type_list<Next, Tail>> {
     typedef Head type;
     typedef deepfw::core::detail::type_list<Next, Tail> next;
 
@@ -40,21 +40,21 @@ static const unsigned int index_not_found = 0xFFFFFFFF;
 
 template <typename T> struct get_last;
 
-template <typename Head> struct get_last<deepfw::core::detail::type_list<Head, deepfw::core::detail::last_item_tag> > {
+template <typename Head> struct get_last<deepfw::core::detail::type_list<Head, deepfw::core::detail::last_item_tag>> {
     typedef Head type;
 };
 
-template <typename Head, typename Tail> struct get_last<deepfw::core::detail::type_list<Head, Tail> > {
+template <typename Head, typename Tail> struct get_last<deepfw::core::detail::type_list<Head, Tail>> {
     typedef typename deepfw::core::detail::type_list_utilities::get_last<Tail>::type type;
 };
 
 template <typename T> struct get_size;
 
-template <typename Head> struct get_size<deepfw::core::detail::type_list<Head, deepfw::core::detail::last_item_tag> > {
+template <typename Head> struct get_size<deepfw::core::detail::type_list<Head, deepfw::core::detail::last_item_tag>> {
     static const unsigned int value = 1;
 };
 
-template <typename Head, typename Tail> struct get_size<deepfw::core::detail::type_list<Head, Tail> > {
+template <typename Head, typename Tail> struct get_size<deepfw::core::detail::type_list<Head, Tail>> {
     static const unsigned int value = 1 + deepfw::core::detail::type_list_utilities::get_size<Tail>::value;
 };
 
@@ -82,11 +82,11 @@ template <typename List, typename T> struct has_type {
 
 template <typename List> struct get_greater_type_size;
 
-template <typename Head> struct get_greater_type_size<deepfw::core::detail::type_list<Head, deepfw::core::detail::last_item_tag> > {
+template <typename Head> struct get_greater_type_size<deepfw::core::detail::type_list<Head, deepfw::core::detail::last_item_tag>> {
     static const unsigned int value = sizeof(Head);
 };
 
-template <typename Head, typename Tail> struct get_greater_type_size<deepfw::core::detail::type_list<Head, Tail> > {
+template <typename Head, typename Tail> struct get_greater_type_size<deepfw::core::detail::type_list<Head, Tail>> {
     static const unsigned int value = deepfw::core::max<
                                           unsigned int,
                                           sizeof(Head),
@@ -96,11 +96,11 @@ template <typename Head, typename Tail> struct get_greater_type_size<deepfw::cor
 
 template <typename List> struct get_strictest_alignment;
 
-template <typename Head> struct get_strictest_alignment<deepfw::core::detail::type_list<Head, deepfw::core::detail::last_item_tag> > {
+template <typename Head> struct get_strictest_alignment<deepfw::core::detail::type_list<Head, deepfw::core::detail::last_item_tag>> {
     static const unsigned int value = alignof(Head);
 };
 
-template <typename Head, typename Tail> struct get_strictest_alignment<deepfw::core::detail::type_list<Head, Tail> > {
+template <typename Head, typename Tail> struct get_strictest_alignment<deepfw::core::detail::type_list<Head, Tail>> {
     static const unsigned int value = deepfw::core::max<
                                           unsigned int,
                                           alignof(Head),

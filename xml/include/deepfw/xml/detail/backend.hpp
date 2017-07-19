@@ -13,7 +13,7 @@ namespace deepfw {
 namespace xml {
 namespace detail {
 
-class DEEPFW_XMLLIBRARY_PRIVATE backend_context /* [C++11]: final */ : public deepfw::xml::detail::context_impl<deepfw::xml::detail::backend::libxml2::backend_impl>
+class DEEPFW_XMLLIBRARY_PRIVATE backend_context final : public deepfw::xml::detail::context_impl<deepfw::xml::detail::backend::libxml2::backend_impl>
 {
 };
 

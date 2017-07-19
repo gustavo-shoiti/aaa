@@ -15,7 +15,7 @@ class document;
 
 DEEPFW_XMLLIBRARY_PUBLIC bool save_document(const deepfw::xml::document &doc, const std::string &file_name);
 
-class DEEPFW_XMLLIBRARY_PUBLIC document /* [C++11]: final */ : public deepfw::xml::node
+class DEEPFW_XMLLIBRARY_PUBLIC document final : public deepfw::xml::node
 {
 public:
     document();
@@ -24,8 +24,8 @@ public:
     document(const document &other);
     ~document();
 
-    deepfw::core::optional<deepfw::xml::node_ref<deepfw::xml::element> > get_root_element();
-    deepfw::core::optional<deepfw::xml::node_ref<const deepfw::xml::element> > get_root_element() const;
+    deepfw::core::optional<deepfw::xml::node_ref<deepfw::xml::element>> get_root_element();
+    deepfw::core::optional<deepfw::xml::node_ref<const deepfw::xml::element>> get_root_element() const;
 
     document &operator=(const document &other);
 
