@@ -1,6 +1,7 @@
 #ifndef __DEEPFW_XML_DETAIL_BACKEND_LIBXML2_DOCUMENT_HANDLER_HPP_INCLUDED
 #define __DEEPFW_XML_DETAIL_BACKEND_LIBXML2_DOCUMENT_HANDLER_HPP_INCLUDED
 
+#include "deepfw/core/byte_array.hpp"
 #include "deepfw/xml/detail/config.hpp"
 #include "deepfw/xml/detail/backend/libxml2/backend_data.hpp"
 #include "deepfw/xml/detail/backend/libxml2/element_handler.hpp"
@@ -9,6 +10,7 @@
 
 #include <string>
 #include <functional>
+#include <cstring>
 
 namespace deepfw {
 namespace xml {
@@ -34,6 +36,7 @@ public:
     bool construct_from_file(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const std::string &file);
     bool construct_from_buffer(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const char *buffer, std::size_t buffer_size);
     bool save_to_file(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage, const std::string &file);
+    bool save_to_buffer(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage, deepfw::core::byte_array &buffer);
 
     bool get_root_element(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source);
     void append_child(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, deepfw::xml::detail::backend::libxml2::backend_data_helper child);
@@ -157,6 +160,26 @@ inline bool deepfw::xml::detail::backend::libxml2::document_handler::save_to_fil
         /* FIXME: set error */
         return false;
     }
+
+    return true;
+}
+
+inline bool deepfw::xml::detail::backend::libxml2::document_handler::save_to_buffer(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage, deepfw::core::byte_array &buffer)
+{
+    if(storage->document_ == nullptr) {
+        /* FIXME: set error */
+        return false;
+    }
+
+    xmlChar *temp = nullptr;
+    int sizeXml = 0;
+    xmlDocDumpMemoryEnc(storage->document_, &temp, &sizeXml, "UTF-8");
+
+    if(sizeXml == 0 || temp == nullptr)
+        return false;
+
+    buffer.assign(temp, temp + sizeXml);
+    xmlFree(temp);
 
     return true;
 }
