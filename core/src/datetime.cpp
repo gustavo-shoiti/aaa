@@ -57,6 +57,7 @@ std::string deepfw::core::datetime::to_string() const
             uoff = static_cast<unsigned int>(this->offset_);
         }
 
+        uoff /= 60;
         str += deepfw::core::integral_to_string(uoff / 60, 2);
         str += ':';
         str += deepfw::core::integral_to_string(uoff % 60, 2);
