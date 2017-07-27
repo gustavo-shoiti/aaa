@@ -14,11 +14,13 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/utility.hpp"
                              "include/deepfw/core/adjust_integral.hpp"
                              "include/deepfw/core/binary_encoding.hpp"
+                             "include/deepfw/core/math.hpp"
 
                              # detail
                              "include/deepfw/core/detail/config.hpp"
                              "include/deepfw/core/detail/compilerdetection.hpp"
                              "include/deepfw/core/detail/binary_encoding_algorithms.hpp"
+                             "include/deepfw/core/detail/integral_traits.hpp"
 
                              # detail/binary_encoding_algorithms
                              "include/deepfw/core/detail/binary_encoding_algorithms/hex.hpp"
