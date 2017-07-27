@@ -1,19 +1,11 @@
-cmake_minimum_required(VERSION 2.8)
+cmake_minimum_required(VERSION 3.5 FATAL_ERROR)
 
 set(DEEPFW_VERSION_MAJOR 0)
 set(DEEPFW_VERSION_MINOR 0)
 set(DEEPFW_VERSION_PATCH 1)
 set(DEEPFW_VERSION_STATUS dev)
 
-# O parametro VERSION foi adicionado somente no CMake 3.0 (ler documentação da POLICY CMP0048)
-if(POLICY CMP0048)
-    cmake_policy(SET CMP0048 NEW)
-    set(__deepfw_cmakecompat_PROJECT_VERSION VERSION ${DEEPFW_VERSION_MAJOR}.${DEEPFW_VERSION_MINOR}.${DEEPFW_VERSION_PATCH})
-else()
-    set(VERSION ${DEEPFW_VERSION_MAJOR}.${DEEPFW_VERSION_MINOR}.${DEEPFW_VERSION_PATCH})
-endif()
-
-project(deepfw ${__deepfw_cmakecompat_PROJECT_VERSION})
+project(deepfw VERSION ${DEEPFW_VERSION_MAJOR}.${DEEPFW_VERSION_MINOR}.${DEEPFW_VERSION_PATCH})
 
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH}
                       "${CMAKE_SOURCE_DIR}/cmake"
@@ -22,23 +14,13 @@ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH}
 
 include(deep_cxx_detection)
 
-if(NOT DEFINED DEEP_CXX_STANDARD_FLAG)
-    message(STATUS "Detecting C++11 support...")
-
-    deep_cxx_get_standard_flag("C++11" __deepfw_localvar_IS_SUPPORTED __deepfw_localvar_IS_EXPERIMENTAL __deepfw_localvar_COMPILER_FLAG)
-
-    if(__deepfw_localvar_IS_SUPPORTED)
-        if(__deepfw_localvar_IS_EXPERIMENTAL)
-            message(WARNING "This compiler has experimental support for C++11.")
-        endif()
-
-        message(STATUS "Detected C++11 support (compiler flag: ${__deepfw_localvar_COMPILER_FLAG})")
-
-        set(DEEP_CXX_STANDARD_FLAG "${__deepfw_localvar_COMPILER_FLAG}" CACHE STRING "C++ compiler standard flag" FORCE)
-    else()
-        message(FATAL_ERROR "This compiler does not support C++11.")
-    endif()
-endif()
+#
+# Pode parecer estranho tentar utilizar o C++14 caso o C++11 não
+# esteja disponível, mas isso faz sentido para compiladores como o MSVC que começou a ter
+# suporte completo ao C++11 somente depois de ter suporte ao C++14 sem permitir
+# desabilitar os recursos do C++14
+#
+deep_cxx_set_standard_version("11" FALLBACK "14")
 
 set(DEEP_LIBRARY_PREFIX "deepfw-")
 
@@ -48,5 +30,3 @@ option(DEEP_BUILD_STATIC_LIBS "Build static libraries" ON)
 add_subdirectory(core)
 add_subdirectory(cryptography)
 add_subdirectory(xml)
-
-# https://cmake.org/cmake/help/git-master/manual/cmake-packages.7.html#creating-packages
