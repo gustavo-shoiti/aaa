@@ -1,6 +1,8 @@
 #ifndef __DEEPFW_CORE_ADJUST_INTEGRAL_HPP_INCLUDED
 #define __DEEPFW_CORE_ADJUST_INTEGRAL_HPP_INCLUDED
 
+#include "deepfw/core/detail/integral_traits.hpp"
+
 #include <limits>
 #include <type_traits>
 
@@ -119,31 +121,14 @@ struct deepfw::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, f
 template <typename Target, typename Source>
 struct deepfw::core::detail::adjust_integral_impl::source_type_property_getter
 {
-private:
-    template <bool HasSameSignal, typename = void> struct source_can_be_less_impl;
-
-    template <typename Dummy>
-    struct source_can_be_less_impl<true, Dummy> {
-        static const bool value = std::numeric_limits<Source>::lowest() < std::numeric_limits<Target>::lowest();
-    };
-
-    template <typename Dummy>
-    struct source_can_be_less_impl<false, Dummy> {
-        static const bool value = std::is_signed<Source>::value;
-    };
-
-    static const bool source_can_be_less = source_can_be_less_impl<std::is_unsigned<Target>::value == std::is_unsigned<Source>::value>::value;
-    static const bool source_can_be_greater = std::numeric_limits<Source>::max() > std::numeric_limits<Target>::max();
-
-public:
     typedef typename std::conditional<
-                source_can_be_less && source_can_be_greater,
+                deepfw::core::detail::integral_traits::may_be_less_than<Source, Target>::value && deepfw::core::detail::integral_traits::may_be_greater_than<Source, Target>::value,
                 deepfw::core::detail::adjust_integral_impl::source_type_property::can_be_less_and_greater,
                 typename std::conditional<
-                    source_can_be_greater,
+                    deepfw::core::detail::integral_traits::may_be_greater_than<Source, Target>::value,
                     deepfw::core::detail::adjust_integral_impl::source_type_property::can_be_greater,
                     typename std::conditional<
-                        source_can_be_less,
+                        deepfw::core::detail::integral_traits::may_be_less_than<Source, Target>::value,
                         deepfw::core::detail::adjust_integral_impl::source_type_property::can_be_less,
                         deepfw::core::detail::adjust_integral_impl::source_type_property::always_fit
                     >::type

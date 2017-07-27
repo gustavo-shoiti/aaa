@@ -12,5 +12,6 @@
 #include "deepfw/core/byte_array.hpp"
 #include "deepfw/core/adjust_integral.hpp"
 #include "deepfw/core/binary_encoding.hpp"
+#include "deepfw/core/math.hpp"
 
 #endif /* __DEEPFW_CORE_HPP_INCLUDED */

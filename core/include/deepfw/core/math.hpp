@@ -1,0 +1,61 @@
+#ifndef __DEEPFW_CORE_MATH_HPP_INCLUDED
+#define __DEEPFW_CORE_MATH_HPP_INCLUDED
+
+#include "deepfw/core/detail/config.hpp"
+#include "deepfw/core/detail/integral_traits.hpp"
+
+#include <type_traits>
+#include <cstdlib>
+#include <cmath>
+
+namespace deepfw {
+namespace core {
+namespace detail {
+
+/*
+* Antes da versão 7.1.0 do GCC havia um template declarado dentro do cmath que
+* fazia com que a std::abs() sempre retornasse double quando o tipo do parâmetro
+* fosse um inteiro menor do que int
+*/
+#if defined(DEEPFW_COMPILER_GCC) && DEEPFW_GCC_VERSION < DEEPFW_GCC_MAKEVERSION(7, 1, 0)
+template <typename T, bool IsIntegral>
+struct enable_gcc_abs_workaround_impl : std::integral_constant<
+                                            bool,
+                                            deepfw::core::detail::integral_traits::may_be_greater_than<int, T>::value &&
+                                            deepfw::core::detail::integral_traits::may_be_less_than<int, T>::value
+                                        > {};
+
+template <typename T>
+struct enable_gcc_abs_workaround_impl<T, false> : std::false_type {};
+
+template <typename T>
+struct enable_gcc_abs_workaround : deepfw::core::detail::enable_gcc_abs_workaround_impl<T, std::is_integral<T>::value> {};
+#else
+template <typename T>
+struct enable_gcc_abs_workaround : std::false_type {};
+#endif
+
+}
+
+template <typename T>
+inline typename std::enable_if<
+           deepfw::core::detail::enable_gcc_abs_workaround<T>::value,
+           int
+       >::type absolute_number(T n)
+{
+    return std::abs(static_cast<int>(n));
+}
+
+template <typename T>
+inline typename std::enable_if<
+           !deepfw::core::detail::enable_gcc_abs_workaround<T>::value,
+           decltype(std::abs(std::declval<T>()))
+       >::type absolute_number(T n)
+{
+    return std::abs(n);
+}
+
+} /* core */
+} /* deepfw */
+
+#endif /* __DEEPFW_CORE_MATH_HPP_INCLUDED */
