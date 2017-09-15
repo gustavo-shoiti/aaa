@@ -235,6 +235,12 @@ public:
         this->func_table_.copy_construct_(&this->storage_, &other.storage_);
     }
 
+    inline variant() {
+        this->index_ = deepfw::core::detail::type_list_utilities::get_index<v_type_list, T0>::value;
+        this->func_table_ = this->generate_function_table<T0>();
+        this->func_table_.default_construct_(&this->storage_);
+    }
+
     inline ~variant() {
         if(this->func_table_.destruct_ != nullptr)
             this->func_table_.destruct_(&this->storage_);
@@ -262,18 +268,31 @@ public:
         this->func_table_ = other.func_table_;
 
         this->func_table_.copy_construct_(&this->storage_, &other.storage_);
+        return *this;
     }
 
 private:
     struct v_func_table {
         void (*destruct_)(void *);
+        void (*default_construct_)(void *);
         void (*copy_construct_)(void *, const void *);
     };
 
-    template <typename U> inline v_func_table generate_function_table() {
+    template <typename U> inline typename std::enable_if<std::is_default_constructible<U>::value, v_func_table>::type generate_function_table() {
         v_func_table ft;
 
         ft.destruct_ = &variant::destruct_obj_impl<U>;
+        ft.default_construct_ = &variant::default_construct_obj_impl<U>;
+        ft.copy_construct_ = &variant::copy_construct_obj_impl<U>;
+
+        return ft;
+    }
+
+    template <typename U> inline typename std::enable_if<!std::is_default_constructible<U>::value, v_func_table>::type generate_function_table() {
+        v_func_table ft;
+
+        ft.destruct_ = &variant::destruct_obj_impl<U>;
+        ft.default_construct_ = nullptr;
         ft.copy_construct_ = &variant::copy_construct_obj_impl<U>;
 
         return ft;
@@ -282,6 +301,11 @@ private:
     template <typename U>
     inline static void destruct_obj_impl(void *obj) {
         reinterpret_cast<U *>(obj)->~U();
+    }
+
+    template <typename U>
+    inline static void default_construct_obj_impl(void *obj) {
+        new (obj) U();
     }
 
     template <typename U>
