@@ -16,6 +16,7 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/binary_encoding.hpp"
                              "include/deepfw/core/math.hpp"
                              "include/deepfw/core/integer_sequence.hpp"
+                             "include/deepfw/core/small_string.hpp"
 
                              # detail
                              "include/deepfw/core/detail/config.hpp"
