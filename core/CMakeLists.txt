@@ -15,6 +15,7 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/adjust_integral.hpp"
                              "include/deepfw/core/binary_encoding.hpp"
                              "include/deepfw/core/math.hpp"
+                             "include/deepfw/core/integer_sequence.hpp"
 
                              # detail
                              "include/deepfw/core/detail/config.hpp"
