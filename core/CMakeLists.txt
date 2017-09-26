@@ -19,6 +19,8 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/small_string.hpp"
                              "include/deepfw/core/zero_initialized_storage.hpp"
                              "include/deepfw/core/pimpl.hpp"
+                             "include/deepfw/core/result_category.hpp"
+                             "include/deepfw/core/result_status.hpp"
 
                              # detail
                              "include/deepfw/core/detail/config.hpp"
@@ -37,6 +39,8 @@ set(DEEP_COREPROJECT_SOURCES "src/optional.cpp"
                              "src/decimal.cpp"
                              "src/byte_array.cpp"
                              "src/binary_encoding.cpp"
+                             "src/result_category.cpp"
+                             "src/result_status.cpp"
 
                              # detail
                              "src/detail/binary_encoding_algorithms.cpp"
