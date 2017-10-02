@@ -17,6 +17,7 @@ class DEEPFW_CORELIBRARY_PUBLIC time
     typedef unsigned short int millisecond_type;
 
 public:
+    time();
     time(hour_type h, minute_type m, second_type s, millisecond_type ms = 0);
 
     void set_hour(hour_type h);

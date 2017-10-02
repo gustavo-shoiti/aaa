@@ -16,6 +16,7 @@ class DEEPFW_CORELIBRARY_PUBLIC date
     typedef unsigned short int year_type;
 
 public:
+    date();
     date(day_type d, month_type m, year_type y);
 
     void set_day(day_type d);

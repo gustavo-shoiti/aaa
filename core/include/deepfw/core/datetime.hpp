@@ -12,6 +12,7 @@ namespace core {
 class DEEPFW_CORELIBRARY_PUBLIC datetime
 {
 public:
+    datetime();
     datetime(const deepfw::core::date &d, const deepfw::core::time &t, int offset);
 
     void set_date(const deepfw::core::date &d);

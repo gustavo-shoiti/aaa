@@ -1,6 +1,14 @@
 #include "deepfw/core/time.hpp"
 #include "deepfw/core/utility.hpp"
 
+deepfw::core::time::time()
+    : hour_{0},
+      minute_{0},
+      second_{0},
+      millisecond_{0}
+{
+}
+
 deepfw::core::time::time(deepfw::core::time::hour_type h, deepfw::core::time::minute_type m, deepfw::core::time::second_type s, deepfw::core::time::millisecond_type ms)
     : hour_(h),
       minute_(m),

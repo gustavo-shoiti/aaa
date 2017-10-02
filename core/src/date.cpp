@@ -1,6 +1,13 @@
 #include "deepfw/core/date.hpp"
 #include "deepfw/core/utility.hpp"
 
+deepfw::core::date::date()
+    : day_{0},
+      year_{0},
+      month_{0}
+{
+}
+
 deepfw::core::date::date(deepfw::core::date::day_type d, deepfw::core::date::month_type m, deepfw::core::date::year_type y)
     : day_(d),
       year_(y),

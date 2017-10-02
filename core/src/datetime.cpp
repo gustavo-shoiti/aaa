@@ -1,6 +1,11 @@
 #include "deepfw/core/datetime.hpp"
 #include "deepfw/core/utility.hpp"
 
+deepfw::core::datetime::datetime()
+    : offset_{0}
+{
+}
+
 deepfw::core::datetime::datetime(const deepfw::core::date &d, const deepfw::core::time &t, int offset)
     : offset_(offset),
       date_(d),
