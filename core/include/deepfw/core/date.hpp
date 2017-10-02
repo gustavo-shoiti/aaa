@@ -30,6 +30,8 @@ public:
 
     std::string to_string() const;
 
+    static date from_string(const std::string &str);
+
 private:
     day_type day_;
     year_type year_;

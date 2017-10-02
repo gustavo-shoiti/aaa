@@ -34,6 +34,8 @@ public:
 
     std::string to_string() const;
 
+    static time from_string(const std::string &str);
+
 private:
     hour_type hour_;
     minute_type minute_;

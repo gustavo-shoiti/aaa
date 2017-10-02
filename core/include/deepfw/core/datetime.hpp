@@ -26,6 +26,8 @@ public:
 
     std::string to_string() const;
 
+    static datetime from_string(const std::string &str);
+
 private:
     int offset_;
     deepfw::core::date date_;

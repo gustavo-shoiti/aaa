@@ -70,3 +70,25 @@ std::string deepfw::core::time::to_string() const
 
     return str;
 }
+
+deepfw::core::time deepfw::core::time::from_string(const std::string &str)
+{
+    static const deepfw::core::time invalid_time{0, 0, 0};
+
+    if(str.length() < 8 || str.length() == 9 || str[2] != ':' || str[5] != ':' || (str.length() > 8 && str[8] != '.')) {
+        /* FIXME: set error, invalid format */
+        return invalid_time;
+    }
+
+    /* 01234567890123456 */
+    /* 00:00:00.00000000 */
+    const auto h = deepfw::core::string_to_integral<deepfw::core::time::hour_type>(str.substr(0, 2));
+    const auto m = deepfw::core::string_to_integral<deepfw::core::time::minute_type>(str.substr(3, 2));
+    const auto s = deepfw::core::string_to_integral<deepfw::core::time::second_type>(str.substr(6, 2));
+    deepfw::core::time::millisecond_type ms = 0;
+
+    if(str.length() > 8)
+        ms = deepfw::core::string_to_integral<deepfw::core::time::millisecond_type>(str.substr(9));
+
+    return deepfw::core::time{h, m, s, ms};
+}

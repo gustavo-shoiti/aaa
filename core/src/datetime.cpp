@@ -1,6 +1,8 @@
 #include "deepfw/core/datetime.hpp"
 #include "deepfw/core/utility.hpp"
 
+#include <regex>
+
 deepfw::core::datetime::datetime()
     : offset_{0}
 {
@@ -69,4 +71,39 @@ std::string deepfw::core::datetime::to_string() const
     }
 
     return str;
+}
+
+deepfw::core::datetime deepfw::core::datetime::from_string(const std::string &str)
+{
+    static const deepfw::core::datetime invalid_dt{{0,0,0},{0,0,0},0};
+
+    std::regex dt_regex{"^ *(\\d{4}-\\d{2}-\\d{2})T(\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?)(Z|(?:\\+|-)\\d{2}:\\d{2}) *$"};
+    std::smatch dt_match;
+
+    if(!std::regex_match(str, dt_match, dt_regex)) {
+        /* FIXME: set error, invalid format */
+        return invalid_dt;
+    }
+
+    const deepfw::core::date d = deepfw::core::date::from_string(dt_match[1]);
+    const deepfw::core::time t = deepfw::core::time::from_string(dt_match[2]);
+    const std::string off_str = dt_match[3];
+
+    int off_int = 0;
+
+    if(off_str != "Z") {
+        /* 012345 */
+        /* +00:00 */
+        off_int += (off_str[1] - '0') * 10;
+        off_int += off_str[2] - '0';
+        off_int *= 60;
+        off_int += (off_str[4] - '0') * 10;
+        off_int += off_str[5] - '0';
+        off_int *= 60;
+
+        if(off_str[0] == '-')
+            off_int *= -1;
+    }
+
+    return deepfw::core::datetime{d, t, off_int};
 }

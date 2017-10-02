@@ -51,3 +51,19 @@ std::string deepfw::core::date::to_string() const
            deepfw::core::integral_to_string(this->month_, 2) + '-' +
            deepfw::core::integral_to_string(this->day_, 2);
 }
+
+deepfw::core::date deepfw::core::date::from_string(const std::string &str)
+{
+    static const deepfw::core::date invalid_date{0, 0, 0};
+
+    if(str.length() != 10 || str[4] != '-' || str[7] != '-') {
+        /* FIXME: set error, invalid format */
+        return invalid_date;
+    }
+
+    const auto y = deepfw::core::string_to_integral<deepfw::core::date::year_type>(str.substr(0, 4));
+    const auto m = deepfw::core::string_to_integral<deepfw::core::date::month_type>(str.substr(5, 2));
+    const auto d = deepfw::core::string_to_integral<deepfw::core::date::day_type>(str.substr(8, 2));
+
+    return deepfw::core::date{d, m, y};
+}
