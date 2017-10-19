@@ -18,6 +18,7 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/integer_sequence.hpp"
                              "include/deepfw/core/small_string.hpp"
                              "include/deepfw/core/zero_initialized_storage.hpp"
+                             "include/deepfw/core/pimpl.hpp"
 
                              # detail
                              "include/deepfw/core/detail/config.hpp"
