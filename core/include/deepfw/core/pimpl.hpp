@@ -2,7 +2,6 @@
 #define __DEEPFW_CORE_PIMPL_HPP_INCLUDED
 
 #include "deepfw/core/detail/config.hpp"
-#include "deepfw/core/zero_initialized_storage.hpp"
 
 #include <type_traits>
 #include <utility>
@@ -16,10 +15,11 @@ namespace pimpl {
 
 struct data
 {
-    static constexpr std::size_t storage_size = sizeof(void *);
-    static constexpr std::size_t storage_alignment = alignof(void *);
+private:
+    using pointer_type = void *;
 
-    constexpr data() noexcept {}
+public:
+    constexpr data() noexcept : p_{nullptr} {}
 
     data(data &&) = delete;
     data(const data &) = delete;
@@ -27,103 +27,137 @@ struct data
     data &operator=(data &&) = delete;
     data &operator=(const data &) = delete;
 
-    deepfw::core::zero_initialized_storage<storage_size, storage_alignment>::type storage_;
+    union {
+        pointer_type p_;
+        std::aligned_storage<sizeof(pointer_type), alignof(pointer_type)>::type s_;
+    };
 };
 
 namespace detail {
 
-template <typename T, bool UseInplaceStorage = (sizeof(std::decay_t<T>) <= deepfw::core::pimpl::data::storage_size) &&
-                                               (alignof(std::decay_t<T>) <= deepfw::core::pimpl::data::storage_alignment)>
-class data_handler;
+template <typename T>
+using propagate_const_t = std::conditional_t<
+                              std::is_pointer<T>::value,
+                              std::add_const_t<std::remove_pointer_t<T>> *,
+                              std::add_const_t<T>
+                          >;
+
+template <typename T, bool TypeFitsInStorage = (sizeof(std::decay_t<T>) <= sizeof(decltype(deepfw::core::pimpl::data::s_))) &&
+                                               (alignof(std::decay_t<T>) <= alignof(decltype(deepfw::core::pimpl::data::s_)))>
+class data_handler_impl;
 
 template <typename T>
-class data_handler<T, false>
+class data_handler_impl<T, true>
 {
 public:
     template <typename... Args>
-    static std::enable_if_t<std::is_constructible<T, Args&&...>::value> construct(deepfw::core::pimpl::data &d, Args&&... a) {
-        data_handler::set_pointer(d, new T{std::forward<Args>(a)...});
+    static inline void construct_data(deepfw::core::pimpl::data &d, Args&&... a) noexcept(std::is_nothrow_constructible<T, Args&&...>::value)
+    {
+        new (static_cast<void *>(&d.s_)) T{std::forward<Args>(a)...};
     }
 
-    static void destruct(deepfw::core::pimpl::data &d) noexcept(std::is_nothrow_destructible<T>::value) {
-        delete data_handler::get_pointer(d);
-        data_handler::set_pointer(d, nullptr);
+    static inline void destruct_data(deepfw::core::pimpl::data &d) noexcept
+    {
+        reinterpret_cast<T *>(&d.s_)->~T();
     }
 
-    static T *get(deepfw::core::pimpl::data &d) noexcept {
-        return data_handler::get_pointer(d);
+    static inline auto cast_data(deepfw::core::pimpl::data &d) noexcept {
+        return reinterpret_cast<T *>(&d.s_);
     }
 
-    static const T *get(const deepfw::core::pimpl::data &d) noexcept {
-        return data_handler::get_pointer(d);
-    }
-
-private:
-    static T *get_pointer(const deepfw::core::pimpl::data &d) noexcept {
-        T *p;
-        std::memcpy(&p, &d.storage_, sizeof(p));
-        return p;
-    }
-
-    static void set_pointer(deepfw::core::pimpl::data &d, T *p) noexcept {
-        std::memcpy(&d.storage_, p, sizeof(p));
+    static inline auto cast_data(const deepfw::core::pimpl::data &d) noexcept {
+        return reinterpret_cast<const deepfw::core::pimpl::detail::propagate_const_t<T> *>(&d.s_);
     }
 };
 
 template <typename T>
-class data_handler<T, true>
+class data_handler_impl<T, false>
 {
 public:
     template <typename... Args>
-    static std::enable_if_t<std::is_constructible<T, Args&&...>::value> construct(deepfw::core::pimpl::data &d, Args&&... a) noexcept(std::is_nothrow_constructible<T, Args&&...>::value) {
-        new (reinterpret_cast<void *>(&d.storage_)) T{std::forward<Args>(a)...};
+    static inline void construct_data(deepfw::core::pimpl::data &d, Args&&... a)
+    {
+        d.p_ = new T{std::forward<Args>(a)...};
     }
 
-    static void destruct(deepfw::core::pimpl::data &d) noexcept(std::is_nothrow_destructible<T>::value) {
-        data_handler::get(d)->~T();
+    static inline void destruct_data(deepfw::core::pimpl::data &d) noexcept
+    {
+        delete reinterpret_cast<T *>(d.p_);
+        d.p_ = nullptr;
     }
 
-    static T *get(deepfw::core::pimpl::data &d) noexcept {
-        return reinterpret_cast<T *>(&d.storage_);
+    static inline auto cast_data(deepfw::core::pimpl::data &d) noexcept {
+        return reinterpret_cast<T *>(d.p_);
     }
 
-    static const T *get(const deepfw::core::pimpl::data &d) noexcept {
-        return reinterpret_cast<const T *>(&d.storage_);
+    static inline auto cast_data(const deepfw::core::pimpl::data &d) noexcept {
+        return reinterpret_cast<const deepfw::core::pimpl::detail::propagate_const_t<T> *>(d.p_);
     }
 };
 
 } /* detail */
 
+template <typename T> struct accessor;
+
+template <typename T>
+inline decltype(auto) get_data(T *cls) noexcept
+{
+    using accessor_type = deepfw::core::pimpl::accessor<T>;
+    return *deepfw::core::pimpl::detail::data_handler_impl<typename accessor_type::implementation_type>::cast_data(accessor_type::get_data(*cls));
+}
+
+template <typename T>
+inline decltype(auto) get_data(const T *cls) noexcept
+{
+    using accessor_type = deepfw::core::pimpl::accessor<T>;
+    return *deepfw::core::pimpl::detail::data_handler_impl<typename accessor_type::implementation_type>::cast_data(accessor_type::get_data(*cls));
+}
+
+/* Porque vocês não implementam noexcept(auto)!? PORQUEEEEEEEEEEEE!!1!?? */
+#define DEEPFW_CONSTRUCT_DATA_IMPL \
+    deepfw::core::pimpl::detail::data_handler_impl< \
+        typename deepfw::core::pimpl::accessor<T>::implementation_type \
+    >::construct_data(deepfw::core::pimpl::accessor<T>::get_data(*cls), std::forward<Args>(a)...)
+
 template <typename T, typename... Args>
-inline T &construct(deepfw::core::pimpl::data &d, Args&&... a) noexcept(noexcept(deepfw::core::pimpl::detail::data_handler<T>::construct(d, std::forward<Args>(a)...)))
+inline decltype(auto) construct_data(T *cls, Args&&... a) noexcept(noexcept(DEEPFW_CONSTRUCT_DATA_IMPL))
 {
-    static_assert(!std::is_reference<T>::value, "T não pode ser uma referência");
-    static_assert(!std::is_member_pointer<T>::value, "T não pode ser um ponteiro para um atributo/método");
-    static_assert(!std::is_function<T>::value, "T não pode ser uma função");
-    static_assert(!std::is_array<T>::value, "T não pode ser um array");
-    static_assert(!(std::is_pointer<T>::value && std::is_function<std::remove_pointer_t<T>>::value), "T não pode ser um ponteiro de função");
+    DEEPFW_CONSTRUCT_DATA_IMPL;
 
-    deepfw::core::pimpl::detail::data_handler<T>::construct(d, std::forward<Args>(a)...);
+    return deepfw::core::pimpl::get_data(cls);
+}
 
-    return *deepfw::core::pimpl::detail::data_handler<T>::get(d);
+#undef DEEPFW_CONSTRUCT_DATA_IMPL
+
+template <typename T>
+inline decltype(auto) copy_construct_data(T *dest, const T *src) noexcept(noexcept(deepfw::core::pimpl::construct_data(dest, deepfw::core::pimpl::get_data(src))))
+{
+    return deepfw::core::pimpl::construct_data(dest, deepfw::core::pimpl::get_data(src));
 }
 
 template <typename T>
-inline void destruct(deepfw::core::pimpl::data &d) noexcept(noexcept(deepfw::core::pimpl::detail::data_handler<T>::destruct(d)))
+inline decltype(auto) move_construct_data(T *dest, T *src) noexcept(noexcept(deepfw::core::pimpl::construct_data(dest, std::move(deepfw::core::pimpl::get_data(src)))))
 {
-    deepfw::core::pimpl::detail::data_handler<T>::destruct(d);
+    return deepfw::core::pimpl::construct_data(dest, std::move(deepfw::core::pimpl::get_data(src)));
 }
 
 template <typename T>
-inline decltype(auto) get(deepfw::core::pimpl::data &d) noexcept
+inline void destruct_data(T *cls) noexcept
 {
-    return *deepfw::core::pimpl::detail::data_handler<T>::get(d);
+    using accessor_type = deepfw::core::pimpl::accessor<T>;
+    deepfw::core::pimpl::detail::data_handler_impl<typename accessor_type::implementation_type>::destruct_data(accessor_type::get_data(*cls));
 }
 
 template <typename T>
-inline decltype(auto) get(const deepfw::core::pimpl::data &d) noexcept
+inline void copy_assign_data(T *dest, const T *src) noexcept(noexcept(deepfw::core::pimpl::get_data(dest) = deepfw::core::pimpl::get_data(src)))
 {
-    return *deepfw::core::pimpl::detail::data_handler<T>::get(d);
+    deepfw::core::pimpl::get_data(dest) = deepfw::core::pimpl::get_data(src);
+}
+
+template <typename T>
+inline void move_assign_data(T *dest, T *src) noexcept(noexcept(deepfw::core::pimpl::get_data(dest) = std::move(deepfw::core::pimpl::get_data(src))))
+{
+    deepfw::core::pimpl::get_data(dest) = std::move(deepfw::core::pimpl::get_data(src));
 }
 
 } /* pimpl */
@@ -131,7 +165,40 @@ inline decltype(auto) get(const deepfw::core::pimpl::data &d) noexcept
 DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
-#define DEEPFW_D(_m_Type, _m_Data) \
-    decltype(auto) d = deepfw::core::pimpl::get<_m_Type>(_m_Data)
+#define DEEPFW_D(_m_Obj) \
+    decltype(auto) d = deepfw::core::pimpl::get_data(_m_Obj)
+
+#define DEEPFW_DECLARE_PIMPL(_m_Class) \
+    friend struct deepfw::core::pimpl::accessor<_m_Class>; \
+    \
+    deepfw::core::pimpl::data impl_;
+
+#define DEEPFW_DEFINE_PIMPL(_m_Class, _m_Impl) \
+    namespace deepfw { \
+    DEEPFW_VERSIONNAMESPACE_BEGIN \
+    namespace core { \
+    namespace pimpl { \
+    \
+    template <> \
+    struct accessor<_m_Class> { \
+        static_assert(std::is_class<_m_Class>::value, "Invalid class type"); \
+        static_assert(!std::is_reference<_m_Impl>::value, "The implementation type cannot be a reference"); \
+    \
+        using class_type = std::decay_t<_m_Class>; \
+        using implementation_type = std::decay_t<_m_Impl>; \
+    \
+        static inline deepfw::core::pimpl::data &get_data(class_type &c) noexcept { \
+            return c.impl_; \
+        } \
+    \
+        static inline const deepfw::core::pimpl::data &get_data(const class_type &c) noexcept { \
+            return c.impl_; \
+        } \
+    }; \
+    \
+    } \
+    } \
+    DEEPFW_VERSIONNAMESPACE_END \
+    }
 
 #endif /* __DEEPFW_CORE_PIMPL_HPP_INCLUDED */
