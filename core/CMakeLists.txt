@@ -27,6 +27,7 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/detail/compilerdetection.hpp"
                              "include/deepfw/core/detail/binary_encoding_algorithms.hpp"
                              "include/deepfw/core/detail/integral_traits.hpp"
+                             "include/deepfw/core/detail/iterator.hpp"
 
                              # detail/binary_encoding_algorithms
                              "include/deepfw/core/detail/binary_encoding_algorithms/hex.hpp"

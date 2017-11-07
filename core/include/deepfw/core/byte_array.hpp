@@ -2,22 +2,19 @@
 #define __DEEPFW_CORE_BYTE_ARRAY_HPP_INCLUDED
 
 #include "deepfw/core/detail/config.hpp"
+#include "deepfw/core/detail/iterator.hpp"
+#include "deepfw/core/pimpl.hpp"
 
 #include <vector>
-#include <type_traits>
 
 namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 
-/*
-* Esta classe não é simplesmente um typedef para std::vector porque,
-* além de implementar algoritimos especializados para manipulação de array
-* de bytes, existe a intenção de eliminar as difereças entre C++03 e C++11 como,
-* por exemplo, a existencia da função std::vector::data().
-*/
 class DEEPFW_CORELIBRARY_PUBLIC byte_array /* TODO: adicionar suporte a Allocator */
 {
+    DEEPFW_DECLARE_PIMPL(byte_array)
+
     /*
     * No padrão do C++ está definido que o retorno do sizeof() é a quantidade de bytes
     * do tipo informado no parâmetro e que o valor retornado para os tipos char, unsigned char
@@ -26,67 +23,72 @@ class DEEPFW_CORELIBRARY_PUBLIC byte_array /* TODO: adicionar suporte a Allocato
     * char, unsigned char e signed char serão sempre 1 byte.
     */
     typedef unsigned char byte_type;
-    typedef std::vector<byte_type> vector_type;
+
+    template <typename T>
+    using require_input_iterator = typename std::enable_if_t<
+                                                std::is_base_of<
+                                                    std::input_iterator_tag,
+                                                    typename std::iterator_traits<T>::iterator_category
+                                                >::value,
+                                                T
+                                            >;
 
 public:
-    typedef vector_type::size_type              size_type;
-    typedef vector_type::value_type             value_type;
-    typedef vector_type::difference_type        difference_type;
-    typedef vector_type::reference              reference;
-    typedef vector_type::const_reference        const_reference;
-    typedef vector_type::pointer                pointer;
-    typedef vector_type::const_pointer          const_pointer;
-    typedef vector_type::iterator               iterator;
-    typedef vector_type::const_iterator         const_iterator;
-    typedef vector_type::reverse_iterator       reverse_iterator;
-    typedef vector_type::const_reverse_iterator const_reverse_iterator;
+    using size_type              = std::size_t;
+    using value_type             = byte_type;
+    using difference_type        = std::ptrdiff_t;
+    using reference              = value_type &;
+    using const_reference        = const value_type &;
+    using pointer                = value_type *;
+    using const_pointer          = const value_type *;
+    using iterator               = deepfw::core::detail::iterator_wrapper<pointer>;
+    using const_iterator         = deepfw::core::detail::iterator_wrapper<const_pointer>;
+    using reverse_iterator       = std::reverse_iterator<iterator>;
+    using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
-    byte_array();
+    byte_array() noexcept;
     byte_array(size_type count);
     byte_array(size_type count, byte_type value);
+    byte_array(std::initializer_list<unsigned char> ilist);
+    byte_array(byte_array &&other) noexcept;
     byte_array(const byte_array &other);
     ~byte_array();
 
-    template <typename InputIterator>
-    inline byte_array(InputIterator first, typename std::enable_if<
-                                               std::is_base_of<
-                                                   std::input_iterator_tag,
-                                                   typename std::iterator_traits<InputIterator>::iterator_category
-                                               >::value,
-                                               InputIterator
-                                           >::type last)
-        : vector_(first, last)
+    template <typename InputIterator, typename = byte_array::require_input_iterator<InputIterator>>
+    byte_array(InputIterator first, InputIterator last) : byte_array{}
     {
+        this->assign(first, last);
     }
 
-    iterator begin(); /* [C++11]: noexcept */
-    const_iterator begin() const; /* [C++11]: noexcept */
-    const_iterator cbegin() const; /* [C++11]: noexcept */
+    iterator begin() noexcept;
+    const_iterator begin() const noexcept;
+    const_iterator cbegin() const noexcept;
 
-    iterator end(); /* [C++11]: noexcept */
-    const_iterator end() const; /* [C++11]: noexcept */
-    const_iterator cend() const; /* [C++11]: noexcept */
+    iterator end() noexcept;
+    const_iterator end() const noexcept;
+    const_iterator cend() const noexcept;
 
-    reverse_iterator rbegin(); /* [C++11]: noexcept */
-    const_reverse_iterator rbegin() const; /* [C++11]: noexcept */
-    const_reverse_iterator crbegin() const; /* [C++11]: noexcept */
+    reverse_iterator rbegin() noexcept;
+    const_reverse_iterator rbegin() const noexcept;
+    const_reverse_iterator crbegin() const noexcept;
 
-    reverse_iterator rend(); /* [C++11]: noexcept */
-    const_reverse_iterator rend() const; /* [C++11]: noexcept */
-    const_reverse_iterator crend() const; /* [C++11]: noexcept */
+    reverse_iterator rend() noexcept;
+    const_reverse_iterator rend() const noexcept;
+    const_reverse_iterator crend() const noexcept;
 
     void assign(size_type count, byte_type value);
+    void assign(std::initializer_list<unsigned char> ilist);
 
-    template <typename InputIterator>
-    inline void assign(InputIterator first, InputIterator last) {
-        this->vector_.assign(first, last);
+    template <typename InputIterator, typename = byte_array::require_input_iterator<InputIterator>>
+    void assign(InputIterator first, InputIterator last) {
+        this->assign_it(deepfw::core::detail::unwrap_iterator(first), deepfw::core::detail::unwrap_iterator(last));
     }
 
     reference at(size_type pos);
     const_reference at(size_type pos) const;
 
-    pointer data(); /* [C++11]: noexcept */
-    const_pointer data() const; /* [C++11]: noexcept */
+    pointer data() noexcept;
+    const_pointer data() const noexcept;
 
     reference front();
     const_reference front() const;
@@ -94,14 +96,15 @@ public:
     reference back();
     const_reference back() const;
 
-    void clear(); /* [C++11]: noexcept */
+    void clear() noexcept;
     void reserve(size_type new_capacity);
     iterator insert(const_iterator pos, byte_type value);
     iterator insert(const_iterator pos, size_type count, byte_type value);
+    iterator insert(const_iterator pos, std::initializer_list<unsigned char> ilist);
 
-    template <typename InputIterator>
-    inline iterator insert(const_iterator pos, InputIterator first, InputIterator last) {
-        return this->vector_.insert(pos, first, last);
+    template <typename InputIterator, typename = byte_array::require_input_iterator<InputIterator>>
+    iterator insert(const_iterator pos, InputIterator first, InputIterator last) {
+        return this->insert_it(pos, deepfw::core::detail::unwrap_iterator(first), deepfw::core::detail::unwrap_iterator(last));
     }
 
     iterator erase(const_iterator pos);
@@ -110,20 +113,54 @@ public:
     void pop_back();
     void resize(size_type count);
     void resize(size_type count, byte_type value);
-    void swap(byte_array &other);
+    void swap(byte_array &other) noexcept;
 
-    bool empty() const; /* [C++11]: noexcept */
-    size_type size() const; /* [C++11]: noexcept */
-    size_type max_size() const; /* [C++11]: noexcept */
-    size_type capacity() const; /* [C++11]: noexcept */
+    bool empty() const noexcept;
+    size_type size() const noexcept;
+    size_type max_size() const noexcept;
+    size_type capacity() const noexcept;
 
+    byte_array &operator=(byte_array &&other) noexcept;
     byte_array &operator=(const byte_array &other);
+    byte_array &operator=(std::initializer_list<unsigned char> ilist);
 
     reference operator[](size_type pos);
     const_reference operator[](size_type pos) const;
 
 private:
-    vector_type vector_;
+    template <typename InputIterator>
+    void assign_it(InputIterator first, InputIterator last) {
+        this->clear();
+
+        while(first != last) {
+            this->push_back(*first);
+            first++;
+        }
+    }
+
+    template <typename InputIterator>
+    iterator insert_it(const_iterator pos, InputIterator first, InputIterator last) {
+        iterator ret;
+
+        if(first != last) {
+            ret = this->insert(pos, *first);
+
+            first++;
+            iterator new_pos = ret;
+
+            while(first != last) {
+                new_pos = this->insert(new_pos, *first);
+                first++;
+            }
+        } else {
+            ret = this->begin() + std::distance(this->cbegin(), pos);
+        }
+
+        return ret;
+    }
+
+    void assign_it(const_pointer first, const_pointer last);
+    iterator insert_it(const_iterator pos, const_pointer first, const_pointer last);
 };
 
 } /* core */
