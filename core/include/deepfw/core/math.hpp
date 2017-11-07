@@ -6,6 +6,7 @@
 
 #include <type_traits>
 #include <cstdlib>
+#include <climits>
 #include <cmath>
 
 namespace deepfw {
@@ -54,6 +55,19 @@ inline typename std::enable_if<
        >::type absolute_number(T n)
 {
     return std::abs(n);
+}
+
+template <typename T>
+constexpr inline T next_power_of_2(T n) noexcept
+{
+    n--;
+
+    for(std::size_t i = 1; i < (sizeof(T) * sizeof(CHAR_BIT)); i *= 2)
+        n |= n >> i;
+
+    n++;
+
+    return n;
 }
 
 } /* core */
