@@ -6,6 +6,7 @@
 #include <string>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 
 class DEEPFW_CORELIBRARY_PUBLIC decimal
@@ -26,6 +27,7 @@ private:
 };
 
 } /* core */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_CORE_DECIMAL_HPP_INCLUDED */

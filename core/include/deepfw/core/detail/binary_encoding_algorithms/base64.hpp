@@ -5,6 +5,7 @@
 #include "deepfw/core/detail/binary_encoding_algorithms.hpp"
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 namespace detail {
 namespace binary_encoding_algorithms {
@@ -23,6 +24,7 @@ public:
 } /* binary_encoding_algorithms */
 } /* detail */
 } /* core */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_CORE_DETAIL_BINARY_ENCODING_ALGORITHMS_BASE64_HPP_INCLUDED */

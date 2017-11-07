@@ -1,7 +1,10 @@
 #ifndef __DEEPFW_CORE_MINMAX_HPP_INCLUDED
 #define __DEEPFW_CORE_MINMAX_HPP_INCLUDED
 
+#include "deepfw/core/detail/config.hpp"
+
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 
 template <typename T, T N0, T N1> struct min {
@@ -13,6 +16,7 @@ template <typename T, T N0, T N1> struct max {
 };
 
 } /* core */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_CORE_MINMAX_HPP_INCLUDED */

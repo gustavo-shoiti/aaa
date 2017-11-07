@@ -1,12 +1,14 @@
 #ifndef __DEEPFW_CORE_ADJUST_INTEGRAL_HPP_INCLUDED
 #define __DEEPFW_CORE_ADJUST_INTEGRAL_HPP_INCLUDED
 
+#include "deepfw/core/detail/config.hpp"
 #include "deepfw/core/detail/integral_traits.hpp"
 
 #include <limits>
 #include <type_traits>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 namespace detail {
 
@@ -187,6 +189,7 @@ inline typename std::enable_if<
 }
 
 } /* core */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_CORE_ADJUST_INTEGRAL_HPP_INCLUDED */

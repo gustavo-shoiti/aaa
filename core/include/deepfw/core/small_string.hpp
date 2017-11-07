@@ -6,6 +6,7 @@
 #include <string>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 
 class small_string
@@ -46,6 +47,7 @@ private:
 };
 
 } /* deepfw */
+DEEPFW_VERSIONNAMESPACE_END
 } /* core */
 
 #endif /* __DEEPFW_CORE_SMALL_STRING_HPP_INCLUDED */

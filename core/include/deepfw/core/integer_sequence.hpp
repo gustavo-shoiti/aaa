@@ -1,9 +1,12 @@
 #ifndef __DEEPFW_CORE_INTEGER_SEQUENCE_HPP_INCLUDED
 #define __DEEPFW_CORE_INTEGER_SEQUENCE_HPP_INCLUDED
 
+#include "deepfw/core/detail/config.hpp"
+
 #include <cstddef>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 
 template <typename T, T... N> struct integer_sequence {
@@ -106,6 +109,7 @@ template <std::size_t N>
 using make_index_sequence = typename deepfw::core::make_integer_sequence<std::size_t, N>;
 
 } /* core */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_CORE_INTEGER_SEQUENCE_HPP_INCLUDED */

@@ -8,6 +8,7 @@
 #include <string>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 namespace detail {
 
@@ -36,6 +37,7 @@ DEEPFW_CORELIBRARY_PRIVATE deepfw::core::detail::binary_encoding_algorithm_base 
 
 } /* detail */
 } /* core */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_CORE_DETAIL_BINARY_ENCODING_ALGORITHMS_HPP_INCLUDED */

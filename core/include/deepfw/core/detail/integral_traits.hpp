@@ -1,10 +1,13 @@
 #ifndef __DEEPFW_CORE_DETAIL_INTEGRAL_TRAITS_HPP_INCLUDED
 #define __DEEPFW_CORE_DETAIL_INTEGRAL_TRAITS_HPP_INCLUDED
 
+#include "deepfw/core/detail/config.hpp"
+
 #include <type_traits>
 #include <limits>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 namespace detail {
 namespace integral_traits {
@@ -35,6 +38,7 @@ struct may_be_greater_than : public std::integral_constant<bool, (std::numeric_l
 } /* integral_traits */
 } /* detail */
 } /* core */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_CORE_DETAIL_INTEGRAL_TRAITS_HPP_INCLUDED */

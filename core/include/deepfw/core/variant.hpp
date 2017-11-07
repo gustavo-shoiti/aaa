@@ -6,6 +6,7 @@
 #include <type_traits>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 namespace detail {
 
@@ -162,9 +163,11 @@ template <typename List, typename T> struct remove_type_sequence_at_end {
 } /* type_list_utilities */
 } /* detail */
 } /* core */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 
 template <typename T0, typename T1 = void, typename T2 = void, typename T3 = void, typename T4 = void,
@@ -292,6 +295,7 @@ private:
 };
 
 } /* core */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_CORE_VARIANT_HPP_INCLUDED */

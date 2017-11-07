@@ -9,6 +9,7 @@
 #include <type_traits>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 namespace detail {
 
@@ -92,6 +93,7 @@ private:
 */
 
 } /* core */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_CORE_BINARY_ENCODING_HPP_INCLUDED */

@@ -6,6 +6,7 @@
 #include <string>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 
 class DEEPFW_CORELIBRARY_PUBLIC time
@@ -40,6 +41,7 @@ private:
 };
 
 } /* core */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_CORE_TIME_HPP_INCLUDED */

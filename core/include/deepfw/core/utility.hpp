@@ -1,10 +1,13 @@
 #ifndef __DEEPFW_CORE_UTILITY_HPP_INCLUDED
 #define __DEEPFW_CORE_UTILITY_HPP_INCLUDED
 
+#include "deepfw/core/detail/config.hpp"
+
 #include <string>
 #include <type_traits>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 
 template <typename T> typename std::enable_if<std::is_integral<T>::value &&
@@ -30,6 +33,7 @@ template <typename T> typename std::enable_if<std::is_integral<T>::value &&
 }
 
 } /* core */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_CORE_UTILITY_HPP_INCLUDED */

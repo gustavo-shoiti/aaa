@@ -8,6 +8,7 @@
 #include <functional>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 
 struct nullopt_t {};
@@ -94,6 +95,7 @@ extern deepfw::core::nullopt_t nullopt;
 extern deepfw::core::in_place_t in_place;
 
 } /* core */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 template <typename T>

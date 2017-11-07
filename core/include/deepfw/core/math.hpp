@@ -9,6 +9,7 @@
 #include <cmath>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 namespace detail {
 
@@ -56,6 +57,7 @@ inline typename std::enable_if<
 }
 
 } /* core */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_CORE_MATH_HPP_INCLUDED */
