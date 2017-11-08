@@ -10,6 +10,7 @@
 #include <type_traits>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace cryptography {
 
 class DEEPFW_CRYPTOGRAPHYLIBRARY_PUBLIC cryptographic_hash
@@ -63,6 +64,7 @@ private:
 };
 
 } /* cryptography */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_CRYPTOGRAPHY_CRYPTOGRAPHYC_HASH_HPP_INCLUDED */
