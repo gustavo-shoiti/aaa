@@ -70,6 +70,21 @@ constexpr inline T next_power_of_2(T n) noexcept
     return n;
 }
 
+template <typename A, typename B, typename Result>
+inline std::enable_if_t<
+           std::is_integral<A>::value &&
+           std::is_integral<B>::value &&
+           std::is_integral<Result>::value,
+           bool
+       > add_overflow(Result *result, A a, B b) noexcept
+{
+#if defined(DEEPFW_COMPILER_GCC)
+    return __builtin_add_overflow(a, b, result);
+#else
+#error Função não implementada para este compilador
+#endif
+}
+
 } /* core */
 DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
