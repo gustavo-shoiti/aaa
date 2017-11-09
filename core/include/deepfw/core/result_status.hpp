@@ -24,7 +24,7 @@ private:
     template <typename U>
     static yes_t test(std::enable_if_t<
                           std::is_same<
-                              decltype(deepfw::core::get_result_enum_category(std::declval<U>())),
+                              decltype(get_result_enum_category(std::declval<U>())),
                               const deepfw::core::result_category &
                           >::value
                       > *) noexcept;
