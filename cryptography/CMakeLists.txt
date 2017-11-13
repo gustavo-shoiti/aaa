@@ -2,16 +2,23 @@ include(deep_library)
 
 project(cryptography)
 
-find_package(OpenSSL REQUIRED)
+find_package(OpenSSL REQUIRED 1.1)
 
 set(DEEPFW_CRYPTOGRAPHYPROJECT_HEADERS "include/deepfw/cryptography.hpp"
                                        "include/deepfw/cryptography/cryptographic_hash.hpp"
                                        "include/deepfw/cryptography/encoding.hpp"
 
                                        #detail
-                                       "include/deepfw/cryptography/detail/config.hpp")
+                                       "include/deepfw/cryptography/detail/config.hpp"
 
-set(DEEPFW_CRYPTOGRAPHYPROJECT_SOURCES "src/cryptographic_hash.cpp")
+                                       #detail/openssl
+                                       "include/deepfw/cryptography/detail/openssl/x509.hpp")
+
+set(DEEPFW_CRYPTOGRAPHYPROJECT_SOURCES "src/cryptographic_hash.cpp"
+                                       "src/x509_certificate.cpp"
+
+                                       #detail/openssl
+                                       "src/detail/openssl/x509.cpp")
 
 deep_library_add("cryptography" SOURCES ${DEEPFW_CRYPTOGRAPHYPROJECT_SOURCES} HEADERS ${DEEPFW_CRYPTOGRAPHYPROJECT_HEADERS})
 
