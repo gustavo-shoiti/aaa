@@ -6,6 +6,7 @@ find_package(OpenSSL REQUIRED)
 
 set(DEEPFW_CRYPTOGRAPHYPROJECT_HEADERS "include/deepfw/cryptography.hpp"
                                        "include/deepfw/cryptography/cryptographic_hash.hpp"
+                                       "include/deepfw/cryptography/encoding.hpp"
 
                                        #detail
                                        "include/deepfw/cryptography/detail/config.hpp")
