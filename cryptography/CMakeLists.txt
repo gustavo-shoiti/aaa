@@ -9,6 +9,7 @@ set(DEEPFW_CRYPTOGRAPHYPROJECT_HEADERS "include/deepfw/cryptography.hpp"
                                        "include/deepfw/cryptography/x509_certificate.hpp"
                                        "include/deepfw/cryptography/evp_private_key.hpp"
                                        "include/deepfw/cryptography/encoding.hpp"
+                                       "include/deepfw/cryptography/pkcs12.hpp"
 
                                        #detail
                                        "include/deepfw/cryptography/detail/config.hpp"
@@ -21,6 +22,7 @@ set(DEEPFW_CRYPTOGRAPHYPROJECT_HEADERS "include/deepfw/cryptography.hpp"
 set(DEEPFW_CRYPTOGRAPHYPROJECT_SOURCES "src/cryptographic_hash.cpp"
                                        "src/x509_certificate.cpp"
                                        "src/evp_private_key.cpp"
+                                       "src/pkcs12.cpp"
 
                                        #detail/openssl
                                        "src/detail/openssl/x509.cpp"
