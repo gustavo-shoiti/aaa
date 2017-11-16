@@ -10,6 +10,7 @@
 #include "deepfw/xml/detail/backend/libxml2/backend_impl.hpp"
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 namespace detail {
 
@@ -24,6 +25,7 @@ DEEPFW_XMLLIBRARY_PRIVATE inline deepfw::xml::detail::backend_context &get_conte
 
 } /* detail */
 } /* xml */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_XML_DETAIL_BACKEND_HPP_INCLUDED */

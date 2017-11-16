@@ -8,6 +8,7 @@
 #include <functional>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 namespace detail {
 namespace backend {
@@ -34,6 +35,7 @@ private:
 } /* backend */
 } /* detail */
 } /* xml */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 inline void deepfw::xml::detail::backend::libxml2::text_handler::construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const std::string &contents)

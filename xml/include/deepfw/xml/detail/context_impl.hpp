@@ -4,6 +4,7 @@
 #include "deepfw/xml/context.hpp"
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 namespace detail {
 
@@ -39,6 +40,7 @@ private:
 
 } /* detail */
 } /* xml */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 template <typename Backend>

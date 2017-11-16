@@ -9,6 +9,7 @@
 #include <string>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 namespace gambi {
 
@@ -18,6 +19,7 @@ DEEPFW_XMLLIBRARY_PUBLIC void set_namespace(deepfw::xml::element& element, const
 
 } /* gambi */
 } /* xml */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_XML_GAMBI_GAMBI_HPP_INCLUDED */

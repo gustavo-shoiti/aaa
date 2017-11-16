@@ -8,6 +8,7 @@
 #include <type_traits>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 
 class node;
@@ -135,6 +136,7 @@ private:
 };
 
 } /* xml */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 template <typename T>

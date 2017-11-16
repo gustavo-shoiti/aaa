@@ -6,6 +6,7 @@
 #include "deepfw/xml/detail/backend/libxml2/backend_data.hpp"
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 namespace detail {
 namespace backend {
@@ -20,6 +21,7 @@ struct DEEPFW_XMLLIBRARY_PRIVATE node_handler
 } /* backend */
 } /* detail */
 } /* xml */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 inline deepfw::xml::node_type deepfw::xml::detail::backend::libxml2::node_handler::get_node_type(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage)

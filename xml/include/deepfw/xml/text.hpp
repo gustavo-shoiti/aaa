@@ -7,6 +7,7 @@
 #include <string>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 
 class DEEPFW_XMLLIBRARY_PUBLIC text : public deepfw::xml::node
@@ -48,6 +49,7 @@ inline const deepfw::xml::text *node_cast_impl(const deepfw::xml::node *n)
 } /* detail */
 
 } /* xml */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_XML_TEXT_HPP_INCLUDED */

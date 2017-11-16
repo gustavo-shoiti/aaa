@@ -6,6 +6,7 @@
 #include <string>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 
 class DEEPFW_XMLLIBRARY_PUBLIC attribute
@@ -25,6 +26,7 @@ private:
 };
 
 } /* xml */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_XML_ATTRIBUTE_HPP_INCLUDED */

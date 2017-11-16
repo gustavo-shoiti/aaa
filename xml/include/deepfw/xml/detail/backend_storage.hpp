@@ -5,6 +5,7 @@
 #include "deepfw/xml/detail/node_storage.hpp"
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 namespace detail {
 
@@ -133,6 +134,7 @@ public:
 
 } /* detail */
 } /* xml */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_XML_DETAIL_BACKEND_STORAGE_HPP_INCLUDED */

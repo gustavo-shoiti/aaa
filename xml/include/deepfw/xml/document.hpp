@@ -10,6 +10,7 @@
 #include "deepfw/core/optional.hpp"
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 
 class document;
@@ -64,6 +65,7 @@ inline const deepfw::xml::document *node_cast_impl(const deepfw::xml::node *n)
 } /* detail */
 
 } /* xml */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_XML_DOCUMENT_HPP_INCLUDED */

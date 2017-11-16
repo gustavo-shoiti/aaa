@@ -6,6 +6,7 @@
 #include <type_traits>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 namespace detail {
 
@@ -40,6 +41,7 @@ struct DEEPFW_XMLLIBRARY_PRIVATE node_iterator_storage
 
 } /* detail */
 } /* xml */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_XML_DETAIL_NODE_STORAGE_HPP_INCLUDED */

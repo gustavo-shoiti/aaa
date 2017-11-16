@@ -12,6 +12,7 @@
 #include <type_traits>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 namespace detail {
 
@@ -216,6 +217,7 @@ inline typename std::enable_if<std::is_lvalue_reference<T>::value &&
 }
 
 } /* xml */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_XML_NODE_HPP_INCLUDED */

@@ -7,6 +7,7 @@
 #include <string>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 
 class DEEPFW_XMLLIBRARY_PUBLIC cdata_section : public deepfw::xml::node
@@ -48,6 +49,7 @@ inline const deepfw::xml::cdata_section *node_cast_impl(const deepfw::xml::node 
 } /* detail */
 
 } /* xml */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_XML_CDATA_SECTION_HPP_INCLUDED */
