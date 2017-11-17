@@ -42,7 +42,7 @@ private:
     {
     }
 
-    const char data_[16];
+    const char data_[32];
     const std::size_t length_;
 };
 
