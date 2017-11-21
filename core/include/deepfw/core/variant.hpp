@@ -240,6 +240,10 @@ public:
             this->func_table_.destruct_(&this->storage_);
     }
 
+    unsigned int get_index() const {
+        return this->index_;
+    }
+
     template <typename F>
     inline void visit(F func) const {
         variant::v_visit_type_list<v_type_list, F>::run(func, &this->storage_, this->index_);
