@@ -21,6 +21,7 @@ set(DEEP_COREPROJECT_HEADERS "include/deepfw/core.hpp"
                              "include/deepfw/core/pimpl.hpp"
                              "include/deepfw/core/result_category.hpp"
                              "include/deepfw/core/result_status.hpp"
+                             "include/deepfw/core/meta_tree.hpp"
 
                              # detail
                              "include/deepfw/core/detail/config.hpp"
