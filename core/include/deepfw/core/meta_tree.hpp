@@ -1,10 +1,13 @@
 #ifndef __DEEPFW_CORE_META_TREE_HPP_INCLUDED
 #define __DEEPFW_CORE_META_TREE_HPP_INCLUDED
 
+#include "deepfw/core/detail/config.hpp"
+
 #include <type_traits>
 #include <tuple>
 
 namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 
 template <typename... SubNodes> class meta_tree;
@@ -278,6 +281,7 @@ private:
 };
 
 } /* core */
+DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
 #endif /* __DEEPFW_CORE_META_TREE_HPP_INCLUDED */
