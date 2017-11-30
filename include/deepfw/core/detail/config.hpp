@@ -21,9 +21,8 @@
 #define DEEPFW_ABI_NAMESPACE_NAME(_m_Version) DEEPFW_ABI_NAMESPACE_NAME_IMPL(_m_Version)
 #define DEEPFW_ABI_NAMESPACE_TAG(_m_Prefix, _m_Version) DEEPFW_ABI_NAMESPACE_TAG_IMPL(_m_Prefix, _m_Version)
 
-/* FIXME: alterar o número da versão para a macro DEEPFW_VERSION_MAJOR */
 #define DEEPFW_VERSIONNAMESPACE_BEGIN \
-    inline namespace DEEPFW_ABI_NAMESPACE_NAME(0) __attribute__((abi_tag(DEEPFW_ABI_NAMESPACE_TAG("deepfw_", 0)))) {
+    inline namespace DEEPFW_ABI_NAMESPACE_NAME(DEEP_BASEMODULEVERSION_MAJOR) __attribute__((abi_tag(DEEPFW_ABI_NAMESPACE_TAG("deepfw_", DEEP_BASEMODULEVERSION_MAJOR)))) {
 
 #define DEEPFW_VERSIONNAMESPACE_END \
     }
@@ -32,7 +31,7 @@
     #define DEEPFW_CORELIBRARY_PUBLIC
     #define DEEPFW_CORELIBRARY_PRIVATE
 #else
-    #if defined(DEEP_BUILDING_CORE)
+    #if defined(DEEP_BUILDING_CORE_LIBRARY)
         #define DEEPFW_CORELIBRARY_PUBLIC  DEEPFW_DECL_EXPORT
         #define DEEPFW_CORELIBRARY_PRIVATE DEEPFW_DECL_HIDDEN
     #else

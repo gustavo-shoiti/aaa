@@ -1,4 +1,0 @@
-[submodule "cmake/shared_scripts"]
-	path = cmake/shared_scripts
-	url = ../cmake_scripts.git
-	branch = dev

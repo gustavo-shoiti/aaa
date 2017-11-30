@@ -1,7 +1,7 @@
 #ifndef __DEEPFW_XML_DETAIL_BACKEND_HPP_INCLUDED
 #define __DEEPFW_XML_DETAIL_BACKEND_HPP_INCLUDED
 
-#if !defined(DEEP_BUILDING_XML)
+#if !defined(DEEP_BUILDING_XML_LIBRARY)
     #error Este arquivo pode ser utilizado somente pela deepfw
 #endif
 
