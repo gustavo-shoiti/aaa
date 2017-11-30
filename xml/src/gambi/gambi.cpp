@@ -4,6 +4,7 @@
 #include "deepfw/xml/detail/backend/libxml2/backend_data.hpp"
 
 #include "deepfw/cryptography/cryptographic_hash.hpp"
+#include "deepfw/cryptography/detail/openssl/evp_pkey_type.hpp"
 
 #include "deepfw/core/byte_array.hpp"
 #include "deepfw/core/binary_encoding.hpp"
@@ -81,7 +82,8 @@ private:
 class deepfw_gambi_signature_tree
 {
 public:
-    inline deepfw_gambi_signature_tree(deepfw::xml::element &root_element)
+
+    inline deepfw_gambi_signature_tree(deepfw::xml::element * root_element)
     {
         this->signature_element_ = new deepfw::xml::element("Signature");
         {
@@ -176,7 +178,8 @@ public:
 
         xmlSetNs(sign_data->node_, xmlNewNs(sign_data->node_, reinterpret_cast<const xmlChar *>("http://www.w3.org/2000/09/xmldsig#"), nullptr));
 
-        root_element.append_node(*this->signature_element_);
+        if(root_element != nullptr)
+            root_element->append_node(*this->signature_element_);
     }
 
     inline ~deepfw_gambi_signature_tree() {
@@ -300,8 +303,9 @@ static bool deepfw_gambi_read_pkcs12(const deepfw::core::byte_array &pkcs12_data
     return success;
 }
 
-static bool deepfw_gambi_sign_xml(const std::string &xml, const deepfw_gambi_private_key &private_key, std::string &signed_data)
+static bool deepfw_gambi_sign_xml(const std::string &xml, const deepfw::cryptography::evp_private_key &evp_private_key, std::string &signed_data)
 {
+    deepfw::core::result_status status;
     bool success = false;
     EVP_MD_CTX *ctx = EVP_MD_CTX_create();
 
@@ -311,9 +315,30 @@ static bool deepfw_gambi_sign_xml(const std::string &xml, const deepfw_gambi_pri
                 unsigned int size = 0;
                 deepfw::core::byte_array ba;
 
-                ba.resize(deepfw::core::adjust_integral<unsigned long>(EVP_PKEY_size(private_key.get_ptr())));
+                EVP_PKEY * evp_pkey = nullptr;
+                auto der = deepfw::cryptography::save_evp_private_key(deepfw::cryptography::encoding::der, evp_private_key, status);
 
-                if(EVP_SignFinal(ctx, ba.data(), &size, private_key.get_ptr()) == 1) {
+                if(!der.has_value()) {
+                    status.set_argument("", "");
+                    return false;
+                }
+
+                const unsigned char * buffer = der->data();
+                const unsigned char ** key_buffer = &buffer;
+
+                auto type = evp_private_key.get_type();
+
+                if(!type.has_value()) {
+                    status.set_argument("", "");
+                    return false;
+                }
+
+                d2i_PrivateKey(deepfw::cryptography::detail::openssl::to_type(*type),
+                               &evp_pkey, key_buffer, deepfw::core::adjust_integral<long int>(der->size()));
+
+                ba.resize(deepfw::core::adjust_integral<unsigned long>(EVP_PKEY_size(evp_pkey)));
+
+                if(EVP_SignFinal(ctx, ba.data(), &size, evp_pkey) == 1) {
                     ba.resize(size);
 
                     success = true;
@@ -321,6 +346,8 @@ static bool deepfw_gambi_sign_xml(const std::string &xml, const deepfw_gambi_pri
                 } else {
                     /* FIXME: set error */
                 }
+
+                EVP_PKEY_free(evp_pkey);
             } else {
                 /* FIXME: set error */
             }
@@ -421,7 +448,36 @@ void *deepfw::xml::gambi::get_internal_data(deepfw::xml::node &n, int d)
     return nullptr;
 }
 
-bool deepfw::xml::gambi::assinar_documento(deepfw::xml::document &doc, const std::string &element_name, const deepfw::core::byte_array &pkcs12_data, const std::string &pkcs12_password)
+deepfw::core::optional<
+    std::pair<
+        deepfw::xml::node_ref<deepfw::xml::element>,
+        deepfw::xml::node_ref<deepfw::xml::element>
+    >
+> get_element_by_path(const std::string &path_tag,
+                      deepfw::xml::node_ref<deepfw::xml::element> &parent)
+{
+    const auto slash_index = path_tag.find("/");
+    std::string tag_name = path_tag.substr(0, slash_index);
+
+    for(auto it = parent.get().begin(); it != parent.get().end(); ++it) {
+        auto n_ref = (*it);
+
+        if(n_ref.get().type() == deepfw::xml::node_type::element && n_ref.get().name() == tag_name) {
+            auto current_element = deepfw::xml::node_ref<deepfw::xml::element>(deepfw::xml::node_cast<deepfw::xml::element &>(n_ref.get()));
+            if(slash_index != std::string::npos) {
+                return get_element_by_path(path_tag.substr(slash_index+1), current_element);
+
+            } else {
+                return std::make_pair(parent, current_element);
+            }
+        }
+    }
+
+    return deepfw::core::nullopt;
+}
+
+
+bool deepfw::xml::gambi::assinar_documento(deepfw::xml::document &doc, const std::string &path_tag, const deepfw::core::byte_array &pkcs12_data, const std::string &pkcs12_password)
 {
     std::string certificate_data;
     deepfw_gambi_private_key private_key;
@@ -436,23 +492,16 @@ bool deepfw::xml::gambi::assinar_documento(deepfw::xml::document &doc, const std
         return false;
     }
 
-    deepfw::xml::element &root_element = opt_root_element.value().get();
+    /// first  -> parent
+    /// second -> child
+    auto element_found = get_element_by_path(path_tag, opt_root_element.value());
 
-    deepfw::core::optional<deepfw::xml::node_ref<deepfw::xml::element>> opt_element_to_be_signed;
-
-    for(deepfw::xml::node::iterator it = root_element.begin(); it != root_element.end(); ++it) {
-        if((*it).get().type() == deepfw::xml::node_type::element && (*it).get().name() == element_name) {
-            opt_element_to_be_signed = deepfw::xml::node_ref<deepfw::xml::element>(deepfw::xml::node_cast<deepfw::xml::element &>((*it).get()));
-            break;
-        }
-    }
-
-    if(!opt_element_to_be_signed.has_value()) {
+    if(!element_found.has_value()) {
         /* FIXME: set error, elemento 'element_name' não encontrado */
         return false;
     }
 
-    deepfw::xml::element &element_to_be_signed = opt_element_to_be_signed.value().get();
+    deepfw::xml::element &element_to_be_signed = element_found.value().second.get();
 
     deepfw::core::optional<deepfw::xml::attribute> opt_id_attr = element_to_be_signed.get_attribute("Id");
 
@@ -461,7 +510,7 @@ bool deepfw::xml::gambi::assinar_documento(deepfw::xml::document &doc, const std
         return false;
     }
 
-    deepfw_gambi_signature_tree sign_tree(root_element);
+    deepfw_gambi_signature_tree sign_tree(&element_found.value().first.get());
 
     sign_tree.set_certificate_data(certificate_data);
     sign_tree.set_referenced_uri("#" + opt_id_attr.value().get_value());
@@ -475,7 +524,103 @@ bool deepfw::xml::gambi::assinar_documento(deepfw::xml::document &doc, const std
     std::string signed_as_base64;
     const std::string c14n_sign = deepfw::xml::gambi::canonicalizar_documento(doc, sign_tree.get_signed_info_element(), nullptr);
 
-    if(!deepfw_gambi_sign_xml(c14n_sign, private_key, signed_as_base64))
+    /*if(!deepfw_gambi_sign_xml(c14n_sign, private_key, signed_as_base64))
+        return false;*/
+
+    sign_tree.set_signature_value(signed_as_base64);
+
+    return true;
+}
+
+bool deepfw::xml::gambi::assinar_documento(deepfw::xml::document &doc, const std::string &path_tag, const deepfw::cryptography::x509_certificate &certificate, const deepfw::cryptography::evp_private_key &evp_private_key)
+{
+    deepfw::core::result_status status;
+    deepfw::core::optional<deepfw::xml::node_ref<deepfw::xml::element>> opt_root_element = doc.get_root_element();
+
+    if(!opt_root_element.has_value()) {
+        /* FIXME: set error, documento inválido */
+        return false;
+    }
+
+    auto element_found = get_element_by_path(path_tag, opt_root_element.value());
+
+    if(!element_found.has_value()) {
+        /* FIXME: set error,  elemento em 'path_tag' nao encontrado */
+        return false;
+    }
+
+    deepfw::xml::element &element_to_be_signed = element_found.value().second.get();
+
+    deepfw::core::optional<deepfw::xml::attribute> opt_id_attr = element_to_be_signed.get_attribute("Id");
+
+    if(!opt_id_attr.has_value()) {
+        /* FIXME: set error, elemento 'element_name' não possui o atributo "Id" */
+        return false;
+    }
+
+    deepfw_gambi_signature_tree sign_tree(&element_found.value().first.get());
+
+    auto der = deepfw::cryptography::save_x509_certificate(deepfw::cryptography::encoding::pem, certificate, status);
+
+    if(!status.has_succedded() || !der.has_value())
+        return false;
+
+    auto pem = deepfw::core::binary_encoder::encode(deepfw::core::binary_encoding::base64, der.value());
+
+    sign_tree.set_certificate_data(pem); /* certificate::to_pem retorna em base64 */
+    sign_tree.set_referenced_uri("#" + opt_id_attr.value().get_value());
+
+    deepfw::cryptography::cryptographic_hash crypto_hash(deepfw::cryptography::cryptographic_hash::algorithm::sha1);
+
+    crypto_hash.update(deepfw::xml::gambi::canonicalizar_documento(doc, element_to_be_signed, &sign_tree.get_signature_element()));
+
+    sign_tree.set_digest_value(deepfw::core::binary_encoder::encode(deepfw::core::binary_encoding::base64, crypto_hash.finish()));
+
+    std::string signed_as_base64;
+    const std::string c14n_sign = deepfw::xml::gambi::canonicalizar_documento(doc, sign_tree.get_signed_info_element(), nullptr);
+
+    if(!deepfw_gambi_sign_xml(c14n_sign, evp_private_key, signed_as_base64))
+        return false;
+
+    sign_tree.set_signature_value(signed_as_base64);
+
+    return true;
+}
+
+bool deepfw::xml::gambi::assinar_elemento(deepfw::xml::document &doc, deepfw::xml::element &parent, deepfw::xml::element &element, const deepfw::cryptography::x509_certificate &certificate, const deepfw::cryptography::evp_private_key &evp_private_key)
+{
+    deepfw::core::result_status status;
+    deepfw::core::optional<deepfw::xml::attribute> opt_id_attr = element.get_attribute("Id");
+
+    if(!opt_id_attr.has_value()) {
+        /* FIXME: set error, elemento 'element_name' não possui o atributo "Id" */
+        return false;
+    }
+
+    deepfw::xml::element signature("Signature");
+
+    deepfw_gambi_signature_tree sign_tree(&parent);
+
+    auto der = deepfw::cryptography::save_x509_certificate(deepfw::cryptography::encoding::pem, certificate, status);
+
+    if(!status.has_succedded() || !der.has_value())
+        return false;
+
+    auto pem = deepfw::core::binary_encoder::encode(deepfw::core::binary_encoding::base64, der.value());
+
+    sign_tree.set_certificate_data(pem); /* certificate::to_pem retorna em base64 */
+    sign_tree.set_referenced_uri("#" + opt_id_attr.value().get_value());
+
+    deepfw::cryptography::cryptographic_hash crypto_hash(deepfw::cryptography::cryptographic_hash::algorithm::sha1);
+
+    crypto_hash.update(deepfw::xml::gambi::canonicalizar_documento(doc, element, nullptr));
+
+    sign_tree.set_digest_value(deepfw::core::binary_encoder::encode(deepfw::core::binary_encoding::base64, crypto_hash.finish()));
+
+    std::string signed_as_base64;
+    const std::string c14n_sign = deepfw::xml::gambi::canonicalizar_documento(doc, sign_tree.get_signed_info_element(), nullptr);
+
+    if(!deepfw_gambi_sign_xml(c14n_sign, evp_private_key, signed_as_base64))
         return false;
 
     sign_tree.set_signature_value(signed_as_base64);
