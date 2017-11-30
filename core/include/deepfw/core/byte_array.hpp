@@ -149,7 +149,7 @@ private:
             iterator new_pos = ret;
 
             while(first != last) {
-                new_pos = this->insert(new_pos, *first);
+                new_pos = this->insert(++new_pos, *first);
                 first++;
             }
         } else {
