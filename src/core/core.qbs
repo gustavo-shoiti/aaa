@@ -19,6 +19,7 @@ DeepLibrary {
         "result_category.hpp",
         "result_status.hpp",
         "small_string.hpp",
+        "system_result_code.hpp",
         "time.hpp",
         "utility.hpp",
         "variant.hpp",
@@ -45,6 +46,7 @@ DeepLibrary {
         "optional.cpp",
         "result_category.cpp",
         "result_status.cpp",
+        "system_result_code.cpp",
         "time.cpp",
 
         // detail
