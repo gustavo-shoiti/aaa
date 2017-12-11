@@ -65,7 +65,7 @@ public:
     result_status &operator=(const result_status &other) = default;
 
     template <typename E>
-    explicit result_status(E &&e, std::enable_if_t<deepfw::core::is_result_status_enum<E>::value> * = nullptr) noexcept(noexcept(std::declval<result_status>() = std::forward<E>(e)))
+    result_status(E &&e, std::enable_if_t<deepfw::core::is_result_status_enum<E>::value> * = nullptr) noexcept(noexcept(std::declval<result_status>() = std::forward<E>(e)))
         : result_status()
     {
         *this = std::forward<E>(e);
