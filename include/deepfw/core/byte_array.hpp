@@ -60,6 +60,11 @@ public:
         this->assign(first, last);
     }
 
+    template <std::size_t N>
+    byte_array(const char (&str)[N]) : byte_array{str, str + N - 1}
+    {
+    }
+
     iterator begin() noexcept;
     const_iterator begin() const noexcept;
     const_iterator cbegin() const noexcept;
@@ -82,6 +87,11 @@ public:
     template <typename InputIterator, typename = byte_array::require_input_iterator<InputIterator>>
     void assign(InputIterator first, InputIterator last) {
         this->assign_it(deepfw::core::detail::unwrap_iterator(first), deepfw::core::detail::unwrap_iterator(last));
+    }
+
+    template <std::size_t N>
+    void assign(const char (&str)[N]) {
+        this->assign(str, str + N - 1);
     }
 
     reference at(size_type pos);
@@ -107,6 +117,11 @@ public:
         return this->insert_it(pos, deepfw::core::detail::unwrap_iterator(first), deepfw::core::detail::unwrap_iterator(last));
     }
 
+    template <std::size_t N>
+    iterator insert(const_iterator pos, const char (&str)[N]) {
+        return this->insert(pos, str, str + N - 1);
+    }
+
     iterator erase(const_iterator pos);
     iterator erase(const_iterator first, const_iterator last);
     void push_back(byte_type value);
@@ -123,6 +138,12 @@ public:
     byte_array &operator=(byte_array &&other) noexcept;
     byte_array &operator=(const byte_array &other);
     byte_array &operator=(std::initializer_list<unsigned char> ilist);
+
+    template <std::size_t N>
+    byte_array &operator=(const char (&str)[N]) {
+        this->assign(str);
+        return *this;
+    }
 
     reference operator[](size_type pos);
     const_reference operator[](size_type pos) const;
@@ -159,7 +180,9 @@ private:
         return ret;
     }
 
+    void assign_it(const char *first, const char *last);
     void assign_it(const_pointer first, const_pointer last);
+    iterator insert_it(const_iterator pos, const char *first, const char *last);
     iterator insert_it(const_iterator pos, const_pointer first, const_pointer last);
 };
 

@@ -556,6 +556,12 @@ deepfw::core::byte_array::const_reference deepfw::core::byte_array::operator[](d
     return this->data()[pos];
 }
 
+void deepfw::core::byte_array::assign_it(const char *first, const char *last)
+{
+    this->assign_it(reinterpret_cast<deepfw::core::byte_array::const_pointer>(first),
+                    reinterpret_cast<deepfw::core::byte_array::const_pointer>(last));
+}
+
 void deepfw::core::byte_array::assign_it(deepfw::core::byte_array::const_pointer first, deepfw::core::byte_array::const_pointer last)
 {
     DEEPFW_D(this);
@@ -564,6 +570,13 @@ void deepfw::core::byte_array::assign_it(deepfw::core::byte_array::const_pointer
 
     byte_array_impl::resize(d, new_size);
     byte_array_impl::copy(d, first, last);
+}
+
+deepfw::core::byte_array::iterator deepfw::core::byte_array::insert_it(deepfw::core::byte_array::const_iterator pos, const char *first, const char *last)
+{
+    return this->insert_it(pos,
+                           reinterpret_cast<deepfw::core::byte_array::const_pointer>(first),
+                           reinterpret_cast<deepfw::core::byte_array::const_pointer>(last));
 }
 
 deepfw::core::byte_array::iterator deepfw::core::byte_array::insert_it(deepfw::core::byte_array::const_iterator pos,
