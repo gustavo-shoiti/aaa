@@ -72,8 +72,8 @@ public:
     }
 
     template <typename E>
-    std::enable_if_t<deepfw::core::is_result_status_enum<E>::value, result_status &> operator=(E &&e) noexcept(noexcept(deepfw::core::get_result_enum_category(e))) {
-        this->set_data(deepfw::core::get_result_enum_category(e), deepfw::core::result_severity::error, static_cast<int>(e));
+    std::enable_if_t<deepfw::core::is_result_status_enum<E>::value, result_status &> operator=(E &&e) noexcept(noexcept(get_result_enum_category(e))) {
+        this->set_data(get_result_enum_category(e), deepfw::core::result_severity::error, static_cast<int>(e));
         return *this;
     }
 
