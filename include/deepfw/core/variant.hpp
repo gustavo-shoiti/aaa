@@ -4,6 +4,7 @@
 #include "deepfw/core/minmax.hpp"
 
 #include <type_traits>
+#include <utility>
 
 namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
@@ -199,18 +200,18 @@ class variant
     template <typename T, typename Func, unsigned int N = 0> struct v_visit_type_list;
 
     template <typename Head, typename Func, unsigned int N> struct v_visit_type_list<deepfw::core::detail::type_list<Head, deepfw::core::detail::last_item_tag>, Func, N> {
-        static void run(Func f, const void *storage, unsigned int current_index) {
+        static void run(Func &&f, const void *storage, unsigned int current_index) {
             if(current_index == N)
-                f(*reinterpret_cast<const Head *>(storage));
+                std::forward<Func>(f)(*reinterpret_cast<const Head *>(storage));
         }
     };
 
     template <typename Head, typename Tail, typename Func, unsigned int N> struct v_visit_type_list<deepfw::core::detail::type_list<Head, Tail>, Func, N> {
         static void run(Func f, const void *storage, unsigned int current_index) {
             if(current_index == N)
-                f(*reinterpret_cast<const Head *>(storage));
+                std::forward<Func>(f)(*reinterpret_cast<const Head *>(storage));
             else
-                variant::v_visit_type_list<Tail, Func, N + 1>::run(f, storage, current_index);
+                variant::v_visit_type_list<Tail, Func, N + 1>::run(std::forward<Func>(f), storage, current_index);
         }
     };
 
@@ -251,8 +252,8 @@ public:
     }
 
     template <typename F>
-    inline void visit(F func) const {
-        variant::v_visit_type_list<v_type_list, F>::run(func, &this->storage_, this->index_);
+    inline void visit(F &&func) const {
+        variant::v_visit_type_list<v_type_list, F>::run(std::forward<F>(func), &this->storage_, this->index_);
     }
 
 //    template <typename F>
