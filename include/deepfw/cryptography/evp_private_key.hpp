@@ -14,8 +14,6 @@ namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace cryptography {
 
-class evp_private_key;
-
 
 class DEEPFW_CRYPTOGRAPHYLIBRARY_PUBLIC evp_private_key {
 
