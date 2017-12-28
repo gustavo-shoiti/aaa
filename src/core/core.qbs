@@ -19,6 +19,7 @@ DeepLibrary {
         "result_category.hpp",
         "result_status.hpp",
         "small_string.hpp",
+        "stopwatch.hpp",
         "time.hpp",
         "utility.hpp",
         "variant.hpp",
@@ -45,6 +46,7 @@ DeepLibrary {
         "optional.cpp",
         "result_category.cpp",
         "result_status.cpp",
+        "stopwatch.cpp",
         "time.cpp",
 
         // detail
