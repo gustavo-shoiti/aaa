@@ -36,6 +36,7 @@ DeepLibrary {
         "node_ref.hpp",
         "node_type.hpp",
         "text.hpp",
+        "walker.hpp",
 
         // detail
         "detail/backend.hpp",
@@ -67,6 +68,7 @@ DeepLibrary {
         "node.cpp",
         "node_ref.cpp",
         "text.cpp",
+        "walker.cpp",
 
         // detail
         "detail/node_storage.cpp",
