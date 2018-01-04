@@ -167,8 +167,8 @@ DEEPFW_XMLLIBRARY_PUBLIC bool operator!=(const deepfw::xml::node::const_iterator
 
 namespace detail {
 
-template <typename T> T *node_cast_impl(deepfw::xml::node *);
-template <typename T> const T *node_cast_impl(const deepfw::xml::node *);
+template <typename T> T *node_cast_impl(deepfw::xml::node *) = delete;
+template <typename T> const T *node_cast_impl(const deepfw::xml::node *) = delete;
 
 template <>
 inline deepfw::xml::node *node_cast_impl(deepfw::xml::node *p) { return p; }

@@ -1,6 +1,8 @@
 #include "deepfw/xml/walker.hpp"
 
 #include "deepfw/xml/document.hpp"
+#include "deepfw/xml/cdata_section.hpp"
+#include "deepfw/xml/text.hpp"
 
 namespace  {
 
