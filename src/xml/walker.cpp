@@ -25,12 +25,7 @@ public:
     }
 
     void traverse_element(apply_const_if<UseConstNodes, deepfw::xml::element> &e, deepfw::core::result_status &rs) {
-        for(decltype(auto) n_ref : e) {
-            this->select_and_visit(n_ref.get(), rs);
-
-            if(rs.has_failed())
-                break;
-        }
+        this->select_and_visit(e, rs);
     }
 
     std::string get_current_path() const {
@@ -46,6 +41,9 @@ public:
         return current_path;
     }
 
+    PublicWalker * public_walker_;
+
+private:
     void select_and_visit(apply_const_if<UseConstNodes, deepfw::xml::node> &n, deepfw::core::result_status &rs) {
         switch(n.type()) {
         case deepfw::xml::node_type::element: {
@@ -54,7 +52,7 @@ public:
             this->current_path_components_.push_back(el.name());
 
             if(this->public_walker_->begin_visit_node(el, rs)) {
-                this->traverse_element(el, rs);
+                this->visit_children(el, rs);
                 this->public_walker_->end_visit_node(el, rs);
             }
 
@@ -77,8 +75,16 @@ public:
         }
     }
 
+    void visit_children(apply_const_if<UseConstNodes, deepfw::xml::element> &e, deepfw::core::result_status &rs) {
+        for(decltype(auto) n_ref : e) {
+            this->select_and_visit(n_ref.get(), rs);
+
+            if(rs.has_failed())
+                break;
+        }
+    }
+
     std::vector<std::string> current_path_components_;
-    PublicWalker * public_walker_;
 };
 
 typedef walker_data<deepfw::xml::walker, true> internal_walker;
