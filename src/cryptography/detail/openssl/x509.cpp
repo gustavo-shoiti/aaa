@@ -60,24 +60,18 @@ deepfw::core::byte_array deepfw::cryptography::detail::openssl::x509::to_pem() c
         return {};
     }
 
-    std::size_t size = bio->num_write + 1;
-    char * internal_pem = new char[size];
+    deepfw::core::byte_array pem;
 
-    if (internal_pem == nullptr) {
-        BIO_free(bio);
-        return {};
-    }
+    pem.assign(BIO_number_written(bio), 0);
 
-    std::memset(internal_pem, 0, size);
-    BIO_read(bio, internal_pem, deepfw::core::adjust_integral<int>(size - 1));
+    const int bytes_written = BIO_read(bio, pem.data(), deepfw::core::adjust_integral<int>(pem.size()));
 
     BIO_free(bio);
 
-    deepfw::core::byte_array pem;
+    if(bytes_written < 1)
+        return {};
 
-    pem.insert(pem.begin(), &internal_pem[0], &internal_pem[size]);
-    delete[] internal_pem;
+    pem.resize(deepfw::core::adjust_integral<std::size_t>(bytes_written));
 
     return pem;
 }
-
