@@ -19,7 +19,7 @@ public:
     signed short int get_factor() const; /* [C++11]: noexcept */
     signed long long int get_number() const; /* [C++11]: noexcept */
 
-    std::string to_string(unsigned int len_integer, unsigned int len_fractional, char separator = '.', bool zero_left = false) const;
+    std::string to_string(unsigned int len_fractional, char separator = '.') const;
 
 private:
     signed short int factor_;

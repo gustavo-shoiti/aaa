@@ -51,7 +51,7 @@ signed long long deepfw::core::decimal::get_number() const
     return this->number_;
 }
 
-std::string deepfw::core::decimal::to_string(unsigned int len_integer, unsigned int len_fractional, char separator, bool zero_left) const
+std::string deepfw::core::decimal::to_string(unsigned int len_fractional, char separator) const
 {
     long double numero = this->get_number() * std::pow(10.0L, this->get_factor());
 
@@ -59,13 +59,7 @@ std::string deepfw::core::decimal::to_string(unsigned int len_integer, unsigned 
     str.imbue(std::locale(str.getloc(), new ::lc_separator(separator)));
 
     str << std::fixed;
-
-    len_fractional = deepfw::core::adjust_integral<unsigned int>(deepfw::core::absolute_number(this->factor_));
-
-    if(len_integer > 0 && zero_left)
-        str << std::setw(len_integer + len_fractional + 1) << std::setfill('0');
-
-    str << std::setprecision(len_fractional) << numero;
+    str << std::setprecision(deepfw::core::adjust_integral<int>(len_fractional)) << numero;
 
     return str.str();
 }
