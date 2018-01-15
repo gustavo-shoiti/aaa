@@ -21,31 +21,38 @@ DeepLibrary {
         libraryName: "core"
     }
 
-    deepHeaders: [
-        "cryptographic_hash.hpp",
-        "encoding.hpp",
-        "evp_private_key.hpp",
-        "pkcs12.hpp",
-        "x509_certificate.hpp",
+    DeepHeaderGroup {
+        files: [
+            "cryptography.hpp",
 
-        // detail
-        "detail/config.hpp",
+            // cryptography
+            "cryptography/cryptographic_hash.hpp",
+            "cryptography/encoding.hpp",
+            "cryptography/evp_private_key.hpp",
+            "cryptography/pkcs12.hpp",
+            "cryptography/x509_certificate.hpp",
 
-        // detail/openssl
-        "detail/openssl/evp_pkey.hpp",
-        "detail/openssl/evp_pkey_type.hpp",
-        "detail/openssl/x509.hpp"
-    ]
+            // cryptography/detail
+            "cryptography/detail/config.hpp",
 
-    deepSources: [
-        "cryptographic_hash.cpp",
-        "evp_private_key.cpp",
-        "pkcs12.cpp",
-        "x509_certificate.cpp",
+            // cryptography/detail/openssl
+            "cryptography/detail/openssl/evp_pkey.hpp",
+            "cryptography/detail/openssl/evp_pkey_type.hpp",
+            "cryptography/detail/openssl/x509.hpp"
+        ]
+    }
 
-        // detail/openssl
-        "detail/openssl/evp_pkey.cpp",
-        "detail/openssl/evp_pkey_type.cpp",
-        "detail/openssl/x509.cpp"
-    ]
+    DeepSourceGroup {
+        files: [
+            "cryptographic_hash.cpp",
+            "evp_private_key.cpp",
+            "pkcs12.cpp",
+            "x509_certificate.cpp",
+
+            // detail/openssl
+            "detail/openssl/evp_pkey.cpp",
+            "detail/openssl/evp_pkey_type.cpp",
+            "detail/openssl/x509.cpp"
+        ]
+    }
 }
