@@ -26,57 +26,64 @@ DeepLibrary {
 
     deepLibraryName: "xml"
 
-    deepHeaders: [
-        "attribute.hpp",
-        "cdata_section.hpp",
-        "context.hpp",
-        "document.hpp",
-        "element.hpp",
-        "node.hpp",
-        "node_ref.hpp",
-        "node_type.hpp",
-        "text.hpp",
-        "walker.hpp",
+    DeepHeaderGroup {
+        files: [
+            "xml.hpp",
 
-        // detail
-        "detail/backend.hpp",
-        "detail/backend_storage.hpp",
-        "detail/config.hpp",
-        "detail/context_impl.hpp",
-        "detail/node_storage.hpp",
+            // xml
+            "xml/attribute.hpp",
+            "xml/cdata_section.hpp",
+            "xml/context.hpp",
+            "xml/document.hpp",
+            "xml/element.hpp",
+            "xml/node.hpp",
+            "xml/node_ref.hpp",
+            "xml/node_type.hpp",
+            "xml/text.hpp",
+            "xml/walker.hpp",
 
-        // detail/backend/libxml2
-        "detail/backend/libxml2/backend_data.hpp",
-        "detail/backend/libxml2/backend_impl.hpp",
-        "detail/backend/libxml2/cdata_section_handler.hpp",
-        "detail/backend/libxml2/document_handler.hpp",
-        "detail/backend/libxml2/element_handler.hpp",
-        "detail/backend/libxml2/iterator_handler.hpp",
-        "detail/backend/libxml2/node_handler.hpp",
-        "detail/backend/libxml2/text_handler.hpp",
+            // xml/detail
+            "xml/detail/backend.hpp",
+            "xml/detail/backend_storage.hpp",
+            "xml/detail/config.hpp",
+            "xml/detail/context_impl.hpp",
+            "xml/detail/node_storage.hpp",
 
-        // gambi
-        "gambi/gambi.hpp"
-    ]
+            // xml/detail/backend/libxml2
+            "xml/detail/backend/libxml2/backend_data.hpp",
+            "xml/detail/backend/libxml2/backend_impl.hpp",
+            "xml/detail/backend/libxml2/cdata_section_handler.hpp",
+            "xml/detail/backend/libxml2/document_handler.hpp",
+            "xml/detail/backend/libxml2/element_handler.hpp",
+            "xml/detail/backend/libxml2/iterator_handler.hpp",
+            "xml/detail/backend/libxml2/node_handler.hpp",
+            "xml/detail/backend/libxml2/text_handler.hpp",
 
-    deepSources: [
-        "attribute.cpp",
-        "cdata_section.cpp",
-        "context.cpp",
-        "document.cpp",
-        "element.cpp",
-        "node.cpp",
-        "node_ref.cpp",
-        "text.cpp",
-        "walker.cpp",
+            // xml/gambi
+            "xml/gambi/gambi.hpp"
+        ]
+    }
 
-        // detail
-        "detail/node_storage.cpp",
+    DeepSourceGroup {
+        files: [
+            "attribute.cpp",
+            "cdata_section.cpp",
+            "context.cpp",
+            "document.cpp",
+            "element.cpp",
+            "node.cpp",
+            "node_ref.cpp",
+            "text.cpp",
+            "walker.cpp",
 
-        // detail/backend/libxml2
-        "detail/backend/libxml2/backend_impl.cpp",
+            // detail
+            "detail/node_storage.cpp",
 
-        // gambi
-        "gambi/gambi.cpp",
-    ]
+            // detail/backend/libxml2
+            "detail/backend/libxml2/backend_impl.cpp",
+
+            // gambi
+            "gambi/gambi.cpp",
+        ]
+    }
 }
