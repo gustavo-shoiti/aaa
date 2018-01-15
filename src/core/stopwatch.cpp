@@ -57,7 +57,7 @@ void deepfw::core::stopwatch::start()
 
     deepfw_stopwatch_ensure_data_created(d);
 
-    d->start_time_ = std::chrono::steady_clock::now();
+    d->start_time_ = stopwatch_data::clock_type::now();
 }
 
 void deepfw::core::stopwatch::reset()
@@ -76,7 +76,7 @@ std::chrono::milliseconds deepfw::core::stopwatch::split()
         /* FIXME: use deepfw::core::result_status or throw exception? */
     }
 
-    const auto current_time = std::chrono::steady_clock::now();
+    const auto current_time = stopwatch_data::clock_type::now();
     auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(current_time - d->start_time_);
 
     d->start_time_ = current_time;
