@@ -33,7 +33,7 @@ private:
     static no_t test(...) noexcept;
 
 public:
-    static constexpr bool value = std::is_enum<T>::value && (sizeof(test<std::decay_t<T>>(nullptr)) == sizeof(yes_t));
+    static constexpr bool value = std::is_enum<std::decay_t<T>>::value  && (sizeof(test<std::decay_t<T>>(nullptr)) == sizeof(yes_t));
 };
 
 class DEEPFW_CORELIBRARY_PUBLIC result_status final
