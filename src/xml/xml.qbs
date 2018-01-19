@@ -24,6 +24,11 @@ DeepLibrary {
         libraryName: "core"
     }
 
+    DeepLibraryDependency {
+        moduleName: "base"
+        libraryName: "launcher"
+    }
+
     deepLibraryName: "xml"
 
     DeepHeaderGroup {

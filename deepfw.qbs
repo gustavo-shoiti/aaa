@@ -8,6 +8,7 @@ DeepModule {
     deepModuleStatusVersion: "dev"
 
     references: [
-        "src/src.qbs"
+        "src/src.qbs",
+        "test_test_test/test_test_test.qbs"
     ]
 }

@@ -12,6 +12,9 @@ DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace launcher {
 
 enum class third_party_library : unsigned int {
+    curl,
+    openssl,
+    libxml2
 };
 
 class DEEPFW_LAUNCHERLIBRARY_PUBLIC abstract_library_dependency

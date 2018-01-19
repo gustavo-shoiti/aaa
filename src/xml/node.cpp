@@ -1,6 +1,22 @@
 #include "deepfw/xml/node.hpp"
 #include "deepfw/xml/detail/backend.hpp"
 
+#include "deepfw/launcher/dependency_registry.hpp"
+
+namespace {
+
+class test_deps final : public deepfw::launcher::abstract_library_dependency
+{
+public:
+    deepfw::launcher::third_party_library get_3rdparty_library() const noexcept override {
+        return deepfw::launcher::third_party_library::libxml2;
+    }
+};
+
+}
+
+static test_deps askdhhsajkadsjdas;
+
 deepfw::xml::node::iterator deepfw::xml::node::begin()
 {
     return this->cbegin().it_;
