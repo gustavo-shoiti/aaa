@@ -10,11 +10,6 @@ namespace xml {
 class DEEPFW_XMLLIBRARY_PUBLIC context
 {
 public:
-    bool initialize();
-    void finalize();
-    bool thread_initialize();
-    void thread_finalize();
-
      static context &instance(); /* [C++11]: noexcept */
 
 protected:

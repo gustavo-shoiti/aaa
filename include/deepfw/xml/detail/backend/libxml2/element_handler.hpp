@@ -17,9 +17,13 @@ namespace detail {
 namespace backend {
 namespace libxml2 {
 
+class backend_impl;
+
 class DEEPFW_XMLLIBRARY_PRIVATE element_handler
 {
 public:
+    explicit element_handler(deepfw::xml::detail::backend::libxml2::backend_impl &ctx) noexcept;
+
     void construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const std::string &name);
     void destruct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage); /* [C++11]: noexcept */
     void copy_construct(deepfw::xml::detail::backend::libxml2::backend_data_helper target, deepfw::xml::detail::backend::libxml2::const_backend_data_helper source);
@@ -37,6 +41,8 @@ public:
 
 private:
     void construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, xmlNode *node);
+
+    deepfw::xml::detail::backend::libxml2::backend_impl &ctx_;
 };
 
 } /* libxml2 */
@@ -46,9 +52,21 @@ private:
 DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
 
+/*
+* A inclusão destes arquivos é feita aqui para evitar problemas com
+* recursividade e para permitir a dependencia circular.
+*/
+#include "deepfw/xml/detail/backend/libxml2/backend_impl.hpp"
+/* */
+
+inline deepfw::xml::detail::backend::libxml2::element_handler::element_handler(deepfw::xml::detail::backend::libxml2::backend_impl &ctx) noexcept
+    : ctx_(ctx)
+{
+}
+
 inline void deepfw::xml::detail::backend::libxml2::element_handler::construct(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const std::string &name)
 {
-    xmlNode * const node = xmlNewNode(nullptr, reinterpret_cast<const xmlChar *>(name.c_str())); /* FIXME: criar uma função segura para executar o cast do xmlChar */
+    xmlNode * const node = this->ctx_.get_functions()->xmlNewNode(nullptr, reinterpret_cast<const xmlChar *>(name.c_str())); /* FIXME: criar uma função segura para executar o cast do xmlChar */
 
     if(node == nullptr) {
         /* FIXME: set error */
@@ -68,8 +86,8 @@ inline void deepfw::xml::detail::backend::libxml2::element_handler::destruct(dee
             *
             * xmlAddChild()...
             */
-            xmlUnlinkNode(storage->node_);
-            xmlFreeNode(storage->node_);
+            this->ctx_.get_functions()->xmlUnlinkNode(storage->node_);
+            this->ctx_.get_functions()->xmlFreeNode(storage->node_);
         }
 
         storage->node_ = nullptr;
@@ -83,7 +101,7 @@ inline void deepfw::xml::detail::backend::libxml2::element_handler::copy_constru
     xmlNode *node = nullptr;
 
     if(source->node_ != nullptr) {
-        node = xmlCopyNode(source->node_, 1);
+        node = this->ctx_.get_functions()->xmlCopyNode(source->node_, 1);
 
         if(node == nullptr) {
             /* FIXME: set error */
@@ -130,10 +148,10 @@ inline void deepfw::xml::detail::backend::libxml2::element_handler::set_attribut
                                                                                   const std::string &value)
 {
     /* TODO: criar função para executar o typecast do xmlChar */
-    if(xmlSetNsProp(storage->node_,
-                    nullptr,
-                    reinterpret_cast<const xmlChar *>(name.c_str()),
-                    reinterpret_cast<const xmlChar *>(value.c_str())) == nullptr)
+    if(this->ctx_.get_functions()->xmlSetNsProp(storage->node_,
+                                                nullptr,
+                                                reinterpret_cast<const xmlChar *>(name.c_str()),
+                                                reinterpret_cast<const xmlChar *>(value.c_str())) == nullptr)
     {
         /* FIXME: set error */
     }
@@ -143,7 +161,7 @@ inline void deepfw::xml::detail::backend::libxml2::element_handler::unset_attrib
                                                                                     const std::string &name)
 {
     /* TODO: criar função para executar o typecast do xmlChar */
-    xmlUnsetProp(storage->node_, reinterpret_cast<const xmlChar *>(name.c_str()));
+    this->ctx_.get_functions()->xmlUnsetProp(storage->node_, reinterpret_cast<const xmlChar *>(name.c_str()));
 }
 
 inline bool deepfw::xml::detail::backend::libxml2::element_handler::get_attribute_value(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage,
@@ -151,7 +169,7 @@ inline bool deepfw::xml::detail::backend::libxml2::element_handler::get_attribut
                                                                                         std::string *value)
 {
     /* TODO: criar função para executar o typecast do xmlChar */
-    xmlAttr * const attr = xmlHasNsProp(storage->node_, reinterpret_cast<const xmlChar *>(name.c_str()), nullptr);
+    xmlAttr * const attr = this->ctx_.get_functions()->xmlHasNsProp(storage->node_, reinterpret_cast<const xmlChar *>(name.c_str()), nullptr);
 
     if(attr == nullptr)
         return false;
@@ -167,11 +185,11 @@ inline bool deepfw::xml::detail::backend::libxml2::element_handler::get_attribut
 
     if(value != nullptr) {
         /* FIXME: em caso de exception o pointeiro de 'contents' não é desalocado */
-        xmlChar * const contents = xmlNodeGetContent(reinterpret_cast<xmlNode *>(attr));
+        xmlChar * const contents = this->ctx_.get_functions()->xmlNodeGetContent(reinterpret_cast<xmlNode *>(attr));
 
         if(contents != nullptr) {
             *value = reinterpret_cast<char *>(contents); /* TODO: criar função para executar o typecast do xmlChar */
-            xmlFree(contents);
+            this->ctx_.get_functions()->xmlFree(contents);
         }
     }
 
@@ -185,13 +203,13 @@ inline std::vector<std::pair<std::string, std::string>> deepfw::xml::detail::bac
 
     while(attr != nullptr) {
         /* FIXME: em caso de exception o pointeiro de 'contents' não é desalocado */
-        xmlChar * const contents = xmlNodeGetContent(reinterpret_cast<xmlNode *>(attr));
+        xmlChar * const contents = this->ctx_.get_functions()->xmlNodeGetContent(reinterpret_cast<xmlNode *>(attr));
 
         if(contents != nullptr) {
             /* TODO: criar função para executar o typecast do xmlChar */
             attributes.push_back(std::make_pair<std::string, std::string>(reinterpret_cast<const char *>(attr->name),
                                                                           reinterpret_cast<const char *>(contents)));
-            xmlFree(contents);
+            this->ctx_.get_functions()->xmlFree(contents);
         }
 
         attr = attr->next;
@@ -213,7 +231,7 @@ inline void deepfw::xml::detail::backend::libxml2::element_handler::append_child
         return;
     }
 
-    xmlNode *inserted_node = xmlAddChild(storage->node_, child->node_);
+    xmlNode *inserted_node = this->ctx_.get_functions()->xmlAddChild(storage->node_, child->node_);
 
     if(inserted_node != nullptr) {
         child->node_ = inserted_node;

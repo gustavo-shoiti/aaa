@@ -5,7 +5,7 @@
 #include "deepfw/xml/node_type.hpp"
 #include "deepfw/xml/detail/backend_storage.hpp"
 
-#include <libxml/tree.h>
+#include "deep/launcher/libxml2/functions.hpp"
 
 #include <type_traits>
 

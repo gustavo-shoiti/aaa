@@ -22,11 +22,6 @@ public:
     context_impl();
     ~context_impl();
 
-    bool initialize_backend();
-    void finalize_backend();
-    bool thread_initialize_backend();
-    void thread_finalize_backend();
-
     node_handler_type get_node_handler();
     document_handler_type get_document_handler();
     element_handler_type get_element_handler();
@@ -51,30 +46,6 @@ inline deepfw::xml::detail::context_impl<Backend>::context_impl()
 template <typename Backend>
 inline deepfw::xml::detail::context_impl<Backend>::~context_impl()
 {
-}
-
-template <typename Backend>
-inline bool deepfw::xml::detail::context_impl<Backend>::initialize_backend()
-{
-    return this->backend_.on_global_initialize();
-}
-
-template <typename Backend>
-inline void deepfw::xml::detail::context_impl<Backend>::finalize_backend()
-{
-    return this->backend_.on_global_finalize();
-}
-
-template <typename Backend>
-inline bool deepfw::xml::detail::context_impl<Backend>::thread_initialize_backend()
-{
-    return this->backend_.on_thread_initialize();
-}
-
-template <typename Backend>
-inline void deepfw::xml::detail::context_impl<Backend>::thread_finalize_backend()
-{
-    return this->backend_.on_thread_finalize();
 }
 
 template <typename Backend>

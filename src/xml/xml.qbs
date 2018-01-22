@@ -3,25 +3,30 @@ import qbs.Probes
 
 DeepLibrary {
     Probes.PkgConfigProbe {
-        id: libxmlProbe
-        name: "libxml-2.0"
-    }
-
-    Probes.PkgConfigProbe {
         id: libcryptoProbe
         name: "libcrypto"
     }
 
-    condition: libxmlProbe.found && libcryptoProbe.found
+    condition: libcryptoProbe.found
 
-    cpp.defines: base.concat(libxmlProbe.defines, libcryptoProbe.defines)
-    cpp.includePaths: base.concat(libxmlProbe.includePaths, libcryptoProbe.includePaths)
-    cpp.libraryPaths: base.concat(libxmlProbe.libraryPaths, libcryptoProbe.libraryPaths)
-    cpp.dynamicLibraries: base.concat(libxmlProbe.libraries, libcryptoProbe.libraries)
+    cpp.defines: base.concat(libcryptoProbe.defines)
+    cpp.includePaths: base.concat(libcryptoProbe.includePaths)
+    cpp.libraryPaths: base.concat(libcryptoProbe.libraryPaths)
+    cpp.dynamicLibraries: base.concat(libcryptoProbe.libraries)
 
     DeepLibraryDependency {
         moduleName: "base"
         libraryName: "core"
+    }
+
+    DeepLibraryDependency {
+        moduleName: "base"
+        libraryName: "cryptography"
+    }
+
+    DeepLibraryDependency {
+        moduleName: "launcher"
+        libraryName: "libxml2"
     }
 
     deepLibraryName: "xml"

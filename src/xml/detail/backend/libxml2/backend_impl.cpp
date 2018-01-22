@@ -1,23 +1,19 @@
 #include "deepfw/xml/detail/backend/libxml2/backend_impl.hpp"
 
-/* FIXME: Utilizar xmlInitParser() e xmlCleanupParser() para evitar memory leak */
+#include "deep/launcher/libxml2/library_specification.hpp"
 
-/* TODO: inicializar callbacks para tratamento de erros nessas funções */
+static deep::launcher::libxml2::library_specification &s_launcher_libxml2_spec = deep::launcher::libxml2::library_specification::create_static_instance();
 
-bool deepfw::xml::detail::backend::libxml2::backend_impl::on_global_initialize()
-{
-    return true;
-}
-
-void deepfw::xml::detail::backend::libxml2::backend_impl::on_global_finalize()
+deepfw::xml::detail::backend::libxml2::backend_impl::backend_impl()
 {
 }
 
-bool deepfw::xml::detail::backend::libxml2::backend_impl::on_thread_initialize()
+deepfw::xml::detail::backend::libxml2::backend_impl::~backend_impl()
 {
-    return true;
 }
 
-void deepfw::xml::detail::backend::libxml2::backend_impl::on_thread_finalize()
+const deep::launcher::libxml2::functions *deepfw::xml::detail::backend::libxml2::backend_impl::get_functions() const noexcept
 {
+    return s_launcher_libxml2_spec.get_functions();
 }
+

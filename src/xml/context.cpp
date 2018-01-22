@@ -3,26 +3,6 @@
 
 static deepfw::xml::detail::backend_context *backend_ctx = nullptr; /* [C++11]: não utilizar ponteiro e mover para dentro de deepfw::xml::context::instance() */
 
-bool deepfw::xml::context::initialize()
-{
-    return static_cast<deepfw::xml::detail::backend_context *>(this)->initialize_backend();
-}
-
-void deepfw::xml::context::finalize()
-{
-    return static_cast<deepfw::xml::detail::backend_context *>(this)->finalize_backend();
-}
-
-bool deepfw::xml::context::thread_initialize()
-{
-    return static_cast<deepfw::xml::detail::backend_context *>(this)->thread_initialize_backend();
-}
-
-void deepfw::xml::context::thread_finalize()
-{
-    return static_cast<deepfw::xml::detail::backend_context *>(this)->thread_finalize_backend();
-}
-
 deepfw::xml::context &deepfw::xml::context::instance()
 {
     /* FIXME: este código tem que ser thread-safe */

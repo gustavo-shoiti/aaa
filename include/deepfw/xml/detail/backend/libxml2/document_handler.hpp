@@ -76,7 +76,7 @@ inline void deepfw::xml::detail::backend::libxml2::document_handler::destruct(de
 {
     if(storage->deref() == 0) {
         if(storage->document_ != nullptr && !storage->is_foreign())
-            xmlFreeDoc(storage->document_);
+            this->ctx_.get_functions()->xmlFreeDoc(storage->document_);
 
         storage->document_ = nullptr;
     }
@@ -89,7 +89,7 @@ inline void deepfw::xml::detail::backend::libxml2::document_handler::copy_constr
     xmlDoc * doc = nullptr;
 
     if(source->document_ != nullptr) {
-        doc = xmlCopyDoc(source->document_, 1);
+        doc = this->ctx_.get_functions()->xmlCopyDoc(source->document_, 1);
 
         if(doc == nullptr) {
             /* FIXME: set error */
@@ -124,7 +124,7 @@ inline void deepfw::xml::detail::backend::libxml2::document_handler::adopt(deepf
 
 inline bool deepfw::xml::detail::backend::libxml2::document_handler::construct_from_file(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const std::string &file)
 {
-    xmlDoc * const doc = xmlReadFile(file.c_str(), nullptr, 0);
+    xmlDoc * const doc = this->ctx_.get_functions()->xmlReadFile(file.c_str(), nullptr, 0);
 
     if(doc == nullptr) {
         /* FIXME: set error */
@@ -139,7 +139,7 @@ inline bool deepfw::xml::detail::backend::libxml2::document_handler::construct_f
 inline bool deepfw::xml::detail::backend::libxml2::document_handler::construct_from_buffer(deepfw::xml::detail::backend::libxml2::backend_data_helper storage, const char *buffer, std::size_t buffer_size)
 {
     /* FIXME: integer overflow */
-    xmlDoc * const doc = xmlReadMemory(buffer, static_cast<int>(buffer_size), nullptr, nullptr, 0);
+    xmlDoc * const doc = this->ctx_.get_functions()->xmlReadMemory(buffer, static_cast<int>(buffer_size), nullptr, nullptr, 0);
 
     if(doc == nullptr) {
         /* FIXME: set error */
@@ -158,7 +158,7 @@ inline bool deepfw::xml::detail::backend::libxml2::document_handler::save_to_fil
         return false;
     }
 
-    if(xmlSaveFileEnc(file.c_str(), storage->document_, "UTF-8") == -1) {
+    if(this->ctx_.get_functions()->xmlSaveFileEnc(file.c_str(), storage->document_, "UTF-8") == -1) {
         /* FIXME: set error */
         return false;
     }
@@ -175,13 +175,14 @@ inline bool deepfw::xml::detail::backend::libxml2::document_handler::save_to_buf
 
     xmlChar *temp = nullptr;
     int sizeXml = 0;
-    xmlDocDumpMemoryEnc(storage->document_, &temp, &sizeXml, "UTF-8");
+    this->ctx_.get_functions()->xmlDocDumpMemoryEnc(storage->document_, &temp, &sizeXml, "UTF-8");
 
     if(sizeXml == 0 || temp == nullptr)
         return false;
 
     buffer.assign(temp, temp + sizeXml);
-    xmlFree(temp);
+
+    this->ctx_.get_functions()->xmlFree(temp);
 
     return true;
 }
@@ -191,7 +192,7 @@ inline bool deepfw::xml::detail::backend::libxml2::document_handler::get_root_el
     if(source->document_ == nullptr)
         return false;
 
-    xmlNode * const node = xmlDocGetRootElement(source->document_);
+    xmlNode * const node = this->ctx_.get_functions()->xmlDocGetRootElement(source->document_);
 
     if(node == nullptr)
         return false;
@@ -210,7 +211,7 @@ inline void deepfw::xml::detail::backend::libxml2::document_handler::append_chil
     }
 
     if(storage->document_ == nullptr) {
-        xmlDoc * const doc = xmlNewDoc(nullptr);
+        xmlDoc * const doc = this->ctx_.get_functions()->xmlNewDoc(nullptr);
 
         if(doc == nullptr) {
             /* FIXME: set error */
@@ -220,7 +221,7 @@ inline void deepfw::xml::detail::backend::libxml2::document_handler::append_chil
         storage->document_ = doc;
     }
 
-    xmlNode *inserted_node = xmlAddChild(storage->node_, child->node_);
+    xmlNode *inserted_node = this->ctx_.get_functions()->xmlAddChild(storage->node_, child->node_);
 
     if(inserted_node != nullptr) {
         child->node_ = inserted_node;
