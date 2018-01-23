@@ -1,45 +1,41 @@
 #include "deepfw/cryptography/detail/openssl/evp_pkey.hpp"
+#include "deepfw/cryptography/detail/openssl/launcher_support.hpp"
 
 #include "deepfw/core/binary_encoding.hpp"
-
-#include <openssl/rsa.h>
-#include <openssl/dsa.h>
-#include <openssl/ec.h>
-#include <openssl/pem.h>
 
 namespace  {
 
 /// função com alta taxa de erro
 inline EVP_PKEY * env_pkey_dup(EVP_PKEY * evp_pkey)
 {
-    EVP_PKEY * evp_pkey_dup = EVP_PKEY_new();
+    EVP_PKEY * evp_pkey_dup = deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_new();
 
     if(evp_pkey == nullptr)
         return nullptr;
 
-    if(EVP_PKEY_type(evp_pkey->type) == EVP_PKEY_RSA) {
+    if(deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_type(evp_pkey->type) == EVP_PKEY_RSA) {
 
-        RSA * rsa = EVP_PKEY_get1_RSA(evp_pkey);
-        EVP_PKEY_set1_RSA(evp_pkey_dup, rsa);
-        RSA_free(rsa);
+        RSA * rsa = deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_get1_RSA(evp_pkey);
+        deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_set1_RSA(evp_pkey_dup, rsa);
+        deepfw::cryptography::detail::openssl::get_functions()->RSA_free(rsa);
 
-    } else if(EVP_PKEY_type(evp_pkey->type) == EVP_PKEY_DSA) {
+    } else if(deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_type(evp_pkey->type) == EVP_PKEY_DSA) {
 
-        DSA * dsa = EVP_PKEY_get1_DSA(evp_pkey);
-        EVP_PKEY_set1_DSA(evp_pkey_dup, dsa);
-        DSA_free(dsa);
+        DSA * dsa = deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_get1_DSA(evp_pkey);
+        deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_set1_DSA(evp_pkey_dup, dsa);
+        deepfw::cryptography::detail::openssl::get_functions()->DSA_free(dsa);
 
-    } else if(EVP_PKEY_type(evp_pkey->type) == EVP_PKEY_DH) {
+    } else if(deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_type(evp_pkey->type) == EVP_PKEY_DH) {
 
-        DH * dh = EVP_PKEY_get1_DH(evp_pkey);
-        EVP_PKEY_set1_DH(evp_pkey_dup, dh);
-        DH_free(dh);
+        DH * dh = deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_get1_DH(evp_pkey);
+        deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_set1_DH(evp_pkey_dup, dh);
+        deepfw::cryptography::detail::openssl::get_functions()->DH_free(dh);
 
-    } else if(EVP_PKEY_type(evp_pkey->type) == EVP_PKEY_EC) {
+    } else if(deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_type(evp_pkey->type) == EVP_PKEY_EC) {
 
-        EC_KEY * ec = EVP_PKEY_get1_EC_KEY(evp_pkey);
-        EVP_PKEY_set1_EC_KEY(evp_pkey_dup, ec);
-        EC_KEY_free(ec);
+        EC_KEY * ec = deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_get1_EC_KEY(evp_pkey);
+        deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_set1_EC_KEY(evp_pkey_dup, ec);
+        deepfw::cryptography::detail::openssl::get_functions()->EC_KEY_free(ec);
 
     }
 
@@ -59,7 +55,7 @@ deepfw::cryptography::detail::openssl::evp_pkey::~evp_pkey()
     /* https://www.openssl.org/docs/man1.1.0/crypto/EVP_PKEY_free.html */
     /* se this->EVP_PKEY_ptr_ for nullptr, nada será feito */
     /* ocorrerá casos em que isto irá acontecer devido ao construtor de move */
-    EVP_PKEY_free(this->EVP_PKEY_ptr_);
+    deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_free(this->EVP_PKEY_ptr_);
 }
 
 deepfw::cryptography::detail::openssl::evp_pkey::evp_pkey(const deepfw::cryptography::detail::openssl::evp_pkey &other)
@@ -83,7 +79,7 @@ deepfw::core::byte_array deepfw::cryptography::detail::openssl::evp_pkey::to_der
     unsigned char *buffer = nullptr;
     unsigned char **x509_buffer = &buffer;
 
-    int size = i2d_PrivateKey(this->EVP_PKEY_ptr_, x509_buffer);
+    int size = deepfw::cryptography::detail::openssl::get_functions()->i2d_PrivateKey(this->EVP_PKEY_ptr_, x509_buffer);
 
     if(size == 0) {
         status.set_argument("", "");
@@ -92,7 +88,7 @@ deepfw::core::byte_array deepfw::cryptography::detail::openssl::evp_pkey::to_der
 
     deepfw::core::byte_array byte_array(&x509_buffer[0][0], &x509_buffer[0][size]);
 
-    OPENSSL_free(buffer);
+    deepfw::cryptography::detail::openssl::get_functions()->OPENSSL_free(buffer);
 
     return byte_array;
 }

@@ -1,13 +1,10 @@
 #include "deepfw/cryptography/pkcs12.hpp"
-
+#include "deepfw/cryptography/detail/openssl/launcher_support.hpp"
 #include "deepfw/cryptography/detail/openssl/evp_pkey_type.hpp"
 #include "deepfw/cryptography/detail/openssl/x509.hpp"
 #include "deepfw/cryptography/detail/openssl/evp_pkey.hpp"
 
 #include "deepfw/core/adjust_integral.hpp"
-
-#include <openssl/pkcs12.h>
-#include <openssl/err.h>
 
 namespace  {
 
@@ -23,29 +20,26 @@ DEEPFW_DEFINE_PIMPL(deepfw::cryptography::pkcs12, pkcs12_data)
 
 deepfw::core::optional<deepfw::cryptography::pkcs12> deepfw::cryptography::load_pkcs12(const deepfw::core::byte_array &bytes_pkcs12, const std::string &password, deepfw::core::result_status &status)
 {
-    BIO * bio = BIO_new_mem_buf(bytes_pkcs12.data(), deepfw::core::adjust_integral<int>(bytes_pkcs12.size()));
-
-    OpenSSL_add_all_algorithms();
-    ERR_load_crypto_strings();
+    BIO * bio = deepfw::cryptography::detail::openssl::get_functions()->BIO_new_mem_buf(bytes_pkcs12.data(), deepfw::core::adjust_integral<int>(bytes_pkcs12.size()));
 
     if(nullptr == bio) {
         status.set_argument("bio", "erro ao alocar bio");
     }
 
-    PKCS12 * p12 = d2i_PKCS12_bio(bio, nullptr);
-    BIO_free(bio);
+    PKCS12 * p12 = deepfw::cryptography::detail::openssl::get_functions()->d2i_PKCS12_bio(bio, nullptr);
+    deepfw::cryptography::detail::openssl::get_functions()->BIO_free(bio);
 
     X509 * x509 = nullptr;
     EVP_PKEY * pkey = nullptr;
     STACK_OF(X509) * ca = nullptr;
 
-    if(!PKCS12_parse(p12, password.data(), &pkey, &x509, &ca)) {
+    if(!deepfw::cryptography::detail::openssl::get_functions()->PKCS12_parse(p12, password.data(), &pkey, &x509, &ca)) {
         status.set_severity(deepfw::core::result_severity::error);
-        status.set_argument("parse", "erro ao efetuar parse do pkcs12, openssl: " + std::string(ERR_error_string(ERR_get_error(), nullptr)));
+        status.set_argument("parse", "erro ao efetuar parse do pkcs12, openssl: " + std::string(deepfw::cryptography::detail::openssl::get_functions()->ERR_error_string(deepfw::cryptography::detail::openssl::get_functions()->ERR_get_error(), nullptr)));
         return deepfw::core::nullopt;
     }
 
-    PKCS12_free(p12);
+    deepfw::cryptography::detail::openssl::get_functions()->PKCS12_free(p12);
 
     auto internal_x509 = deepfw::cryptography::load_x509_certificate(deepfw::cryptography::encoding::der, deepfw::cryptography::detail::openssl::x509(std::move(x509)).to_der(), status);
 

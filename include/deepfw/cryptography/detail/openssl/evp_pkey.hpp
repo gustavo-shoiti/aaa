@@ -7,7 +7,7 @@
 #include "deepfw/core/optional.hpp"
 #include "deepfw/core/pimpl.hpp"
 
-#include <openssl/evp.h>
+#include "deep/launcher/openssl/functions.hpp"
 
 #include <string>
 

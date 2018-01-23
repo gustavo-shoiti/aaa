@@ -5,7 +5,7 @@
 #include "deepfw/core/byte_array.hpp"
 #include "deepfw/core/pimpl.hpp"
 
-#include <openssl/x509.h>
+#include "deep/launcher/openssl/functions.hpp"
 
 #include <string>
 

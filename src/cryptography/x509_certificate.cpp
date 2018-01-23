@@ -1,16 +1,9 @@
 #include "deepfw/cryptography/x509_certificate.hpp"
 #include "deepfw/cryptography/detail/openssl/x509.hpp"
+#include "deepfw/cryptography/detail/openssl/launcher_support.hpp"
 
 #include "deepfw/core/adjust_integral.hpp"
 #include "deepfw/core/binary_encoding.hpp"
-#include <iostream>
-#include <ctime>
-
-#include <openssl/x509.h>
-#include <openssl/pkcs12.h>
-#include <openssl/ssl.h>
-#include <openssl/err.h>
-#include <openssl/asn1t.h>
 
 #include <regex>
 
@@ -67,7 +60,7 @@ inline X509 * X509_from_der(const deepfw::core::byte_array &byte_array)
     const unsigned char * buffer = byte_array.data();
     const unsigned char * x509_buffer = buffer;
 
-    d2i_X509(&x509, &x509_buffer, deepfw::core::adjust_integral<int>(byte_array.size()));
+    deepfw::cryptography::detail::openssl::get_functions()->d2i_X509(&x509, &x509_buffer, deepfw::core::adjust_integral<int>(byte_array.size()));
 
     return x509;
 }
@@ -76,12 +69,12 @@ inline X509 * X509_from_pem(const deepfw::core::byte_array &byte_array)
 {
     BIO * bio = nullptr;
 
-    if(BIO_write(bio, byte_array.data(), deepfw::core::adjust_integral<int>(byte_array.size())) > 0) {
+    if(deepfw::cryptography::detail::openssl::get_functions()->BIO_write(bio, byte_array.data(), deepfw::core::adjust_integral<int>(byte_array.size())) > 0) {
 
         X509 * x509 = nullptr;
-        x509 = PEM_read_bio_X509(bio, &x509, nullptr, nullptr);
+        x509 = deepfw::cryptography::detail::openssl::get_functions()->PEM_read_bio_X509(bio, &x509, nullptr, nullptr);
 
-        BIO_free(bio);
+        deepfw::cryptography::detail::openssl::get_functions()->BIO_free(bio);
 
         return x509;
     }
@@ -104,7 +97,7 @@ deepfw::core::optional<deepfw::cryptography::x509_certificate> deepfw::cryptogra
 
     if(x509 == nullptr) {
         status.set_severity(deepfw::core::result_severity::error);
-        status.set_argument("x509", "nao foi possivel transformar byte_array para um x509, openssl: " + std::string(ERR_error_string(ERR_get_error(), nullptr)));
+        status.set_argument("x509", "nao foi possivel transformar byte_array para um x509, openssl: " + std::string(deepfw::cryptography::detail::openssl::get_functions()->ERR_error_string(deepfw::cryptography::detail::openssl::get_functions()->ERR_get_error(), nullptr)));
         return deepfw::core::nullopt;
     }
 
@@ -139,13 +132,13 @@ deepfw::cryptography::x509_certificate::~x509_certificate()
 deepfw::cryptography::x509_certificate::x509_certificate(const deepfw::cryptography::x509_certificate &other)
 {
     DEEPFW_D(&other);
-    deepfw::core::pimpl::construct_data(this, X509_dup(d.get()));
+    deepfw::core::pimpl::construct_data(this, deepfw::cryptography::detail::openssl::get_functions()->X509_dup(d.get()));
 }
 
 deepfw::cryptography::x509_certificate::x509_certificate(deepfw::cryptography::x509_certificate &&other)
 {
     DEEPFW_D(&other);
-    deepfw::core::pimpl::construct_data(this, X509_dup(d.get()));
+    deepfw::core::pimpl::construct_data(this, deepfw::cryptography::detail::openssl::get_functions()->X509_dup(d.get()));
 }
 
 deepfw::core::datetime deepfw::cryptography::x509_certificate::get_not_after()

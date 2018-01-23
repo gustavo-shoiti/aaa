@@ -2,23 +2,16 @@ import qbs
 import qbs.Probes
 
 DeepLibrary {
-    Probes.PkgConfigProbe {
-        id: libcryptoProbe
-        name: "libcrypto"
-    }
-
-    condition: libcryptoProbe.found
-
-    cpp.defines: base.concat(libcryptoProbe.defines)
-    cpp.includePaths: base.concat(libcryptoProbe.includePaths)
-    cpp.libraryPaths: base.concat(libcryptoProbe.libraryPaths)
-    cpp.dynamicLibraries: base.concat(libcryptoProbe.libraries)
-
     deepLibraryName: "cryptography"
 
     DeepLibraryDependency {
         moduleName: "base"
         libraryName: "core"
+    }
+
+    DeepLibraryDependency {
+        moduleName: "launcher"
+        libraryName: "openssl"
     }
 
     DeepHeaderGroup {
@@ -38,6 +31,7 @@ DeepLibrary {
             // cryptography/detail/openssl
             "cryptography/detail/openssl/evp_pkey.hpp",
             "cryptography/detail/openssl/evp_pkey_type.hpp",
+            "cryptography/detail/openssl/launcher_support.hpp",
             "cryptography/detail/openssl/x509.hpp"
         ]
     }
@@ -52,6 +46,7 @@ DeepLibrary {
             // detail/openssl
             "detail/openssl/evp_pkey.cpp",
             "detail/openssl/evp_pkey_type.cpp",
+            "detail/openssl/launcher_support.cpp",
             "detail/openssl/x509.cpp"
         ]
     }

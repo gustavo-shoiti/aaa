@@ -1,15 +1,10 @@
 #include "deepfw/cryptography/evp_private_key.hpp"
 #include "deepfw/cryptography/detail/openssl/evp_pkey.hpp"
 #include "deepfw/cryptography/detail/openssl/evp_pkey_type.hpp"
+#include "deepfw/cryptography/detail/openssl/launcher_support.hpp"
 
 #include "deepfw/core/adjust_integral.hpp"
 #include "deepfw/core/binary_encoding.hpp"
-
-#include <openssl/ssl.h>
-#include <openssl/pkcs12.h>
-#include <openssl/err.h>
-#include <openssl/evp.h>
-#include <openssl/asn1t.h>
 
 #include <iostream>
 
@@ -66,7 +61,10 @@ inline EVP_PKEY * evp_pkey_from_der(const deepfw::core::byte_array &byte_array, 
     EVP_PKEY * evp_pkey = nullptr;
     const unsigned char * buffer = byte_array.data();
     const unsigned char **  evp_pkey_buffer = &buffer;
-    d2i_PrivateKey(deepfw::cryptography::detail::openssl::to_type(type), &evp_pkey, evp_pkey_buffer, deepfw::core::adjust_integral<long int>(byte_array.size()));
+    deepfw::cryptography::detail::openssl::get_functions()->d2i_PrivateKey(deepfw::cryptography::detail::openssl::to_type(type),
+                                                                           &evp_pkey,
+                                                                           evp_pkey_buffer,
+                                                                           deepfw::core::adjust_integral<long int>(byte_array.size()));
 
     return evp_pkey;
 }
@@ -75,12 +73,12 @@ inline EVP_PKEY * evp_pkey_from_pem(const deepfw::core::byte_array &byte_array)
 {
     BIO * bio = nullptr;
 
-    if(BIO_write(bio, byte_array.data(), deepfw::core::adjust_integral<int>(byte_array.size())) > 0) {
+    if(deepfw::cryptography::detail::openssl::get_functions()->BIO_write(bio, byte_array.data(), deepfw::core::adjust_integral<int>(byte_array.size())) > 0) {
 
         EVP_PKEY * evp_pkey = nullptr;
-        evp_pkey = PEM_read_bio_PrivateKey(bio, &evp_pkey, nullptr, nullptr);
+        evp_pkey = deepfw::cryptography::detail::openssl::get_functions()->PEM_read_bio_PrivateKey(bio, &evp_pkey, nullptr, nullptr);
 
-        BIO_free(bio);
+        deepfw::cryptography::detail::openssl::get_functions()->BIO_free(bio);
 
         return evp_pkey;
     }
@@ -94,10 +92,6 @@ DEEPFW_DEFINE_PIMPL(deepfw::cryptography::evp_private_key, deepfw::cryptography:
 
 deepfw::core::optional<deepfw::cryptography::evp_private_key> deepfw::cryptography::load_evp_private_key(deepfw::cryptography::encoding encoding, const deepfw::core::byte_array &bytes_certificate, deepfw::cryptography::evp_private_key::type type, deepfw::core::result_status &status)
 {
-    /* retirar essas funções depois */
-    OpenSSL_add_all_algorithms();
-    ERR_load_crypto_strings();
-
     /*BIO * bio;
 
     if( (bio = BIO_new_mem_buf(bytes_certificate.data(), deepfw::core::adjust_integral<int>(bytes_certificate.size()))) ) {

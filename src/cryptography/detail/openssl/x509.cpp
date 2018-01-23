@@ -1,8 +1,7 @@
 #include "deepfw/cryptography/detail/openssl/x509.hpp"
+#include "deepfw/cryptography/detail/openssl/launcher_support.hpp"
 
 #include "deepfw/core/binary_encoding.hpp"
-
-#include <openssl/pem.h>
 
 deepfw::cryptography::detail::openssl::x509::x509(X509 *&&temp_x509) noexcept
 {
@@ -12,12 +11,12 @@ deepfw::cryptography::detail::openssl::x509::x509(X509 *&&temp_x509) noexcept
 
 deepfw::cryptography::detail::openssl::x509::~x509()
 {
-    X509_free(this->x509_ptr_);
+    deepfw::cryptography::detail::openssl::get_functions()->X509_free(this->x509_ptr_);
 }
 
 deepfw::cryptography::detail::openssl::x509::x509(const deepfw::cryptography::detail::openssl::x509 &other) noexcept
 {
-    this->x509_ptr_ = X509_dup(other.x509_ptr_);
+    this->x509_ptr_ = deepfw::cryptography::detail::openssl::get_functions()->X509_dup(other.x509_ptr_);
 }
 
 deepfw::cryptography::detail::openssl::x509::x509(deepfw::cryptography::detail::openssl::x509 &&other) noexcept
@@ -36,10 +35,10 @@ deepfw::core::byte_array deepfw::cryptography::detail::openssl::x509::to_der() c
     unsigned char * buffer = nullptr;
     unsigned char ** x509_buffer = &buffer;
 
-    int size = i2d_X509(this->x509_ptr_, x509_buffer);
+    int size = deepfw::cryptography::detail::openssl::get_functions()->i2d_X509(this->x509_ptr_, x509_buffer);
 
     deepfw::core::byte_array byte_array(&x509_buffer[0][0], &x509_buffer[0][size]);
-    OPENSSL_free(buffer);
+    deepfw::cryptography::detail::openssl::get_functions()->OPENSSL_free(buffer);
 
     return byte_array;
 }
@@ -50,23 +49,23 @@ deepfw::core::byte_array deepfw::cryptography::detail::openssl::x509::to_pem() c
     if(this->x509_ptr_ == nullptr)
         return {};
 
-    BIO * bio = BIO_new(BIO_s_mem());
+    BIO * bio = deepfw::cryptography::detail::openssl::get_functions()->BIO_new(deepfw::cryptography::detail::openssl::get_functions()->BIO_s_mem());
 
     if (bio == nullptr)
         return {};
 
-    if(0 == PEM_write_bio_X509(bio, this->x509_ptr_)) {
-        BIO_free(bio);
+    if(0 == deepfw::cryptography::detail::openssl::get_functions()->PEM_write_bio_X509(bio, this->x509_ptr_)) {
+        deepfw::cryptography::detail::openssl::get_functions()->BIO_free(bio);
         return {};
     }
 
     deepfw::core::byte_array pem;
 
-    pem.assign(BIO_number_written(bio), 0);
+    pem.assign(deepfw::cryptography::detail::openssl::get_functions()->BIO_number_written(bio), 0);
 
-    const int bytes_written = BIO_read(bio, pem.data(), deepfw::core::adjust_integral<int>(pem.size()));
+    const int bytes_written = deepfw::cryptography::detail::openssl::get_functions()->BIO_read(bio, pem.data(), deepfw::core::adjust_integral<int>(pem.size()));
 
-    BIO_free(bio);
+    deepfw::cryptography::detail::openssl::get_functions()->BIO_free(bio);
 
     if(bytes_written < 1)
         return {};
