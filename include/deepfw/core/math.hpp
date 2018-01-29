@@ -19,7 +19,7 @@ namespace detail {
 * fazia com que a std::abs() sempre retornasse double quando o tipo do parâmetro
 * fosse um inteiro menor do que int
 */
-#if defined(DEEPFW_COMPILER_GCC) && DEEPFW_GCC_VERSION < DEEPFW_GCC_MAKEVERSION(7, 1, 0)
+#if defined(DEEPFW_COMPILER_GCC) && DEEP_COMPILER_VERSION < DEEP_COMPILER_MAKEVERSION(7, 1, 0)
 template <typename T, bool IsIntegral>
 struct enable_gcc_abs_workaround_impl : std::integral_constant<
                                             bool,
