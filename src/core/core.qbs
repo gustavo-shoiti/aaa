@@ -21,6 +21,7 @@ DeepLibrary {
             "core/minmax.hpp",
             "core/optional.hpp",
             "core/pimpl.hpp",
+            "core/preprocessor.hpp",
             "core/result_category.hpp",
             "core/result_status.hpp",
             "core/small_string.hpp",
