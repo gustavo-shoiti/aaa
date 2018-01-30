@@ -10,6 +10,7 @@
 *
 *                               GCC - GNU C Compiler
 *                               CLANG - LLVM C Compiler
+*                               MSVC - Microsoft Visual C Compiler
 *
 * + DEEP_COMPILER_MAKEVERSION: Constroi um número inteiro que pode ser utilizado na
 *                              comparação da versão do compilador.
@@ -48,6 +49,20 @@
 #define DEEPFW_COMPIMPL_EXPORTSYMBOL __attribute__((visibility("default")))
 #define DEEPFW_COMPIMPL_IMPORTSYMBOL __attribute__((visibility("default")))
 #define DEEPFW_COMPIMPL_HIDESYMBOL __attribute__((visibility("hidden")))
+/* MSVC */
+#elif defined(_MSC_VER)
+
+#define DEEPFW_COMPILER_MSVC
+
+#if defined(_MSC_FULL_VER) /* As versões mais antigas do Visual Studio não definiam a macro _MSC_FULL_VER */
+#if _MSC_FULL_VER >= 100000000 /* MM.mm.PPPPP (nas primeiras versões em que a macro _MSC_FULL_VER estava definida ela possuia 1 dígito a menos) */
+#define DEEP_COMPILER_VERSION DEEP_COMPILER_MAKEVERSION(_MSC_FULL_VER / 10000000, (_MSC_FULL_VER / 100000) % 100, _MSC_FULL_VER % 100000)
+#else /* MM.mm.PPPP */
+#define DEEP_COMPILER_VERSION DEEP_COMPILER_MAKEVERSION(_MSC_FULL_VER / 1000000, (_MSC_FULL_VER / 10000) % 100, _MSC_FULL_VER % 10000)
+#endif
+#else
+#define DEEP_COMPILER_VERSION DEEP_COMPILER_MAKEVERSION(_MSC_VER / 100, _MSC_VER % 100, 0)
+#endif
 
 /* Não identificado/suportado */
 #else
