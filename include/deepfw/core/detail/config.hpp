@@ -3,6 +3,7 @@
 
 #include "deepfw/core/detail/module_version.hpp"
 #include "deepfw/core/detail/compilerdetection.hpp"
+#include "deepfw/core/detail/systemdetection.hpp"
 
 /* visibility */
 #if defined(DEEPFW_COMPIMPL_EXPORTSYMBOL) && \
