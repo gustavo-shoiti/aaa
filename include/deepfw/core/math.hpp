@@ -19,7 +19,7 @@ namespace detail {
 * fazia com que a std::abs() sempre retornasse double quando o tipo do parâmetro
 * fosse um inteiro menor do que int
 */
-#if defined(DEEPFW_COMPILER_GCC) && DEEP_COMPILER_VERSION < DEEP_COMPILER_MAKEVERSION(7, 1, 0)
+#if defined(DEEP_COMPILER_GCC) && DEEP_COMPILER_VERSION < DEEP_COMPILER_MAKEVERSION(7, 1, 0)
 template <typename T, bool IsIntegral>
 struct enable_gcc_abs_workaround_impl : std::integral_constant<
                                             bool,
@@ -78,7 +78,7 @@ inline std::enable_if_t<
            bool
        > add_overflow(Result *result, A a, B b) noexcept
 {
-#if defined(DEEPFW_COMPILER_GCC)
+#if defined(DEEP_COMPILER_GCC)
     return __builtin_add_overflow(a, b, result);
 #else
 #error Função não implementada para este compilador
