@@ -2,6 +2,7 @@
 #define __DEEPFW_CORE_DATE_HPP_INCLUDED
 
 #include "deepfw/core/detail/config.hpp"
+#include "deepfw/core/pimpl.hpp"
 
 #include <string>
 
@@ -11,31 +12,39 @@ namespace core {
 
 class DEEPFW_CORELIBRARY_PUBLIC date
 {
-    typedef unsigned char day_type;
-    typedef unsigned char month_type;
-    typedef unsigned short int year_type;
+    DEEPFW_DECLARE_PIMPL(date)
 
 public:
     date();
-    date(day_type d, month_type m, year_type y);
+    date(unsigned int d, unsigned int m, int y);
+    date(const date &other);
+    date(date &&other) noexcept;
+    ~date();
 
-    void set_day(day_type d);
-    day_type get_day() const; /* [C++11]: noexcept */
+    void set_day(unsigned int d);
+    unsigned int get_day() const noexcept;
 
-    void set_month(month_type m);
-    month_type get_month() const; /* [C++11]: noexcept */
+    void set_month(unsigned int m);
+    unsigned int get_month() const noexcept;
 
-    void set_year(year_type y);
-    year_type get_year() const; /* [C++11]: noexcept */
+    void set_year(int y);
+    int get_year() const noexcept;
 
     std::string to_string() const;
+    std::int64_t to_julian_day() const noexcept;
 
     static date from_string(const std::string &str);
+    static date from_julian_day(std::int64_t julian_day);
 
-private:
-    day_type day_;
-    year_type year_;
-    month_type month_;
+    bool operator<(const deepfw::core::date &other);
+    bool operator>(const deepfw::core::date &other);
+    bool operator<=(const deepfw::core::date &other);
+    bool operator>=(const deepfw::core::date &other);
+    bool operator==(const deepfw::core::date &other);
+    bool operator!=(const deepfw::core::date &other);
+
+    date &operator=(const date &other);
+    date &operator=(date &&other) noexcept;
 };
 
 } /* core */
