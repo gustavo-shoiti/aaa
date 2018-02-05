@@ -75,9 +75,9 @@ private:
     }
 
     void set_value_from_internal(const internal_date &id) noexcept {
-        unsigned int a = floordiv(14 - id.month_, 12);
-        unsigned int y = deepfw::core::adjust_integral<unsigned int>(id.year_) + 4800 - a;
-        unsigned int m = id.month_ + (12 * a) - 3;
+        std::int64_t a = floordiv(14 - id.month_, 12);
+        std::int64_t y = id.year_ + 4800 - a;
+        std::int64_t m = id.month_ + (12 * a) - 3;
 
         this->value_ = id.day_ + floordiv((153 * m) + 2, 5) + (365 * y) + floordiv(y, 4) - floordiv(y, 100) + floordiv(y, 400) - 32045;
     }
@@ -196,7 +196,7 @@ public:
         return deepfw::core::adjust_integral<std::int32_t>(time);
     }
 
-    std::int64_t get_offset() const noexcept {
+    std::int32_t get_offset() const noexcept {
         return this->offset_;
     }
 
@@ -215,7 +215,7 @@ public:
         this->epoch_in_msecs_ = (days * msecs_per_day()) + time;
     }
 
-    void set_offset(std::int64_t offset) {
+    void set_offset(std::int32_t offset) {
         this->offset_ = offset;
     }
 
