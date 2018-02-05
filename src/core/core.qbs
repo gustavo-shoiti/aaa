@@ -35,6 +35,7 @@ DeepLibrary {
             "core/detail/config.hpp",
             "core/detail/integral_traits.hpp",
             "core/detail/iterator.hpp",
+            "core/detail/datetime.hpp",
 
             // core/detail/binary_encoding_algorithms
             "core/detail/binary_encoding_algorithms/base64.hpp",
