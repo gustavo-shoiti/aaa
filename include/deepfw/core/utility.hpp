@@ -23,7 +23,11 @@ template <typename T> struct is_numeric_type_impl : std::integral_constant<bool,
 
 template <typename T> struct is_numeric_type : deepfw::core::detail::is_numeric_type_impl<std::decay_t<T>> {};
 
-}
+} /* detail */
+
+template <typename T> struct identity {
+    using type = T;
+};
 
 template <typename T>
 inline typename std::enable_if<
