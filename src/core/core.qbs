@@ -25,6 +25,7 @@ DeepLibrary {
             "core/small_string.hpp",
             "core/stopwatch.hpp",
             "core/time.hpp",
+            "core/type_traits.hpp",
             "core/utility.hpp",
             "core/variant.hpp",
             "core/zero_initialized_storage.hpp",
