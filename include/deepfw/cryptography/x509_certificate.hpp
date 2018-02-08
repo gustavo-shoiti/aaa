@@ -16,12 +16,6 @@ namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace cryptography {
 
-class x509_certificate;
-
-DEEPFW_CRYPTOGRAPHYLIBRARY_PUBLIC deepfw::core::optional<deepfw::cryptography::x509_certificate> load_x509_certificate(deepfw::cryptography::encoding encoding, const deepfw::core::byte_array &bytes_x509_certificate, deepfw::core::result_status &status);
-DEEPFW_CRYPTOGRAPHYLIBRARY_PUBLIC deepfw::core::optional<deepfw::core::byte_array> save_x509_certificate(deepfw::cryptography::encoding encoding, const deepfw::cryptography::x509_certificate &x509_certificate, deepfw::core::result_status &status);
-
-
 class DEEPFW_CRYPTOGRAPHYLIBRARY_PUBLIC x509_certificate {
 
     DEEPFW_DECLARE_PIMPL(x509_certificate)
@@ -31,14 +25,14 @@ public:
     x509_certificate(deepfw::cryptography::x509_certificate &&);
     ~x509_certificate();
 
+    static deepfw::cryptography::x509_certificate from_byte_array(deepfw::cryptography::encoding encoding, const deepfw::core::byte_array &bytes_x509_certificate, deepfw::core::result_status &rs);
+    deepfw::core::byte_array to_byte_array(deepfw::cryptography::encoding encoding, deepfw::core::result_status &rs) const;
+
     deepfw::core::datetime get_not_after();
     deepfw::core::datetime get_not_before();
 
 private:
     x509_certificate();
-
-    friend deepfw::core::optional<deepfw::cryptography::x509_certificate> deepfw::cryptography::load_x509_certificate(deepfw::cryptography::encoding encoding, const deepfw::core::byte_array &bytes_x509_certificate, deepfw::core::result_status &status);
-    friend deepfw::core::optional<deepfw::core::byte_array> save_x509_certificate(deepfw::cryptography::encoding encoding, const deepfw::cryptography::x509_certificate &x509_certificate, deepfw::core::result_status &status);
 };
 
 } /* cryptography */

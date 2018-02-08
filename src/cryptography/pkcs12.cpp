@@ -3,6 +3,9 @@
 #include "deepfw/cryptography/detail/openssl/evp_pkey_type.hpp"
 #include "deepfw/cryptography/detail/openssl/x509.hpp"
 #include "deepfw/cryptography/detail/openssl/evp_pkey.hpp"
+#include "deepfw/cryptography/detail/openssl/get_result_status.hpp"
+
+#include "deepfw/cryptography/detail/openssl/errors.hpp"
 
 #include "deepfw/core/adjust_integral.hpp"
 
@@ -18,15 +21,22 @@ struct pkcs12_data {
 
 DEEPFW_DEFINE_PIMPL(deepfw::cryptography::pkcs12, pkcs12_data)
 
-deepfw::core::optional<deepfw::cryptography::pkcs12> deepfw::cryptography::load_pkcs12(const deepfw::core::byte_array &bytes_pkcs12, const std::string &password, deepfw::core::result_status &status)
+deepfw::cryptography::pkcs12 deepfw::cryptography::pkcs12::from_byte_array(const deepfw::core::byte_array &bytes_pkcs12, const std::string &password, deepfw::core::result_status &rs)
 {
     BIO * bio = deepfw::cryptography::detail::openssl::get_functions()->BIO_new_mem_buf(bytes_pkcs12.data(), deepfw::core::adjust_integral<int>(bytes_pkcs12.size()));
 
     if(nullptr == bio) {
-        status.set_argument("bio", "erro ao alocar bio");
+        rs = deepfw::cryptography::detail::openssl::get_result_status();
+        return {};
     }
 
     PKCS12 * p12 = deepfw::cryptography::detail::openssl::get_functions()->d2i_PKCS12_bio(bio, nullptr);
+
+    if(p12 == nullptr) {
+        rs = deepfw::cryptography::detail::openssl::get_result_status();
+        return {};
+    }
+
     deepfw::cryptography::detail::openssl::get_functions()->BIO_free(bio);
 
     X509 * x509 = nullptr;
@@ -34,84 +44,60 @@ deepfw::core::optional<deepfw::cryptography::pkcs12> deepfw::cryptography::load_
     STACK_OF(X509) * ca = nullptr;
 
     if(!deepfw::cryptography::detail::openssl::get_functions()->PKCS12_parse(p12, password.data(), &pkey, &x509, &ca)) {
-        status.set_severity(deepfw::core::result_severity::error);
-        status.set_argument("parse", "erro ao efetuar parse do pkcs12, openssl: " + std::string(deepfw::cryptography::detail::openssl::get_functions()->ERR_error_string(deepfw::cryptography::detail::openssl::get_functions()->ERR_get_error(), nullptr)));
-        return deepfw::core::nullopt;
+        rs = deepfw::cryptography::detail::openssl::get_result_status();
+        return {};
     }
 
     deepfw::cryptography::detail::openssl::get_functions()->PKCS12_free(p12);
 
-    auto internal_x509 = deepfw::cryptography::load_x509_certificate(deepfw::cryptography::encoding::der, deepfw::cryptography::detail::openssl::x509(std::move(x509)).to_der(), status);
+    deepfw::core::byte_array x509_byte_array = deepfw::cryptography::detail::openssl::x509(std::move(x509)).to_der(rs);
+    if(rs.has_failed())
+        return {};
 
-    if(!status.has_succedded())
-        return deepfw::core::nullopt;
+    deepfw::cryptography::x509_certificate internal_x509 = deepfw::cryptography::x509_certificate::from_byte_array(deepfw::cryptography::encoding::der, x509_byte_array, rs);
 
-    if(!internal_x509.has_value()) {
-        status.set_severity(deepfw::core::result_severity::error);
-        status.set_argument("x509", "valor invalido");
-        return deepfw::core::nullopt;
-    }
+    if(!rs.has_succedded())
+        return {};
 
-    auto type = deepfw::cryptography::detail::openssl::to_type(pkey->type);
+    deepfw::cryptography::evp_private_key::type type = deepfw::cryptography::detail::openssl::to_type(pkey->type);
 
-    if(!type.has_value()) {
-        status.set_severity(deepfw::core::result_severity::error);
-        status.set_argument("evp_pkey", "nao foi possivel identificar o tipo");
-        return deepfw::core::nullopt;
-    }
+    deepfw::core::byte_array bytes_evp_pkey = deepfw::cryptography::detail::openssl::evp_pkey(std::move(pkey)).to_der(rs);
 
-    auto bytes_evp_pkey = deepfw::cryptography::detail::openssl::evp_pkey(std::move(pkey)).to_der(status);
+    if(!rs.has_succedded())
+        return {};
 
-    if(!status.has_succedded())
-        return deepfw::core::nullopt;
+    deepfw::cryptography::evp_private_key internal_pkey = deepfw::cryptography::evp_private_key::from_byte_array(deepfw::cryptography::encoding::der, bytes_evp_pkey, type, rs);
 
-    if(bytes_evp_pkey.empty()) {
-        status.set_severity(deepfw::core::result_severity::error);
-        status.set_argument("bytes_evp_pkey", "nao foi possivel carregar os bytes do evp_pkey");
-        return deepfw::core::nullopt;
-    }
-
-    auto internal_pkey = deepfw::cryptography::load_evp_private_key(deepfw::cryptography::encoding::der, bytes_evp_pkey, type.value(), status);
-
-    if(!status.has_succedded())
-        return deepfw::core::nullopt;
-
-    if(!internal_pkey.has_value()) {
-        status.set_severity(deepfw::core::result_severity::error);
-        status.set_argument("evp_pkey", "valor invalido");
-        return deepfw::core::nullopt;
-    }
+    if(!rs.has_succedded())
+        return {};
 
     std::vector<deepfw::cryptography::x509_certificate> internal_ca;
 
     int elements_in_ca = sk_X509_num(ca);
 
     if(elements_in_ca == -1) {
-        status.set_severity(deepfw::core::result_severity::error);
-        status.set_argument("ca", "numero invalido de elementos");
-        status.set_severity(deepfw::core::result_severity::warning);
+        rs = deepfw::cryptography::detail::openssl::errors::generic;
+        rs.set_argument("ca", "numero invalido de elementos");      
 
     } else {
 
         for(int x = 0; x < elements_in_ca; ++x) {
-            auto x509_certificate = deepfw::cryptography::load_x509_certificate(deepfw::cryptography::encoding::der, deepfw::cryptography::detail::openssl::x509(std::move(sk_X509_value(ca, x))).to_der(), status);
-            if(!status.has_succedded())
-                return deepfw::core::nullopt;
+            deepfw::core::byte_array x509_byte_array = deepfw::cryptography::detail::openssl::x509(std::move(sk_X509_value(ca, x))).to_der(rs);
+            if(rs.has_failed())
+                return{};
 
-            if(!x509_certificate.has_value()) {
-                status.set_severity(deepfw::core::result_severity::error);
-                status.set_argument("ca", "naof foi possivel recuperar um ca");
-                return deepfw::core::nullopt;
-            }
+            deepfw::cryptography::x509_certificate x509_certificate = deepfw::cryptography::x509_certificate::from_byte_array(deepfw::cryptography::encoding::der, x509_byte_array, rs);
+            if(!rs.has_succedded())
+                return {};
 
-            internal_ca.push_back(x509_certificate.value());
+            internal_ca.push_back(x509_certificate);
         }
 
         sk_X509_free(ca);
     }
 
     deepfw::cryptography::pkcs12 pkcs12;
-    deepfw::core::pimpl::construct_data(&pkcs12, std::move(internal_x509.value()), std::move(internal_pkey.value()), std::move(internal_ca));
+    deepfw::core::pimpl::construct_data(&pkcs12, std::move(internal_x509), std::move(internal_pkey), std::move(internal_ca));
 
     return pkcs12;
 }
@@ -140,20 +126,17 @@ deepfw::cryptography::pkcs12::~pkcs12()
 deepfw::cryptography::x509_certificate deepfw::cryptography::pkcs12::get_certificate() const
 {
     DEEPFW_D(this);
-
     return d.certificate_;
 }
 
 deepfw::cryptography::evp_private_key deepfw::cryptography::pkcs12::get_evp_private_key() const
 {
     DEEPFW_D(this);
-
     return d.private_key_;
 }
 
 std::vector<deepfw::cryptography::x509_certificate> deepfw::cryptography::pkcs12::get_ca() const
 {
     DEEPFW_D(this);
-
     return d.ca_;
 }

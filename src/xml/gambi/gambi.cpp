@@ -201,25 +201,15 @@ static bool deepfw_gambi_sign_xml(const std::string &xml, const deepfw::cryptogr
                 deepfw::core::byte_array ba;
 
                 EVP_PKEY * evp_pkey = nullptr;
-                auto der = deepfw::cryptography::save_evp_private_key(deepfw::cryptography::encoding::der, evp_private_key, status);
+                deepfw::core::byte_array der = evp_private_key.to_byte_array(deepfw::cryptography::encoding::der, status);
 
-                if(!der.has_value()) {
-                    status.set_argument("", "");
-                    return false;
-                }
-
-                const unsigned char * buffer = der->data();
+                const unsigned char * buffer = der.data();
                 const unsigned char ** key_buffer = &buffer;
 
                 auto type = evp_private_key.get_type();
 
-                if(!type.has_value()) {
-                    status.set_argument("", "");
-                    return false;
-                }
-
-                d2i_PrivateKey(deepfw::cryptography::detail::openssl::to_type(*type),
-                               &evp_pkey, key_buffer, deepfw::core::adjust_integral<long int>(der->size()));
+                d2i_PrivateKey(deepfw::cryptography::detail::openssl::to_type(type),
+                               &evp_pkey, key_buffer, deepfw::core::adjust_integral<long int>(der.size()));
 
                 ba.resize(deepfw::core::adjust_integral<unsigned long>(EVP_PKEY_size(evp_pkey)));
 
@@ -389,12 +379,12 @@ bool deepfw::xml::gambi::assinar_documento(deepfw::xml::document &doc, const std
 
     deepfw_gambi_signature_tree sign_tree(&element_found.value().first.get());
 
-    auto der = deepfw::cryptography::save_x509_certificate(deepfw::cryptography::encoding::pem, certificate, status);
+    deepfw::core::byte_array der = certificate.to_byte_array(deepfw::cryptography::encoding::pem, status);
 
-    if(!status.has_succedded() || !der.has_value())
+    if(!status.has_succedded())
         return false;
 
-    auto pem = deepfw::core::binary_encoder::encode(deepfw::core::binary_encoding::base64, der.value());
+    auto pem = deepfw::core::binary_encoder::encode(deepfw::core::binary_encoding::base64, der);
 
     sign_tree.set_certificate_data(pem); /* certificate::to_pem retorna em base64 */
     sign_tree.set_referenced_uri("#" + opt_id_attr.value().get_value());
@@ -430,12 +420,12 @@ bool deepfw::xml::gambi::assinar_elemento(deepfw::xml::document &doc, deepfw::xm
 
     deepfw_gambi_signature_tree sign_tree(&parent);
 
-    auto der = deepfw::cryptography::save_x509_certificate(deepfw::cryptography::encoding::pem, certificate, status);
+    deepfw::core::byte_array der = certificate.to_byte_array(deepfw::cryptography::encoding::pem, status);
 
-    if(!status.has_succedded() || !der.has_value())
+    if(!status.has_succedded())
         return false;
 
-    auto pem = deepfw::core::binary_encoder::encode(deepfw::core::binary_encoding::base64, der.value());
+    auto pem = deepfw::core::binary_encoder::encode(deepfw::core::binary_encoding::base64, der);
 
     sign_tree.set_certificate_data(pem); /* certificate::to_pem retorna em base64 */
     sign_tree.set_referenced_uri("#" + opt_id_attr.value().get_value());

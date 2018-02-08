@@ -2,6 +2,7 @@
 #define __DEEPFW_CRYPTOGRAPHY_DETAIL_OPENSSL_X509_HPP_INCLUDED
 
 #include "deepfw/cryptography/detail/config.hpp"
+#include "deepfw/core/result_status.hpp"
 #include "deepfw/core/byte_array.hpp"
 #include "deepfw/core/pimpl.hpp"
 
@@ -24,8 +25,8 @@ public:
 
     X509 * get() const noexcept;
 
-    deepfw::core::byte_array to_der() const;
-    deepfw::core::byte_array to_pem() const;
+    deepfw::core::byte_array to_der(deepfw::core::result_status &rs) const;
+    deepfw::core::byte_array to_pem(deepfw::core::result_status &rs) const;
 
 private:
     X509 * x509_ptr_;

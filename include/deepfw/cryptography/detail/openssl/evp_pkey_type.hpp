@@ -12,8 +12,7 @@ namespace cryptography {
 namespace detail {
 namespace openssl {
 
-deepfw::core::optional<deepfw::cryptography::evp_private_key::type> to_type(int type);
-
+deepfw::cryptography::evp_private_key::type to_type(int type);
 int to_type(deepfw::cryptography::evp_private_key::type type);
 
 } /* openssl */

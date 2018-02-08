@@ -1,5 +1,6 @@
 #include "deepfw/cryptography/detail/openssl/evp_pkey.hpp"
 #include "deepfw/cryptography/detail/openssl/launcher_support.hpp"
+#include "deepfw/cryptography/detail/openssl/get_result_status.hpp"
 
 #include "deepfw/core/binary_encoding.hpp"
 
@@ -37,6 +38,9 @@ inline EVP_PKEY * env_pkey_dup(EVP_PKEY * evp_pkey)
         deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_set1_EC_KEY(evp_pkey_dup, ec);
         deepfw::cryptography::detail::openssl::get_functions()->EC_KEY_free(ec);
 
+    } else {
+        // FIXME: nao está sendo identificado o erro caso ocorra um erro, pois esta função é chamada dentro de um construtor apenas
+        //rs = deepfw::cryptography::detail::openssl::get_result_status<deepfw::cryptography::result_status_code::openssl::erro_interno>("env_pkey_dup", "nullptr", "Nao foi possivel identificar o tipo de 'EVP_PKEY'");
     }
 
     return evp_pkey_dup;
@@ -74,7 +78,7 @@ EVP_PKEY * deepfw::cryptography::detail::openssl::evp_pkey::get() const noexcept
     return this->EVP_PKEY_ptr_;
 }
 
-deepfw::core::byte_array deepfw::cryptography::detail::openssl::evp_pkey::to_der(deepfw::core::result_status &status) const
+deepfw::core::byte_array deepfw::cryptography::detail::openssl::evp_pkey::to_der(deepfw::core::result_status &rs) const
 {
     unsigned char *buffer = nullptr;
     unsigned char **x509_buffer = &buffer;
@@ -82,7 +86,7 @@ deepfw::core::byte_array deepfw::cryptography::detail::openssl::evp_pkey::to_der
     int size = deepfw::cryptography::detail::openssl::get_functions()->i2d_PrivateKey(this->EVP_PKEY_ptr_, x509_buffer);
 
     if(size == 0) {
-        status.set_argument("", "");
+        rs = deepfw::cryptography::detail::openssl::get_result_status();
         return {};
     }
 
@@ -93,14 +97,11 @@ deepfw::core::byte_array deepfw::cryptography::detail::openssl::evp_pkey::to_der
     return byte_array;
 }
 
-deepfw::core::byte_array deepfw::cryptography::detail::openssl::evp_pkey::to_pem(deepfw::core::result_status &status) const
+deepfw::core::byte_array deepfw::cryptography::detail::openssl::evp_pkey::to_pem(deepfw::core::result_status &rs) const
 {
-    auto der = this->to_der(status);
+    deepfw::core::byte_array der = this->to_der(rs);
 
-    if(!status.has_succedded())
-        return {};
-
-    if(der.empty())
+    if(rs.has_failed())
         return {};
 
     std::string str = deepfw::core::binary_encoder::encode(deepfw::core::binary_encoding::base64, der);

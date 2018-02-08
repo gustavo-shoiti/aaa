@@ -14,9 +14,6 @@ namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace cryptography {
 
-class evp_private_key;
-
-
 class DEEPFW_CRYPTOGRAPHYLIBRARY_PUBLIC evp_private_key {
 
     DEEPFW_DECLARE_PIMPL(evp_private_key)
@@ -33,17 +30,15 @@ public:
     evp_private_key(deepfw::cryptography::evp_private_key &&);
     ~evp_private_key();
 
-    deepfw::core::optional<deepfw::cryptography::evp_private_key::type> get_type() const;
+    static deepfw::cryptography::evp_private_key from_byte_array(deepfw::cryptography::encoding encoding, const deepfw::core::byte_array &bytes_certificate, deepfw::cryptography::evp_private_key::type type, deepfw::core::result_status &rs);
+    deepfw::core::byte_array to_byte_array(deepfw::cryptography::encoding encoding, deepfw::core::result_status &rs) const;
+
+    deepfw::cryptography::evp_private_key::type get_type() const;
 
 private:
     evp_private_key();
 
-    friend deepfw::core::optional<deepfw::cryptography::evp_private_key> load_evp_private_key(deepfw::cryptography::encoding encoding, const deepfw::core::byte_array &bytes_certificate, deepfw::cryptography::evp_private_key::type type, deepfw::core::result_status &status);
-    friend deepfw::core::optional<deepfw::core::byte_array> save_evp_private_key(deepfw::cryptography::encoding encoding, const deepfw::cryptography::evp_private_key &evp_private_key, deepfw::core::result_status &status);
 };
-
-DEEPFW_CRYPTOGRAPHYLIBRARY_PUBLIC deepfw::core::optional<deepfw::cryptography::evp_private_key> load_evp_private_key(deepfw::cryptography::encoding encoding, const deepfw::core::byte_array &bytes_certificate, deepfw::cryptography::evp_private_key::type type, deepfw::core::result_status &status);
-DEEPFW_CRYPTOGRAPHYLIBRARY_PUBLIC deepfw::core::optional<deepfw::core::byte_array> save_evp_private_key(deepfw::cryptography::encoding encoding, const deepfw::cryptography::evp_private_key &evp_private_key, deepfw::core::result_status &status);
 
 } /* cryptography */
 DEEPFW_VERSIONNAMESPACE_END
