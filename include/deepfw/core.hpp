@@ -14,5 +14,6 @@
 #include "deepfw/core/binary_encoding.hpp"
 #include "deepfw/core/math.hpp"
 #include "deepfw/core/stopwatch.hpp"
+#include "deepfw/core/functional.hpp"
 
 #endif /* __DEEPFW_CORE_HPP_INCLUDED */

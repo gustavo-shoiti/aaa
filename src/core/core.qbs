@@ -14,6 +14,7 @@ DeepLibrary {
             "core/date.hpp",
             "core/datetime.hpp",
             "core/decimal.hpp",
+            "core/functional.hpp",
             "core/integer_sequence.hpp",
             "core/math.hpp",
             "core/meta_tree.hpp",
