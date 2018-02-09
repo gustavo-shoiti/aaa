@@ -218,6 +218,14 @@ struct is_nothrow_invocable_impl
     : deepfw::core::detail::invoke_impl::is_nothrow_invocable_r_impl<IsInvocable, deepfw::core::detail::dummy_type, Func, Args...> {};
 #endif
 
+template <bool IsInvocable, typename Func, typename... Args>
+struct invoke_result_impl {};
+
+template <typename Func, typename... Args>
+struct invoke_result_impl<true, Func, Args...> {
+    using type = typename deepfw::core::detail::invoke_impl::is_invocable_impl<Func, Args...>::invoke_result_type;
+};
+
 } /* invoke_impl */
 } /* detail */
 
@@ -290,6 +298,13 @@ struct is_nothrow_invocable_r
 {
 };
 #endif
+
+/* [C++17]: std::invoke_result e std::invoke_result_t */
+template <typename Func, typename... Args>
+struct invoke_result : deepfw::core::detail::invoke_impl::invoke_result_impl<deepfw::core::is_invocable<Func, Args...>::value, Func, Args...> {};
+
+template <typename Func, typename... Args>
+using invoke_result_t = typename deepfw::core::invoke_result<Func, Args...>::type;
 
 } /* core */
 DEEPFW_VERSIONNAMESPACE_END
