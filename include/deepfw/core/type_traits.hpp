@@ -8,6 +8,33 @@
 namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
+namespace detail {
+
+/*
+* Este é um tipo que pode ser utilizado para indicar quase qualquer
+* coisa internamente na deepfw. Ele facilita muito, por exemplo, a implementação
+* de SFINAE.
+*/
+struct dummy_type {
+    dummy_type() = delete;
+    dummy_type(dummy_type &&) = delete;
+    dummy_type(const dummy_type &) = delete;
+    ~dummy_type() = delete;
+
+    dummy_type &operator=(dummy_type &&) = delete;
+    dummy_type &operator=(const dummy_type &) = delete;
+};
+
+/*
+* Este tipo serve de "placeholder" para implementações internas quando existir algum
+* parametro que pode receber qualquer tipo e, por algum motivo, não seja possível
+* utilizar algo relacionado a template no lugar.
+*/
+struct any_type {
+    any_type(...);
+};
+
+} /* detail */
 
 /* [C++17]: std::conjunction */
 template <typename...> struct conjunction;
