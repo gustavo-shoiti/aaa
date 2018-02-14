@@ -12,7 +12,7 @@ namespace detail {
 namespace backend {
 namespace libxml2 {
 
-class node_handler;
+struct node_handler;
 class document_handler;
 class element_handler;
 class iterator_handler;
