@@ -9,7 +9,7 @@ namespace xml {
 namespace detail {
 
 template <typename Backend>
-class DEEPFW_XMLLIBRARY_PRIVATE context_impl : public deepfw::xml::context
+class DEEPBASE_XMLLIBRARY_HIDDEN context_impl : public deepfw::xml::context
 {
 public:
     typedef typename Backend::node_handler_type node_handler_type;

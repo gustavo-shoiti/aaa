@@ -2,6 +2,7 @@
 #include "deepfw/core/adjust_integral.hpp"
 
 #include <cstring>
+#include <algorithm>
 
 namespace {
 

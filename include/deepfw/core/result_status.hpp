@@ -6,6 +6,7 @@
 
 #include <string>
 #include <unordered_map>
+#include <type_traits>
 
 namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
@@ -14,29 +15,42 @@ namespace core {
 template <typename T>
 const deepfw::core::result_category &get_result_enum_category(const T &) = delete;
 
+template <typename... T> struct super_make_void { typedef void type; };
+template <typename... T> using super_void_t = typename super_make_void<T...>::type;
+
+//template <typename T>
+//struct is_result_status_enum
+//{
+//private:
+//    struct yes_t { char d_[1]; };
+//    struct no_t { char d_[2]; };
+//
+//    template <typename U>
+//    static yes_t test(std::enable_if_t<
+//                          std::is_same<
+//                              deepfw::core::super_void_t<decltype(get_result_enum_category(std::declval<U>()))>,
+//                              const deepfw::core::result_category &
+//                          >::value
+//                      > *) noexcept;
+//
+//    template <typename U>
+//    static no_t test(...) noexcept;
+//    //static no_t test(std::enable_if_t<!std::is_enum<U>::value || std::is_same<U, deepfw::core::result_severity>::value, U> *) noexcept;
+//
+//public:
+//    static_assert(sizeof(no_t) == 2, "n");
+//    static_assert(sizeof(yes_t) == 1, "y");
+//    static_assert(!std::is_enum<std::decay_t<T>>::value || std::is_same<std::decay_t<T>, deepfw::core::result_severity>::value || (sizeof(test<std::decay_t<T>>(nullptr)) == sizeof(no_t)), "asdkashashakskhdkakhsak");
+//
+//    static constexpr bool value = std::is_enum<std::decay_t<T>>::value && (sizeof(test<std::decay_t<T>>(nullptr)) == sizeof(yes_t));
+//};
+template <typename T, typename = deepfw::core::super_void_t<>> struct is_result_status_enum : std::false_type {};
+
 template <typename T>
-struct is_result_status_enum
-{
-private:
-    struct yes_t { char d_[1]; };
-    struct no_t { char d_[2]; };
+struct is_result_status_enum<T, deepfw::core::super_void_t<decltype(get_result_enum_category(std::declval<std::decay_t<T>>()))>> : std::integral_constant<bool, std::is_enum<std::decay_t<T>>::value> {};
 
-    template <typename U>
-    static yes_t test(std::enable_if_t<
-                          std::is_same<
-                              decltype(get_result_enum_category(std::declval<U>())),
-                              const deepfw::core::result_category &
-                          >::value
-                      > *) noexcept;
 
-    template <typename U>
-    static no_t test(...) noexcept;
-
-public:
-    static constexpr bool value = std::is_enum<std::decay_t<T>>::value  && (sizeof(test<std::decay_t<T>>(nullptr)) == sizeof(yes_t));
-};
-
-class DEEPFW_CORELIBRARY_PUBLIC result_status final
+class DEEPBASE_CORELIBRARY_CLASS_VISIBILITY result_status final
 {
 public:
     result_status() noexcept;
@@ -91,8 +105,8 @@ private:
     std::unordered_map<std::string, std::string> arguments_;
 };
 
-DEEPFW_CORELIBRARY_PUBLIC bool operator==(const deepfw::core::result_status &a, const deepfw::core::result_status &b) noexcept;
-DEEPFW_CORELIBRARY_PUBLIC bool operator!=(const deepfw::core::result_status &a, const deepfw::core::result_status &b) noexcept;
+DEEPBASE_CORELIBRARY_FUNCTION_VISIBILITY bool operator==(const deepfw::core::result_status &a, const deepfw::core::result_status &b) noexcept;
+DEEPBASE_CORELIBRARY_FUNCTION_VISIBILITY bool operator!=(const deepfw::core::result_status &a, const deepfw::core::result_status &b) noexcept;
 
 template <typename E>
 inline std::enable_if_t<deepfw::core::is_result_status_enum<E>::value, bool> operator==(const deepfw::core::result_status &rs, E &&e) noexcept

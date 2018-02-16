@@ -16,7 +16,7 @@ namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace cryptography {
 
-class DEEPFW_CRYPTOGRAPHYLIBRARY_PUBLIC x509_certificate {
+class DEEPBASE_CRYPTOGRAPHYLIBRARY_CLASS_VISIBILITY x509_certificate {
 
     DEEPFW_DECLARE_PIMPL(x509_certificate)
 

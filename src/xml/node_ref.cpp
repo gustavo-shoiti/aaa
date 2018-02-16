@@ -8,7 +8,7 @@
 
 #include <type_traits>
 
-class DEEPFW_XMLLIBRARY_PRIVATE deepfw::xml::detail::node_ref_base::impl
+class DEEPBASE_XMLLIBRARY_HIDDEN deepfw::xml::detail::node_ref_base::impl
 {
 public:
     template <typename U, typename NodeStorage>

@@ -18,7 +18,7 @@ namespace libxml2 {
 
 struct move_backend_data_t {};
 
-class DEEPFW_XMLLIBRARY_PRIVATE backend_data
+class DEEPBASE_XMLLIBRARY_HIDDEN backend_data
 {
     struct ref_type {
         ref_type() : foreign_(false), count_(1) {}
@@ -89,7 +89,7 @@ private:
     mutable ref_type *ref_;
 };
 
-struct DEEPFW_XMLLIBRARY_PRIVATE backend_iterator_data
+struct DEEPBASE_XMLLIBRARY_HIDDEN backend_iterator_data
 {
     xmlNode *current_;
     xmlNode *previous_;

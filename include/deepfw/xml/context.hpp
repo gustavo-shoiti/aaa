@@ -7,7 +7,7 @@ namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 
-class DEEPFW_XMLLIBRARY_PUBLIC context
+class DEEPBASE_XMLLIBRARY_CLASS_VISIBILITY context
 {
 public:
      static context &instance(); /* [C++11]: noexcept */

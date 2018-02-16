@@ -12,6 +12,7 @@ namespace cryptography {
 namespace detail {
 namespace openssl {
 
+/* FIXME: tem que ser HIDDEN */
 deepfw::cryptography::evp_private_key::type to_type(int type) noexcept;
 int to_type(deepfw::cryptography::evp_private_key::type type) noexcept;
 

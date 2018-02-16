@@ -9,7 +9,7 @@ namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 
-class DEEPFW_XMLLIBRARY_PUBLIC attribute
+class DEEPBASE_XMLLIBRARY_CLASS_VISIBILITY attribute
 {
 public:
     attribute(const std::string &name, const std::string &value);

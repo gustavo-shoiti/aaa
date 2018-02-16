@@ -15,10 +15,10 @@ namespace xml {
 
 class document;
 
-DEEPFW_XMLLIBRARY_PUBLIC bool save_document(const deepfw::xml::document &doc, const std::string &file_name);
-DEEPFW_XMLLIBRARY_PUBLIC bool save_document(const deepfw::xml::document &doc, deepfw::core::byte_array &buffer);
+DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY bool save_document(const deepfw::xml::document &doc, const std::string &file_name);
+DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY bool save_document(const deepfw::xml::document &doc, deepfw::core::byte_array &buffer);
 
-class DEEPFW_XMLLIBRARY_PUBLIC document final : public deepfw::xml::node
+class DEEPBASE_XMLLIBRARY_CLASS_VISIBILITY document final : public deepfw::xml::node
 {
 public:
     document();
@@ -37,8 +37,8 @@ private:
     friend bool deepfw::xml::save_document(const deepfw::xml::document &, deepfw::core::byte_array &);
 };
 
-DEEPFW_XMLLIBRARY_PUBLIC deepfw::xml::document load_document(const std::string &file_name);
-DEEPFW_XMLLIBRARY_PUBLIC deepfw::xml::document load_document(const char *buffer, std::size_t buffer_size);
+DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY deepfw::xml::document load_document(const std::string &file_name);
+DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY deepfw::xml::document load_document(const char *buffer, std::size_t buffer_size);
 
 /*** node_cast support ***/
 

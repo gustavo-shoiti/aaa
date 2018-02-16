@@ -19,7 +19,7 @@ class iterator_handler;
 class text_handler;
 class cdata_section_handler;
 
-class DEEPFW_XMLLIBRARY_PRIVATE backend_impl
+class DEEPBASE_XMLLIBRARY_HIDDEN backend_impl
 {
 public:
     typedef deepfw::xml::detail::backend::libxml2::node_handler node_handler_type;

@@ -22,7 +22,7 @@ enum class binary_encoding {
     base64 /* https://tools.ietf.org/html/rfc4648 */
 };
 
-class DEEPFW_CORELIBRARY_PUBLIC binary_encoder
+class DEEPBASE_CORELIBRARY_CLASS_VISIBILITY binary_encoder
 {
 public:
     binary_encoder(deepfw::core::binary_encoding enc);

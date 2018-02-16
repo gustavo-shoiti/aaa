@@ -5,6 +5,7 @@
 #include <limits>
 #include <memory>
 #include <cstdlib>
+#include <string>
 
 namespace {
 
@@ -33,11 +34,11 @@ struct byte_array_data
 class byte_array_impl
 {
 public:
-    static byte_array_data *allocate_empty() noexcept __attribute__((warn_unused_result)) {
+    static byte_array_data *allocate_empty() noexcept /*__attribute__((warn_unused_result))*/ {
         return byte_array_impl::get_shared_empty();
     }
 
-    static byte_array_data *allocate_copy(const byte_array_data *other) __attribute__((warn_unused_result)) {
+    static byte_array_data *allocate_copy(const byte_array_data *other) /*__attribute__((warn_unused_result))*/ {
         byte_array_data *ptr = byte_array_impl::allocate(other->size_);
 
         if(other->size_ > 0) {

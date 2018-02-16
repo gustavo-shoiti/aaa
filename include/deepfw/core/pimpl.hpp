@@ -13,7 +13,7 @@ DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 namespace pimpl {
 
-struct data
+struct DEEPBASE_CORELIBRARY_CLASS_VISIBILITY data
 {
 private:
     using pointer_type = void *;

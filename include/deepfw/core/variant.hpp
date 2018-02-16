@@ -11,6 +11,7 @@
 #include <tuple>
 #include <memory>
 #include <utility>
+#include <array>
 
 /*** TESTE in_place ***/
 #include "deepfw/core/optional.hpp"
@@ -415,8 +416,8 @@ public:
         return this->index_ == alternative_traits_type::internal_variant_npos;
     }
 
-    constexpr std::size_t get_index() const noexcept {
-        return this->is_valueless_by_exception() ? deepfw::core::variant_npos : this->index_;
+    constexpr typename alternative_traits_type::internal_variant_index_type get_index() const noexcept {
+        return this->index_;
     }
 
 protected:
@@ -425,7 +426,7 @@ protected:
 * Esse bug foi corrigido na versão 6.1.0
 * Detalhes aqui: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=60943
 */
-#if defined(DEEPFW_COMPILER_GCC) && DEEPFW_GCC_VERSION < DEEPFW_GCC_MAKEVERSION(6, 1, 0)
+#if defined(DEEP_COMPILER_GCC) && DEEP_COMPILER_VERSION < DEEP_COMPILER_MAKEVERSION(6, 1, 0)
 #define DEEPFW_VARIANT_BASE_TYPE deepfw::core::detail::variant_detail::base<deepfw::core::detail::variant_detail::alternative_traits<Ts...>>
 
     inline constexpr DEEPFW_VARIANT_BASE_TYPE &as_base() & {
@@ -1030,7 +1031,7 @@ public:
     }
 
     constexpr std::size_t index() const noexcept {
-        return this->impl_.get_index();
+        return this->valueless_by_exception() ? deepfw::core::variant_npos : this->impl_.get_index();
     }
 
     variant &operator=(variant &&) = default;

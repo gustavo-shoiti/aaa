@@ -10,7 +10,7 @@ namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 
-class DEEPFW_CORELIBRARY_PUBLIC bad_split_call : public std::exception
+class DEEPBASE_CORELIBRARY_CLASS_VISIBILITY bad_split_call : public std::exception
 {
 public:
     bad_split_call();
@@ -19,7 +19,7 @@ public:
     const char *what() const noexcept;
 };
 
-class DEEPFW_CORELIBRARY_PUBLIC stopwatch
+class DEEPBASE_CORELIBRARY_CLASS_VISIBILITY stopwatch
 {
     DEEPFW_DECLARE_PIMPL(stopwatch)
 

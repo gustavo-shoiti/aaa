@@ -17,15 +17,13 @@
 *
 * + DEEP_COMPILER_VERSION: Número inteiro com a versão atual do compilador
 *
-* + DEEPFW_COMPIMPL_<feature>: Macro que expande para a implementação de alguma
-*                              funcionalidade do compilador. Esta macro não deve expandir
-*                              para um padrão da linguagem (como o alignas do C++11, por exemplo)
-*                              mas somente para extensões do compilador.
-*                              Valores possíveis para <feature>:
+* + DEEP_VISIBILITY_CPPSTD_EXPORTED
+* + DEEP_VISIBILITY_CPPSTD_IMPORTED
+* + DEEP_VISIBILITY_CPPSTD_EXPORTED_EXCEPTION
+* + DEEP_VISIBILITY_CPPSTD_IMPORTED_EXCEPTION
 *
-*                                  EXPORTSYMBOL - Exporta uma função/variável/tipo (usado em DLL/DSO)
-*                                  IMPORTSYMBOL - Importa uma função/variável/tipo (usado em DLL/DSO)
-*                                  HIDESYMBOL - Marca uma função/variável/tipo como parte da API interna de uma DLL/DSO
+* + DEEP_VISIBILITY_CPPSTD_EXPORTED_TEMPLATE (ver _LIBCPP_EXTERN_TEMPLATE_TYPE_VIS e _LIBCPP_TYPE_VIS_ONLY (que foi renomeada para _LIBCPP_TEMPLATE_TYPE_VIS))
+* + DEEP_VISIBILITY_CPPSTD_IMPORTED_TEMPLATE (ver _LIBCPP_EXTERN_TEMPLATE_TYPE_VIS e _LIBCPP_TYPE_VIS_ONLY (que foi renomeada para _LIBCPP_TEMPLATE_TYPE_VIS))
 */
 
 #define DEEP_COMPILER_MAKEVERSION(_m_Major, _m_Minor, _m_Patch) (((_m_Major) * 10000000) + ((_m_Minor * 100000)) + (_m_Patch))
@@ -36,19 +34,12 @@
 #define DEEP_COMPILER_CLANG
 #define DEEP_COMPILER_VERSION DEEP_COMPILER_MAKEVERSION(__clang_major__, __clang_minor__, __clang_patchlevel__)
 
-#define DEEPFW_COMPIMPL_EXPORTSYMBOL __attribute__((visibility("default")))
-#define DEEPFW_COMPIMPL_IMPORTSYMBOL __attribute__((visibility("default")))
-#define DEEPFW_COMPIMPL_HIDESYMBOL __attribute__((visibility("hidden")))
-
 /* GCC */
 #elif defined(__GNUC__)
 
 #define DEEP_COMPILER_GCC
 #define DEEP_COMPILER_VERSION DEEP_COMPILER_MAKEVERSION(__GNUC__, __GNUC_MINOR__, __GNUC_PATCHLEVEL__)
 
-#define DEEPFW_COMPIMPL_EXPORTSYMBOL __attribute__((visibility("default")))
-#define DEEPFW_COMPIMPL_IMPORTSYMBOL __attribute__((visibility("default")))
-#define DEEPFW_COMPIMPL_HIDESYMBOL __attribute__((visibility("hidden")))
 /* MSVC */
 #elif defined(_MSC_VER)
 
@@ -63,6 +54,13 @@
 #else
 #define DEEP_COMPILER_VERSION DEEP_COMPILER_MAKEVERSION(_MSC_VER / 100, _MSC_VER % 100, 0)
 #endif
+
+//
+// precisa definir uma macro para saber a lib std c++ utilizada (msvcrt, libc++ ou libstdc++)
+// tem que ter uma macro de visibilidade para quando utilizar as classes da std (templates ou herança)
+//
+// _LIBCPP_NO_VCRUNTIME (libc++)
+//
 
 /* Não identificado/suportado */
 #else

@@ -14,7 +14,7 @@ namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace cryptography {
 
-class DEEPFW_CRYPTOGRAPHYLIBRARY_PUBLIC evp_private_key {
+class DEEPBASE_CRYPTOGRAPHYLIBRARY_CLASS_VISIBILITY evp_private_key {
 
     DEEPFW_DECLARE_PIMPL(evp_private_key)
 

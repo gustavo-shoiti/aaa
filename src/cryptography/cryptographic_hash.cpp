@@ -1,7 +1,7 @@
 #include "deepfw/cryptography/cryptographic_hash.hpp"
 #include "deepfw/cryptography/detail/openssl/launcher_support.hpp"
 
-class DEEPFW_CRYPTOGRAPHYLIBRARY_PRIVATE deepfw::cryptography::cryptographic_hash::impl
+class DEEPBASE_CRYPTOGRAPHYLIBRARY_HIDDEN deepfw::cryptography::cryptographic_hash::impl
 {
 public:
     explicit impl(deepfw::cryptography::cryptographic_hash::algorithm alg);

@@ -24,14 +24,14 @@ class node;
 
 namespace gambi {
 
-DEEPFW_XMLLIBRARY_PRIVATE void *get_internal_data(deepfw::xml::node &, int);
+DEEPBASE_XMLLIBRARY_HIDDEN void *get_internal_data(deepfw::xml::node &, int);
 
 }
 
 class document;
 class element;
 
-class DEEPFW_XMLLIBRARY_PUBLIC node
+class DEEPBASE_XMLLIBRARY_CLASS_VISIBILITY node
 {
 public:
     class iterator;
@@ -84,7 +84,7 @@ private:
     deepfw::xml::detail::backend_context &ctx_;
 };
 
-class DEEPFW_XMLLIBRARY_PUBLIC node::iterator
+class DEEPBASE_XMLLIBRARY_CLASS_VISIBILITY node::iterator
 {
 public:
     typedef int difference_type;
@@ -107,9 +107,9 @@ public:
 
 private:
     friend class deepfw::xml::node;
-    friend bool operator==(const iterator &, const iterator &);
-    friend bool operator==(const iterator &, const deepfw::xml::node::const_iterator &);
-    friend bool operator==(const deepfw::xml::node::const_iterator &, const iterator &);
+    friend DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY bool operator==(const iterator &, const iterator &);
+    friend DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY bool operator==(const iterator &, const deepfw::xml::node::const_iterator &);
+    friend DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY bool operator==(const deepfw::xml::node::const_iterator &, const iterator &);
 
     iterator(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::node_iterator_storage &s);
 
@@ -117,7 +117,7 @@ private:
     deepfw::xml::detail::node_iterator_storage storage_;
 };
 
-class DEEPFW_XMLLIBRARY_PUBLIC node::const_iterator
+class DEEPBASE_XMLLIBRARY_CLASS_VISIBILITY node::const_iterator
 {
 public:
     typedef int difference_type;
@@ -142,26 +142,26 @@ public:
 
 private:
     friend class deepfw::xml::node;
-    friend bool operator==(const const_iterator &, const const_iterator &);
-    friend bool operator==(const const_iterator &, const deepfw::xml::node::iterator &);
-    friend bool operator==(const deepfw::xml::node::iterator &, const const_iterator &);
+    friend DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY bool operator==(const const_iterator &, const const_iterator &);
+    friend DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY bool operator==(const const_iterator &, const deepfw::xml::node::iterator &);
+    friend DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY bool operator==(const deepfw::xml::node::iterator &, const const_iterator &);
 
     const_iterator(deepfw::xml::detail::backend_context &c, deepfw::xml::detail::node_iterator_storage &s);
 
     deepfw::xml::node::iterator it_;
 };
 
-DEEPFW_XMLLIBRARY_PUBLIC bool operator==(const deepfw::xml::node::iterator &a, const deepfw::xml::node::iterator &b);
-DEEPFW_XMLLIBRARY_PUBLIC bool operator!=(const deepfw::xml::node::iterator &a, const deepfw::xml::node::iterator &b);
+DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY bool operator==(const deepfw::xml::node::iterator &a, const deepfw::xml::node::iterator &b);
+DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY bool operator!=(const deepfw::xml::node::iterator &a, const deepfw::xml::node::iterator &b);
 
-DEEPFW_XMLLIBRARY_PUBLIC bool operator==(const deepfw::xml::node::iterator &a, const deepfw::xml::node::const_iterator &b);
-DEEPFW_XMLLIBRARY_PUBLIC bool operator!=(const deepfw::xml::node::iterator &a, const deepfw::xml::node::const_iterator &b);
+DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY bool operator==(const deepfw::xml::node::iterator &a, const deepfw::xml::node::const_iterator &b);
+DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY bool operator!=(const deepfw::xml::node::iterator &a, const deepfw::xml::node::const_iterator &b);
 
-DEEPFW_XMLLIBRARY_PUBLIC bool operator==(const deepfw::xml::node::const_iterator &a, const deepfw::xml::node::iterator &b);
-DEEPFW_XMLLIBRARY_PUBLIC bool operator!=(const deepfw::xml::node::const_iterator &a, const deepfw::xml::node::iterator &b);
+DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY bool operator==(const deepfw::xml::node::const_iterator &a, const deepfw::xml::node::iterator &b);
+DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY bool operator!=(const deepfw::xml::node::const_iterator &a, const deepfw::xml::node::iterator &b);
 
-DEEPFW_XMLLIBRARY_PUBLIC bool operator==(const deepfw::xml::node::const_iterator &a, const deepfw::xml::node::const_iterator &b);
-DEEPFW_XMLLIBRARY_PUBLIC bool operator!=(const deepfw::xml::node::const_iterator &a, const deepfw::xml::node::const_iterator &b);
+DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY bool operator==(const deepfw::xml::node::const_iterator &a, const deepfw::xml::node::const_iterator &b);
+DEEPBASE_XMLLIBRARY_FUNCTION_VISIBILITY bool operator!=(const deepfw::xml::node::const_iterator &a, const deepfw::xml::node::const_iterator &b);
 
 /*** node_cast support  ***/
 

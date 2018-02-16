@@ -9,7 +9,7 @@ namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 
-class DEEPFW_CORELIBRARY_PUBLIC decimal
+class DEEPBASE_CORELIBRARY_CLASS_VISIBILITY decimal
 {
 public:
     decimal();

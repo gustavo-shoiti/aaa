@@ -16,7 +16,7 @@ namespace libxml2 {
 
 class backend_impl;
 
-class DEEPFW_XMLLIBRARY_PRIVATE text_handler
+class DEEPBASE_XMLLIBRARY_HIDDEN text_handler
 {
 public:
     explicit text_handler(deepfw::xml::detail::backend::libxml2::backend_impl &ctx) noexcept;

@@ -22,7 +22,7 @@ namespace libxml2 {
 
 class backend_impl;
 
-class DEEPFW_XMLLIBRARY_PRIVATE iterator_handler
+class DEEPBASE_XMLLIBRARY_HIDDEN iterator_handler
 {
 public:
     explicit iterator_handler(deepfw::xml::detail::backend::libxml2::backend_impl &ctx); /* [C++11]: noexcept */

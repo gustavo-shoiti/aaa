@@ -14,11 +14,11 @@ DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 namespace detail {
 
-class DEEPFW_XMLLIBRARY_PRIVATE backend_context final : public deepfw::xml::detail::context_impl<deepfw::xml::detail::backend::libxml2::backend_impl>
+class DEEPBASE_XMLLIBRARY_HIDDEN backend_context final : public deepfw::xml::detail::context_impl<deepfw::xml::detail::backend::libxml2::backend_impl>
 {
 };
 
-DEEPFW_XMLLIBRARY_PRIVATE inline deepfw::xml::detail::backend_context &get_context() /* [C++11]: noexcept */
+DEEPBASE_XMLLIBRARY_HIDDEN inline deepfw::xml::detail::backend_context &get_context() /* [C++11]: noexcept */
 {
     return static_cast<deepfw::xml::detail::backend_context &>(deepfw::xml::context::instance());
 }

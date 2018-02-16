@@ -16,7 +16,7 @@ namespace libxml2 {
 
 class backend_impl;
 
-class DEEPFW_XMLLIBRARY_PRIVATE cdata_section_handler
+class DEEPBASE_XMLLIBRARY_HIDDEN cdata_section_handler
 {
 public:
     explicit cdata_section_handler(deepfw::xml::detail::backend::libxml2::backend_impl &ctx) noexcept;

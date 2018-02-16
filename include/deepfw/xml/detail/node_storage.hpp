@@ -13,7 +13,7 @@ namespace detail {
 struct adopt_storage_t {};
 struct share_storage_t {};
 
-struct DEEPFW_XMLLIBRARY_PRIVATE node_storage
+struct DEEPBASE_XMLLIBRARY_HIDDEN node_storage
 {
     typedef void * pointer_type;
     typedef std::aligned_storage<sizeof(void *), alignof(void *)>::type object_type;
@@ -26,7 +26,7 @@ struct DEEPFW_XMLLIBRARY_PRIVATE node_storage
     };
 };
 
-struct DEEPFW_XMLLIBRARY_PRIVATE node_iterator_storage
+struct DEEPBASE_XMLLIBRARY_HIDDEN node_iterator_storage
 {
     typedef void * pointer_type;
     typedef std::aligned_storage<sizeof(void *), alignof(void *)>::type object_type;

@@ -11,7 +11,7 @@ namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 
-class DEEPFW_XMLLIBRARY_PUBLIC walker
+class DEEPBASE_XMLLIBRARY_CLASS_VISIBILITY walker
 {
     DEEPFW_DECLARE_PIMPL(walker)
 
@@ -34,7 +34,7 @@ protected:
     std::string get_current_path() const;
 };
 
-class DEEPFW_XMLLIBRARY_PUBLIC mutable_walker
+class DEEPBASE_XMLLIBRARY_CLASS_VISIBILITY mutable_walker
 {
     DEEPFW_DECLARE_PIMPL(mutable_walker)
 

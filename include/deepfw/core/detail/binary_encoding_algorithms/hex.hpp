@@ -10,7 +10,7 @@ namespace core {
 namespace detail {
 namespace binary_encoding_algorithms {
 
-class DEEPFW_CORELIBRARY_PRIVATE hex final : public deepfw::core::detail::binary_encoding_algorithm_base
+class DEEPBASE_CORELIBRARY_HIDDEN hex final : public deepfw::core::detail::binary_encoding_algorithm_base
 {
 public:
     ~hex();

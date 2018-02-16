@@ -14,7 +14,7 @@ namespace core {
 struct nullopt_t {};
 struct in_place_t {};
 
-class DEEPFW_CORELIBRARY_PUBLIC bad_optional_access : public std::exception
+class DEEPBASE_CORELIBRARY_CLASS_VISIBILITY bad_optional_access : public std::exception
 {
 public:
     bad_optional_access();
@@ -91,8 +91,8 @@ deepfw::core::optional<T> make_optional(Arg0 a0, Arg1 a1, Arg2 a2);
 template <typename T, typename Arg0, typename Arg1, typename Arg2, typename Arg3>
 deepfw::core::optional<T> make_optional(Arg0 a0, Arg1 a1, Arg2 a2, Arg3 a3);
 
-extern deepfw::core::nullopt_t nullopt;
-extern deepfw::core::in_place_t in_place;
+extern DEEPBASE_CORELIBRARY_VARIABLE_VISIBILITY deepfw::core::nullopt_t nullopt;
+extern DEEPBASE_CORELIBRARY_VARIABLE_VISIBILITY deepfw::core::in_place_t in_place;
 
 } /* core */
 DEEPFW_VERSIONNAMESPACE_END

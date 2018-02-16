@@ -15,7 +15,7 @@ enum class result_severity {
     error
 };
 
-class DEEPFW_CORELIBRARY_PUBLIC result_category
+class DEEPBASE_CORELIBRARY_CLASS_VISIBILITY result_category
 {
 public:
     result_category() noexcept;
@@ -25,12 +25,12 @@ public:
     virtual std::string get_message(deepfw::core::result_severity severity, int value) const = 0;
 };
 
-DEEPFW_CORELIBRARY_PUBLIC bool operator==(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept;
-DEEPFW_CORELIBRARY_PUBLIC bool operator!=(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept;
-DEEPFW_CORELIBRARY_PUBLIC bool operator<(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept;
-DEEPFW_CORELIBRARY_PUBLIC bool operator<=(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept;
-DEEPFW_CORELIBRARY_PUBLIC bool operator>(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept;
-DEEPFW_CORELIBRARY_PUBLIC bool operator>=(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept;
+DEEPBASE_CORELIBRARY_FUNCTION_VISIBILITY bool operator==(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept;
+DEEPBASE_CORELIBRARY_FUNCTION_VISIBILITY bool operator!=(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept;
+DEEPBASE_CORELIBRARY_FUNCTION_VISIBILITY bool operator<(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept;
+DEEPBASE_CORELIBRARY_FUNCTION_VISIBILITY bool operator<=(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept;
+DEEPBASE_CORELIBRARY_FUNCTION_VISIBILITY bool operator>(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept;
+DEEPBASE_CORELIBRARY_FUNCTION_VISIBILITY bool operator>=(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept;
 
 } /* core */
 DEEPFW_VERSIONNAMESPACE_END

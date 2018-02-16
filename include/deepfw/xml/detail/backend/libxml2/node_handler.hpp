@@ -12,7 +12,7 @@ namespace detail {
 namespace backend {
 namespace libxml2 {
 
-struct DEEPFW_XMLLIBRARY_PRIVATE node_handler
+struct DEEPBASE_XMLLIBRARY_HIDDEN node_handler
 {
     deepfw::xml::node_type get_node_type(deepfw::xml::detail::backend::libxml2::const_backend_data_helper storage); /* [C++11]: noexcept */
 };

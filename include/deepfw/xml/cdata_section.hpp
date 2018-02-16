@@ -10,7 +10,7 @@ namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace xml {
 
-class DEEPFW_XMLLIBRARY_PUBLIC cdata_section : public deepfw::xml::node
+class DEEPBASE_XMLLIBRARY_CLASS_VISIBILITY cdata_section : public deepfw::xml::node
 {
 public:
     explicit cdata_section(const std::string &c);

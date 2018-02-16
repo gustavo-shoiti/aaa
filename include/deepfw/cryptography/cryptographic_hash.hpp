@@ -13,7 +13,7 @@ namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace cryptography {
 
-class DEEPFW_CRYPTOGRAPHYLIBRARY_PUBLIC cryptographic_hash
+class DEEPBASE_CRYPTOGRAPHYLIBRARY_CLASS_VISIBILITY cryptographic_hash
 {
 public:
     enum class algorithm {

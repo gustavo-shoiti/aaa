@@ -30,7 +30,7 @@ struct may_be_less_than : public deepfw::core::detail::integral_traits::impl::mb
 };
 
 template <typename T, typename U>
-struct may_be_greater_than : public std::integral_constant<bool, (std::numeric_limits<T>::max() > std::numeric_limits<U>::max())>
+struct may_be_greater_than : public std::integral_constant<bool, ((std::numeric_limits<T>::max)() > (std::numeric_limits<U>::max)())>
 {
     static_assert(std::is_integral<T>::value && std::is_integral<U>::value, "T and U must be integral types");
 };

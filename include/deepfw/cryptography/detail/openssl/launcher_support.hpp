@@ -11,7 +11,7 @@ namespace cryptography {
 namespace detail {
 namespace openssl {
 
-DEEPFW_CRYPTOGRAPHYLIBRARY_PRIVATE const deep::launcher::openssl::functions *get_functions() noexcept;
+DEEPBASE_CRYPTOGRAPHYLIBRARY_HIDDEN const deep::launcher::openssl::functions *get_functions() noexcept;
 
 } /* openssl */
 } /* detail */

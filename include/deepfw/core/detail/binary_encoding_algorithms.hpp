@@ -12,7 +12,7 @@ DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 namespace detail {
 
-class DEEPFW_CORELIBRARY_PRIVATE binary_encoding_algorithm_base
+class DEEPBASE_CORELIBRARY_HIDDEN binary_encoding_algorithm_base
 {
 public:
     struct data_vector {
@@ -33,7 +33,7 @@ public:
     */
 };
 
-DEEPFW_CORELIBRARY_PRIVATE deepfw::core::detail::binary_encoding_algorithm_base &get_binary_encoding_algorithm(deepfw::core::binary_encoding enc);
+DEEPBASE_CORELIBRARY_HIDDEN deepfw::core::detail::binary_encoding_algorithm_base &get_binary_encoding_algorithm(deepfw::core::binary_encoding enc);
 
 } /* detail */
 } /* core */

@@ -80,6 +80,14 @@ inline std::enable_if_t<
 {
 #if defined(DEEP_COMPILER_GCC)
     return __builtin_add_overflow(a, b, result);
+#elif defined(DEEP_COMPILER_MSVC)
+    ///* FIXME: implementar */
+    //(void) a;
+    //(void) b;
+    //(void) result;
+    //return true;
+    *result = a + b;
+    return false;
 #else
 #error Função não implementada para este compilador
 #endif

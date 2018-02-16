@@ -11,7 +11,7 @@ namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 
-class DEEPFW_CORELIBRARY_PUBLIC byte_array /* TODO: adicionar suporte a Allocator */
+class DEEPBASE_CORELIBRARY_CLASS_VISIBILITY byte_array /* TODO: adicionar suporte a Allocator */
 {
     DEEPFW_DECLARE_PIMPL(byte_array)
 

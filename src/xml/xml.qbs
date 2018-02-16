@@ -2,17 +2,20 @@ import qbs
 import qbs.Probes
 
 DeepLibrary {
-    Probes.PkgConfigProbe {
-        id: libcryptoProbe
-        name: "libcrypto"
-    }
-
-    condition: libcryptoProbe.found
-
-    cpp.defines: base.concat(libcryptoProbe.defines)
-    cpp.includePaths: base.concat(libcryptoProbe.includePaths)
-    cpp.libraryPaths: base.concat(libcryptoProbe.libraryPaths)
-    cpp.dynamicLibraries: base.concat(libcryptoProbe.libraries)
+    //Probes.PkgConfigProbe {
+    //    id: libcryptoProbe
+    //    name: "libcrypto"
+    //}
+    //
+    //condition: libcryptoProbe.found
+    //
+    //cpp.defines: base.concat(libcryptoProbe.defines)
+    //cpp.includePaths: base.concat(libcryptoProbe.includePaths)
+    //cpp.libraryPaths: base.concat(libcryptoProbe.libraryPaths)
+    //cpp.dynamicLibraries: base.concat(libcryptoProbe.libraries)
+    cpp.includePaths: base.concat("C:\\src\\vcpkg\\installed\\x86-windows\\include")
+    cpp.libraryPaths: base.concat("C:\\src\\vcpkg\\installed\\x86-windows\\lib") // release
+    cpp.dynamicLibraries: base.concat("libeay32")
 
     DeepLibraryDependency {
         moduleName: "base"

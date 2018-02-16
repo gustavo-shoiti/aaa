@@ -21,7 +21,7 @@ namespace detail {
 
 class backend_context;
 
-class DEEPFW_XMLLIBRARY_PUBLIC node_ref_base
+class DEEPBASE_XMLLIBRARY_CLASS_VISIBILITY node_ref_base
 {
     typedef std::aligned_storage<sizeof(void *) * 4, alignof(void *)>::type __storage_type;
 
@@ -43,7 +43,7 @@ public:
 private:
     class impl;
 
-    struct DEEPFW_XMLLIBRARY_PRIVATE __func_table {
+    struct DEEPBASE_XMLLIBRARY_HIDDEN __func_table {
         __func_table();
 
         void (*copy_)(__storage_type *, __storage_type *);
