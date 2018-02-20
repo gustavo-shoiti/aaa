@@ -5,7 +5,7 @@
 #include "deepfw/core/adjust_integral.hpp"
 
 #if defined(WIN32) || defined(_WIN32) || defined(__WIN32__)
-#influde <windows.h>
+#include <windows.h>
 #else
 #include <sys/time.h>
 #endif
@@ -173,7 +173,6 @@ deepfw::core::datetime deepfw::core::datetime::from_msecs_since_epoch(std::int64
 deepfw::core::datetime deepfw::core::datetime::now()
 {
     deepfw::core::detail::timestamp ts;
-    std::int64_t msecs_since_epoch = 0;
 
 #if defined(WIN32) || defined(_WIN32) || defined(__WIN32__)
     SYSTEMTIME st;
@@ -187,8 +186,7 @@ deepfw::core::datetime deepfw::core::datetime::now()
 #else
     timeval tv;
     gettimeofday(&tv, 0);
-    msecs_since_epoch = tv.tv_sec * 1000;
-    ts.set_epoch_in_msecs(msecs_since_epoch);
+    ts.set_epoch_in_msecs(tv.tv_sec * 1000); /* passa o argumento em millisegundos */
 #endif
 
     deepfw::core::date d = deepfw::core::date::from_julian_day(ts.get_julian_day());
