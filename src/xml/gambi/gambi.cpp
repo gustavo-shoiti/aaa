@@ -35,48 +35,9 @@ struct internal_node_data_getter<deepfw::xml::detail::node_storage> {
     }
 };
 
-template <>
-struct internal_node_data_getter<deepfw::xml::detail::backend_context> {
-    static inline deepfw::xml::detail::backend_context &get(deepfw::xml::node &n) {
-        return *reinterpret_cast<deepfw::xml::detail::backend_context *>(deepfw::xml::gambi::get_internal_data(n, 2));
-    }
-
-    /* Se der alguma falha de segmentação por aqui verifique se não é por causa do const_cast :) */
-    static inline const deepfw::xml::detail::backend_context &get(const deepfw::xml::node &n) {
-        return *reinterpret_cast<deepfw::xml::detail::backend_context *>(deepfw::xml::gambi::get_internal_data(const_cast<deepfw::xml::node &>(n), 1));
-    }
-};
-
 struct deepfw_gambi_nodeset {
     xmlNodeSet *include_;
     xmlNodeSet *exclude_;
-};
-
-class deepfw_gambi_private_key
-{
-    deepfw_gambi_private_key(const deepfw_gambi_private_key &);
-    deepfw_gambi_private_key &operator=(const deepfw_gambi_private_key &);
-
-public:
-    deepfw_gambi_private_key() : key_(nullptr) {}
-    ~deepfw_gambi_private_key() {
-        if(this->key_ != nullptr)
-            EVP_PKEY_free(this->key_);
-    }
-
-    void set_ptr(EVP_PKEY *pkey) {
-        if(this->key_ != nullptr)
-            EVP_PKEY_free(this->key_);
-
-        this->key_ = pkey;
-    }
-
-    EVP_PKEY *get_ptr() const {
-        return this->key_;
-    }
-
-private:
-    EVP_PKEY *key_;
 };
 
 class deepfw_gambi_signature_tree
@@ -226,82 +187,6 @@ private:
     deepfw::xml::element *signature_value_element_;
     deepfw::xml::element *x509_certificate_element_;
 };
-
-static bool deepfw_gambi_read_pkcs12(const deepfw::core::byte_array &pkcs12_data, const std::string &pkcs12_password, std::string &certificate_as_base64, deepfw_gambi_private_key &raii_private_key)
-{
-    bool success = false;
-
-    /*
-    * Antes da versão 1.0.2g o primeiro parâmetro da função BIO_new_mem_buf era 'void *'
-    * e não 'const void *'.
-    */
-#if OPENSSL_VERSION_NUMBER >= 0x1000207fL
-    BIO *bio = BIO_new_mem_buf(pkcs12_data.data(), deepfw::core::adjust_integral<int>(pkcs12_data.size()));
-#else
-    BIO *bio = BIO_new_mem_buf(const_cast<deepfw::core::byte_array::pointer>(pkcs12_data.data()), deepfw::core::adjust_integral<int>(pkcs12_data.size()));
-#endif
-
-    if(bio != nullptr) {
-        PKCS12 *p12 = d2i_PKCS12_bio(bio, nullptr);
-
-        if(p12 != nullptr) {
-            if(PKCS12_verify_mac(p12, pkcs12_password.c_str(), deepfw::core::adjust_integral<int>(pkcs12_password.length())) == 1) {
-                EVP_PKEY *private_key = nullptr;
-                X509 *certificate = nullptr;
-                STACK_OF(X509) *certificate_chain = nullptr;
-
-                if(PKCS12_parse(p12, pkcs12_password.c_str(), &private_key, &certificate, &certificate_chain) >= 0) {
-                    BIO *bio_cert = BIO_new(BIO_s_mem());
-
-                    if(bio_cert != nullptr) {
-                        if(i2d_X509_bio(bio_cert, certificate) == 1) {
-                            //BIO_flush(bio_cert)
-                            if(BIO_ctrl(bio_cert, BIO_CTRL_FLUSH, 0, nullptr) == 1) {
-                                unsigned char *cert_data;
-                                long cert_data_size = BIO_ctrl(bio_cert, BIO_CTRL_INFO, 0, reinterpret_cast<void *>(&cert_data)); //BIO_get_mem_data(bio_cert, &cert_data);
-
-                                raii_private_key.set_ptr(private_key);
-
-                                success = true;
-                                private_key = nullptr;
-                                certificate_as_base64 = deepfw::core::binary_encoder::encode(deepfw::core::binary_encoding::base64, cert_data, cert_data_size);
-                            } else {
-                                /* FIXME: set error */
-                            }
-                        } else {
-                            /* FIXME: set error */
-                        }
-
-                        BIO_free(bio_cert);
-                    } else {
-                        /* FIXME: set error */
-                    }
-
-                    if(private_key != nullptr)
-                        EVP_PKEY_free(private_key);
-
-                    X509_free(certificate);
-                    //sk_X509_pop_free(certificate_chain, &X509_free);
-                    sk_pop_free(reinterpret_cast<_STACK *>(certificate_chain), reinterpret_cast<void (*)(void *)>(&X509_free));
-                } else {
-                    /* FIXME: set error */
-                }
-            } else {
-                /* FIXME: set error */
-            }
-
-            PKCS12_free(p12);
-        } else {
-            /* FIXME: set error */
-        }
-
-        BIO_free(bio);
-    } else {
-        /* FIXME: set error */
-    }
-
-    return success;
-}
 
 static bool deepfw_gambi_sign_xml(const std::string &xml, const deepfw::cryptography::evp_private_key &evp_private_key, std::string &signed_data)
 {
@@ -474,62 +359,6 @@ deepfw::core::optional<
     }
 
     return deepfw::core::nullopt;
-}
-
-
-bool deepfw::xml::gambi::assinar_documento(deepfw::xml::document &doc, const std::string &path_tag, const deepfw::core::byte_array &pkcs12_data, const std::string &pkcs12_password)
-{
-    std::string certificate_data;
-    deepfw_gambi_private_key private_key;
-
-    if(!deepfw_gambi_read_pkcs12(pkcs12_data, pkcs12_password, certificate_data, private_key))
-        return false;
-
-    deepfw::core::optional<deepfw::xml::node_ref<deepfw::xml::element>> opt_root_element = doc.get_root_element();
-
-    if(!opt_root_element.has_value()) {
-        /* FIXME: set error, documento inválido */
-        return false;
-    }
-
-    /// first  -> parent
-    /// second -> child
-    auto element_found = get_element_by_path(path_tag, opt_root_element.value());
-
-    if(!element_found.has_value()) {
-        /* FIXME: set error, elemento 'element_name' não encontrado */
-        return false;
-    }
-
-    deepfw::xml::element &element_to_be_signed = element_found.value().second.get();
-
-    deepfw::core::optional<deepfw::xml::attribute> opt_id_attr = element_to_be_signed.get_attribute("Id");
-
-    if(!opt_id_attr.has_value()) {
-        /* FIXME: set error, elemento 'element_name' não possui o atributo "Id" */
-        return false;
-    }
-
-    deepfw_gambi_signature_tree sign_tree(&element_found.value().first.get());
-
-    sign_tree.set_certificate_data(certificate_data);
-    sign_tree.set_referenced_uri("#" + opt_id_attr.value().get_value());
-
-    deepfw::cryptography::cryptographic_hash crypto_hash(deepfw::cryptography::cryptographic_hash::algorithm::sha1);
-
-    crypto_hash.update(deepfw::xml::gambi::canonicalizar_documento(doc, element_to_be_signed, &sign_tree.get_signature_element()));
-
-    sign_tree.set_digest_value(deepfw::core::binary_encoder::encode(deepfw::core::binary_encoding::base64, crypto_hash.finish()));
-
-    std::string signed_as_base64;
-    const std::string c14n_sign = deepfw::xml::gambi::canonicalizar_documento(doc, sign_tree.get_signed_info_element(), nullptr);
-
-    /*if(!deepfw_gambi_sign_xml(c14n_sign, private_key, signed_as_base64))
-        return false;*/
-
-    sign_tree.set_signature_value(signed_as_base64);
-
-    return true;
 }
 
 bool deepfw::xml::gambi::assinar_documento(deepfw::xml::document &doc, const std::string &path_tag, const deepfw::cryptography::x509_certificate &certificate, const deepfw::cryptography::evp_private_key &evp_private_key)
