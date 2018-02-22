@@ -16,6 +16,19 @@ void deepfw_stopwatch_ensure_data_created(stopwatch_data *&data)
 
 }
 
+deepfw::core::bad_split_call::bad_split_call()
+{
+}
+
+deepfw::core::bad_split_call::~bad_split_call() noexcept
+{
+}
+
+const char *deepfw::core::bad_split_call::what() const noexcept
+{
+    return "bad_split_call";
+}
+
 DEEPFW_DEFINE_PIMPL(deepfw::core::stopwatch, stopwatch_data *)
 
 deepfw::core::stopwatch::stopwatch() noexcept(noexcept(deepfw::core::pimpl::construct_data(std::declval<deepfw::core::stopwatch *>(), nullptr)))
@@ -73,7 +86,7 @@ std::chrono::milliseconds deepfw::core::stopwatch::split()
     DEEPFW_D(this);
 
     if(d == nullptr) {
-        /* FIXME: use deepfw::core::result_status or throw exception? */
+        throw deepfw::core::bad_split_call();
     }
 
     const auto current_time = stopwatch_data::clock_type::now();
