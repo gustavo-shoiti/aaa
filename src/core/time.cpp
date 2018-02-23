@@ -84,7 +84,7 @@ std::string deepfw::core::time::to_string() const
     if(hour < 0)
         str = "-";
 
-    str += deepfw::core::integral_to_string(deepfw::core::adjust_integral<unsigned int>(deepfw::core::absolute_number(hour))) + ":" +
+    str += deepfw::core::integral_to_string(deepfw::core::adjust_integral<unsigned int>(deepfw::core::absolute_number(hour)), 2) + ":" +
             deepfw::core::integral_to_string(this->get_minute(), 2) + ':' +
             deepfw::core::integral_to_string(this->get_second(), 2);
 
