@@ -1,6 +1,7 @@
 #include "deepfw/cryptography/detail/openssl/evp_pkey.hpp"
 #include "deepfw/cryptography/detail/openssl/launcher_support.hpp"
 #include "deepfw/cryptography/detail/openssl/get_result_status.hpp"
+#include "deepfw/cryptography/detail/openssl/errors.hpp"
 
 #include "deepfw/core/binary_encoding.hpp"
 
@@ -39,8 +40,9 @@ inline EVP_PKEY * env_pkey_dup(EVP_PKEY * evp_pkey)
         deepfw::cryptography::detail::openssl::get_functions()->EC_KEY_free(ec);
 
     } else {
-        // FIXME: nao está sendo identificado o erro caso ocorra um erro, pois esta função é chamada dentro de um construtor apenas
-        //rs = deepfw::cryptography::detail::openssl::get_result_status<deepfw::cryptography::result_status_code::openssl::erro_interno>("env_pkey_dup", "nullptr", "Nao foi possivel identificar o tipo de 'EVP_PKEY'");
+        /* rs = deepfw::cryptography::detail::openssl::get_result_status<deepfw::cryptography::result_status_code::openssl::erro_interno>("env_pkey_dup", "nullptr", "Nao foi possivel identificar o tipo de 'EVP_PKEY'"); */
+        /* nao está sendo identificado o erro caso ocorra um erro, pois esta função é chamada dentro de um construtor apenas */
+        /* FIXME: unreachable */
     }
 
     return evp_pkey_dup;
@@ -82,6 +84,13 @@ deepfw::core::byte_array deepfw::cryptography::detail::openssl::evp_pkey::to_der
 {
     unsigned char *buffer = nullptr;
     unsigned char **x509_buffer = &buffer;
+
+    if(this->EVP_PKEY_ptr_ == nullptr) {
+        rs = deepfw::cryptography::detail::openssl::errors::generic;
+        rs.set_argument("openssl_invalid_value", "o atributo interno EVP_PKEY_ptr tem o valor nullptr");
+        rs.set_argument("deepfw_cryptography_function", "deepfw::cryptography::detail::openssl::evp_pkey::to_der(deepfw::core::result_status &)");
+        return {};
+    }
 
     int size = deepfw::cryptography::detail::openssl::get_functions()->i2d_PrivateKey(this->EVP_PKEY_ptr_, x509_buffer);
 

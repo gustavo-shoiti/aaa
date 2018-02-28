@@ -79,6 +79,7 @@ deepfw::core::byte_array deepfw::cryptography::evp_private_key::to_byte_array(de
     case deepfw::cryptography::encoding::pem: return deepfw::core::pimpl::get_data(this).to_pem(rs);
     }
 
+    /* FIXME: unreachable */
     return {};
 }
 

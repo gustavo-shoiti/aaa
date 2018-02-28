@@ -10,11 +10,14 @@
 
 namespace  {
 
-inline deepfw::core::datetime asn1_to_datetime(ASN1_TIME* asn1_time /*, deepfw::core::result_status &rs*/ )
+inline deepfw::core::datetime asn1_to_datetime(const ASN1_TIME * asn1_time /*, deepfw::core::result_status &rs*/ )
 {
     /* para mais informações
      * https://tools.ietf.org/html/rfc5280#section-4.1.2.5
      */
+
+    if(asn1_time == nullptr)
+        return {};
 
     deepfw::core::date date;
     deepfw::core::time time;
@@ -137,24 +140,22 @@ deepfw::cryptography::x509_certificate::~x509_certificate()
 
 deepfw::cryptography::x509_certificate::x509_certificate(const deepfw::cryptography::x509_certificate &other)
 {
-    DEEPFW_D(&other);
-    deepfw::core::pimpl::construct_data(this, deepfw::cryptography::detail::openssl::get_functions()->X509_dup(d.get()));
+    deepfw::core::pimpl::copy_construct_data(this, &other);
 }
 
 deepfw::cryptography::x509_certificate::x509_certificate(deepfw::cryptography::x509_certificate &&other)
 {
-    DEEPFW_D(&other);
-    deepfw::core::pimpl::construct_data(this, deepfw::cryptography::detail::openssl::get_functions()->X509_dup(d.get()));
+    deepfw::core::pimpl::move_construct_data(this, &other);
 }
 
 deepfw::core::datetime deepfw::cryptography::x509_certificate::get_not_after()
 {
     DEEPFW_D(this);
-    return asn1_to_datetime(X509_get_notAfter(d.get()));
+    return asn1_to_datetime(d.get_not_after());
 }
 
 deepfw::core::datetime deepfw::cryptography::x509_certificate::get_not_before()
 {
     DEEPFW_D(this);
-    return asn1_to_datetime(X509_get_notBefore(d.get()));
+    return asn1_to_datetime(d.get_not_before());
 }

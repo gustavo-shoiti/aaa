@@ -2,7 +2,7 @@
 
 #include <openssl/evp.h>
 
-deepfw::cryptography::evp_private_key::type deepfw::cryptography::detail::openssl::to_type(int type)
+deepfw::cryptography::evp_private_key::type deepfw::cryptography::detail::openssl::to_type(int type) noexcept
 {
     switch (EVP_PKEY_type(type)) {
     case EVP_PKEY_RSA: return deepfw::cryptography::evp_private_key::type::rsa;
@@ -11,11 +11,11 @@ deepfw::cryptography::evp_private_key::type deepfw::cryptography::detail::openss
     case EVP_PKEY_EC:  return deepfw::cryptography::evp_private_key::type::ec;
     }
 
-    // unreachable
+    // FIXME: unreachable
     return {};
 }
 
-int deepfw::cryptography::detail::openssl::to_type(deepfw::cryptography::evp_private_key::type type)
+int deepfw::cryptography::detail::openssl::to_type(deepfw::cryptography::evp_private_key::type type) noexcept
 {
     switch(type) {
     case deepfw::cryptography::evp_private_key::type::rsa: return EVP_PKEY_RSA;
@@ -24,6 +24,6 @@ int deepfw::cryptography::detail::openssl::to_type(deepfw::cryptography::evp_pri
     case deepfw::cryptography::evp_private_key::type::ec:  return EVP_PKEY_EC;
     }
 
-    // unreachable
+    // FIXME: unreachable
     return {};
 }

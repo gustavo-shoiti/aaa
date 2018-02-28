@@ -23,10 +23,11 @@ public:
     x509(deepfw::cryptography::detail::openssl::x509 &&) noexcept;
     ~x509();
 
-    X509 * get() const noexcept;
-
     deepfw::core::byte_array to_der(deepfw::core::result_status &rs) const;
     deepfw::core::byte_array to_pem(deepfw::core::result_status &rs) const;
+
+    ASN1_TIME * get_not_after();
+    ASN1_TIME * get_not_before();
 
 private:
     X509 * x509_ptr_;
