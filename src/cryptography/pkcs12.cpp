@@ -75,12 +75,14 @@ deepfw::cryptography::pkcs12 deepfw::cryptography::pkcs12::from_byte_array(const
 
     int elements_in_ca = sk_X509_num(ca);
 
-    if(elements_in_ca == -1) {
-        rs = deepfw::cryptography::detail::openssl::errors::generic;
-        rs.set_argument("ca", "numero invalido de elementos");      
+    // FIXME: [deepfw#25]
+    //if(elements_in_ca == -1) {
+    //    rs = deepfw::cryptography::detail::openssl::errors::generic;
+    //    rs.set_argument("ca", "numero invalido de elementos");
+    //
+    //} else {
 
-    } else {
-
+    if(elements_in_ca > 0) {
         for(int x = 0; x < elements_in_ca; ++x) {
             deepfw::core::byte_array x509_byte_array = deepfw::cryptography::detail::openssl::x509(std::move(sk_X509_value(ca, x))).to_der(rs);
             if(rs.has_failed())
