@@ -379,7 +379,7 @@ bool deepfw::xml::gambi::assinar_documento(deepfw::xml::document &doc, const std
 
     deepfw_gambi_signature_tree sign_tree(&element_found.value().first.get());
 
-    deepfw::core::byte_array der = certificate.to_byte_array(deepfw::cryptography::encoding::pem, status);
+    deepfw::core::byte_array der = certificate.to_byte_array(deepfw::cryptography::encoding::der, status);
 
     if(!status.has_succedded())
         return false;
@@ -420,7 +420,7 @@ bool deepfw::xml::gambi::assinar_elemento(deepfw::xml::document &doc, deepfw::xm
 
     deepfw_gambi_signature_tree sign_tree(&parent);
 
-    deepfw::core::byte_array der = certificate.to_byte_array(deepfw::cryptography::encoding::pem, status);
+    deepfw::core::byte_array der = certificate.to_byte_array(deepfw::cryptography::encoding::der, status);
 
     if(!status.has_succedded())
         return false;
