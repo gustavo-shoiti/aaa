@@ -1,6 +1,7 @@
 #ifndef __DEEPFW_CORE_DETAIL_CONFIG_HPP_INCLUDED
 #define __DEEPFW_CORE_DETAIL_CONFIG_HPP_INCLUDED
 
+#include "deepfw/core/detail/module_version.hpp"
 #include "deepfw/core/detail/compilerdetection.hpp"
 
 /* visibility */
