@@ -23,7 +23,12 @@ DEEPFW_DEFINE_PIMPL(deepfw::cryptography::pkcs12, pkcs12_data)
 
 deepfw::cryptography::pkcs12 deepfw::cryptography::pkcs12::from_byte_array(const deepfw::core::byte_array &bytes_pkcs12, const std::string &password, deepfw::core::result_status &rs)
 {
+#if OPENSSL_VERSION_NUMBER >= 0x1000207fL
     BIO * bio = deepfw::cryptography::detail::openssl::get_functions()->BIO_new_mem_buf(bytes_pkcs12.data(), deepfw::core::adjust_integral<int>(bytes_pkcs12.size()));
+#else
+    deepfw::core::byte_array nonconst_bytes_pkcs12{bytes_pkcs12.begin(), bytes_pkcs12.end()};
+    BIO * bio = deepfw::cryptography::detail::openssl::get_functions()->BIO_new_mem_buf(nonconst_bytes_pkcs12.data(), deepfw::core::adjust_integral<int>(nonconst_bytes_pkcs12.size()));
+#endif
 
     if(nullptr == bio) {
         rs = deepfw::cryptography::detail::openssl::get_result_status();
