@@ -1,0 +1,29 @@
+Source: deepframework-base-src
+Maintainer: Raphael Gozzo <raphael@sgsistemas.com.br>
+Section: devel
+Priority: optional
+Build-Depends: debhelper (>= 9), g++ (>= 5.2)
+Standards-Version: 3.9.8
+Homepage: http://www.sgsistemas.com.br
+
+Package: deepframework-base-libcore0
+Architecture: any
+Multi-Arch: same
+Section: libs
+Priority: optional
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: deepframework/base/core C++ library
+
+Package: deepframework-base-libcore-dev
+Architecture: any
+Multi-Arch: same
+Section: libdevel
+Priority: optional
+Depends: ${misc:Depends}, deepframework-base-libcore0 (= ${binary:Version})
+Description: deepframework/base/core C++ library (development files)
+
+#Package: deepframework-base-libxml0
+#Package: deepframework-base-libxml-dev
+#Package: deepframework-base-libcryptography0
+#Package: deepframework-base-libcryptography-dev
+#Package: deepframework-base-dbg

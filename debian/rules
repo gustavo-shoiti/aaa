@@ -1,0 +1,46 @@
+#!/usr/bin/make -f
+
+# Uncomment this to turn on verbose mode.
+export DH_VERBOSE = 1
+
+#export CFLAGS = $(shell dpkg-buildflags --get CFLAGS) $(shell dpkg-buildflags --get CPPFLAGS)
+#export CXXFLAGS = $(shell dpkg-buildflags --get CXXFLAGS) $(shell dpkg-buildflags --get CPPFLAGS)
+#export LDFLAGS = $(shell dpkg-buildflags --get LDFLAGS)
+
+DEEPFRAMEWORK_QBS_INSTALL_DIR ?= /opt/QtCreator-4.4.0-rc1/bin
+DEEPFRAMEWORK_QBS_SEARCH_PATH ?= /home/raphael/git_produtos_sg/deep_framework/qbs
+
+DEEPFRAMEWORK_ROOT_WORKING_DIRECTORY := ${CURDIR}/deep-deb-workdir
+DEEPFRAMEWORK_ROOT_INSTALL_DIRECTORY := ${DEEPFRAMEWORK_ROOT_WORKING_DIRECTORY}/install
+DEEPFRAMEWORK_QBS_SETTINGS_DIRECTORY := ${DEEPFRAMEWORK_ROOT_WORKING_DIRECTORY}/qbs-settings
+DEEPFRAMEWORK_OPT_SUBFOLDER := opt/sgsistemas
+DEEPFRAMEWORK_QBS_RELEASE_ARGUMENTS := qbs.buildVariant:release qbs.debugInformation:true
+
+ifneq (,$(filter parallel=%,$(DEB_BUILD_OPTIONS)))
+    DEEPFRAMEWORK_BUILD_JOBS := $(patsubst parallel=%,%,$(filter parallel=%,$(DEB_BUILD_OPTIONS)))
+else
+    DEEPFRAMEWORK_BUILD_JOBS := 1
+endif
+
+%:
+	dh $@
+
+override_dh_clean:
+	rm -rf ${DEEPFRAMEWORK_ROOT_WORKING_DIRECTORY}
+	dh_clean
+
+override_dh_auto_configure:
+	${DEEPFRAMEWORK_QBS_INSTALL_DIR}/qbs setup-toolchains --settings-dir ${DEEPFRAMEWORK_QBS_SETTINGS_DIRECTORY} /usr/bin/g++ gcc_toolchain
+	${DEEPFRAMEWORK_QBS_INSTALL_DIR}/qbs config --settings-dir ${DEEPFRAMEWORK_QBS_SETTINGS_DIRECTORY} preferences.qbsSearchPaths ${DEEPFRAMEWORK_QBS_SEARCH_PATH}
+
+override_dh_auto_build:
+	${DEEPFRAMEWORK_QBS_INSTALL_DIR}/qbs build --settings-dir ${DEEPFRAMEWORK_QBS_SETTINGS_DIRECTORY} --jobs ${DEEPFRAMEWORK_BUILD_JOBS} --command-echo-mode command-line --no-install -f deepfw.qbs ${DEEPFRAMEWORK_QBS_RELEASE_ARGUMENTS} profile:gcc_toolchain
+
+override_dh_auto_install:
+	${DEEPFRAMEWORK_QBS_INSTALL_DIR}/qbs install --settings-dir ${DEEPFRAMEWORK_QBS_SETTINGS_DIRECTORY} --install-root ${DEEPFRAMEWORK_ROOT_INSTALL_DIRECTORY} ${DEEPFRAMEWORK_QBS_RELEASE_ARGUMENTS} profile:gcc_toolchain
+
+override_dh_install:
+	dh_insall --sourcedir=${DEEPFRAMEWORK_ROOT_INSTALL_DIRECTORY} --fail-missing
+
+override_dh_strip:
+	dh_strip --dbg-package=deepframework-base-dbg
