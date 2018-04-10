@@ -211,7 +211,7 @@ public:
     }
 
     void set_time_in_msecs(std::int32_t time) {
-        long int days = this->get_julian_day() - jd_for_epoch();
+        std::int64_t days = this->get_julian_day() - jd_for_epoch();
         this->epoch_in_msecs_ = (days * msecs_per_day()) + time;
     }
 
