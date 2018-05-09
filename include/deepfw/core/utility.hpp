@@ -63,6 +63,10 @@ inline typename std::enable_if<
         remaining_length--;
     }
 
+    while(remaining_length > 0 && data[remaining_length - 1] == ' ') {
+        remaining_length--;
+    }
+
     T value = 0;
 
     for(; remaining_length > 0; --remaining_length, ++data) {
