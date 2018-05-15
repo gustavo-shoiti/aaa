@@ -18,6 +18,7 @@ DeepLibrary {
             // redis
             "redis/tcp_connect.hpp",
             "redis/unix_connect.hpp",
+            "redis/command.hpp",
 
             // redis/detail
             "redis/detail/config.hpp"
@@ -30,7 +31,8 @@ DeepLibrary {
 
             // redis
             "tcp_connect.cpp",
-            "unix_connect.cpp"
+            "unix_connect.cpp",
+            "command.cpp"
 
         ]
     }
