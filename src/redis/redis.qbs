@@ -21,7 +21,11 @@ DeepLibrary {
             "redis/command.hpp",
 
             // redis/detail
-            "redis/detail/config.hpp"
+            "redis/detail/config.hpp",
+
+            // redis/result_status_code
+            "redis/result_status_code/connect.hpp",
+            "redis/result_status_code/reply.hpp"
 
         ]
     }
@@ -32,7 +36,11 @@ DeepLibrary {
             // redis
             "tcp_connect.cpp",
             "unix_connect.cpp",
-            "command.cpp"
+            "command.cpp",
+
+            // redis/result_status_code
+            "result_status_code/connect.cpp",
+            "result_status_code/reply.cpp"
 
         ]
     }
