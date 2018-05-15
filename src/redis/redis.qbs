@@ -15,6 +15,10 @@ DeepLibrary {
     DeepHeaderGroup {
         files: [
 
+            // redis
+            "redis/tcp_connect.hpp",
+            "redis/unix_connect.hpp",
+
             // redis/detail
             "redis/detail/config.hpp"
 
@@ -23,6 +27,10 @@ DeepLibrary {
 
     DeepSourceGroup {
         files: [
+
+            // redis
+            "tcp_connect.cpp",
+            "unix_connect.cpp"
 
         ]
     }
