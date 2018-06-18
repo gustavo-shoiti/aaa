@@ -13,7 +13,7 @@ DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 
 template <typename T>
-const deepfw::core::result_category &get_result_enum_category(const T &) = delete;
+const deepfw::core::result_category &get_result_enum_category(const T &) /*= delete*/;
 
 template <typename... T> struct super_make_void { typedef void type; };
 template <typename... T> using super_void_t = typename super_make_void<T...>::type;
@@ -47,7 +47,7 @@ template <typename... T> using super_void_t = typename super_make_void<T...>::ty
 template <typename T, typename = deepfw::core::super_void_t<>> struct is_result_status_enum : std::false_type {};
 
 template <typename T>
-struct is_result_status_enum<T, deepfw::core::super_void_t<decltype(get_result_enum_category(std::declval<std::decay_t<T>>()))>> : std::integral_constant<bool, std::is_enum<std::decay_t<T>>::value> {};
+struct is_result_status_enum<T, deepfw::core::super_void_t<decltype(/*deepfw::core::*/get_result_enum_category(std::declval<std::decay_t<T>>()))>> : std::integral_constant<bool, std::is_enum<std::decay_t<T>>::value> {};
 
 
 class DEEPBASE_CORELIBRARY_CLASS_VISIBILITY result_status final
@@ -79,17 +79,18 @@ public:
     result_status &operator=(const result_status &other) = default;
 
     template <typename E>
-    explicit result_status(E &&e, std::enable_if_t<deepfw::core::is_result_status_enum<E>::value> * = nullptr) noexcept(noexcept(std::declval<result_status>() = std::forward<E>(e)))
+    /*explicit*/ result_status(E &&e, std::enable_if_t<deepfw::core::is_result_status_enum<E>::value> * = nullptr) //noexcept(noexcept(std::declval<result_status>() = std::forward<E>(e)))
         : result_status()
     {
-        *this = std::forward<E>(e);
+        //*this = std::forward<E>(e);
+        this->set_data(/*deepfw::core::*/get_result_enum_category(e), deepfw::core::result_severity::error, static_cast<int>(e));
     }
 
-    template <typename E>
-    std::enable_if_t<deepfw::core::is_result_status_enum<E>::value, result_status &> operator=(E &&e) noexcept(noexcept(get_result_enum_category(e))) {
-        this->set_data(get_result_enum_category(e), deepfw::core::result_severity::error, static_cast<int>(e));
-        return *this;
-    }
+    //template <typename E>
+    //std::enable_if_t<deepfw::core::is_result_status_enum<E>::value, result_status &> operator=(E &&e) noexcept(noexcept(/*deepfw::core::*/get_result_enum_category(e))) {
+    //    this->set_data(/*deepfw::core::*/get_result_enum_category(e), deepfw::core::result_severity::error, static_cast<int>(e));
+    //    return *this;
+    //}
 
 private:
     void set_data(const deepfw::core::result_category &category, deepfw::core::result_severity severity, int value) noexcept;

@@ -12,7 +12,7 @@ namespace cryptography {
 namespace detail {
 namespace openssl {
 
-DEEPFW_CRYPTOGRAPHYLIBRARY_PRIVATE deepfw::core::result_status get_result_status();
+DEEPBASE_CRYPTOGRAPHYLIBRARY_FUNCTION_VISIBILITY deepfw::core::result_status get_result_status();
 
 } /* openssl */
 } /* detail */
