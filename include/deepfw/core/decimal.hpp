@@ -26,8 +26,8 @@ private:
     signed long long int number_;
 };
 
-deepfw::core::decimal operator+(const deepfw::core::decimal &a, const deepfw::core::decimal &b);
-deepfw::core::decimal operator-(const deepfw::core::decimal &a, const deepfw::core::decimal &b);
+DEEPBASE_CORELIBRARY_FUNCTION_VISIBILITY deepfw::core::decimal operator+(const deepfw::core::decimal &a, const deepfw::core::decimal &b);
+DEEPBASE_CORELIBRARY_FUNCTION_VISIBILITY deepfw::core::decimal operator-(const deepfw::core::decimal &a, const deepfw::core::decimal &b);
 
 } /* core */
 DEEPFW_VERSIONNAMESPACE_END

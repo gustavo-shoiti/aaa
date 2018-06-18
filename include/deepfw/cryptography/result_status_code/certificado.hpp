@@ -14,7 +14,7 @@ enum class certificado {
     invalido,
 };
 
-DEEPFW_CRYPTOGRAPHYLIBRARY_PUBLIC const deepfw::core::result_category &get_result_enum_category(deepfw::cryptography::result_status_code::certificado e) noexcept;
+DEEPBASE_CRYPTOGRAPHYLIBRARY_FUNCTION_VISIBILITY const deepfw::core::result_category &get_result_enum_category(deepfw::cryptography::result_status_code::certificado e) noexcept;
 
 } /* result_status_code */
 } /* cryptography */

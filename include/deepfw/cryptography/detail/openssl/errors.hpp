@@ -14,12 +14,22 @@ enum class errors {
     generic
 };
 
-DEEPFW_CRYPTOGRAPHYLIBRARY_PRIVATE const deepfw::core::result_category &get_result_enum_category(deepfw::cryptography::detail::openssl::errors e) noexcept;
+DEEPBASE_CRYPTOGRAPHYLIBRARY_FUNCTION_VISIBILITY const deepfw::core::result_category &get_result_enum_category(deepfw::cryptography::detail::openssl::errors e) noexcept;
 
 } /* openssl */
 } /* detail */
 } /* cryptography */
 DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
+
+namespace deepfw {
+DEEPFW_VERSIONNAMESPACE_BEGIN
+namespace core {
+
+//DEEPBASE_CRYPTOGRAPHYLIBRARY_FUNCTION_VISIBILITY const deepfw::core::result_category &get_result_enum_category(deepfw::cryptography::detail::openssl::errors e) noexcept;
+
+}
+DEEPFW_VERSIONNAMESPACE_END
+}
 
 #endif /* __DEEPFW_CRYPTOGRAPHY_DETAIL_OPENSSL_ERRORS_HPP_INCLUDED */

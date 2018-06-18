@@ -13,8 +13,8 @@ DeepLibrary {
     //cpp.includePaths: base.concat(libcryptoProbe.includePaths)
     //cpp.libraryPaths: base.concat(libcryptoProbe.libraryPaths)
     //cpp.dynamicLibraries: base.concat(libcryptoProbe.libraries)
-    cpp.includePaths: base.concat("C:\\src\\vcpkg\\installed\\x86-windows\\include")
-    cpp.libraryPaths: base.concat("C:\\src\\vcpkg\\installed\\x86-windows\\lib") // release
+    cpp.includePaths: base.concat("C:\\OpenSSL-Win32\\include")
+    cpp.libraryPaths: base.concat("C:\\OpenSSL-Win32\\lib") // release
     cpp.dynamicLibraries: base.concat("libeay32")
 
     DeepLibraryDependency {

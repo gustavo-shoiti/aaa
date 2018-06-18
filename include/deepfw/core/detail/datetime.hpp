@@ -25,7 +25,7 @@ template <typename T> typename std::enable_if<std::is_integral<T>::value && !std
     return (a - (a < 0 ? b - 1 : 0)) / b;
 }
 
-class DEEPFW_CORELIBRARY_PRIVATE julian_day_number
+class DEEPBASE_CORELIBRARY_CLASS_VISIBILITY julian_day_number
 {
 public:
     julian_day_number() = default;
@@ -85,7 +85,7 @@ private:
     std::int64_t value_ = jd_for_epoch();
 };
 
-class DEEPFW_CORELIBRARY_PRIVATE time_in_msecs
+class DEEPBASE_CORELIBRARY_CLASS_VISIBILITY time_in_msecs
 {
 public:
     time_in_msecs() = default;
@@ -160,7 +160,7 @@ private:
     std::int32_t value_;
 };
 
-class DEEPFW_CORELIBRARY_PRIVATE timestamp
+class DEEPBASE_CORELIBRARY_CLASS_VISIBILITY timestamp
 {
 public:
     timestamp() = default;

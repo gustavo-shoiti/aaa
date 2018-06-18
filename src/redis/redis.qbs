@@ -1,6 +1,7 @@
 import qbs
 
 DeepLibrary {
+    condition: !qbs.targetOS.contains("windows")
     deepLibraryName: "redis"
 
     DeepLibraryDependency {
