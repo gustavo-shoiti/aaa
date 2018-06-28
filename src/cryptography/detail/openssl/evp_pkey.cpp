@@ -2,18 +2,21 @@
 #include "deepfw/cryptography/detail/openssl/launcher_support.hpp"
 #include "deepfw/cryptography/detail/openssl/get_result_status.hpp"
 #include "deepfw/cryptography/detail/openssl/errors.hpp"
+#include "deepfw/cryptography/detail/openssl/evp_pkey_type.hpp"
 
 #include "deepfw/core/binary_encoding.hpp"
+
+#include <iostream>
 
 namespace  {
 
 /// função com alta taxa de erro
 inline EVP_PKEY * env_pkey_dup(EVP_PKEY * evp_pkey)
 {
-    EVP_PKEY * evp_pkey_dup = deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_new();
-
     if(evp_pkey == nullptr)
         return nullptr;
+
+    EVP_PKEY * evp_pkey_dup = deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_new();
 
     if(deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_type(evp_pkey->type) == EVP_PKEY_RSA) {
 
@@ -48,6 +51,25 @@ inline EVP_PKEY * env_pkey_dup(EVP_PKEY * evp_pkey)
     return evp_pkey_dup;
 }
 
+void free_evp_pkey(EVP_PKEY *ptr)
+{
+    /* https://www.openssl.org/docs/man1.1.0/crypto/EVP_PKEY_free.html */
+    /* se this->EVP_PKEY_ptr_ for nullptr, nada será feito */
+    /* ocorrerá casos em que isto irá acontecer devido ao construtor de move */
+    deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_free(ptr);
+}
+
+}
+
+deepfw::cryptography::detail::openssl::evp_pkey::evp_pkey(deepfw::cryptography::detail::openssl::evp_pkey &&other) noexcept
+{
+    this->EVP_PKEY_ptr_ = other.EVP_PKEY_ptr_;
+    other.EVP_PKEY_ptr_ = nullptr;
+}
+
+deepfw::cryptography::detail::openssl::evp_pkey::evp_pkey(const deepfw::cryptography::detail::openssl::evp_pkey &other)
+{
+    this->EVP_PKEY_ptr_ = env_pkey_dup(other.EVP_PKEY_ptr_);
 }
 
 deepfw::cryptography::detail::openssl::evp_pkey::evp_pkey(EVP_PKEY *&&evp_pkey) noexcept
@@ -58,21 +80,7 @@ deepfw::cryptography::detail::openssl::evp_pkey::evp_pkey(EVP_PKEY *&&evp_pkey) 
 
 deepfw::cryptography::detail::openssl::evp_pkey::~evp_pkey()
 {
-    /* https://www.openssl.org/docs/man1.1.0/crypto/EVP_PKEY_free.html */
-    /* se this->EVP_PKEY_ptr_ for nullptr, nada será feito */
-    /* ocorrerá casos em que isto irá acontecer devido ao construtor de move */
-    deepfw::cryptography::detail::openssl::get_functions()->EVP_PKEY_free(this->EVP_PKEY_ptr_);
-}
-
-deepfw::cryptography::detail::openssl::evp_pkey::evp_pkey(const deepfw::cryptography::detail::openssl::evp_pkey &other)
-{
-    this->EVP_PKEY_ptr_ = env_pkey_dup(other.EVP_PKEY_ptr_);
-}
-
-deepfw::cryptography::detail::openssl::evp_pkey::evp_pkey(deepfw::cryptography::detail::openssl::evp_pkey &&other) noexcept
-{
-    this->EVP_PKEY_ptr_ = other.EVP_PKEY_ptr_;
-    other.EVP_PKEY_ptr_ = nullptr;
+    free_evp_pkey(this->EVP_PKEY_ptr_);
 }
 
 EVP_PKEY * deepfw::cryptography::detail::openssl::evp_pkey::get() const noexcept
