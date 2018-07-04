@@ -33,6 +33,9 @@ DeepLibrary {
 
     DeepHeaderGroup {
         files: [
+            // xml
+            "xml/namespace_id.hpp",
+
             // xml/detail
             "xml/detail/config.hpp"
         ]
@@ -40,7 +43,8 @@ DeepLibrary {
 
     DeepSourceGroup {
         files: [
-
+            // xml
+            "namespace_id.cpp"
         ]
     }
 }
