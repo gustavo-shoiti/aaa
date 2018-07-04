@@ -35,6 +35,7 @@ DeepLibrary {
         files: [
             // xml
             "xml/namespace_id.hpp",
+            "xml/namespace_list.hpp",
 
             // xml/detail
             "xml/detail/config.hpp"
