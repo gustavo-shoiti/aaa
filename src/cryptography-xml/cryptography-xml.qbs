@@ -18,6 +18,7 @@ DeepLibrary {
     DeepHeaderGroup {
         files: [
             // cryptography-xml/
+            "cryptography-xml/key_info.hpp",
             "cryptography-xml/object.hpp",
             "cryptography-xml/reference.hpp",
             "cryptography-xml/signed_info.hpp",
@@ -40,6 +41,7 @@ DeepLibrary {
     DeepSourceGroup {
         files: [
             // cryptography-xml
+            "key_info.cpp",
             "object.cpp",
             "reference.cpp",
             "signed_info.cpp",
