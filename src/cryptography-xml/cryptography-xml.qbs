@@ -19,12 +19,16 @@ DeepLibrary {
         files: [
             // cryptography-xml/detail
             "cryptography-xml/detail/config.hpp",
+
+            // cryptography-xml/result_status_code
+            "cryptography-xml/result_status_code/method.hpp"
         ]
     }
 
     DeepSourceGroup {
         files: [
-
+            // result_status_code
+            "result_status_code/method.cpp"
         ]
     }
 }
