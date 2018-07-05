@@ -100,6 +100,13 @@ inline typename std::enable_if<
     return value;
 }
 
+template <std::size_t N>
+[[noreturn]] void show_message_and_exit(const char (&message)[N], int exit_code) noexcept
+{
+    std::fprintf(stderr, "%s", message);
+    std::exit(exit_code);
+}
+
 } /* core */
 DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
