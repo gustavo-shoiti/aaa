@@ -44,7 +44,10 @@ DeepLibrary {
             "xml/detail/config.hpp",
 
             // xml/detail/libxml2
-            "xml/detail/libxml2/launcher_support.hpp"
+            "xml/detail/libxml2/launcher_support.hpp",
+
+            // xml/result_status_code
+            "xml/result_status_code/process.hpp"
         ]
     }
 
@@ -56,7 +59,10 @@ DeepLibrary {
             "text.cpp",
 
             // xml/detail/libxml2
-            "detail/libxml2/launcher_support.cpp"
+            "detail/libxml2/launcher_support.cpp",
+
+            // xml/result_status_code
+            "result_status_code/process.cpp"
         ]
     }
 }
