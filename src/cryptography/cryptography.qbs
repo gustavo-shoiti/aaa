@@ -20,6 +20,7 @@ DeepLibrary {
 
             // cryptography
             "cryptography/cryptographic_hash.hpp",
+            "cryptography/cryptographic_system.hpp",
             "cryptography/encoding.hpp",
             "cryptography/evp_private_key.hpp",
             "cryptography/pkcs12.hpp",
@@ -29,6 +30,7 @@ DeepLibrary {
             "cryptography/detail/config.hpp",
 
             // cryptography/detail/openssl
+            "cryptography/detail/openssl/cryptographic_system.hpp",
             "cryptography/detail/openssl/evp_md_ctx.hpp",
             "cryptography/detail/openssl/evp_pkey.hpp",
             "cryptography/detail/openssl/evp_pkey_type.hpp",
@@ -45,11 +47,13 @@ DeepLibrary {
     DeepSourceGroup {
         files: [
             "cryptographic_hash.cpp",
+            "cryptographic_system.cpp",
             "evp_private_key.cpp",
             "pkcs12.cpp",
             "x509_certificate.cpp",
 
             // detail/openssl
+            "detail/openssl/cryptographic_system.cpp",
             "detail/openssl/evp_md_ctx.cpp",
             "detail/openssl/evp_pkey.cpp",
             "detail/openssl/evp_pkey_type.cpp",
