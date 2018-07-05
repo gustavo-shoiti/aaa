@@ -19,6 +19,7 @@ DeepLibrary {
         files: [
             // cryptography-xml/detail
             "cryptography-xml/detail/config.hpp",
+            "cryptography-xml/detail/value_of_attribute_in_list.hpp",
 
             // cryptography-xml/method
             "cryptography-xml/method/canonicalization.hpp",
@@ -33,6 +34,9 @@ DeepLibrary {
 
     DeepSourceGroup {
         files: [
+            // detail
+            "detail/value_of_attribute_in_list.cpp",
+
             // method
             "method/canonicalization.cpp",
             "method/digest.cpp",
