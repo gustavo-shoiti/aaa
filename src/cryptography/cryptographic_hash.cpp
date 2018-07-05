@@ -1,201 +1,155 @@
 #include "deepfw/cryptography/cryptographic_hash.hpp"
 #include "deepfw/cryptography/detail/openssl/launcher_support.hpp"
+#include "deepfw/cryptography/detail/openssl/get_result_status.hpp"
 
-class DEEPFW_CRYPTOGRAPHYLIBRARY_PRIVATE deepfw::cryptography::cryptographic_hash::impl
+namespace  {
+
+void destroy_context(EVP_MD_CTX *ctx)
 {
-public:
-    explicit impl(deepfw::cryptography::cryptographic_hash::algorithm alg);
-    impl(const impl &other);
-    ~impl();
+    if(ctx != nullptr) {
+        deepfw::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_destroy(ctx);
+        ctx = nullptr;
+    }
+}
 
-    void digest_update(const unsigned char *data, unsigned long size);
-    deepfw::core::byte_array digest_final();
+const EVP_MD * evp_md_from_algorithm(deep::cryptography::cryptographic_hash::algorithm algorithm)
+{
+    switch(algorithm) {
+    case deep::cryptography::cryptographic_hash::algorithm::sha1:
+        return deepfw::cryptography::detail::openssl::get_functions()->EVP_sha1();
 
-    deepfw::cryptography::cryptographic_hash::algorithm get_algorithm() const; /* [C++11]: noexcept */
+    case deep::cryptography::cryptographic_hash::algorithm::sha224:
+        return deepfw::cryptography::detail::openssl::get_functions()->EVP_sha224();
 
-    impl &operator=(const impl &other);
+    case deep::cryptography::cryptographic_hash::algorithm::sha256:
+        return deepfw::cryptography::detail::openssl::get_functions()->EVP_sha256();
 
-    static const deepfw::cryptography::cryptographic_hash::algorithm DEFAULT_HASH_ALGORITM;
+    case deep::cryptography::cryptographic_hash::algorithm::sha384:
+        return deepfw::cryptography::detail::openssl::get_functions()->EVP_sha384();
 
-private:
-    void create_context(const EVP_MD *md);
-    void create_context(const EVP_MD_CTX *c);
-    void destroy_context();
+    case deep::cryptography::cryptographic_hash::algorithm::sha512:
+        return deepfw::cryptography::detail::openssl::get_functions()->EVP_sha512();
+    }
+
+    return nullptr;
+}
+
+}
+
+struct DEEPFW_CRYPTOGRAPHYLIBRARY_PRIVATE deep::cryptography::cryptographic_hash::data
+{
+    explicit data(EVP_MD_CTX * ctx, deep::cryptography::cryptographic_hash::algorithm algorithm)
+        : ctx_(ctx),
+          algorithm_(algorithm)
+    {
+    }
+
+    data(const data &other) {
+        this->ctx_ = nullptr;
+        this->algorithm_ = other.algorithm_;
+
+        this->reset(this->algorithm_);
+
+        deepfw::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_copy_ex(this->ctx_, other.ctx_);
+    }
+
+    data(data &&other) noexcept {
+        this->ctx_ = other.ctx_;
+        this->algorithm_ = other.algorithm_;
+
+        other.ctx_ = nullptr;
+    }
+
+    void reset(deep::cryptography::cryptographic_hash::algorithm alg) {
+        destroy_context(this->ctx_);
+
+        this->algorithm_ = alg;
+        this->ctx_ = deepfw::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_create();
+
+        if(this->ctx_ == nullptr) {
+            /* FIXME: set error */
+        }
+
+        deepfw::cryptography::detail::openssl::get_functions()->EVP_DigestInit_ex(this->ctx_, evp_md_from_algorithm(alg), nullptr);
+    }
+
+    void update(const unsigned char *data, unsigned long size) {
+        deepfw::cryptography::detail::openssl::get_functions()->EVP_DigestUpdate(this->ctx_, data, size);
+    }
+
+    deepfw::core::byte_array finish() const {
+        unsigned char data[EVP_MAX_MD_SIZE];
+        unsigned int data_size = EVP_MAX_MD_SIZE;
+
+        if(deepfw::cryptography::detail::openssl::get_functions()->EVP_DigestFinal_ex(this->ctx_, data, &data_size) != 1) {
+            /* FIXME: set error (exception??) */
+            return deepfw::core::byte_array();
+        }
+
+        return deepfw::core::byte_array(data, data + data_size);
+    }
 
     EVP_MD_CTX *ctx_;
-    deepfw::cryptography::cryptographic_hash::algorithm algorithm_;
+    deep::cryptography::cryptographic_hash::algorithm algorithm_;
 };
 
-const deepfw::cryptography::cryptographic_hash::algorithm
-    deepfw::cryptography::cryptographic_hash::cryptographic_hash::impl::DEFAULT_HASH_ALGORITM = deepfw::cryptography::cryptographic_hash::algorithm::sha1;
-
-deepfw::cryptography::cryptographic_hash::cryptographic_hash() : impl_(nullptr)
+deep::cryptography::cryptographic_hash::cryptographic_hash()
+    : impl_(deepfw::core::in_place, nullptr, deep::cryptography::cryptographic_hash::algorithm::sha1)
 {
 }
 
-deepfw::cryptography::cryptographic_hash::cryptographic_hash(deepfw::cryptography::cryptographic_hash::algorithm alg)
-    : impl_(nullptr)
+deep::cryptography::cryptographic_hash::cryptographic_hash(const deep::cryptography::cryptographic_hash &other)
+    : impl_(other.impl_)
 {
-    this->reset(alg);
 }
 
-deepfw::cryptography::cryptographic_hash::cryptographic_hash(const deepfw::cryptography::cryptographic_hash &other)
-    : impl_(nullptr)
+deep::cryptography::cryptographic_hash::cryptographic_hash(deep::cryptography::cryptographic_hash &&other) noexcept = default;
+
+deep::cryptography::cryptographic_hash::~cryptographic_hash() = default;
+
+void deep::cryptography::cryptographic_hash::reset(deep::cryptography::cryptographic_hash::algorithm alg)
 {
-    if(other.impl_ != nullptr)
-        this->impl_ = new deepfw::cryptography::cryptographic_hash::impl(*other.impl_);
+    this->impl_->reset(alg);
 }
 
-deepfw::cryptography::cryptographic_hash::~cryptographic_hash()
-{
-    if(this->impl_ != nullptr) {
-        delete this->impl_;
-        this->impl_ = nullptr;
-    }
-}
-
-void deepfw::cryptography::cryptographic_hash::reset()
-{
-    this->reset(deepfw::cryptography::cryptographic_hash::impl::DEFAULT_HASH_ALGORITM);
-}
-
-void deepfw::cryptography::cryptographic_hash::reset(deepfw::cryptography::cryptographic_hash::algorithm alg)
-{
-    if(this->impl_ != nullptr) {
-        delete this->impl_;
-        this->impl_ = nullptr;
-    }
-
-    this->impl_ = new deepfw::cryptography::cryptographic_hash::impl(alg);
-}
-
-void deepfw::cryptography::cryptographic_hash::update(const std::string &str)
+void deep::cryptography::cryptographic_hash::update(const std::string &str)
 {
     this->update(reinterpret_cast<const unsigned char *>(str.c_str()), str.length());
 }
 
-void deepfw::cryptography::cryptographic_hash::update(const deepfw::core::byte_array &ba)
+void deep::cryptography::cryptographic_hash::update(const deepfw::core::byte_array &ba)
 {
     this->update(ba.data(), ba.size());
 }
 
-void deepfw::cryptography::cryptographic_hash::update(const unsigned char *data, unsigned long size)
+void deep::cryptography::cryptographic_hash::update(const unsigned char *data, unsigned long size)
 {
-    if(this->impl_ == nullptr)
-        this->reset();
-
-    this->impl_->digest_update(data, size);
+    this->impl_->update(data, size);
 }
 
-deepfw::core::byte_array deepfw::cryptography::cryptographic_hash::finish()
+deepfw::core::byte_array deep::cryptography::cryptographic_hash::finish() const
 {
-    if(this->impl_ == nullptr)
-        this->reset();
-
-    return this->impl_->digest_final();
+    return this->impl_->finish();
 }
 
-deepfw::cryptography::cryptographic_hash::algorithm deepfw::cryptography::cryptographic_hash::get_algorithm() const
+deep::cryptography::cryptographic_hash::algorithm deep::cryptography::cryptographic_hash::get_algorithm() const
 {
-    if(this->impl_ == nullptr)
-        return deepfw::cryptography::cryptographic_hash::impl::DEFAULT_HASH_ALGORITM;
-
-    return this->impl_->get_algorithm();
+    return this->impl_->algorithm_;
 }
 
-/*** impl ***/
-deepfw::cryptography::cryptographic_hash::impl::impl(deepfw::cryptography::cryptographic_hash::algorithm alg)
-    : ctx_(nullptr),
-      algorithm_(alg)
+deep::cryptography::cryptographic_hash deep::cryptography::cryptographic_hash::from_algorithm(algorithm algorithm, deepfw::core::result_status &rs)
 {
-    switch(alg) {
-    case deepfw::cryptography::cryptographic_hash::algorithm::sha1:
-        this->create_context(deepfw::cryptography::detail::openssl::get_functions()->EVP_sha1());
-        break;
-    }
-}
+    deep::cryptography::cryptographic_hash c;
+    EVP_MD_CTX * ctx = deepfw::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_create();
 
-deepfw::cryptography::cryptographic_hash::impl::impl(const deepfw::cryptography::cryptographic_hash::impl &other)
-    : ctx_(nullptr),
-      algorithm_(other.algorithm_)
-{
-    this->create_context(other.ctx_);
-}
-
-deepfw::cryptography::cryptographic_hash::impl::~impl()
-{
-    this->destroy_context();
-}
-
-void deepfw::cryptography::cryptographic_hash::impl::digest_update(const unsigned char *data, unsigned long size)
-{
-    if(deepfw::cryptography::detail::openssl::get_functions()->EVP_DigestUpdate(this->ctx_, data, size) != 1) {
-        /* FIXME: set error (exception??) */
-    }
-}
-
-deepfw::core::byte_array deepfw::cryptography::cryptographic_hash::impl::digest_final()
-{
-    unsigned char data[EVP_MAX_MD_SIZE];
-    unsigned int data_size = EVP_MAX_MD_SIZE;
-
-    if(deepfw::cryptography::detail::openssl::get_functions()->EVP_DigestFinal_ex(this->ctx_, data, &data_size) != 1) {
-        /* FIXME: set error (exception??) */
-        return deepfw::core::byte_array();
+    if(ctx == nullptr) {
+        rs = deepfw::cryptography::detail::openssl::get_result_status();
+        return {};
     }
 
-    return deepfw::core::byte_array(data, data + data_size);
-}
+    deepfw::cryptography::detail::openssl::get_functions()->EVP_DigestInit_ex(ctx, evp_md_from_algorithm(algorithm), nullptr);
 
-deepfw::cryptography::cryptographic_hash::algorithm deepfw::cryptography::cryptographic_hash::impl::get_algorithm() const
-{
-    return this->algorithm_;
-}
-
-deepfw::cryptography::cryptographic_hash::impl &deepfw::cryptography::cryptographic_hash::impl::operator=(const deepfw::cryptography::cryptographic_hash::impl &other)
-{
-    this->destroy_context();
-
-    this->algorithm_ = other.algorithm_;
-    this->create_context(other.ctx_);
-
-    return *this;
-}
-
-void deepfw::cryptography::cryptographic_hash::impl::create_context(const EVP_MD *md)
-{
-    this->ctx_ = deepfw::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_create();
-
-    if(this->ctx_ == nullptr) {
-        /* FIXME: set error (exception??) */
-    }
-
-    if(deepfw::cryptography::detail::openssl::get_functions()->EVP_DigestInit_ex(this->ctx_, md, nullptr) != 1) {
-        /* FIXME: set error (exception??) */
-    }
-}
-
-void deepfw::cryptography::cryptographic_hash::impl::create_context(const EVP_MD_CTX *c)
-{
-    if(c == nullptr) {
-        this->ctx_ = nullptr;
-    } else {
-        this->ctx_ = deepfw::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_create();
-
-        if(this->ctx_ == nullptr) {
-            /* FIXME: set error (exception??) */
-        }
-
-        if(deepfw::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_copy_ex(this->ctx_, c) != 1) {
-            /* FIXME: set error (exception??) */
-        }
-    }
-}
-
-void deepfw::cryptography::cryptographic_hash::impl::destroy_context()
-{
-    if(this->ctx_ != nullptr) {
-        deepfw::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_destroy(this->ctx_);
-        this->ctx_ = nullptr;
-    }
+    c.impl_->ctx_ = ctx;
+    c.impl_->algorithm_ = algorithm;
+    return c;
 }
