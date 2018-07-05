@@ -20,6 +20,7 @@ DeepLibrary {
 
             // cryptography
             "cryptography/cryptographic_hash.hpp",
+            "cryptography/cryptographic_system.hpp",
             "cryptography/encoding.hpp",
             "cryptography/evp_private_key.hpp",
             "cryptography/pkcs12.hpp",
@@ -45,6 +46,7 @@ DeepLibrary {
     DeepSourceGroup {
         files: [
             "cryptographic_hash.cpp",
+            "cryptographic_system.cpp",
             "evp_private_key.cpp",
             "pkcs12.cpp",
             "x509_certificate.cpp",
