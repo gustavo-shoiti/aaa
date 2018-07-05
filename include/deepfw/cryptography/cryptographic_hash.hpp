@@ -1,38 +1,47 @@
-#ifndef __DEEPFW_CRYPTOGRAPHY_CRYPTOGRAPHYC_HASH_HPP_INCLUDED
-#define __DEEPFW_CRYPTOGRAPHY_CRYPTOGRAPHYC_HASH_HPP_INCLUDED
+#ifndef __DEEP_CRYPTOGRAPHY_CRYPTOGRAPHYC_HASH_HPP_INCLUDED
+#define __DEEP_CRYPTOGRAPHY_CRYPTOGRAPHYC_HASH_HPP_INCLUDED
 
 #include "deepfw/cryptography/detail/config.hpp"
 
 #include "deepfw/core/byte_array.hpp"
 #include "deepfw/core/adjust_integral.hpp"
 
+#include "deepfw/core/pimpl.hpp"
+#include "deepfw/core/result_status.hpp"
+
 #include <string>
 #include <type_traits>
 
-namespace deepfw {
-DEEPFW_VERSIONNAMESPACE_BEGIN
+namespace deep {
 namespace cryptography {
+DEEPFW_VERSIONNAMESPACE_BEGIN
 
 class DEEPFW_CRYPTOGRAPHYLIBRARY_PUBLIC cryptographic_hash
 {
+    DEEPFW_DECLARE_PIMPL(cryptographic_hash)
+
 public:
-    enum class algorithm {
-        sha1
+    enum class algorithm : int {
+        sha1,
+        sha256,
+        sha224,
+        sha384,
+        sha512
     };
 
-    cryptographic_hash(); /* [C++11]: noexcept */
-    cryptographic_hash(algorithm alg);
     cryptographic_hash(const cryptographic_hash &other);
+    cryptographic_hash(cryptographic_hash &&other);
     ~cryptographic_hash();
 
-    void reset();
     void reset(algorithm alg);
     void update(const std::string &str);
     void update(const deepfw::core::byte_array &ba);
     void update(const unsigned char *data, unsigned long size);
-    deepfw::core::byte_array finish();
+    deepfw::core::byte_array finish() const;
 
     algorithm get_algorithm() const; /* [C++11]: noexcept */
+
+    static cryptographic_hash from_algorithm(algorithm algorithm, deepfw::core::result_status &rs);
 
     cryptographic_hash &operator=(const cryptographic_hash &other);
 
@@ -58,13 +67,11 @@ public:
     }
 
 private:
-    class impl;
-
-    impl *impl_;
+    cryptographic_hash();
 };
 
-} /* cryptography */
 DEEPFW_VERSIONNAMESPACE_END
-} /* deepfw */
+} /* cryptography */
+} /* deep */
 
-#endif /* __DEEPFW_CRYPTOGRAPHY_CRYPTOGRAPHYC_HASH_HPP_INCLUDED */
+#endif /* __DEEP_CRYPTOGRAPHY_CRYPTOGRAPHYC_HASH_HPP_INCLUDED */
