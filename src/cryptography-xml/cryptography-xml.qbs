@@ -17,6 +17,9 @@ DeepLibrary {
 
     DeepHeaderGroup {
         files: [
+            // cryptography-xml/
+            "cryptography-xml/object.hpp",
+
             // cryptography-xml/detail
             "cryptography-xml/detail/config.hpp",
 
@@ -33,6 +36,9 @@ DeepLibrary {
 
     DeepSourceGroup {
         files: [
+            // cryptography-xml
+            "object.cpp",
+
             // method
             "method/canonicalization.cpp",
             "method/digest.cpp",
