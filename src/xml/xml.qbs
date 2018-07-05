@@ -37,6 +37,7 @@ DeepLibrary {
             "xml/cdata_section.hpp",
             "xml/namespace_id.hpp",
             "xml/namespace_list.hpp",
+            "xml/node_type.hpp",
 
             // xml/detail
             "xml/detail/config.hpp"
