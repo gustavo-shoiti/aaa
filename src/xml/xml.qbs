@@ -36,6 +36,8 @@ DeepLibrary {
             // xml
             "xml/attribute.hpp",
             "xml/attribute_list.hpp",
+            "xml/canonicalization_method.hpp",
+            "xml/canonicalization_parameter.hpp",
             "xml/cdata_section.hpp",
             "xml/document.hpp",
             "xml/element.hpp",
@@ -66,6 +68,8 @@ DeepLibrary {
         files: [
             // xml
             "attribute.cpp",
+            "canonicalization_method.cpp",
+            "canonicalization_parameter.cpp",
             "cdata_section.cpp",
             "document.cpp",
             "element.cpp",
