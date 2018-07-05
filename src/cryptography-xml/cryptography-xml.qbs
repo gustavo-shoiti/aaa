@@ -23,6 +23,7 @@ DeepLibrary {
             // cryptography-xml/method
             "cryptography-xml/method/canonicalization.hpp",
             "cryptography-xml/method/digest.hpp",
+            "cryptography-xml/method/signature.hpp",
 
             // cryptography-xml/result_status_code
             "cryptography-xml/result_status_code/method.hpp"
@@ -34,6 +35,7 @@ DeepLibrary {
             // method
             "method/canonicalization.cpp",
             "method/digest.cpp",
+            "method/signature.cpp",
 
             // result_status_code
             "result_status_code/method.cpp"
