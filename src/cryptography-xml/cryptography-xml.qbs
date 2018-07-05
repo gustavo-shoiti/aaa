@@ -20,6 +20,9 @@ DeepLibrary {
             // cryptography-xml/detail
             "cryptography-xml/detail/config.hpp",
 
+            // cryptography-xml/method
+            "cryptography-xml/method/canonicalization.hpp",
+
             // cryptography-xml/result_status_code
             "cryptography-xml/result_status_code/method.hpp"
         ]
@@ -27,6 +30,9 @@ DeepLibrary {
 
     DeepSourceGroup {
         files: [
+            // method
+            "method/canonicalization.cpp",
+
             // result_status_code
             "result_status_code/method.cpp"
         ]
