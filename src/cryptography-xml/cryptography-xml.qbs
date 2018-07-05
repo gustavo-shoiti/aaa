@@ -34,7 +34,8 @@ DeepLibrary {
             "cryptography-xml/method/transform.hpp",
 
             // cryptography-xml/result_status_code
-            "cryptography-xml/result_status_code/method.hpp"
+            "cryptography-xml/result_status_code/method.hpp",
+            "cryptography-xml/result_status_code/signer.hpp"
         ]
     }
 
@@ -54,7 +55,8 @@ DeepLibrary {
             "method/transform.cpp",
 
             // result_status_code
-            "result_status_code/method.cpp"
+            "result_status_code/method.cpp",
+            "result_status_code/signer.cpp"
         ]
     }
 }
