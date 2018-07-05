@@ -23,6 +23,7 @@ DeepLibrary {
             "cryptography-xml/reference.hpp",
             "cryptography-xml/signature_template.hpp",
             "cryptography-xml/signed_info.hpp",
+            "cryptography-xml/signer.hpp",
 
             // cryptography-xml/detail
             "cryptography-xml/detail/config.hpp",
@@ -47,6 +48,7 @@ DeepLibrary {
             "reference.cpp",
             "signature_template.cpp",
             "signed_info.cpp",
+            "signer.cpp",
 
             // method
             "method/canonicalization.cpp",
