@@ -29,6 +29,7 @@ DeepLibrary {
             "cryptography/detail/config.hpp",
 
             // cryptography/detail/openssl
+            "cryptography/detail/openssl/evp_md_ctx.hpp",
             "cryptography/detail/openssl/evp_pkey.hpp",
             "cryptography/detail/openssl/evp_pkey_type.hpp",
             "cryptography/detail/openssl/errors.hpp",
@@ -49,6 +50,7 @@ DeepLibrary {
             "x509_certificate.cpp",
 
             // detail/openssl
+            "detail/openssl/evp_md_ctx.cpp",
             "detail/openssl/evp_pkey.cpp",
             "detail/openssl/evp_pkey_type.cpp",
             "detail/openssl/errors.cpp",
