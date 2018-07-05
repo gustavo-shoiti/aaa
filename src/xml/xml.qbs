@@ -41,7 +41,10 @@ DeepLibrary {
             "xml/text.hpp",
 
             // xml/detail
-            "xml/detail/config.hpp"
+            "xml/detail/config.hpp",
+
+            // xml/detail/libxml2
+            "xml/detail/libxml2/launcher_support.hpp"
         ]
     }
 
@@ -50,7 +53,10 @@ DeepLibrary {
             // xml
             "cdata_section.cpp",
             "namespace_id.cpp",
-            "text.cpp"
+            "text.cpp",
+
+            // xml/detail/libxml2
+            "detail/libxml2/launcher_support.cpp"
         ]
     }
 }
