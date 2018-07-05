@@ -19,6 +19,7 @@ DeepLibrary {
         files: [
             // cryptography-xml/
             "cryptography-xml/object.hpp",
+            "cryptography-xml/reference.hpp",
 
             // cryptography-xml/detail
             "cryptography-xml/detail/config.hpp",
@@ -39,6 +40,7 @@ DeepLibrary {
         files: [
             // cryptography-xml
             "object.cpp",
+            "reference.cpp",
 
             // detail
             "detail/value_of_attribute_in_list.cpp",
