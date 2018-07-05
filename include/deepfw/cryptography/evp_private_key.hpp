@@ -27,7 +27,7 @@ public:
     };
 
     evp_private_key(const deepfw::cryptography::evp_private_key &);
-    evp_private_key(deepfw::cryptography::evp_private_key &&);
+    evp_private_key(deepfw::cryptography::evp_private_key &&) noexcept;
     ~evp_private_key();
 
     static deepfw::cryptography::evp_private_key from_byte_array(deepfw::cryptography::encoding encoding, const deepfw::core::byte_array &bytes_certificate, deepfw::cryptography::evp_private_key::type type, deepfw::core::result_status &rs);
@@ -35,9 +35,11 @@ public:
 
     deepfw::cryptography::evp_private_key::type get_type() const;
 
+    evp_private_key& operator=(const evp_private_key &other);
+    evp_private_key& operator=(evp_private_key &&other) noexcept;
+
 private:
     evp_private_key();
-
 };
 
 } /* cryptography */

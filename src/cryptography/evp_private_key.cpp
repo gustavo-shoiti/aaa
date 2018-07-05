@@ -95,7 +95,7 @@ deepfw::cryptography::evp_private_key::evp_private_key(const deepfw::cryptograph
     deepfw::core::pimpl::construct_data(this, d);
 }
 
-deepfw::cryptography::evp_private_key::evp_private_key(deepfw::cryptography::evp_private_key &&other)
+deepfw::cryptography::evp_private_key::evp_private_key(deepfw::cryptography::evp_private_key &&other) noexcept
 {
     DEEPFW_D(&other);
     deepfw::core::pimpl::construct_data(this, std::move(d));
@@ -110,4 +110,16 @@ deepfw::cryptography::evp_private_key::type deepfw::cryptography::evp_private_ke
 {
     DEEPFW_D(this);
     return deepfw::cryptography::detail::openssl::to_type(d.get()->type);
+}
+
+deepfw::cryptography::evp_private_key& deepfw::cryptography::evp_private_key::operator=(const evp_private_key &other)
+{
+    deepfw::core::pimpl::copy_assign_data(this, &other);
+    return * this;
+}
+
+deepfw::cryptography::evp_private_key& deepfw::cryptography::evp_private_key::operator=(evp_private_key &&other) noexcept
+{
+    deepfw::core::pimpl::move_assign_data(this, &other);
+    return * this;
 }
