@@ -6,8 +6,6 @@
 
 #include "deepfw/core/binary_encoding.hpp"
 
-#include <iostream>
-
 namespace  {
 
 /// função com alta taxa de erro
@@ -61,6 +59,10 @@ void free_evp_pkey(EVP_PKEY *ptr)
 
 }
 
+deepfw::cryptography::detail::openssl::evp_pkey::evp_pkey()
+{
+}
+
 deepfw::cryptography::detail::openssl::evp_pkey::evp_pkey(deepfw::cryptography::detail::openssl::evp_pkey &&other) noexcept
 {
     this->EVP_PKEY_ptr_ = other.EVP_PKEY_ptr_;
@@ -81,6 +83,32 @@ deepfw::cryptography::detail::openssl::evp_pkey::evp_pkey(EVP_PKEY *&&evp_pkey) 
 deepfw::cryptography::detail::openssl::evp_pkey::~evp_pkey()
 {
     free_evp_pkey(this->EVP_PKEY_ptr_);
+}
+
+deepfw::cryptography::detail::openssl::evp_pkey deepfw::cryptography::detail::openssl::evp_pkey::from_der(const deepfw::core::byte_array &der,
+                                                                                                          deepfw::cryptography::evp_private_key::type type,
+                                                                                                          deepfw::core::result_status &rs)
+{
+    EVP_PKEY * pkey = nullptr;
+
+    if(rs.has_failed())
+        return {};
+
+    const unsigned char * buffer = der.data();
+    const unsigned char ** key_buffer = &buffer;
+
+    deepfw::cryptography::detail::openssl::get_functions()->d2i_PrivateKey(deepfw::cryptography::detail::openssl::to_type(type), &pkey, key_buffer, deepfw::core::adjust_integral<long int>(der.size()));
+
+    return deepfw::cryptography::detail::openssl::evp_pkey{std::move(pkey)};
+}
+
+deepfw::cryptography::detail::openssl::evp_pkey deepfw::cryptography::detail::openssl::evp_pkey::from_evp_private_key(const deepfw::cryptography::evp_private_key &evp_private_key, deepfw::core::result_status &rs)
+{
+    deepfw::core::byte_array der = evp_private_key.to_byte_array(deepfw::cryptography::encoding::der, rs);
+    if(rs.has_failed())
+        return {};
+
+    return deepfw::cryptography::detail::openssl::evp_pkey::from_der(der, evp_private_key.get_type(), rs);
 }
 
 EVP_PKEY * deepfw::cryptography::detail::openssl::evp_pkey::get() const noexcept
@@ -123,4 +151,19 @@ deepfw::core::byte_array deepfw::cryptography::detail::openssl::evp_pkey::to_pem
 
     std::string str = deepfw::core::binary_encoder::encode(deepfw::core::binary_encoding::base64, der);
     return deepfw::core::byte_array(str.begin(), str.end());
+}
+
+deepfw::cryptography::detail::openssl::evp_pkey& deepfw::cryptography::detail::openssl::evp_pkey::operator=(const evp_pkey &other)
+{
+    free_evp_pkey(this->EVP_PKEY_ptr_);
+    this->EVP_PKEY_ptr_ = env_pkey_dup(other.EVP_PKEY_ptr_);
+    return * this;
+}
+
+deepfw::cryptography::detail::openssl::evp_pkey& deepfw::cryptography::detail::openssl::evp_pkey::operator=(evp_pkey &&other) noexcept
+{
+    free_evp_pkey(this->EVP_PKEY_ptr_);
+    this->EVP_PKEY_ptr_ = std::move(other.EVP_PKEY_ptr_);
+    other.EVP_PKEY_ptr_ = nullptr;
+    return * this;
 }
