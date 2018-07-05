@@ -17,6 +17,9 @@ DeepLibrary {
 
     DeepHeaderGroup {
         files: [
+            // cryptography-xml/
+            "cryptography-xml/object.hpp",
+
             // cryptography-xml/detail
             "cryptography-xml/detail/config.hpp",
             "cryptography-xml/detail/value_of_attribute_in_list.hpp",
@@ -34,6 +37,9 @@ DeepLibrary {
 
     DeepSourceGroup {
         files: [
+            // cryptography-xml
+            "object.cpp",
+
             // detail
             "detail/value_of_attribute_in_list.cpp",
 
