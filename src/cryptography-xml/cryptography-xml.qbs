@@ -21,6 +21,7 @@ DeepLibrary {
             "cryptography-xml/key_info.hpp",
             "cryptography-xml/object.hpp",
             "cryptography-xml/reference.hpp",
+            "cryptography-xml/signature_template.hpp",
             "cryptography-xml/signed_info.hpp",
 
             // cryptography-xml/detail
@@ -43,6 +44,7 @@ DeepLibrary {
             "key_info.cpp",
             "object.cpp",
             "reference.cpp",
+            "signature_template.cpp",
             "signed_info.cpp",
 
             // method
