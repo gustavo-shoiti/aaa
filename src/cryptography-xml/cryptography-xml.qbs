@@ -20,6 +20,7 @@ DeepLibrary {
             // cryptography-xml/
             "cryptography-xml/object.hpp",
             "cryptography-xml/reference.hpp",
+            "cryptography-xml/signed_info.hpp",
 
             // cryptography-xml/detail
             "cryptography-xml/detail/config.hpp",
@@ -41,6 +42,7 @@ DeepLibrary {
             // cryptography-xml
             "object.cpp",
             "reference.cpp",
+            "signed_info.cpp",
 
             // detail
             "detail/value_of_attribute_in_list.cpp",
