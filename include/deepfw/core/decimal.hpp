@@ -27,6 +27,7 @@ private:
 };
 
 deepfw::core::decimal operator+(const deepfw::core::decimal &a, const deepfw::core::decimal &b);
+deepfw::core::decimal operator-(const deepfw::core::decimal &a, const deepfw::core::decimal &b);
 
 } /* core */
 DEEPFW_VERSIONNAMESPACE_END

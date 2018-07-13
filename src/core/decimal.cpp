@@ -78,3 +78,18 @@ deepfw::core::decimal deepfw::core::operator+(const deepfw::core::decimal &a, co
 
     return deepfw::core::decimal(a_number + b_number, result_factor);
 }
+
+deepfw::core::decimal deepfw::core::operator-(const deepfw::core::decimal &a, const deepfw::core::decimal &b)
+{
+    long long int a_number = a.get_number();
+    long long int b_number = b.get_number();
+    const short int result_factor = std::min(a.get_factor(), b.get_factor());
+
+    if(a.get_factor() > result_factor)
+        a_number *= static_cast<long long int>(std::pow(10.0L, a.get_factor() - result_factor));
+
+    if(b.get_factor() > result_factor)
+        b_number *= static_cast<long long int>(std::pow(10.0L, b.get_factor() - result_factor));
+
+    return deepfw::core::decimal(a_number - b_number, result_factor);
+}
