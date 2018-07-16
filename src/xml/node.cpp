@@ -1,8 +1,15 @@
 #include "deepfw/xml/node.hpp"
+#include "deepfw/xml/text.hpp"
 
 namespace {
 
 template <typename T> struct deep_xml_node_type_to_enum;
+
+template <>
+struct deep_xml_node_type_to_enum<deep::xml::text>
+    : std::integral_constant<deep::xml::node_type, deep::xml::node_type::text>
+{
+};
 
 struct deep_xml_node_function_table {
     void (*move_constructor_)(void *, void *) = nullptr;
@@ -40,8 +47,13 @@ deep_xml_node_function_table deep_xml_get_node_function_table_impl()
     return table;
 }
 
-deep_xml_node_function_table deep_xml_get_node_function_table(deep::xml::node_type)
+deep_xml_node_function_table deep_xml_get_node_function_table(deep::xml::node_type type)
 {
+    switch(type) {
+    case deep::xml::node_type::text:
+        return deep_xml_get_node_function_table_impl<deep::xml::text>();
+    }
+
     return {};
 }
 
@@ -100,8 +112,19 @@ private:
     deep::xml::node_type type_;
     union {
         char dummy_;
+        deep::xml::text text_;
     };
 };
+
+deep::xml::node::node(deep::xml::text &&t)
+    : impl_(deep::xml::node::data(std::move(t)))
+{
+}
+
+deep::xml::node::node(const deep::xml::text &t)
+    : impl_(deep::xml::node::data(t))
+{
+}
 
 deep::xml::node::node(deep::xml::node &&)
 {
@@ -118,6 +141,16 @@ deep::xml::node::~node()
 deep::xml::node_type deep::xml::node::get_type() const noexcept
 {
     return this->impl_->get_type();
+}
+
+deep::xml::text *deep::xml::node::as_text() noexcept
+{
+    return this->impl_->as<deep::xml::text>();
+}
+
+const deep::xml::text *deep::xml::node::as_text() const noexcept
+{
+    return this->impl_->as<deep::xml::text>();
 }
 
 deep::xml::node &deep::xml::node::operator=(deep::xml::node &&)
@@ -188,13 +221,23 @@ void deep::xml::node::data::destruct()
     deep_xml_get_node_function_table(this->type_).destructor_(this->get_union_member(this->type_));
 }
 
-void *deep::xml::node::data::get_union_member(deep::xml::node_type) noexcept
+void *deep::xml::node::data::get_union_member(deep::xml::node_type other_type) noexcept
 {
+    switch(other_type) {
+    case deep::xml::node_type::text:
+        return &this->text_;
+    }
+
     return nullptr;
 }
 
-const void *deep::xml::node::data::get_union_member(deep::xml::node_type) const noexcept
+const void *deep::xml::node::data::get_union_member(deep::xml::node_type other_type) const noexcept
 {
+    switch(other_type) {
+    case deep::xml::node_type::text:
+        return &this->text_;
+    }
+
     return nullptr;
 }
 

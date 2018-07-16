@@ -8,6 +8,7 @@ namespace xml {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 
 enum class node_type : int {
+    text
 };
 
 DEEPFW_VERSIONNAMESPACE_END
