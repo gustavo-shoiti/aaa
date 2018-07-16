@@ -2,203 +2,168 @@
 #define __DEEPFW_CORE_PIMPL_HPP_INCLUDED
 
 #include "deepfw/core/detail/config.hpp"
+#include "deepfw/core/pimpl_old.hpp"
+#include "deepfw/core/utility.hpp"
 
-#include <type_traits>
-#include <utility>
-#include <cstring>
 #include <new>
+#include <utility>
+#include <type_traits>
 
 namespace deepfw {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 namespace pimpl {
-
-struct data
-{
-private:
-    using pointer_type = void *;
-
-public:
-    constexpr data() noexcept : p_{nullptr} {}
-
-    data(data &&) = delete;
-    data(const data &) = delete;
-
-    data &operator=(data &&) = delete;
-    data &operator=(const data &) = delete;
-
-    union {
-        pointer_type p_;
-        std::aligned_storage<sizeof(pointer_type), alignof(pointer_type)>::type s_;
-    };
-};
-
 namespace detail {
 
-template <typename T>
-using propagate_const_t = std::conditional_t<
-                              std::is_pointer<T>::value,
-                              std::add_const_t<std::remove_pointer_t<T>> *,
-                              std::add_const_t<T>
-                          >;
-
-template <typename T, bool TypeFitsInStorage = (sizeof(std::decay_t<T>) <= sizeof(decltype(deepfw::core::pimpl::data::s_))) &&
-                                               (alignof(std::decay_t<T>) <= alignof(decltype(deepfw::core::pimpl::data::s_)))>
-class data_handler_impl;
-
-template <typename T>
-class data_handler_impl<T, true>
-{
-public:
-    template <typename... Args>
-    static inline void construct_data(deepfw::core::pimpl::data &d, Args&&... a) noexcept(std::is_nothrow_constructible<T, Args&&...>::value)
-    {
-        new (static_cast<void *>(&d.s_)) T{std::forward<Args>(a)...};
-    }
-
-    static inline void destruct_data(deepfw::core::pimpl::data &d) noexcept
-    {
-        reinterpret_cast<T *>(&d.s_)->~T();
-    }
-
-    static inline auto cast_data(deepfw::core::pimpl::data &d) noexcept {
-        return reinterpret_cast<T *>(&d.s_);
-    }
-
-    static inline auto cast_data(const deepfw::core::pimpl::data &d) noexcept {
-        return reinterpret_cast<const deepfw::core::pimpl::detail::propagate_const_t<T> *>(&d.s_);
-    }
+template <std::size_t Alignment, std::size_t Size>
+union container_data_with_ptr {
+    void *ptr_;
+    alignas(Alignment) unsigned char storage_[Size];
 };
 
-template <typename T>
-class data_handler_impl<T, false>
+template <std::size_t Alignment, std::size_t Size>
+union container_data_without_ptr {
+    alignas(Alignment) unsigned char storage_[Size];
+};
+
+template <std::size_t Size, std::size_t Alignment>
+struct container_impl
 {
+private:
+    template <typename T>
+    struct must_allocate_dynamically : std::integral_constant<bool, (sizeof(T) > Size || alignof(T) > Alignment)> {};
+
 public:
-    template <typename... Args>
-    static inline void construct_data(deepfw::core::pimpl::data &d, Args&&... a)
+    template <typename T, typename Data, typename... Args>
+    static std::enable_if_t<!must_allocate_dynamically<T>::value> construct(Data &data, Args &&... a) noexcept(std::is_nothrow_constructible<T, Args&&...>::value)
     {
-        d.p_ = new T{std::forward<Args>(a)...};
+        new (static_cast<void *>(&data.storage_)) T(std::forward<Args>(a)...);
     }
 
-    static inline void destruct_data(deepfw::core::pimpl::data &d) noexcept
+    template <typename T, typename Data, typename... Args>
+    static std::enable_if_t<must_allocate_dynamically<T>::value> construct(Data &data, Args &&... a)
     {
-        delete reinterpret_cast<T *>(d.p_);
-        d.p_ = nullptr;
+        data.ptr_ = new T(std::forward<Args>(a)...);
     }
 
-    static inline auto cast_data(deepfw::core::pimpl::data &d) noexcept {
-        return reinterpret_cast<T *>(d.p_);
+    template <typename T, typename Data>
+    static std::enable_if_t<!must_allocate_dynamically<T>::value> destruct(Data &data) noexcept(std::is_nothrow_destructible<T>::value)
+    {
+        reinterpret_cast<T *>(&data.storage_)->~T();
     }
 
-    static inline auto cast_data(const deepfw::core::pimpl::data &d) noexcept {
-        return reinterpret_cast<const deepfw::core::pimpl::detail::propagate_const_t<T> *>(d.p_);
+    template <typename T, typename Data>
+    static std::enable_if_t<must_allocate_dynamically<T>::value> destruct(Data &data) noexcept(std::is_nothrow_destructible<T>::value)
+    {
+        delete reinterpret_cast<T *>(data.ptr_);
+        data.ptr_ = nullptr;
+    }
+
+    template <typename T, typename Data>
+    static std::enable_if_t<!must_allocate_dynamically<T>::value, T *> get_pointer(Data &data) noexcept {
+        return reinterpret_cast<T *>(data.storage_);
+    }
+
+    template <typename T, typename Data>
+    static std::enable_if_t<!must_allocate_dynamically<T>::value, const T *> get_pointer(const Data &data) noexcept {
+        return reinterpret_cast<const T *>(data.storage_);
+    }
+
+    template <typename T, typename Data>
+    static std::enable_if_t<must_allocate_dynamically<T>::value, T *> get_pointer(Data &data) noexcept {
+        return reinterpret_cast<T *>(data.ptr_);
+    }
+
+    template <typename T, typename Data>
+    static std::enable_if_t<must_allocate_dynamically<T>::value, const T *> get_pointer(const Data &data) noexcept {
+        return reinterpret_cast<const T *>(data.ptr_);
     }
 };
 
 } /* detail */
 
-template <typename T> struct accessor;
-
-template <typename T>
-inline decltype(auto) get_data(T *cls) noexcept
+template <typename T, std::size_t Size = sizeof(void *), std::size_t Alignment = alignof(void *), bool AllowDynamicAllocation = true>
+class container
 {
-    using accessor_type = deepfw::core::pimpl::accessor<T>;
-    return *deepfw::core::pimpl::detail::data_handler_impl<typename accessor_type::implementation_type>::cast_data(accessor_type::get_data(*cls));
-}
+    using impl_type = deepfw::core::pimpl::detail::container_impl<Size, Alignment>;
+    using data_type = std::conditional_t<
+                          AllowDynamicAllocation,
+                          deepfw::core::pimpl::detail::container_data_with_ptr<Alignment, Size>,
+                          deepfw::core::pimpl::detail::container_data_without_ptr<Alignment, Size>
+                      >;
 
-template <typename T>
-inline decltype(auto) get_data(const T *cls) noexcept
-{
-    using accessor_type = deepfw::core::pimpl::accessor<T>;
-    return *deepfw::core::pimpl::detail::data_handler_impl<typename accessor_type::implementation_type>::cast_data(accessor_type::get_data(*cls));
-}
+    static_assert(!AllowDynamicAllocation || sizeof(void *) <= Size, "The specified size must be at least the same size of void *");
+    static_assert(!AllowDynamicAllocation || alignof(void *) <= Alignment, "The specified alignment must be at least the same alignment of void *");
 
-/* Porque vocês não implementam noexcept(auto)!? PORQUEEEEEEEEEEEE!!1!?? */
-#define DEEPFW_CONSTRUCT_DATA_IMPL \
-    deepfw::core::pimpl::detail::data_handler_impl< \
-        typename deepfw::core::pimpl::accessor<T>::implementation_type \
-    >::construct_data(deepfw::core::pimpl::accessor<T>::get_data(*cls), std::forward<Args>(a)...)
+public:
+    container() noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>()))) {
+        impl_type::template construct<T>(this->data_);
+    }
 
-template <typename T, typename... Args>
-inline decltype(auto) construct_data(T *cls, Args&&... a) noexcept(noexcept(DEEPFW_CONSTRUCT_DATA_IMPL))
-{
-    DEEPFW_CONSTRUCT_DATA_IMPL;
+    container(container &&other) noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>(), std::move(*other)))) {
+        impl_type::template construct<T>(this->data_, std::move(*other));
+    }
 
-    return deepfw::core::pimpl::get_data(cls);
-}
+    container(const container &other) noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>(), *other))) {
+        impl_type::template construct<T>(this->data_, *other);
+    }
 
-#undef DEEPFW_CONSTRUCT_DATA_IMPL
+    template <typename U,
+              typename = std::enable_if_t<
+                  std::is_same<
+                      std::decay_t<U>,
+                      T
+                  >::value &&
+                  std::is_constructible<T, U &&>::value
+              >
+    > container(U &&u) noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>(), std::forward<U>(u))))
+    {
+        impl_type::template construct<T>(this->data_, std::forward<U>(u));
+    }
 
-template <typename T>
-inline decltype(auto) copy_construct_data(T *dest, const T *src) noexcept(noexcept(deepfw::core::pimpl::construct_data(dest, deepfw::core::pimpl::get_data(src))))
-{
-    return deepfw::core::pimpl::construct_data(dest, deepfw::core::pimpl::get_data(src));
-}
+    template <typename... Args, typename = std::enable_if_t<std::is_constructible<T, Args&&...>::value>>
+    container(deepfw::core::in_place_t, Args &&... a) noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>(), std::forward<Args>(a)...)))
+    {
+        impl_type::template construct<T>(this->data_, std::forward<Args>(a)...);
+    }
 
-template <typename T>
-inline decltype(auto) move_construct_data(T *dest, T *src) noexcept(noexcept(deepfw::core::pimpl::construct_data(dest, std::move(deepfw::core::pimpl::get_data(src)))))
-{
-    return deepfw::core::pimpl::construct_data(dest, std::move(deepfw::core::pimpl::get_data(src)));
-}
+    ~container() {
+        impl_type::template destruct<T>(this->data_);
+    }
 
-template <typename T>
-inline void destruct_data(T *cls) noexcept
-{
-    using accessor_type = deepfw::core::pimpl::accessor<T>;
-    deepfw::core::pimpl::detail::data_handler_impl<typename accessor_type::implementation_type>::destruct_data(accessor_type::get_data(*cls));
-}
+    container &operator=(container &&other) noexcept(std::is_nothrow_move_assignable<T>::value) {
+        *impl_type::template get_pointer<T>(this->data_) = std::move(*impl_type::template get_pointer<T>(other.data_));
+        return *this;
+    }
 
-template <typename T>
-inline void copy_assign_data(T *dest, const T *src) noexcept(noexcept(deepfw::core::pimpl::get_data(dest) = deepfw::core::pimpl::get_data(src)))
-{
-    deepfw::core::pimpl::get_data(dest) = deepfw::core::pimpl::get_data(src);
-}
+    container &operator=(const container &other) noexcept(std::is_nothrow_copy_assignable<T>::value) {
+        *impl_type::template get_pointer<T>(this->data_) = *impl_type::template get_pointer<T>(other.data_);
+        return *this;
+    }
 
-template <typename T>
-inline void move_assign_data(T *dest, T *src) noexcept(noexcept(deepfw::core::pimpl::get_data(dest) = std::move(deepfw::core::pimpl::get_data(src))))
-{
-    deepfw::core::pimpl::get_data(dest) = std::move(deepfw::core::pimpl::get_data(src));
-}
+    T *operator->() & noexcept {
+        return impl_type::template get_pointer<T>(this->data_);
+    }
+
+    const T *operator->() const & noexcept {
+        return impl_type::template get_pointer<T>(this->data_);
+    }
+
+    T &operator*() & noexcept {
+        return *impl_type::template get_pointer<T>(this->data_);
+    }
+
+    const T &operator*() const & noexcept {
+        return *impl_type::template get_pointer<T>(this->data_);
+    }
+
+private:
+    data_type data_;
+};
 
 } /* pimpl */
 } /* core */
 DEEPFW_VERSIONNAMESPACE_END
 } /* deepfw */
-
-#define DEEPFW_D(_m_Obj) \
-    decltype(auto) d = deepfw::core::pimpl::get_data(_m_Obj)
-
-#define DEEPFW_DECLARE_PIMPL(_m_Class) \
-    friend struct deepfw::core::pimpl::accessor<_m_Class>; \
-    \
-    deepfw::core::pimpl::data impl_;
-
-#define DEEPFW_DEFINE_PIMPL(_m_Class, _m_Impl) \
-    namespace deepfw { \
-    DEEPFW_VERSIONNAMESPACE_BEGIN \
-    namespace core { \
-    namespace pimpl { \
-    \
-    template <> \
-    struct accessor<_m_Class> { \
-        static_assert(std::is_class<_m_Class>::value, "Invalid class type"); \
-        static_assert(!std::is_reference<_m_Impl>::value, "The implementation type cannot be a reference"); \
-    \
-        using class_type = std::decay_t<_m_Class>; \
-        using implementation_type = std::decay_t<_m_Impl>; \
-    \
-        static inline deepfw::core::pimpl::data &get_data(class_type &c) noexcept { \
-            return c.impl_; \
-        } \
-    \
-        static inline const deepfw::core::pimpl::data &get_data(const class_type &c) noexcept { \
-            return c.impl_; \
-        } \
-    }; \
-    \
-    } \
-    } \
-    DEEPFW_VERSIONNAMESPACE_END \
-    }
 
 #endif /* __DEEPFW_CORE_PIMPL_HPP_INCLUDED */
