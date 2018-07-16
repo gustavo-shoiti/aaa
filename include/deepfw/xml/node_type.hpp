@@ -8,7 +8,8 @@ namespace xml {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 
 enum class node_type : int {
-    text
+    text,
+    cdata_section
 };
 
 DEEPFW_VERSIONNAMESPACE_END

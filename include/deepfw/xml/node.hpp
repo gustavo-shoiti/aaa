@@ -11,12 +11,15 @@ namespace xml {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 
 class text;
+class cdata_section;
 
 class DEEP_XMLLIBRARY_PUBLIC node
 {
 public:
     explicit node(deep::xml::text &&t);
     explicit node(const deep::xml::text &t);
+    explicit node(deep::xml::cdata_section &&cdata);
+    explicit node(const deep::xml::cdata_section &cdata);
     node(node &&other); /* FIXME: noexcept */
     node(const node &other);
     ~node();
@@ -25,6 +28,9 @@ public:
 
     deep::xml::text *as_text() noexcept;
     const deep::xml::text *as_text() const noexcept;
+
+    deep::xml::cdata_section *as_cdata_section() noexcept;
+    const deep::xml::cdata_section *as_cdata_section() const noexcept;
 
     node &operator=(node &&other); /* FIXME: noexcept */
     node &operator=(const node &other);

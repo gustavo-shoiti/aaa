@@ -1,6 +1,7 @@
 #ifndef __DEEPFW_XML_HPP_INCLUDED
 #define __DEEPFW_XML_HPP_INCLUDED
 
+#include "deepfw/xml/cdata_section.hpp"
 #include "deepfw/xml/node.hpp"
 #include "deepfw/xml/node_type.hpp"
 #include "deepfw/xml/text.hpp"

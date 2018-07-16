@@ -36,6 +36,7 @@ DeepLibrary {
             "xml.hpp",
 
             // xml
+            "xml/cdata_section.hpp",
             "xml/node.hpp",
             "xml/node_type.hpp",
             "xml/text.hpp",
@@ -47,6 +48,7 @@ DeepLibrary {
 
     DeepSourceGroup {
         files: [
+            "cdata_section.cpp",
             "node.cpp",
             "text.cpp"
         ]
