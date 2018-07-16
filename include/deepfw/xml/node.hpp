@@ -10,14 +10,21 @@ namespace deep {
 namespace xml {
 DEEPFW_VERSIONNAMESPACE_BEGIN
 
+class text;
+
 class DEEP_XMLLIBRARY_PUBLIC node
 {
 public:
+    explicit node(deep::xml::text &&t);
+    explicit node(const deep::xml::text &t);
     node(node &&other); /* FIXME: noexcept */
     node(const node &other);
     ~node();
 
     deep::xml::node_type get_type() const noexcept;
+
+    deep::xml::text *as_text() noexcept;
+    const deep::xml::text *as_text() const noexcept;
 
     node &operator=(node &&other); /* FIXME: noexcept */
     node &operator=(const node &other);
