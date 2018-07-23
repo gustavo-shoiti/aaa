@@ -35,6 +35,10 @@ DeepLibrary {
         files: [
             "xml.hpp",
 
+            // xml
+            "xml/node.hpp",
+            "xml/node_type.hpp",
+
             // xml/detail
             "xml/detail/config.hpp"
         ]
@@ -42,6 +46,7 @@ DeepLibrary {
 
     DeepSourceGroup {
         files: [
+            "node.cpp"
         ]
     }
 }
