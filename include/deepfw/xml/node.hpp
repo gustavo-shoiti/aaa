@@ -1,0 +1,34 @@
+#ifndef DEEP_XML_NODE_HPP_INCLUDED
+#define DEEP_XML_NODE_HPP_INCLUDED
+
+#include "deepfw/xml/detail/config.hpp"
+#include "deepfw/xml/node_type.hpp"
+
+#include "deepfw/core/pimpl.hpp"
+
+namespace deep {
+namespace xml {
+DEEPFW_VERSIONNAMESPACE_BEGIN
+
+class DEEP_XMLLIBRARY_PUBLIC node
+{
+public:
+    node(node &&other); /* FIXME: noexcept */
+    node(const node &other);
+    ~node();
+
+    deep::xml::node_type get_type() const noexcept;
+
+    node &operator=(node &&other); /* FIXME: noexcept */
+    node &operator=(const node &other);
+
+private:
+    struct data;
+    deepfw::core::pimpl::container<data> impl_;
+};
+
+DEEPFW_VERSIONNAMESPACE_END
+} /* xml */
+} /* deep */
+
+#endif /* DEEP_XML_NODE_HPP_INCLUDED */
