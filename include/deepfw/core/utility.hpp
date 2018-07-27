@@ -25,6 +25,9 @@ template <typename T> struct is_numeric_type : deepfw::core::detail::is_numeric_
 
 }
 
+struct in_place_t {};
+extern deepfw::core::in_place_t in_place;
+
 template <typename T>
 inline typename std::enable_if<
                     deepfw::core::detail::is_numeric_type<T>::value && std::is_unsigned<T>::value,
