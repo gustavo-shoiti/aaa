@@ -2,6 +2,7 @@
 #define __DEEPFW_CORE_OPTIONAL_HPP_INCLUDED
 
 #include "deepfw/core/detail/config.hpp"
+#include "deepfw/core/utility.hpp"
 
 #include <exception>
 #include <type_traits>
@@ -12,7 +13,6 @@ DEEPFW_VERSIONNAMESPACE_BEGIN
 namespace core {
 
 struct nullopt_t {};
-struct in_place_t {};
 
 class DEEPFW_CORELIBRARY_PUBLIC bad_optional_access : public std::exception
 {
@@ -92,7 +92,6 @@ template <typename T, typename Arg0, typename Arg1, typename Arg2, typename Arg3
 deepfw::core::optional<T> make_optional(Arg0 a0, Arg1 a1, Arg2 a2, Arg3 a3);
 
 extern deepfw::core::nullopt_t nullopt;
-extern deepfw::core::in_place_t in_place;
 
 } /* core */
 DEEPFW_VERSIONNAMESPACE_END

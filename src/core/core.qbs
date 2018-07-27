@@ -56,6 +56,7 @@ DeepLibrary {
             "result_status.cpp",
             "stopwatch.cpp",
             "time.cpp",
+            "utility.cpp",
 
             // detail
             "detail/binary_encoding_algorithms.cpp",
