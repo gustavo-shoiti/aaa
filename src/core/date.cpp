@@ -21,7 +21,7 @@ deepfw::core::date::date(const deepfw::core::date &other)
     deepfw::core::pimpl::copy_construct_data(this, &other);
 }
 
-deepfw::core::date::date(deepfw::core::date &&other) noexcept (noexcept (deepfw::core::pimpl::move_construct_data(std::declval<deepfw::core::date*>(), &other)))
+deepfw::core::date::date(deepfw::core::date &&other) noexcept /*(noexcept (deepfw::core::pimpl::move_construct_data(std::declval<deepfw::core::date*>(), &other)))*/
 {
     deepfw::core::pimpl::move_construct_data(this, &other);
 }

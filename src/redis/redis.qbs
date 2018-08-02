@@ -3,6 +3,8 @@ import qbs
 DeepLibrary {
     deepLibraryName: "redis"
 
+    condition: false
+
     DeepLibraryDependency {
         moduleName: "base"
         libraryName: "core"
