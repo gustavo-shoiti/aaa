@@ -37,23 +37,36 @@ DeepLibrary {
 
             // xml
             "xml/attribute.hpp",
+            "xml/attribute_range.hpp",
             "xml/cdata_section.hpp",
+            "xml/element.hpp",
             "xml/namespace_id.hpp",
+            "xml/namespace_range.hpp",
             "xml/node.hpp",
+            "xml/node_range.hpp",
             "xml/node_type.hpp",
+            "xml/status_code.hpp",
             "xml/text.hpp",
 
             // xml/detail
-            "xml/detail/config.hpp"
+            "xml/detail/attribute_data.hpp",
+            "xml/detail/config.hpp",
+            "xml/detail/element_data.hpp",
+            "xml/detail/namespace_data.hpp"
         ]
     }
 
     DeepSourceGroup {
         files: [
             "attribute.cpp",
+            "attribute_range.cpp",
             "cdata_section.cpp",
+            "element.cpp",
             "namespace_id.cpp",
+            "namespace_range.cpp",
             "node.cpp",
+            "node_range.cpp",
+            "status_code.cpp",
             "text.cpp"
         ]
     }
