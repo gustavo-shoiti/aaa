@@ -3,6 +3,7 @@
 
 #include "deepfw/xml/detail/config.hpp"
 
+#include "deepfw/core/byte_array.hpp"
 #include "deepfw/core/result_status.hpp"
 #include "deepfw/core/pimpl.hpp"
 
@@ -36,6 +37,9 @@ public:
 
     document &operator=(document &&other); /* FIXME: noexcept */
     document &operator=(const document &other);
+
+    static document load(const deepfw::core::byte_array &bytes, deepfw::core::result_status &rs);
+    static deepfw::core::byte_array save(const document &doc, deepfw::core::result_status &rs);
 
 private:
     struct data;
