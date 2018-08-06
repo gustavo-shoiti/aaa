@@ -15,7 +15,8 @@ enum class status_code : int {
     namespace_mismatch,
     namespace_in_use,
     attribute_not_found,
-    attribute_already_exists
+    attribute_already_exists,
+    root_element_already_exists
 };
 
 DEEP_XMLLIBRARY_PUBLIC const deepfw::core::result_category &get_result_enum_category(deep::xml::status_code code) noexcept;
