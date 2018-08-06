@@ -53,7 +53,9 @@ DeepLibrary {
             "xml/detail/attribute_data.hpp",
             "xml/detail/config.hpp",
             "xml/detail/element_data.hpp",
+            "xml/detail/load_document.hpp",
             "xml/detail/namespace_data.hpp",
+            "xml/detail/save_document.hpp",
 
             // xml/detail/libxml2
             "xml/detail/libxml2/launcher_support.hpp"
@@ -73,6 +75,10 @@ DeepLibrary {
             "node_range.cpp",
             "status_code.cpp",
             "text.cpp",
+
+            // detail
+            "detail/load_document.cpp",
+            "detail/save_document.cpp",
 
             // detail/libxml2
             "detail/libxml2/launcher_support.cpp"

@@ -67,3 +67,13 @@ deep::xml::element *deep::xml::document::append_node(const deep::xml::element &e
 
 deep::xml::document &deep::xml::document::operator=(deep::xml::document &&) = default;
 deep::xml::document &deep::xml::document::operator=(const deep::xml::document &) = default;
+
+deep::xml::document deep::xml::document::load(const deepfw::core::byte_array &bytes, deepfw::core::result_status &rs)
+{
+    return deep::xml::detail::load_document(bytes, rs);
+}
+
+deepfw::core::byte_array deep::xml::document::save(const deep::xml::document &doc, deepfw::core::result_status &rs)
+{
+    return deep::xml::detail::save_document(doc, rs);
+}

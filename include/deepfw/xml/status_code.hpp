@@ -19,7 +19,14 @@ enum class status_code : int {
     root_element_already_exists
 };
 
+enum class load_status_code : int {
+    read_error,
+    unknown_node_type,
+    unexpected_node_type
+};
+
 DEEP_XMLLIBRARY_PUBLIC const deepfw::core::result_category &get_result_enum_category(deep::xml::status_code code) noexcept;
+DEEP_XMLLIBRARY_PUBLIC const deepfw::core::result_category &get_result_enum_category(deep::xml::load_status_code code) noexcept;
 
 DEEPFW_VERSIONNAMESPACE_END
 } /* xml */
