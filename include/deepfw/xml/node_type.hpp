@@ -9,7 +9,8 @@ DEEPFW_VERSIONNAMESPACE_BEGIN
 
 enum class node_type : int {
     text,
-    cdata_section
+    cdata_section,
+    element
 };
 
 DEEPFW_VERSIONNAMESPACE_END

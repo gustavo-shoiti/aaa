@@ -1,6 +1,7 @@
 #include "deepfw/xml/node.hpp"
 #include "deepfw/xml/text.hpp"
 #include "deepfw/xml/cdata_section.hpp"
+#include "deepfw/xml/element.hpp"
 
 namespace {
 
@@ -15,6 +16,12 @@ struct deep_xml_node_type_to_enum<deep::xml::text>
 template <>
 struct deep_xml_node_type_to_enum<deep::xml::cdata_section>
     : std::integral_constant<deep::xml::node_type, deep::xml::node_type::cdata_section>
+{
+};
+
+template <>
+struct deep_xml_node_type_to_enum<deep::xml::element>
+    : std::integral_constant<deep::xml::node_type, deep::xml::node_type::element>
 {
 };
 
@@ -62,6 +69,9 @@ deep_xml_node_function_table deep_xml_get_node_function_table(deep::xml::node_ty
 
     case deep::xml::node_type::cdata_section:
         return deep_xml_get_node_function_table_impl<deep::xml::cdata_section>();
+
+    case deep::xml::node_type::element:
+        return deep_xml_get_node_function_table_impl<deep::xml::element>();
     }
 
     return {};
@@ -124,6 +134,7 @@ private:
         char dummy_;
         deep::xml::text text_;
         deep::xml::cdata_section cdata_;
+        deep::xml::element element_;
     };
 };
 
@@ -144,6 +155,16 @@ deep::xml::node::node(deep::xml::cdata_section &&cdata)
 
 deep::xml::node::node(const deep::xml::cdata_section &cdata)
     : impl_(deep::xml::node::data(cdata))
+{
+}
+
+deep::xml::node::node(deep::xml::element &&e)
+    : impl_(deep::xml::node::data(std::move(e)))
+{
+}
+
+deep::xml::node::node(const deep::xml::element &e)
+    : impl_(deep::xml::node::data(e))
 {
 }
 
@@ -182,6 +203,16 @@ deep::xml::cdata_section *deep::xml::node::as_cdata_section() noexcept
 const deep::xml::cdata_section *deep::xml::node::as_cdata_section() const noexcept
 {
     return this->impl_->as<deep::xml::cdata_section>();
+}
+
+deep::xml::element *deep::xml::node::as_element() noexcept
+{
+    return this->impl_->as<deep::xml::element>();
+}
+
+const deep::xml::element *deep::xml::node::as_element() const noexcept
+{
+    return this->impl_->as<deep::xml::element>();
 }
 
 deep::xml::node &deep::xml::node::operator=(deep::xml::node &&)
@@ -260,6 +291,9 @@ void *deep::xml::node::data::get_union_member(deep::xml::node_type other_type) n
 
     case deep::xml::node_type::cdata_section:
         return &this->cdata_;
+
+    case deep::xml::node_type::element:
+        return &this->element_;
     }
 
     return nullptr;
@@ -273,6 +307,9 @@ const void *deep::xml::node::data::get_union_member(deep::xml::node_type other_t
 
     case deep::xml::node_type::cdata_section:
         return &this->cdata_;
+
+    case deep::xml::node_type::element:
+        return &this->element_;
     }
 
     return nullptr;

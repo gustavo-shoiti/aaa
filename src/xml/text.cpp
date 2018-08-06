@@ -1,8 +1,18 @@
 #include "deepfw/xml/text.hpp"
+#include "deepfw/xml/detail/element_data.hpp"
 
 struct DEEP_XMLLIBRARY_PRIVATE deep::xml::text::data
 {
+    data() = default;
+    data(data &&other) : contents_(std::move(other.contents_)) {}
+    data(const data &other) : contents_(other.contents_) {}
+    ~data() = default;
+
+    data &operator=(data &&other) { this->contents_ = std::move(other.contents_); return *this; }
+    data &operator=(const data &other) { this->contents_ = other.contents_; return *this; }
+
     std::string contents_;
+    deep::xml::detail::element_data *element_data_ = nullptr;
 };
 
 deep::xml::text::text() = default;
@@ -26,5 +36,26 @@ void deep::xml::text::set_contents(const std::string &value)
     this->impl_->contents_ = value;
 }
 
+deep::xml::element *deep::xml::text::get_parent_element() noexcept
+{
+    if(this->impl_->element_data_ != nullptr)
+        this->impl_->element_data_->get_element();
+
+    return nullptr;
+}
+
+const deep::xml::element *deep::xml::text::get_parent_element() const noexcept
+{
+    if(this->impl_->element_data_ != nullptr)
+        this->impl_->element_data_->get_element();
+
+    return nullptr;
+}
+
 deep::xml::text &deep::xml::text::operator=(deep::xml::text &&) = default;
 deep::xml::text &deep::xml::text::operator=(const deep::xml::text &) = default;
+
+void deep::xml::text::set_element_data(deep::xml::detail::element_data &e_data) noexcept
+{
+    this->impl_->element_data_ = &e_data;
+}
