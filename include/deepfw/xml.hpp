@@ -3,6 +3,7 @@
 
 #include "deepfw/xml/attribute.hpp"
 #include "deepfw/xml/attribute_range.hpp"
+#include "deepfw/xml/canonicalization.hpp"
 #include "deepfw/xml/cdata_section.hpp"
 #include "deepfw/xml/document.hpp"
 #include "deepfw/xml/element.hpp"
