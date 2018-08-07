@@ -38,6 +38,7 @@ DeepLibrary {
             // xml
             "xml/attribute.hpp",
             "xml/attribute_range.hpp",
+            "xml/canonicalization.hpp",
             "xml/cdata_section.hpp",
             "xml/document.hpp",
             "xml/element.hpp",
@@ -66,6 +67,7 @@ DeepLibrary {
         files: [
             "attribute.cpp",
             "attribute_range.cpp",
+            "canonicalization.cpp",
             "cdata_section.cpp",
             "document.cpp",
             "element.cpp",
