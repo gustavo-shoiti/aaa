@@ -29,6 +29,8 @@ public:
     /* namespace */
     void set_namespace_prefix(deep::xml::detail::namespace_data &ns_data, const std::string &prefix, deepfw::core::result_status &rs);
 
+    std::size_t get_namespace_count() const noexcept;
+
     deepfw::core::double_linked_list<deep::xml::namespace_id>::iterator get_namespace_begin() noexcept;
     deepfw::core::double_linked_list<deep::xml::namespace_id>::const_iterator get_namespace_begin() const noexcept;
 
@@ -53,6 +55,8 @@ public:
     void set_attribute_namespace(deep::xml::detail::attribute_data &attr_data, const deep::xml::namespace_id &ns, deepfw::core::result_status &rs);
     void set_attribute_name_and_namespace(deep::xml::detail::attribute_data &attr_data, const std::string &name, const deep::xml::namespace_id &ns, deepfw::core::result_status &rs);
 
+    std::size_t get_attribute_count() const noexcept;
+
     deepfw::core::double_linked_list<deep::xml::attribute>::iterator get_attribute_begin() noexcept;
     deepfw::core::double_linked_list<deep::xml::attribute>::const_iterator get_attribute_begin() const noexcept;
 
@@ -73,6 +77,8 @@ public:
                                                                                      deepfw::core::result_status &rs);
 
     /* node */
+    std::size_t get_node_count() const noexcept;
+
     deepfw::core::double_linked_list<deep::xml::node>::iterator get_node_begin() noexcept;
     deepfw::core::double_linked_list<deep::xml::node>::const_iterator get_node_begin() const noexcept;
 

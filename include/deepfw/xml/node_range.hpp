@@ -66,6 +66,8 @@ public:
     iterator insert(const_iterator pos, const deep::xml::element &e);
 
     /* std iterators support */
+    std::size_t size() const noexcept;
+
     reference front();
     const_reference front() const;
 
@@ -127,6 +129,8 @@ public:
     void swap(const_node_range &other) noexcept;
 
     /* std iterators support */
+    std::size_t size() const noexcept;
+
     const_reference front() const;
     const_reference back() const;
 

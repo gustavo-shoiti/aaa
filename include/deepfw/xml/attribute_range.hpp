@@ -53,6 +53,8 @@ public:
     const_iterator find(const std::string &name, const std::string &ns_prefix) const;
 
     /* std iterators support */
+    std::size_t size() const noexcept;
+
     reference front();
     const_reference front() const;
 
@@ -113,6 +115,8 @@ public:
     const_iterator find(const std::string &name, const std::string &ns_prefix) const;
 
     /* std iterators support */
+    std::size_t size() const noexcept;
+
     const_reference front() const;
     const_reference back() const;
 

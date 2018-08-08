@@ -79,6 +79,11 @@ deep::xml::mutable_attribute_range::const_iterator deep::xml::mutable_attribute_
     return this->impl_->element_data_->find_attribute(name, ns_prefix);
 }
 
+std::size_t deep::xml::mutable_attribute_range::size() const noexcept
+{
+    return this->impl_->element_data_->get_attribute_count();
+}
+
 deep::xml::mutable_attribute_range::reference deep::xml::mutable_attribute_range::front()
 {
     return *this->impl_->element_data_->get_attribute_begin();
@@ -183,6 +188,11 @@ deep::xml::const_attribute_range::const_attribute_range(const deep::xml::mutable
 deep::xml::const_attribute_range::const_iterator deep::xml::const_attribute_range::find(const std::string &name, const std::string &ns_prefix) const
 {
     return this->impl_->element_data_->find_attribute(name, ns_prefix);
+}
+
+std::size_t deep::xml::const_attribute_range::size() const noexcept
+{
+    return this->impl_->element_data_->get_attribute_count();
 }
 
 deep::xml::const_attribute_range::const_attribute_range(deep::xml::const_attribute_range &&) noexcept = default;

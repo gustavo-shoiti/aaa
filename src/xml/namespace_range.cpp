@@ -108,6 +108,11 @@ void deep::xml::mutable_namespace_range::remove(const std::string &prefix, deepf
         this->erase(it, rs);
 }
 
+std::size_t deep::xml::mutable_namespace_range::size() const noexcept
+{
+    return this->impl_->element_data_->get_namespace_count();
+}
+
 deep::xml::mutable_namespace_range::reference deep::xml::mutable_namespace_range::front()
 {
     return *this->begin();
@@ -217,6 +222,11 @@ deep::xml::const_namespace_range::const_namespace_range(const deep::xml::detail:
 deep::xml::const_namespace_range::const_namespace_range(const deep::xml::mutable_namespace_range &other) noexcept
     : impl_(deep::xml::const_namespace_range::data(other.impl_->element_data_))
 {
+}
+
+std::size_t deep::xml::const_namespace_range::size() const noexcept
+{
+    return this->impl_->element_data_->get_namespace_count();
 }
 
 deep::xml::const_namespace_range::const_namespace_range(deep::xml::const_namespace_range &&) noexcept = default;

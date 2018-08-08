@@ -51,6 +51,8 @@ public:
     void remove(const std::string &prefix, deepfw::core::result_status &rs);
 
     /* std iterators support */
+    std::size_t size() const noexcept;
+
     reference front();
     const_reference front() const;
 
@@ -113,6 +115,8 @@ public:
     void swap(const_namespace_range &other) noexcept;
 
     /* std iterators support */
+    std::size_t size() const noexcept;
+
     const_reference front() const;
     const_reference back() const;
 

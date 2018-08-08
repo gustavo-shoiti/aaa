@@ -127,6 +127,11 @@ deep::xml::mutable_node_range::iterator deep::xml::mutable_node_range::insert(de
     return this->impl_->element_data_->insert_node(pos, e);
 }
 
+std::size_t deep::xml::mutable_node_range::size() const noexcept
+{
+    return this->impl_->element_data_->get_node_count();
+}
+
 deep::xml::mutable_node_range::reference deep::xml::mutable_node_range::front()
 {
     return *this->impl_->element_data_->get_node_begin();
@@ -231,6 +236,11 @@ deep::xml::const_node_range::const_node_range(const deep::xml::detail::element_d
 deep::xml::const_node_range::const_node_range(const deep::xml::mutable_node_range &other) noexcept
     : impl_(deep::xml::const_node_range::data(other.impl_->element_data_))
 {
+}
+
+std::size_t deep::xml::const_node_range::size() const noexcept
+{
+    return this->impl_->element_data_->get_node_count();
 }
 
 deep::xml::const_node_range::const_node_range(deep::xml::const_node_range &&) noexcept = default;

@@ -96,7 +96,7 @@ deep::xml::namespace_id *deep::xml::element::find_visible_namespace(const std::s
     if(ns == nullptr && this->impl_->parent_element_ != nullptr)
         return this->impl_->parent_element_->find_visible_namespace(prefix);
 
-    return nullptr;
+    return ns;
 }
 
 const deep::xml::namespace_id *deep::xml::element::find_visible_namespace(const std::string &prefix) const
@@ -106,7 +106,7 @@ const deep::xml::namespace_id *deep::xml::element::find_visible_namespace(const 
     if(ns == nullptr && this->impl_->parent_element_ != nullptr)
         return this->impl_->parent_element_->find_visible_namespace(prefix);
 
-    return nullptr;
+    return ns;
 }
 
 deep::xml::namespace_id *deep::xml::element::find_default_namespace()
@@ -336,6 +336,11 @@ void deep::xml::detail::element_data::set_namespace_prefix(deep::xml::detail::na
     ns_data.prefix_ = prefix;
 }
 
+std::size_t deep::xml::detail::element_data::get_namespace_count() const noexcept
+{
+    return this->declared_namespaces_.size();
+}
+
 deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::xml::detail::element_data::get_namespace_begin() noexcept
 {
     return this->declared_namespaces_.begin();
@@ -448,7 +453,9 @@ deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::
         }
     }
 
-    return this->declared_namespaces_.insert(pos, ns);
+    auto it = this->declared_namespaces_.insert(pos, ns);
+
+    it->set_element_data(*this);
 
     //auto should_update_namespace = [](deep::xml::namespace_id *current_ns, deep::xml::namespace_id &new_ns) -> bool {
     //    if(new_ns.is_default())
@@ -479,8 +486,8 @@ deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::
     //*        o namespace de todos os elementos e atributos declarados neste elemento e nos elementos filhos
     //*        tem que ser alterado
     //*/
-    //
-    //return it;
+
+    return it;
 }
 
 deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::xml::detail::element_data::erase_namespace(
@@ -567,6 +574,11 @@ void deep::xml::detail::element_data::set_attribute_name_and_namespace(deep::xml
                                                                        deepfw::core::result_status &rs)
 {
     this->update_attribute_info(attr_data, name, &ns, rs);
+}
+
+std::size_t deep::xml::detail::element_data::get_attribute_count() const noexcept
+{
+    return this->attributes_.size();
 }
 
 deepfw::core::basic_double_linked_list<deep::xml::attribute>::iterator deep::xml::detail::element_data::get_attribute_begin() noexcept
@@ -709,6 +721,11 @@ deepfw::core::basic_double_linked_list<deep::xml::attribute>::iterator deep::xml
         deepfw::core::result_status &)
 {
     return this->attributes_.erase(pos);
+}
+
+std::size_t deep::xml::detail::element_data::get_node_count() const noexcept
+{
+    return this->child_nodes_.size();
 }
 
 deepfw::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::detail::element_data::get_node_begin() noexcept
