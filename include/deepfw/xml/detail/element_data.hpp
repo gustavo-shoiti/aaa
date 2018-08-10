@@ -10,6 +10,7 @@
 #include "deepfw/core/result_status.hpp"
 
 #include <string>
+#include <vector>
 
 namespace deep {
 namespace xml {
@@ -122,6 +123,8 @@ private:
                                                          deepfw::core::result_status &rs);
 
     void update_attribute_info(deep::xml::detail::attribute_data &attr_data, const std::string &name, const deep::xml::namespace_id *ns, deepfw::core::result_status &rs);
+    bool namespace_pointer_is_being_used(const deep::xml::namespace_id *ns_ptr) const;
+    void collect_all_items_using_the_namespace_pointer(const deep::xml::namespace_id *ns_ptr, std::vector<deep::xml::attribute *> &attributes, std::vector<deep::xml::element *> &elements);
 
     std::string name_;
     deep::xml::element * const element_;

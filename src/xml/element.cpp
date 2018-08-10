@@ -8,6 +8,52 @@
 #include <algorithm>
 #include <unordered_set>
 
+namespace {
+
+class deep_xml_cyclic_copy_detector
+{
+public:
+    explicit deep_xml_cyclic_copy_detector(const deep::xml::element *ptr)
+        : element_ptr_(ptr),
+          list_iterator_(deep_xml_cyclic_copy_detector::detector_list_.end())
+    {
+        if(deep_xml_cyclic_copy_detector::element_is_already_being_copied(ptr)) {
+            deepfw::core::show_message_and_exit("XML element cyclic copy detected!", 1);
+        } else {
+            this->list_iterator_ = deep_xml_cyclic_copy_detector::detector_list_.insert(deep_xml_cyclic_copy_detector::detector_list_.end(), this);
+        }
+    }
+
+    deep_xml_cyclic_copy_detector(deep_xml_cyclic_copy_detector &&) = delete;
+    deep_xml_cyclic_copy_detector(const deep_xml_cyclic_copy_detector &) = delete;
+
+    ~deep_xml_cyclic_copy_detector() {
+        if(this->list_iterator_ != deep_xml_cyclic_copy_detector::detector_list_.end())
+            deep_xml_cyclic_copy_detector::detector_list_.erase(this->list_iterator_);
+    }
+
+    deep_xml_cyclic_copy_detector &operator=(deep_xml_cyclic_copy_detector &&) = delete;
+    deep_xml_cyclic_copy_detector &operator=(const deep_xml_cyclic_copy_detector &) = delete;
+
+private:
+    static bool element_is_already_being_copied(const deep::xml::element *ptr) {
+        for(auto &d : deep_xml_cyclic_copy_detector::detector_list_) {
+            if(d->element_ptr_ == ptr)
+                return true;
+        }
+
+        return false;
+    }
+
+    const deep::xml::element * const element_ptr_;
+    deepfw::core::double_linked_list<deep_xml_cyclic_copy_detector *>::iterator list_iterator_;
+    static thread_local deepfw::core::double_linked_list<deep_xml_cyclic_copy_detector *> detector_list_;
+};
+
+}
+
+thread_local deepfw::core::double_linked_list<deep_xml_cyclic_copy_detector *> deep_xml_cyclic_copy_detector::detector_list_;
+
 deep::xml::element::element(const std::string &name)
     : impl_(deepfw::core::in_place, this, name)
 {
@@ -257,6 +303,8 @@ deep::xml::element *deep::xml::element::prepend_node(const deep::xml::element &e
 
 deep::xml::element &deep::xml::element::operator=(const deep::xml::element &other)
 {
+    deep_xml_cyclic_copy_detector cyclic_detector(&other);
+
     this->impl_->assign(*other.impl_);
     return *this;
 }
@@ -264,6 +312,8 @@ deep::xml::element &deep::xml::element::operator=(const deep::xml::element &othe
 deep::xml::element::element(const deep::xml::element &other, deep::xml::element *parent)
     : impl_(deepfw::core::in_place, this, other.impl_->name_)
 {
+    deep_xml_cyclic_copy_detector cyclic_detector(&other);
+
     this->impl_->parent_element_ = parent;
     this->impl_->assign(*other.impl_);
 }
@@ -429,7 +479,7 @@ deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::
     *    o novo namespace tenha uma URI diferente da que está definida no namespace 'e' (declarado no elemento
     *    'a:cliente') porque tanto o próprio elemento 'e:endereco' quanto o elemento 'e:logradouro' utilizam
     *    o namespace. Se a URI for igual, o novo namespace deve ser inserido e todas as referências necessárias
-    *    (somente: elemento atual e seus atributos e todos os elementos filhos e seus atributos) que apontavam
+    *    (elemento atual e seus atributos e todos os elementos filhos e seus atributos) que apontavam
     *    para o antigo namespace tem que ser atualizadas.
     *
     * 3. Esta função tem que permitir inserir um namespace com o prefixo 'a' no elemento 'e:endereco'
@@ -441,51 +491,50 @@ deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::
     *    associado TEM QUE ser associados ao novo namespace inserido.
     */
 
-    /* 1. Verifica se o prefixo já está sendo utilizado por outro namespace declarado */
-    for(const deep::xml::namespace_id &declared_ns : this->declared_namespaces_) {
-        if(declared_ns.get_prefix() == ns.get_prefix()) {
-            if(declared_ns.get_uri() == ns.get_uri())
+    /* 1. Verifica se o novo namespace vai esconder algum namespace que já está sendo utilizado */
+    deep::xml::namespace_id *current_visible_ns = this->element_->find_visible_namespace(ns.get_prefix());
+    std::vector<deep::xml::attribute *> attributes_to_update;
+    std::vector<deep::xml::element *> elements_to_update;
+
+    if(current_visible_ns != nullptr) {
+        if(this->element_ == current_visible_ns->get_parent_element()) {
+            if(current_visible_ns->get_uri() == ns.get_uri())
                 rs = deep::xml::status_code::namespace_already_exists;
             else
                 rs = deep::xml::status_code::namespace_mismatch;
 
             return {};
         }
+
+        this->collect_all_items_using_the_namespace_pointer(current_visible_ns, attributes_to_update, elements_to_update);
+
+        if(!attributes_to_update.empty() && !elements_to_update.empty() && current_visible_ns->get_uri() != ns.get_uri()) {
+            rs = deep::xml::status_code::namespace_mismatch;
+            return {};
+        }
+    } else {
+        if(ns.is_default())
+            this->collect_all_items_using_the_namespace_pointer(nullptr, attributes_to_update, elements_to_update);
     }
 
+    /* 2. Insere o novo namespace */
     auto it = this->declared_namespaces_.insert(pos, ns);
 
     it->set_element_data(*this);
 
-    //auto should_update_namespace = [](deep::xml::namespace_id *current_ns, deep::xml::namespace_id &new_ns) -> bool {
-    //    if(new_ns.is_default())
-    //        return current_ns == nullptr || current_ns->is_default();
-    //
-    //    return current_ns != nullptr && current_ns->get_prefix() == new_ns.get_prefix();
-    //};
-    //
-    //it->set_element_data(*this);
-    //
-    //if(should_update_namespace(this->associated_namespace_, *it))
-    //    this->associated_namespace_ = &*it;
-    //
-    //for(deep::xml::attribute &attr : this->attributes_) {
-    //    if(should_update_namespace(attr.get_namespace(), *it)) {
-    //        deepfw::core::result_status other_rs;
-    //
-    //        attr.set_namespace(*it, other_rs);
-    //
-    //        if(other_rs.has_failed()) {
-    //            /* FIXME: abort, isso nunca deve acontecer, muito provavelmente é um bug */
-    //        }
-    //    }
-    //}
-    //
-    ///*
-    //* FIXME: quando o namespace inserido "sobrescrever" um namespace declarado em algum elemento "parent"
-    //*        o namespace de todos os elementos e atributos declarados neste elemento e nos elementos filhos
-    //*        tem que ser alterado
-    //*/
+    /* 3. Atualiza todos os itens necessários */
+    for(auto attr : attributes_to_update) {
+        deepfw::core::result_status attr_rs;
+
+        attr->set_namespace(*it, attr_rs);
+
+        if(attr_rs.has_failed()) {
+            /* FIXME: abort, isso nunca deve acontecer, muito provavelmente é um bug */
+        }
+    }
+
+    for(auto e : elements_to_update)
+        e->impl_->associated_namespace_ = &*it;
 
     return it;
 }
@@ -529,27 +578,7 @@ deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::
     */
 
     /*** FIXME: Substituir todas essas verificações pelas verificações descritas acima ***/
-    const deep::xml::namespace_id * const ns_ptr = &*pos;
-    auto namespace_pointer_is_being_used = [&ns_ptr](const deep::xml::detail::element_data *data_ptr, auto recursive_workaround) -> bool {
-        if(data_ptr->associated_namespace_ == ns_ptr)
-            return true;
-
-        for(const deep::xml::attribute &attr : data_ptr->attributes_) {
-            if(attr.get_namespace() == ns_ptr)
-                return true;
-        }
-
-        for(const deep::xml::node &n : data_ptr->child_nodes_) {
-            if(n.get_type() == deep::xml::node_type::element) {
-                if(recursive_workaround(&*(n.as_element()->impl_), recursive_workaround))
-                    return true;
-            }
-        }
-
-        return false;
-    };
-
-    if(namespace_pointer_is_being_used(this, namespace_pointer_is_being_used)) {
+    if(this->namespace_pointer_is_being_used(&*pos)) {
         rs = deep::xml::status_code::namespace_in_use;
         return {};
     }
@@ -1044,4 +1073,40 @@ void deep::xml::detail::element_data::update_attribute_info(deep::xml::detail::a
     /* 4. Atualiza o namespace e o nome */
     attr_data.name_ = name;
     attr_data.namespace_ = new_ns;
+}
+
+bool deep::xml::detail::element_data::namespace_pointer_is_being_used(const deep::xml::namespace_id *ns_ptr) const
+{
+    if(this->associated_namespace_ == ns_ptr)
+        return true;
+
+    for(const deep::xml::attribute &attr : this->attributes_) {
+        if(attr.get_namespace() == ns_ptr)
+            return true;
+    }
+
+    for(const deep::xml::node &n : this->child_nodes_) {
+        if(n.get_type() == deep::xml::node_type::element && n.as_element()->impl_->namespace_pointer_is_being_used(ns_ptr))
+            return true;
+    }
+
+    return false;
+}
+
+void deep::xml::detail::element_data::collect_all_items_using_the_namespace_pointer(const deep::xml::namespace_id *ns_ptr,
+                                                                                    std::vector<deep::xml::attribute *> &attributes,
+                                                                                    std::vector<deep::xml::element *> &elements)
+{
+    if(this->associated_namespace_ == ns_ptr)
+        elements.push_back(this->element_);
+
+    for(deep::xml::attribute &attr : this->attributes_) {
+        if(attr.get_namespace() == ns_ptr)
+            attributes.push_back(&attr);
+    }
+
+    for(deep::xml::node &n : this->child_nodes_) {
+        if(n.get_type() == deep::xml::node_type::element)
+            n.as_element()->impl_->collect_all_items_using_the_namespace_pointer(ns_ptr, attributes, elements);
+    }
 }
