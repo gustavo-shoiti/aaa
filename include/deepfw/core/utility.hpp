@@ -104,7 +104,7 @@ inline typename std::enable_if<
 }
 
 template <std::size_t N>
-void show_message_and_exit(const char (&message)[N], int exit_code) noexcept
+[[noreturn]] void show_message_and_exit(const char (&message)[N], int exit_code) noexcept
 {
     std::fprintf(stderr, "%s", message);
     std::exit(exit_code);
