@@ -8,6 +8,9 @@ DeepModule {
     deepModuleStatusVersion: "dev"
 
     references: [
-        "src/src.qbs"
+        "src/src.qbs",
+        "tests/tests.qbs"
     ]
+
+    AutotestRunner {}
 }
