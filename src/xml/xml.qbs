@@ -49,6 +49,7 @@ DeepLibrary {
             "xml/node_type.hpp",
             "xml/status_code.hpp",
             "xml/text.hpp",
+            "xml/tree_walker.hpp",
 
             // xml/detail
             "xml/detail/attribute_data.hpp",
@@ -77,6 +78,7 @@ DeepLibrary {
             "node_range.cpp",
             "status_code.cpp",
             "text.cpp",
+            "tree_walker.cpp",
 
             // detail
             "detail/load_document.cpp",
