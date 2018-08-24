@@ -30,7 +30,7 @@ inline constexpr const T &deep_xml_fix_move_overload_selection(const T &v) noexc
 
 namespace {
 
-deep::xml::element deep_xml_load_element(const xmlNode *, deepfw::core::result_status &);
+deep::xml::element &deep_xml_load_element(deep::xml::element &parent, const xmlNode *, deepfw::core::result_status &);
 
 std::string deep_xml_to_string(const xmlChar *str)
 {
@@ -159,12 +159,11 @@ void deep_xml_load_element_children(deep::xml::element &element, const xmlNode *
     while(child != nullptr) {
         switch(child->type) {
         case XML_ELEMENT_NODE: {
-            deep::xml::element e = deep_xml_load_element(child, rs);
+            deep_xml_load_element(element, child, rs);
 
             if(rs.has_failed())
                 return;
 
-            element.append_node(std::move(e));
             break;
         }
 
@@ -198,9 +197,9 @@ void deep_xml_load_element_children(deep::xml::element &element, const xmlNode *
     }
 }
 
-deep::xml::element deep_xml_load_element(const xmlNode *node, deepfw::core::result_status &rs)
+deep::xml::element &deep_xml_load_element(deep::xml::element &parent, const xmlNode *node, deepfw::core::result_status &rs)
 {
-    deep::xml::element new_element(deep_xml_to_string(node->name));
+    deep::xml::element &new_element = *parent.append_node(deep::xml::element(deep_xml_to_string(node->name))); //(deep_xml_to_string(node->name));
 
     if(node->type != XML_ELEMENT_NODE) {
         rs = deep::xml::load_status_code::unexpected_node_type;
@@ -238,13 +237,15 @@ deep::xml::element deep_xml_load_element(const xmlNode *node, deepfw::core::resu
 
 void deep_xml_load_document_children(deep::xml::document &doc, const xmlNode *child, deepfw::core::result_status &rs)
 {
+    deep::xml::element dummy("temp");
+
     while(child != nullptr) {
-        deep::xml::element e = deep_xml_load_element(child, rs);
+        deep::xml::element &e = deep_xml_load_element(dummy, child, rs);
 
         if(rs.has_failed())
             return;
 
-        doc.append_node(std::move(e), rs);
+        doc.append_node(e, rs);
 
         if(rs.has_failed())
             return;

@@ -930,7 +930,11 @@ void deep::xml::detail::element_data::assign(const deep::xml::detail::element_da
         };
 
         for(const deep::xml::namespace_id &ns : other.declared_namespaces_) {
-            ensure_namespace_exists(&ns, rs);
+            if(this->parent_element_ == nullptr) {
+                ensure_namespace_exists(&ns, rs);
+            } else {
+                this->append_namespace(ns, rs);
+            }
 
             if(rs.has_failed()) {
                 /* FIXME: abort */
@@ -969,8 +973,7 @@ void deep::xml::detail::element_data::assign(const deep::xml::detail::element_da
             }
         }
     } catch(...) {
-        this->child_nodes_.swap(nodes_backup);
-        this->attributes_.swap(attributes_backup);
+        this->child_nodes_.swap(nodes_backup);        this->attributes_.swap(attributes_backup);
         this->declared_namespaces_.swap(namespaces_backup);
         std::swap(this->associated_namespace_, associated_ns_backup);
 
