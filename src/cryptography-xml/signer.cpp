@@ -14,6 +14,9 @@
 
 namespace {
 
+typedef deepfw::core::variant<deepfw::cryptography::x509_certificate> type_of_certificate;
+typedef deepfw::core::variant<deepfw::cryptography::evp_private_key> type_of_key;
+
 /* Função obtida do SGDFE em xmlutilities.cpp */
 deepfw::core::byte_array remove_pi_from_xml(const deepfw::core::byte_array &xml)
 {
@@ -349,7 +352,8 @@ void set_digest_value(deep::xml::element &root, deep::xml::element &reference, d
 
 void set_signature_value(deep::xml::element &signature_template,
                          const deep::xml::element &signed_info,
-                         const deepfw::cryptography::pkcs12 &pkcs12,
+                         const type_of_certificate &certificate,
+                         const type_of_key &key,
                          deepfw::core::result_status &rs)
 {
     deep::xml::document document_signed_info;
@@ -368,7 +372,10 @@ void set_signature_value(deep::xml::element &signature_template,
     if(rs.has_failed())
         return;
 
-    signature_value = execute_method<deep::cryptography::xml::method::signature>(signed_info, "SignatureMethod", pkcs12.get_evp_private_key(), signature_value, rs);
+    key.visit([&signature_value, &signed_info, &rs](const auto &key) {
+        signature_value = execute_method<deep::cryptography::xml::method::signature>(signed_info, "SignatureMethod", key, signature_value, rs);
+    });
+
     if(rs.has_failed())
         return;
 
@@ -377,7 +384,10 @@ void set_signature_value(deep::xml::element &signature_template,
     if(rs.has_failed())
         return;
 
-    set_key_info_in_signature_template(signature_template, pkcs12.get_certificate(), rs);
+    certificate.visit([&signature_template, &rs](const auto &certificate) {
+        set_key_info_in_signature_template(signature_template, certificate, rs);
+    });
+
     if(rs.has_failed())
         return;
 }
@@ -386,8 +396,9 @@ void set_signature_value(deep::xml::element &signature_template,
 
 struct DEEP_CRYPTOGRAPHY_XMLLIBRARY_PRIVATE deep::cryptography::xml::signer::data
 {
-    data(deepfw::cryptography::pkcs12 pkcs12)
-        : key_(pkcs12)
+    data(const deepfw::cryptography::x509_certificate &certificate, const deepfw::cryptography::evp_private_key &key)
+        : certificate_(certificate),
+          key_(key)
     {
     }
 
@@ -395,7 +406,12 @@ struct DEEP_CRYPTOGRAPHY_XMLLIBRARY_PRIVATE deep::cryptography::xml::signer::dat
     data(data &&) = default;
 
     deepfw::core::variant<
-        deepfw::cryptography::pkcs12
+        deepfw::cryptography::x509_certificate
+        /* ... */
+    > certificate_;
+
+    deepfw::core::variant<
+        deepfw::cryptography::evp_private_key
         /* ... */
     > key_;
 
@@ -403,8 +419,8 @@ struct DEEP_CRYPTOGRAPHY_XMLLIBRARY_PRIVATE deep::cryptography::xml::signer::dat
     data& operator=(data &&) = default;
 };
 
-deep::cryptography::xml::signer::signer(const deepfw::cryptography::pkcs12 &pkcs12)
-    : impl_(deepfw::core::in_place, pkcs12)
+deep::cryptography::xml::signer::signer(const deepfw::cryptography::x509_certificate &certificate, const deepfw::cryptography::evp_private_key &key)
+    : impl_(deepfw::core::in_place, certificate, key)
 {
 }
 
@@ -412,9 +428,14 @@ deep::cryptography::xml::signer::signer(const signer &) = default;
 deep::cryptography::xml::signer::signer(signer &&) = default;
 deep::cryptography::xml::signer::~signer() = default;
 
-void deep::cryptography::xml::signer::set_pkcs12(const deepfw::cryptography::pkcs12 &pkcs12)
+void deep::cryptography::xml::signer::set_certificate(const deepfw::cryptography::x509_certificate &certificate)
 {
-    this->impl_->key_ = pkcs12;
+    this->impl_->certificate_ = certificate;
+}
+
+void deep::cryptography::xml::signer::set_key(const deepfw::cryptography::evp_private_key &key)
+{
+    this->impl_->key_ = key;
 }
 
 void deep::cryptography::xml::signer::execute(deep::xml::document &document,
@@ -427,7 +448,13 @@ void deep::cryptography::xml::signer::execute(deep::xml::document &document,
         return;
     }
 
-    std::vector<deep::xml::element *> signature_templates = get_signature_templates(*root);
+    this->execute(*root, rs);
+}
+
+void deep::cryptography::xml::signer::execute(deep::xml::element &root,
+                                              deepfw::core::result_status &rs)
+{
+    std::vector<deep::xml::element *> signature_templates = get_signature_templates(root);
 
     for(auto signature_template : signature_templates) {
 
@@ -458,19 +485,19 @@ void deep::cryptography::xml::signer::execute(deep::xml::document &document,
         }
 
         for(auto reference : references) {
-            set_digest_value(*root, *reference, rs);
+            set_digest_value(root, *reference, rs);
             if(rs.has_failed())
                 return;
         }
 
-        this->impl_->key_.visit([&signature_template, &signed_info, &rs](const auto &keys){
-            set_signature_value(*signature_template, *signed_info, keys, rs);
-        });
+        set_signature_value(*signature_template, *signed_info, this->impl_->certificate_, this->impl_->key_, rs);
 
         if(rs.has_failed())
             return;
     }
 }
+
+
 
 deep::cryptography::xml::signer& deep::cryptography::xml::signer::operator=(const deep::cryptography::xml::signer &) = default;
 deep::cryptography::xml::signer& deep::cryptography::xml::signer::operator=(deep::cryptography::xml::signer &&) = default;

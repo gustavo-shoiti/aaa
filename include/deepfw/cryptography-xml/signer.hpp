@@ -13,14 +13,16 @@ namespace xml {
 class DEEP_CRYPTOGRAPHY_XMLLIBRARY_PUBLIC signer
 {
 public:
-    signer(const deepfw::cryptography::pkcs12 &pkcs12);
+    signer(const deepfw::cryptography::x509_certificate &certificate, const deepfw::cryptography::evp_private_key &key);
     signer(const signer &other);
     signer(signer &&other);
     ~signer();
 
-    void set_pkcs12(const deepfw::cryptography::pkcs12 &pkcs12);
+    void set_certificate(const deepfw::cryptography::x509_certificate &certificate);
+    void set_key(const deepfw::cryptography::evp_private_key &key);
 
     void execute(deep::xml::document &document, deepfw::core::result_status &rs);
+    void execute(deep::xml::element &root, deepfw::core::result_status &rs);
 
     signer& operator=(const signer &other);
     signer& operator=(signer &&other);
