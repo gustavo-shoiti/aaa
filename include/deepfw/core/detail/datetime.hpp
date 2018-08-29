@@ -157,13 +157,13 @@ private:
         //this->value_ = deepfw::core::adjust_integral<std::int32_t>((((t.hour_ * 60 * 60) + (t.minute_ * 60) + t.second_) * 1000) + t.millisecond_);
     }
 
-    std::int32_t value_;
+    std::int32_t value_ = 0;
 };
 
 class DEEPFW_CORELIBRARY_PRIVATE timestamp
 {
 public:
-    timestamp() = default;
+    timestamp() : epoch_in_msecs_(0), offset_(0) {}
 
     std::int64_t get_julian_day() const noexcept {
         std::int64_t jd = jd_for_epoch();
