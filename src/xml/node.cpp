@@ -139,46 +139,38 @@ private:
 };
 
 deep::xml::node::node(deep::xml::text &&t)
-    : impl_(deep::xml::node::data(std::move(t)))
+    : impl_(deepfw::core::in_place, std::move(t))
 {
 }
 
 deep::xml::node::node(const deep::xml::text &t)
-    : impl_(deep::xml::node::data(t))
+    : impl_(deepfw::core::in_place, t)
 {
 }
 
 deep::xml::node::node(deep::xml::cdata_section &&cdata)
-    : impl_(deep::xml::node::data(std::move(cdata)))
+    : impl_(deepfw::core::in_place, std::move(cdata))
 {
 }
 
 deep::xml::node::node(const deep::xml::cdata_section &cdata)
-    : impl_(deep::xml::node::data(cdata))
+    : impl_(deepfw::core::in_place, cdata)
 {
 }
 
 deep::xml::node::node(deep::xml::element &&e)
-    : impl_(deep::xml::node::data(std::move(e)))
+    : impl_(deepfw::core::in_place, std::move(e))
 {
 }
 
 deep::xml::node::node(const deep::xml::element &e)
-    : impl_(deep::xml::node::data(e))
+    : impl_(deepfw::core::in_place, e)
 {
 }
 
-deep::xml::node::node(deep::xml::node &&)
-{
-}
-
-deep::xml::node::node(const deep::xml::node &)
-{
-}
-
-deep::xml::node::~node()
-{
-}
+deep::xml::node::node(deep::xml::node &&) = default;
+deep::xml::node::node(const deep::xml::node &) = default;
+deep::xml::node::~node() = default;
 
 deep::xml::node_type deep::xml::node::get_type() const noexcept
 {
@@ -215,15 +207,8 @@ const deep::xml::element *deep::xml::node::as_element() const noexcept
     return this->impl_->as<deep::xml::element>();
 }
 
-deep::xml::node &deep::xml::node::operator=(deep::xml::node &&)
-{
-    return *this;
-}
-
-deep::xml::node &deep::xml::node::operator=(const deep::xml::node &)
-{
-    return *this;
-}
+deep::xml::node &deep::xml::node::operator=(deep::xml::node &&) = default;
+deep::xml::node &deep::xml::node::operator=(const deep::xml::node &) = default;
 
 /*** data ***/
 deep::xml::node::data::data() noexcept
