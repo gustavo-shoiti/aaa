@@ -4,6 +4,7 @@
 #include "deepfw/xml/detail/element_data.hpp"
 #include "deepfw/xml/detail/namespace_data.hpp"
 #include "deepfw/xml/detail/attribute_data.hpp"
+#include "deepfw/xml/detail/save_element.hpp"
 
 #include <algorithm>
 #include <unordered_set>
@@ -83,6 +84,38 @@ std::string deep::xml::element::get_name() const
 void deep::xml::element::set_name(const std::string &name)
 {
     this->impl_->name_ = name;
+}
+
+/* O método deep::xml::element::get_contents() deve retornar um string com
+ * o conteúdo dentro do element, ou seja, para o xml abaixo:
+ * <pessoa>
+ *   <nome>
+ *     <primeiro>alisson</primeiro>
+ *   </nome>
+ * </pessoa>
+ *
+ * o get_contents() no element 'pessoa', deve retornar:
+ * <nome>
+ *   <primeiro>alisson</primeiro>
+ * </nome>
+ */
+std::string deep::xml::element::get_contents() const
+{
+    std::string contents;
+
+    for(decltype(auto) node : this->impl_->child_nodes_) {
+        if(node.get_type() == deep::xml::node_type::text) {
+            contents += node.as_text()->get_contents();
+        } else if(node.get_type() == deep::xml::node_type::cdata_section) {
+            contents += node.as_cdata_section()->get_contents();
+        } else if(node.get_type() == deep::xml::node_type::element) {
+            contents += deep::xml::detail::deep_xml_save_element(*node.as_element());
+        } else {
+            /* FIXME: bug found */
+        }
+    }
+
+    return contents;
 }
 
 deep::xml::element *deep::xml::element::get_parent_element() noexcept

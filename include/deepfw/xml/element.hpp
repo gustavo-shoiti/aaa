@@ -34,6 +34,8 @@ public:
     std::string get_name() const;
     void set_name(const std::string &name);
 
+    std::string get_contents() const;
+
     deep::xml::element *get_parent_element() noexcept;
     const deep::xml::element *get_parent_element() const noexcept;
 
