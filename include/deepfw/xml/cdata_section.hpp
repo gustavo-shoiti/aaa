@@ -24,7 +24,7 @@ public:
     cdata_section();
     cdata_section(cdata_section &&other); /* FIXME: noexcept */
     cdata_section(const cdata_section &other);
-    cdata_section(const std::string &contents);
+    explicit cdata_section(const std::string &contents);
     ~cdata_section();
 
     std::string get_contents() const;

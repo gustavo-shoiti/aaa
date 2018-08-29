@@ -28,6 +28,8 @@ class DEEP_XMLLIBRARY_PUBLIC element
 {
 public:
     explicit element(const std::string &name);
+    element(const std::string &name, const deep::xml::text &child);
+    element(const std::string &name, const deep::xml::cdata_section &child);
     element(const element &other);
     ~element();
 

@@ -24,7 +24,7 @@ public:
     text();
     text(text &&other); /* FIXME: noexcept */
     text(const text &other);
-    text(const std::string &contents);
+    explicit text(const std::string &contents);
     ~text();
 
     std::string get_contents() const;

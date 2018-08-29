@@ -60,6 +60,18 @@ deep::xml::element::element(const std::string &name)
 {
 }
 
+deep::xml::element::element(const std::string &name, const deep::xml::text &child)
+    : impl_(deepfw::core::in_place, this, name)
+{
+    this->append_node(child);
+}
+
+deep::xml::element::element(const std::string &name, const deep::xml::cdata_section &child)
+    : impl_(deepfw::core::in_place, this, name)
+{
+    this->append_node(child);
+}
+
 deep::xml::element::element(const deep::xml::element &other)
     : element(other, nullptr)
 {
