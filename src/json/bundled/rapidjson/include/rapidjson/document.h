@@ -179,6 +179,7 @@ public:
     //! @name dereference
     //@{
     Reference operator*() const { return *ptr_; }
+
     Pointer   operator->() const { return ptr_; }
     Reference operator[](DifferenceType n) const { return ptr_[n]; }
     //@}
