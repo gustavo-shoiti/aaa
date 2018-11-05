@@ -1,17 +1,17 @@
 #ifndef DEEP_XML_NODERANGE_HPP_INCLUDED
 #define DEEP_XML_NODERANGE_HPP_INCLUDED
 
-#include "deepfw/xml/detail/config.hpp"
-#include "deepfw/xml/node.hpp"
+#include "deep/xml/config.hpp"
+#include "deep/xml/node.hpp"
 
-#include "deepfw/core/pimpl.hpp"
-#include "deepfw/core/double_linked_list.hpp"
+#include "deep/core/pimpl.hpp"
+#include "deep/core/double_linked_list.hpp"
 
 #include <utility>
 
 namespace deep {
 namespace xml {
-DEEPFW_VERSIONNAMESPACE_BEGIN
+DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace detail {
 
 struct element_data;
@@ -20,9 +20,9 @@ struct element_data;
 
 class const_node_range;
 
-class DEEP_XMLLIBRARY_PUBLIC mutable_node_range
+class DEEPBASE_XML_VISIBILITY_CLASS mutable_node_range
 {
-    using list_type = deepfw::core::double_linked_list<deep::xml::node>;
+    using list_type = deep::core::double_linked_list<deep::xml::node>;
 
 public:
     using value_type             = list_type::value_type;
@@ -100,12 +100,12 @@ private:
 
     struct data;
 
-    deepfw::core::pimpl::container<data> impl_;
+    deep::core::pimpl::container<data> impl_;
 };
 
-class DEEP_XMLLIBRARY_PUBLIC const_node_range
+class DEEPBASE_XML_VISIBILITY_CLASS const_node_range
 {
-    using list_type = deepfw::core::double_linked_list<deep::xml::node>;
+    using list_type = deep::core::double_linked_list<deep::xml::node>;
 
 public:
     using value_type             = list_type::value_type;
@@ -152,10 +152,10 @@ public:
 
 private:
     struct data;
-    deepfw::core::pimpl::container<data> impl_;
+    deep::core::pimpl::container<data> impl_;
 };
 
-DEEPFW_VERSIONNAMESPACE_END
+DEEPBASE_VERSIONNAMESPACE_END
 } /* xml */
 } /* deep */
 

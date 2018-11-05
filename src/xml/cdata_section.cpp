@@ -1,7 +1,7 @@
-#include "deepfw/xml/cdata_section.hpp"
-#include "deepfw/xml/detail/element_data.hpp"
+#include "deep/xml/cdata_section.hpp"
+#include "deep/xml/detail/element_data.hpp"
 
-struct DEEP_XMLLIBRARY_PRIVATE deep::xml::cdata_section::data
+struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::cdata_section::data
 {
     data() = default;
     data(data &&other) : contents_(std::move(other.contents_)) {}

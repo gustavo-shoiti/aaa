@@ -1,18 +1,18 @@
 #ifndef DEEP_XML_NAMESPACERANGE_HPP_INCLUDED
 #define DEEP_XML_NAMESPACERANGE_HPP_INCLUDED
 
-#include "deepfw/xml/detail/config.hpp"
-#include "deepfw/xml/namespace_id.hpp"
+#include "deep/xml/config.hpp"
+#include "deep/xml/namespace_id.hpp"
 
-#include "deepfw/core/pimpl.hpp"
-#include "deepfw/core/result_status.hpp"
-#include "deepfw/core/double_linked_list.hpp"
+#include "deep/core/pimpl.hpp"
+#include "deep/core/result_status.hpp"
+#include "deep/core/double_linked_list.hpp"
 
 #include <utility>
 
 namespace deep {
 namespace xml {
-DEEPFW_VERSIONNAMESPACE_BEGIN
+DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace detail {
 
 struct element_data;
@@ -21,9 +21,9 @@ struct element_data;
 
 class const_namespace_range;
 
-class DEEP_XMLLIBRARY_PUBLIC mutable_namespace_range
+class DEEPBASE_XML_VISIBILITY_CLASS mutable_namespace_range
 {
-    using list_type = deepfw::core::double_linked_list<deep::xml::namespace_id>;
+    using list_type = deep::core::double_linked_list<deep::xml::namespace_id>;
 
 public:
     using value_type             = list_type::value_type;
@@ -44,11 +44,11 @@ public:
     ~mutable_namespace_range();
 
     void swap(mutable_namespace_range &other) noexcept;
-    pointer append(const deep::xml::namespace_id &ns, deepfw::core::result_status &rs);
-    pointer prepend(const deep::xml::namespace_id &ns, deepfw::core::result_status &rs);
-    iterator insert(const_iterator pos, const deep::xml::namespace_id &ns, deepfw::core::result_status &rs);
-    iterator erase(const_iterator pos, deepfw::core::result_status &rs);
-    void remove(const std::string &prefix, deepfw::core::result_status &rs);
+    pointer append(const deep::xml::namespace_id &ns, deep::core::result_status &rs);
+    pointer prepend(const deep::xml::namespace_id &ns, deep::core::result_status &rs);
+    iterator insert(const_iterator pos, const deep::xml::namespace_id &ns, deep::core::result_status &rs);
+    iterator erase(const_iterator pos, deep::core::result_status &rs);
+    void remove(const std::string &prefix, deep::core::result_status &rs);
 
     /* std iterators support */
     std::size_t size() const noexcept;
@@ -86,12 +86,12 @@ private:
 
     struct data;
 
-    deepfw::core::pimpl::container<data> impl_;
+    deep::core::pimpl::container<data> impl_;
 };
 
-class DEEP_XMLLIBRARY_PUBLIC const_namespace_range
+class DEEPBASE_XML_VISIBILITY_CLASS const_namespace_range
 {
-    using list_type = deepfw::core::double_linked_list<deep::xml::namespace_id>;
+    using list_type = deep::core::double_linked_list<deep::xml::namespace_id>;
 
 public:
     using value_type             = list_type::value_type;
@@ -140,10 +140,10 @@ public:
 
 private:
     struct data;
-    deepfw::core::pimpl::container<data> impl_;
+    deep::core::pimpl::container<data> impl_;
 };
 
-DEEPFW_VERSIONNAMESPACE_END
+DEEPBASE_VERSIONNAMESPACE_END
 } /* xml */
 } /* deep */
 

@@ -1,12 +1,13 @@
-#include "deepfw/xml/canonicalization.hpp"
-#include "deepfw/xml/status_code.hpp"
-#include "deepfw/xml/detail/libxml2/launcher_support.hpp"
+#include "deep/xml/canonicalization.hpp"
+#include "deep/xml/status_code.hpp"
+#include "deep/xml/detail/libxml2/launcher_support.hpp"
 
-#include "deepfw/core/adjust_integral.hpp"
+#include "deep/core/adjust_integral.hpp"
 
 #include <libxml/c14n.h>
 
 #include <memory>
+#include <cstring>
 
 namespace {
 
@@ -41,10 +42,10 @@ struct deep_xml_xmlchararray_deleter {
 int deep_xml_write_callback(void *ctx, const char *buffer, int length)
 {
     int bytes_written = 0;
-    deepfw::core::byte_array *bytes = reinterpret_cast<deepfw::core::byte_array *>(ctx);
+    deep::core::byte_array *bytes = reinterpret_cast<deep::core::byte_array *>(ctx);
 
     while(bytes_written < length) {
-        const auto block_size = deepfw::core::adjust_integral<deepfw::core::byte_array::size_type>(length - bytes_written);
+        const auto block_size = deep::core::adjust_integral<deep::core::byte_array::size_type>(length - bytes_written);
 
         if(block_size < 1)
             break;
@@ -108,14 +109,14 @@ int deep_xml_is_visible_callback(void *user_data, xmlNodePtr node, xmlNodePtr pa
 }
 
 
-deepfw::core::byte_array deep_xml_canonicalize_impl(const deepfw::core::byte_array &xml,
+deep::core::byte_array deep_xml_canonicalize_impl(const deep::core::byte_array &xml,
                                                     xmlC14NMode mode,
                                                     bool with_comments,
                                                     const std::vector<std::string> &ns_prefixes,
-                                                    deepfw::core::result_status &rs)
+                                                    deep::core::result_status &rs)
 {
     std::unique_ptr<xmlDoc, deep_xml_libxml2_deleter> doc{deep::xml::detail::libxml2::get_functions()->xmlReadMemory(reinterpret_cast<const char *>(xml.data()),
-                                                                                                                     deepfw::core::adjust_integral<int>(xml.size()),
+                                                                                                                     deep::core::adjust_integral<int>(xml.size()),
                                                                                                                      nullptr, /* URL */
                                                                                                                      nullptr, /* encoding */
                                                                                                                      0)}; /* options */
@@ -132,7 +133,7 @@ deepfw::core::byte_array deep_xml_canonicalize_impl(const deepfw::core::byte_arr
         return {};
     }
 
-    deepfw::core::byte_array canonicalized_xml;
+    deep::core::byte_array canonicalized_xml;
     std::unique_ptr<xmlOutputBuffer, deep_xml_libxml2_deleter> output_buffer{deep::xml::detail::libxml2::get_functions()->xmlOutputBufferCreateIO(deep_xml_write_callback,
                                                                                                                                                   deep_xml_close_callback,
                                                                                                                                                   &canonicalized_xml,
@@ -191,18 +192,18 @@ deepfw::core::byte_array deep_xml_canonicalize_impl(const deepfw::core::byte_arr
 
 }
 
-struct DEEP_XMLLIBRARY_PRIVATE deep::xml::canonicalization_parameters::version_1_0::data
+struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::canonicalization_parameters::version_1_0::data
 {
     bool with_comments_ = false;
 };
 
-struct DEEP_XMLLIBRARY_PRIVATE deep::xml::canonicalization_parameters::version_1_0_exclusive::data
+struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::canonicalization_parameters::version_1_0_exclusive::data
 {
     bool with_comments_ = false;
     std::vector<std::string> inclusive_ns_prefixes_;
 };
 
-struct DEEP_XMLLIBRARY_PRIVATE deep::xml::canonicalization_parameters::version_1_1::data
+struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::canonicalization_parameters::version_1_1::data
 {
     bool with_comments_ = false;
 };
@@ -275,17 +276,17 @@ deep::xml::canonicalization_parameters::version_1_1 &deep::xml::canonicalization
 deep::xml::canonicalization_parameters::version_1_1 &deep::xml::canonicalization_parameters::version_1_1::operator=(const deep::xml::canonicalization_parameters::version_1_1 &) = default;
 
 /* canonicalization */
-deepfw::core::byte_array deep::xml::canonicalize(const deepfw::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_0 &params, deepfw::core::result_status &rs)
+deep::core::byte_array deep::xml::canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_0 &params, deep::core::result_status &rs)
 {
     return deep_xml_canonicalize_impl(xml, XML_C14N_1_0, params.get_with_comments(), {}, rs);
 }
 
-deepfw::core::byte_array deep::xml::canonicalize(const deepfw::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_0_exclusive &params, deepfw::core::result_status &rs)
+deep::core::byte_array deep::xml::canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_0_exclusive &params, deep::core::result_status &rs)
 {
     return deep_xml_canonicalize_impl(xml, XML_C14N_EXCLUSIVE_1_0, params.get_with_comments(), params.get_inclusive_namespace_prefixes(), rs);
 }
 
-deepfw::core::byte_array deep::xml::canonicalize(const deepfw::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_1 &params, deepfw::core::result_status &rs)
+deep::core::byte_array deep::xml::canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_1 &params, deep::core::result_status &rs)
 {
     return deep_xml_canonicalize_impl(xml, XML_C14N_1_1, params.get_with_comments(), {}, rs);
 }

@@ -1,4 +1,6 @@
-#include "deepfw/xml/detail/save_element.hpp"
+#include "deep/xml/detail/save_element.hpp"
+
+#include "deep/core/show_message_and_exit.hpp"
 
 namespace {
 
@@ -53,8 +55,7 @@ std::string deep_xml_save_node(const deep::xml::node &n)
         return deep_xml_save_text(*n.as_text());
     }
 
-    /* FIXME: Q_UNREACHABLE-like */
-    return {};
+    deep::core::show_message_and_exit("Valor nao identificado para o enum 'deep::xml::node_type'", 1);
 }
 
 }

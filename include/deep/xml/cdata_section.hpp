@@ -1,15 +1,15 @@
 #ifndef DEEP_XML_CDATASECTION_HPP_INCLUDED
 #define DEEP_XML_CDATASECTION_HPP_INCLUDED
 
-#include "deepfw/xml/detail/config.hpp"
+#include "deep/xml/config.hpp"
 
-#include "deepfw/core/pimpl.hpp"
+#include "deep/core/pimpl.hpp"
 
 #include <string>
 
 namespace deep {
 namespace xml {
-DEEPFW_VERSIONNAMESPACE_BEGIN
+DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace detail {
 
 struct element_data;
@@ -18,11 +18,11 @@ struct element_data;
 
 class element;
 
-class DEEP_XMLLIBRARY_PUBLIC cdata_section
+class DEEPBASE_XML_VISIBILITY_CLASS cdata_section
 {
 public:
     cdata_section();
-    cdata_section(cdata_section &&other); /* FIXME: noexcept */
+    cdata_section(cdata_section &&other); /* TODO: noexcept, quando houver uma string que não lança exception */
     cdata_section(const cdata_section &other);
     explicit cdata_section(const std::string &contents);
     ~cdata_section();
@@ -33,7 +33,7 @@ public:
     deep::xml::element *get_parent_element() noexcept;
     const deep::xml::element *get_parent_element() const noexcept;
 
-    cdata_section &operator=(cdata_section &&other); /* FIXME: noexcept */
+    cdata_section &operator=(cdata_section &&other); /* TODO: noexcept, quando houver uma string que não lança exception */
     cdata_section &operator=(const cdata_section &other);
 
 private:
@@ -43,10 +43,10 @@ private:
 
     void set_element_data(deep::xml::detail::element_data &e_data) noexcept;
 
-    deepfw::core::pimpl::container<data> impl_;
+    deep::core::pimpl::container<data> impl_;
 };
 
-DEEPFW_VERSIONNAMESPACE_END
+DEEPBASE_VERSIONNAMESPACE_END
 } /* xml */
 } /* deep */
 

@@ -1,21 +1,21 @@
 #ifndef DEEP_XML_CANONICALIZATION_HPP_INCLUDED
 #define DEEP_XML_CANONICALIZATION_HPP_INCLUDED
 
-#include "deepfw/xml/detail/config.hpp"
+#include "deep/xml/config.hpp"
 
-#include "deepfw/core/byte_array.hpp"
-#include "deepfw/core/result_status.hpp"
-#include "deepfw/core/pimpl.hpp"
+#include "deep/core/byte_array.hpp"
+#include "deep/core/result_status.hpp"
+#include "deep/core/pimpl.hpp"
 
 #include <vector>
 #include <string>
 
 namespace deep {
 namespace xml {
-DEEPFW_VERSIONNAMESPACE_BEGIN
+DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace canonicalization_parameters {
 
-class DEEP_XMLLIBRARY_PUBLIC version_1_0
+class DEEPBASE_XML_VISIBILITY_CLASS version_1_0
 {
 public:
     version_1_0();
@@ -31,10 +31,10 @@ public:
 
 private:
     struct data;
-    deepfw::core::pimpl::container<data> impl_;
+    deep::core::pimpl::container<data> impl_;
 };
 
-class DEEP_XMLLIBRARY_PUBLIC version_1_0_exclusive
+class DEEPBASE_XML_VISIBILITY_CLASS version_1_0_exclusive
 {
 public:
     version_1_0_exclusive();
@@ -53,10 +53,10 @@ public:
 
 private:
     struct data;
-    deepfw::core::pimpl::container<data> impl_;
+    deep::core::pimpl::container<data> impl_;
 };
 
-class DEEP_XMLLIBRARY_PUBLIC version_1_1
+class DEEPBASE_XML_VISIBILITY_CLASS version_1_1
 {
 public:
     version_1_1();
@@ -72,16 +72,16 @@ public:
 
 private:
     struct data;
-    deepfw::core::pimpl::container<data> impl_;
+    deep::core::pimpl::container<data> impl_;
 };
 
 } /* canonicalization_parameters */
 
-DEEP_XMLLIBRARY_PUBLIC deepfw::core::byte_array canonicalize(const deepfw::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_0 &params, deepfw::core::result_status &rs);
-DEEP_XMLLIBRARY_PUBLIC deepfw::core::byte_array canonicalize(const deepfw::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_0_exclusive &params, deepfw::core::result_status &rs);
-DEEP_XMLLIBRARY_PUBLIC deepfw::core::byte_array canonicalize(const deepfw::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_1 &params, deepfw::core::result_status &rs);
+DEEPBASE_XML_VISIBILITY_FUNCTION deep::core::byte_array canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_0 &params, deep::core::result_status &rs);
+DEEPBASE_XML_VISIBILITY_FUNCTION deep::core::byte_array canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_0_exclusive &params, deep::core::result_status &rs);
+DEEPBASE_XML_VISIBILITY_FUNCTION deep::core::byte_array canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_1 &params, deep::core::result_status &rs);
 
-DEEPFW_VERSIONNAMESPACE_END
+DEEPBASE_VERSIONNAMESPACE_END
 } /* xml */
 } /* deep */
 

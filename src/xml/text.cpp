@@ -1,7 +1,7 @@
-#include "deepfw/xml/text.hpp"
-#include "deepfw/xml/detail/element_data.hpp"
+#include "deep/xml/text.hpp"
+#include "deep/xml/detail/element_data.hpp"
 
-struct DEEP_XMLLIBRARY_PRIVATE deep::xml::text::data
+struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::text::data
 {
     data() = default;
     data(data &&other) : contents_(std::move(other.contents_)) {}

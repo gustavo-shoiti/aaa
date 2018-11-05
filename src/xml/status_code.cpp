@@ -1,43 +1,45 @@
-#include "deepfw/xml/status_code.hpp"
+#include "deep/xml/status_code.hpp"
+
+#include "deep/core/show_message_and_exit.hpp"
 
 namespace {
 
-class deep_xml_category_impl final : public deepfw::core::result_category
+class deep_xml_category_impl final : public deep::core::result_category
 {
 public:
     const char *get_name() const noexcept override;
-    std::string get_message(deepfw::core::result_severity severity, int value) const override;
+    std::string get_message(deep::core::result_severity severity, int value) const override;
 };
 
-class deep_xml_load_category_impl final : public deepfw::core::result_category
+class deep_xml_load_category_impl final : public deep::core::result_category
 {
 public:
     const char *get_name() const noexcept override;
-    std::string get_message(deepfw::core::result_severity severity, int value) const override;
+    std::string get_message(deep::core::result_severity severity, int value) const override;
 };
 
-class deep_xml_c14n_category_impl final : public deepfw::core::result_category
+class deep_xml_c14n_category_impl final : public deep::core::result_category
 {
 public:
     const char *get_name() const noexcept override;
-    std::string get_message(deepfw::core::result_severity severity, int value) const override;
+    std::string get_message(deep::core::result_severity severity, int value) const override;
 };
 
 }
 
-const deepfw::core::result_category &deep::xml::get_result_enum_category(deep::xml::status_code) noexcept
+const deep::core::result_category &deep::core::result_category_for_enum<deep::xml::status_code>::get(const deep::xml::status_code &) noexcept
 {
     static deep_xml_category_impl cat;
     return cat;
 }
 
-const deepfw::core::result_category &deep::xml::get_result_enum_category(deep::xml::load_status_code) noexcept
+const deep::core::result_category &deep::core::result_category_for_enum<deep::xml::load_status_code>::get(const deep::xml::load_status_code &) noexcept
 {
     static deep_xml_load_category_impl cat;
     return cat;
 }
 
-const deepfw::core::result_category &deep::xml::get_result_enum_category(deep::xml::c14n_status_code) noexcept
+const deep::core::result_category &deep::core::result_category_for_enum<deep::xml::c14n_status_code>::get(const deep::xml::c14n_status_code &) noexcept
 {
     static deep_xml_c14n_category_impl cat;
     return cat;
@@ -49,7 +51,7 @@ const char *deep_xml_category_impl::get_name() const noexcept
     return "deepbase-xml";
 }
 
-std::string deep_xml_category_impl::get_message(deepfw::core::result_severity, int value) const
+std::string deep_xml_category_impl::get_message(deep::core::result_severity, int value) const
 {
     switch(static_cast<deep::xml::status_code>(value)) {
     case deep::xml::status_code::namespace_not_found:
@@ -72,10 +74,12 @@ std::string deep_xml_category_impl::get_message(deepfw::core::result_severity, i
 
     case deep::xml::status_code::root_element_already_exists:
         return "This document already has a root element";
+
+    case deep::xml::status_code::root_element_not_exists:
+        return "This document does not have a root element";
     }
 
-    /* FIXME: use a Q_UNREACHABLE-like */
-    return {};
+    deep::core::show_message_and_exit("Valor inválido para o enum 'deep::xml::status_code'", 1);
 }
 
 /*** deep_xml_load_category_impl ***/
@@ -84,7 +88,7 @@ const char *deep_xml_load_category_impl::get_name() const noexcept
     return "deepbase-xml_load";
 }
 
-std::string deep_xml_load_category_impl::get_message(deepfw::core::result_severity, int value) const
+std::string deep_xml_load_category_impl::get_message(deep::core::result_severity, int value) const
 {
     switch(static_cast<deep::xml::load_status_code>(value)) {
     case deep::xml::load_status_code::read_error:
@@ -97,8 +101,7 @@ std::string deep_xml_load_category_impl::get_message(deepfw::core::result_severi
         return "The node type found is not recognized by the current implementation";
     }
 
-    /* FIXME: use a Q_UNREACHABLE-like */
-    return {};
+    deep::core::show_message_and_exit("Valor inválido para o enum 'deep::xml::load_status_code'", 1);
 }
 
 /*** deep_xml_c14n_category_impl ***/
@@ -107,7 +110,7 @@ const char *deep_xml_c14n_category_impl::get_name() const noexcept
     return "deepbase-xml_c14n";
 }
 
-std::string deep_xml_c14n_category_impl::get_message(deepfw::core::result_severity, int value) const
+std::string deep_xml_c14n_category_impl::get_message(deep::core::result_severity, int value) const
 {
     switch(static_cast<deep::xml::c14n_status_code>(value)) {
     case deep::xml::c14n_status_code::read_error:
@@ -120,6 +123,5 @@ std::string deep_xml_c14n_category_impl::get_message(deepfw::core::result_severi
         return "Unknown error";
     }
 
-    /* FIXME: use a Q_UNREACHABLE-like */
-    return {};
+    deep::core::show_message_and_exit("Valor inválido para o enum 'deep::xml::c14n_status_code'", 1);
 }

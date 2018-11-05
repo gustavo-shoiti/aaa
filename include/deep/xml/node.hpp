@@ -1,20 +1,20 @@
 #ifndef DEEP_XML_NODE_HPP_INCLUDED
 #define DEEP_XML_NODE_HPP_INCLUDED
 
-#include "deepfw/xml/detail/config.hpp"
-#include "deepfw/xml/node_type.hpp"
+#include "deep/xml/config.hpp"
+#include "deep/xml/node_type.hpp"
 
-#include "deepfw/core/pimpl.hpp"
+#include "deep/core/pimpl.hpp"
 
 namespace deep {
 namespace xml {
-DEEPFW_VERSIONNAMESPACE_BEGIN
+DEEPBASE_VERSIONNAMESPACE_BEGIN
 
 class text;
 class cdata_section;
 class element;
 
-class DEEP_XMLLIBRARY_PUBLIC node
+class DEEPBASE_XML_VISIBILITY_CLASS node
 {
 public:
     explicit node(deep::xml::text &&t);
@@ -23,7 +23,7 @@ public:
     explicit node(const deep::xml::cdata_section &cdata);
     explicit node(deep::xml::element &&e);
     explicit node(const deep::xml::element &e);
-    node(node &&other); /* FIXME: noexcept */
+    node(node &&other); /* TODO: noexcept */
     node(const node &other);
     ~node();
 
@@ -38,15 +38,15 @@ public:
     deep::xml::element *as_element() noexcept;
     const deep::xml::element *as_element() const noexcept;
 
-    node &operator=(node &&other); /* FIXME: noexcept */
+    node &operator=(node &&other); /* TODO: noexcept */
     node &operator=(const node &other);
 
 private:
     struct data;
-    deepfw::core::pimpl::container<data> impl_;
+    deep::core::pimpl::container<data> impl_;
 };
 
-DEEPFW_VERSIONNAMESPACE_END
+DEEPBASE_VERSIONNAMESPACE_END
 } /* xml */
 } /* deep */
 

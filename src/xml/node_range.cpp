@@ -1,7 +1,7 @@
-#include "deepfw/xml/node_range.hpp"
-#include "deepfw/xml/detail/element_data.hpp"
+#include "deep/xml/node_range.hpp"
+#include "deep/xml/detail/element_data.hpp"
 
-struct DEEP_XMLLIBRARY_PRIVATE deep::xml::mutable_node_range::data
+struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::mutable_node_range::data
 {
     explicit constexpr data(deep::xml::detail::element_data *p) noexcept
         : element_data_(p)
@@ -11,7 +11,7 @@ struct DEEP_XMLLIBRARY_PRIVATE deep::xml::mutable_node_range::data
     deep::xml::detail::element_data *element_data_;
 };
 
-struct DEEP_XMLLIBRARY_PRIVATE deep::xml::const_node_range::data
+struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::const_node_range::data
 {
     explicit constexpr data(const deep::xml::detail::element_data *p) noexcept
         : element_data_(p)

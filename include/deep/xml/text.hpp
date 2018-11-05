@@ -1,15 +1,15 @@
 #ifndef DEEP_XML_TEXT_HPP_INCLUDED
 #define DEEP_XML_TEXT_HPP_INCLUDED
 
-#include "deepfw/xml/detail/config.hpp"
+#include "deep/xml/config.hpp"
 
-#include "deepfw/core/pimpl.hpp"
+#include "deep/core/pimpl.hpp"
 
 #include <string>
 
 namespace deep {
 namespace xml {
-DEEPFW_VERSIONNAMESPACE_BEGIN
+DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace detail {
 
 struct element_data;
@@ -18,11 +18,11 @@ struct element_data;
 
 class element;
 
-class DEEP_XMLLIBRARY_PUBLIC text
+class DEEPBASE_XML_VISIBILITY_CLASS text
 {
 public:
     text();
-    text(text &&other); /* FIXME: noexcept */
+    text(text &&other); /* TODO: noexcept */
     text(const text &other);
     explicit text(const std::string &contents);
     ~text();
@@ -33,7 +33,7 @@ public:
     deep::xml::element *get_parent_element() noexcept;
     const deep::xml::element *get_parent_element() const noexcept;
 
-    text &operator=(text &&other); /* FIXME: noexcept */
+    text &operator=(text &&other); /* TODO: noexcept */
     text &operator=(const text &other);
 
 private:
@@ -43,10 +43,10 @@ private:
 
     void set_element_data(deep::xml::detail::element_data &e_data) noexcept;
 
-    deepfw::core::pimpl::container<data> impl_;
+    deep::core::pimpl::container<data> impl_;
 };
 
-DEEPFW_VERSIONNAMESPACE_END
+DEEPBASE_VERSIONNAMESPACE_END
 } /* xml */
 } /* deep */
 

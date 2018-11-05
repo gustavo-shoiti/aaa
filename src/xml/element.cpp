@@ -1,10 +1,11 @@
-#include "deepfw/xml/element.hpp"
-#include "deepfw/xml/node.hpp"
-#include "deepfw/xml/status_code.hpp"
-#include "deepfw/xml/detail/element_data.hpp"
-#include "deepfw/xml/detail/namespace_data.hpp"
-#include "deepfw/xml/detail/attribute_data.hpp"
-#include "deepfw/xml/detail/save_element.hpp"
+#include "deep/xml/element.hpp"
+#include "deep/xml/node.hpp"
+#include "deep/xml/status_code.hpp"
+#include "deep/xml/detail/element_data.hpp"
+#include "deep/xml/detail/namespace_data.hpp"
+#include "deep/xml/detail/attribute_data.hpp"
+#include "deep/xml/detail/save_element.hpp"
+#include "deep/core/show_message_and_exit.hpp"
 
 #include <algorithm>
 #include <unordered_set>
@@ -19,7 +20,7 @@ public:
           list_iterator_(deep_xml_cyclic_copy_detector::detector_list_.end())
     {
         if(deep_xml_cyclic_copy_detector::element_is_already_being_copied(ptr)) {
-            deepfw::core::show_message_and_exit("XML element cyclic copy detected!", 1);
+            deep::core::show_message_and_exit("XML element cyclic copy detected!", 1);
         } else {
             this->list_iterator_ = deep_xml_cyclic_copy_detector::detector_list_.insert(deep_xml_cyclic_copy_detector::detector_list_.end(), this);
         }
@@ -47,27 +48,27 @@ private:
     }
 
     const deep::xml::element * const element_ptr_;
-    deepfw::core::double_linked_list<deep_xml_cyclic_copy_detector *>::iterator list_iterator_;
-    static thread_local deepfw::core::double_linked_list<deep_xml_cyclic_copy_detector *> detector_list_;
+    deep::core::double_linked_list<deep_xml_cyclic_copy_detector *>::iterator list_iterator_;
+    static thread_local deep::core::double_linked_list<deep_xml_cyclic_copy_detector *> detector_list_;
 };
 
 }
 
-thread_local deepfw::core::double_linked_list<deep_xml_cyclic_copy_detector *> deep_xml_cyclic_copy_detector::detector_list_;
+thread_local deep::core::double_linked_list<deep_xml_cyclic_copy_detector *> deep_xml_cyclic_copy_detector::detector_list_;
 
 deep::xml::element::element(const std::string &name)
-    : impl_(deepfw::core::in_place, this, name)
+    : impl_(deep::core::in_place_t(), this, name)
 {
 }
 
 deep::xml::element::element(const std::string &name, const deep::xml::text &child)
-    : impl_(deepfw::core::in_place, this, name)
+    : impl_(deep::core::in_place_t(), this, name)
 {
     this->append_node(child);
 }
 
 deep::xml::element::element(const std::string &name, const deep::xml::cdata_section &child)
-    : impl_(deepfw::core::in_place, this, name)
+    : impl_(deep::core::in_place_t(), this, name)
 {
     this->append_node(child);
 }
@@ -79,6 +80,8 @@ deep::xml::element::element(const deep::xml::element &other)
 
 deep::xml::element::~element()
 {
+    deep::xml::detail::element_data &temp = *this->impl_;
+    temp.name_ = temp.name_;
     this->impl_->child_nodes_.clear();
     this->impl_->attributes_.clear();
 
@@ -123,7 +126,7 @@ std::string deep::xml::element::get_contents() const
         } else if(node.get_type() == deep::xml::node_type::element) {
             contents += deep::xml::detail::deep_xml_save_element(*node.as_element());
         } else {
-            /* FIXME: bug found */
+            deep::core::show_message_and_exit("BUG FOUND! Valor nao identificado para o enum 'deep::xml::node_type'", 1);
         }
     }
 
@@ -150,12 +153,12 @@ deep::xml::const_namespace_range deep::xml::element::get_namespace_range() const
     return deep::xml::const_namespace_range(*this->impl_);
 }
 
-deep::xml::namespace_id *deep::xml::element::append_namespace(const deep::xml::namespace_id &ns, deepfw::core::result_status &rs)
+deep::xml::namespace_id *deep::xml::element::append_namespace(const deep::xml::namespace_id &ns, deep::core::result_status &rs)
 {
     return this->impl_->append_namespace(ns, rs);
 }
 
-deep::xml::namespace_id *deep::xml::element::prepend_namespace(const deep::xml::namespace_id &ns, deepfw::core::result_status &rs)
+deep::xml::namespace_id *deep::xml::element::prepend_namespace(const deep::xml::namespace_id &ns, deep::core::result_status &rs)
 {
     return this->impl_->prepend_namespace(ns, rs);
 }
@@ -210,7 +213,7 @@ const deep::xml::namespace_id *deep::xml::element::find_default_namespace() cons
     return this->find_visible_namespace("");
 }
 
-void deep::xml::element::set_associated_namespace(const std::string &prefix, deepfw::core::result_status &rs)
+void deep::xml::element::set_associated_namespace(const std::string &prefix, deep::core::result_status &rs)
 {
     deep::xml::namespace_id *ns = this->find_visible_namespace(prefix);
 
@@ -220,7 +223,7 @@ void deep::xml::element::set_associated_namespace(const std::string &prefix, dee
         this->impl_->associated_namespace_ = ns;
 }
 
-void deep::xml::element::set_associated_namespace(const deep::xml::namespace_id &ns, deepfw::core::result_status &rs)
+void deep::xml::element::set_associated_namespace(const deep::xml::namespace_id &ns, deep::core::result_status &rs)
 {
     deep::xml::namespace_id *best_ns = this->impl_->search_best_namespace_match(ns, rs);
 
@@ -256,12 +259,12 @@ deep::xml::const_attribute_range deep::xml::element::get_attribute_range() const
     return deep::xml::const_attribute_range(*this->impl_);
 }
 
-deep::xml::attribute *deep::xml::element::append_attribute(const deep::xml::attribute &attr, deepfw::core::result_status &rs)
+deep::xml::attribute *deep::xml::element::append_attribute(const deep::xml::attribute &attr, deep::core::result_status &rs)
 {
     return this->impl_->append_attribute(attr, rs);
 }
 
-deep::xml::attribute *deep::xml::element::prepend_attribute(const deep::xml::attribute &attr, deepfw::core::result_status &rs)
+deep::xml::attribute *deep::xml::element::prepend_attribute(const deep::xml::attribute &attr, deep::core::result_status &rs)
 {
     return this->impl_->prepend_attribute(attr, rs);
 }
@@ -355,7 +358,7 @@ deep::xml::element &deep::xml::element::operator=(const deep::xml::element &othe
 }
 
 deep::xml::element::element(const deep::xml::element &other, deep::xml::element *parent)
-    : impl_(deepfw::core::in_place, this, other.impl_->name_)
+    : impl_(deep::core::in_place_t(), this, other.impl_->name_)
 {
     deep_xml_cyclic_copy_detector cyclic_detector(&other);
 
@@ -372,7 +375,7 @@ deep::xml::detail::element_data::element_data(deep::xml::element *el, const std:
 {
 }
 
-void deep::xml::detail::element_data::set_namespace_prefix(deep::xml::detail::namespace_data &ns_data, const std::string &prefix, deepfw::core::result_status &rs)
+void deep::xml::detail::element_data::set_namespace_prefix(deep::xml::detail::namespace_data &ns_data, const std::string &prefix, deep::core::result_status &rs)
 {
     if(prefix == ns_data.prefix_)
         return;
@@ -417,7 +420,7 @@ void deep::xml::detail::element_data::set_namespace_prefix(deep::xml::detail::na
     *    namespace associado TEM QUE ser associados ao novo namespace padrão.
     */
 
-    /* 1. Verifica se o já existe um namespace com o mesmo prefixo declarado no elemento */
+    /* 1. Verifica se já existe um namespace com o mesmo prefixo declarado no elemento */
     for(auto &ns : this->declared_namespaces_) {
         if(ns.get_prefix() == ns_data.prefix_)
             continue;
@@ -428,7 +431,68 @@ void deep::xml::detail::element_data::set_namespace_prefix(deep::xml::detail::na
         }
     }
 
+    /* 2, 3 e 4.  */
+    auto ns_is_used_impl = [](auto &&self, const deep::xml::element &e, const std::string &prefix) -> bool
+    {
+        if(e.get_associated_namespace() != nullptr && e.get_associated_namespace()->get_prefix() == prefix)
+            return true;
+
+        for(decltype(auto) child : e.get_node_range()) {
+            if(child.get_type() == deep::xml::node_type::element) {
+                if(self(self, *child.as_element(), prefix)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    };
+
+    auto ns_is_used = [&ns_is_used_impl](const deep::xml::element &e, const std::string &prefix) -> bool
+    {
+        return ns_is_used_impl(ns_is_used_impl, e, prefix);
+    };
+
+    std::vector<deep::xml::element*> elements_to_change_associated_ns;
+
+    for(decltype(auto) node : this->child_nodes_) {
+        if(node.get_type() == deep::xml::node_type::element) {
+            for(decltype(auto) ns : node.as_element()->get_namespace_range()) {
+                if(ns.get_prefix() == prefix && ns_is_used(*node.as_element(), ns_data.prefix_)) {
+                    rs = deep::xml::status_code::namespace_in_use;
+                    return;
+                }
+            }
+
+            if(ns_is_used(*node.as_element(), prefix))
+                elements_to_change_associated_ns.push_back(node.as_element());
+        }
+    }
+
+    auto change_namespace_if_impl = [&rs](auto &&self, deep::xml::element &e, const std::string &ns, auto &&is_true) -> void
+    {
+        if(e.get_associated_namespace() != nullptr && is_true(e.get_associated_namespace()->get_prefix())) {
+            e.set_associated_namespace(ns, rs);
+            if(rs.has_failed())
+                return;
+        }
+
+        for(decltype(auto) child : e.get_node_range())
+            if(child.get_type() == deep::xml::node_type::element)
+                self(self, *child.as_element(), ns, is_true);
+    };
+
+    auto change_namespace_if = [&change_namespace_if_impl](deep::xml::element &e, const std::string &ns, auto &&is_true) -> void
+    {
+        change_namespace_if_impl(change_namespace_if_impl, e, ns, is_true);
+    };
+
+    std::string old_prefix = ns_data.prefix_;
     ns_data.prefix_ = prefix;
+
+    for(deep::xml::element * e : elements_to_change_associated_ns) {
+        change_namespace_if(*e, ns_data.prefix_, [&old_prefix](const std::string &p) -> bool { return p == old_prefix; });
+    }
 }
 
 std::size_t deep::xml::detail::element_data::get_namespace_count() const noexcept
@@ -436,27 +500,27 @@ std::size_t deep::xml::detail::element_data::get_namespace_count() const noexcep
     return this->declared_namespaces_.size();
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::xml::detail::element_data::get_namespace_begin() noexcept
+deep::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::xml::detail::element_data::get_namespace_begin() noexcept
 {
     return this->declared_namespaces_.begin();
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::const_iterator deep::xml::detail::element_data::get_namespace_begin() const noexcept
+deep::core::basic_double_linked_list<deep::xml::namespace_id>::const_iterator deep::xml::detail::element_data::get_namespace_begin() const noexcept
 {
     return this->declared_namespaces_.begin();
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::xml::detail::element_data::get_namespace_end() noexcept
+deep::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::xml::detail::element_data::get_namespace_end() noexcept
 {
     return this->declared_namespaces_.end();
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::const_iterator deep::xml::detail::element_data::get_namespace_end() const noexcept
+deep::core::basic_double_linked_list<deep::xml::namespace_id>::const_iterator deep::xml::detail::element_data::get_namespace_end() const noexcept
 {
     return this->declared_namespaces_.end();
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::xml::detail::element_data::find_namespace(const std::string &prefix)
+deep::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::xml::detail::element_data::find_namespace(const std::string &prefix)
 {
     return std::find_if(this->declared_namespaces_.begin(),
                         this->declared_namespaces_.end(),
@@ -465,7 +529,7 @@ deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::
                         });
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::const_iterator deep::xml::detail::element_data::find_namespace(const std::string &prefix) const
+deep::core::basic_double_linked_list<deep::xml::namespace_id>::const_iterator deep::xml::detail::element_data::find_namespace(const std::string &prefix) const
 {
     return std::find_if(this->declared_namespaces_.begin(),
                         this->declared_namespaces_.end(),
@@ -474,7 +538,7 @@ deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::const_iterator 
     });
 }
 
-deep::xml::namespace_id *deep::xml::detail::element_data::append_namespace(const deep::xml::namespace_id &ns, deepfw::core::result_status &rs)
+deep::xml::namespace_id *deep::xml::detail::element_data::append_namespace(const deep::xml::namespace_id &ns, deep::core::result_status &rs)
 {
     auto it = this->insert_namespace(this->get_namespace_end(), ns, rs);
 
@@ -484,7 +548,7 @@ deep::xml::namespace_id *deep::xml::detail::element_data::append_namespace(const
     return &*it;
 }
 
-deep::xml::namespace_id *deep::xml::detail::element_data::prepend_namespace(const deep::xml::namespace_id &ns, deepfw::core::result_status &rs)
+deep::xml::namespace_id *deep::xml::detail::element_data::prepend_namespace(const deep::xml::namespace_id &ns, deep::core::result_status &rs)
 {
     auto it = this->insert_namespace(this->get_namespace_begin(), ns, rs);
 
@@ -494,10 +558,10 @@ deep::xml::namespace_id *deep::xml::detail::element_data::prepend_namespace(cons
     return &*it;
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::xml::detail::element_data::insert_namespace(
-        deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::const_iterator pos,
+deep::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::xml::detail::element_data::insert_namespace(
+        deep::core::basic_double_linked_list<deep::xml::namespace_id>::const_iterator pos,
         const deep::xml::namespace_id &ns,
-        deepfw::core::result_status &rs)
+        deep::core::result_status &rs)
 {
     /*
     * FIXME: considere o xml abaixo
@@ -569,12 +633,12 @@ deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::
 
     /* 3. Atualiza todos os itens necessários */
     for(auto attr : attributes_to_update) {
-        deepfw::core::result_status attr_rs;
+        deep::core::result_status attr_rs;
 
         attr->set_namespace(*it, attr_rs);
 
         if(attr_rs.has_failed()) {
-            /* FIXME: abort, isso nunca deve acontecer, muito provavelmente é um bug */
+            deep::core::show_message_and_exit(1, "BUG FOUND! Erro ao atribuir novo namespace para o atributo: %s", attr_rs.get_message().data());
         }
     }
 
@@ -584,9 +648,9 @@ deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::
     return it;
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::xml::detail::element_data::erase_namespace(
-        deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::const_iterator pos,
-        deepfw::core::result_status &rs)
+deep::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::xml::detail::element_data::erase_namespace(
+        deep::core::basic_double_linked_list<deep::xml::namespace_id>::const_iterator pos,
+        deep::core::result_status &rs)
 {
     /*
     * FIXME: considere o xml abaixo
@@ -632,12 +696,12 @@ deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::iterator deep::
     return this->declared_namespaces_.erase(pos);
 }
 
-void deep::xml::detail::element_data::set_attribute_name(deep::xml::detail::attribute_data &attr_data, const std::string &name, deepfw::core::result_status &rs)
+void deep::xml::detail::element_data::set_attribute_name(deep::xml::detail::attribute_data &attr_data, const std::string &name, deep::core::result_status &rs)
 {
     this->update_attribute_info(attr_data, name, nullptr, rs);
 }
 
-void deep::xml::detail::element_data::set_attribute_namespace(deep::xml::detail::attribute_data &attr_data, const deep::xml::namespace_id &ns, deepfw::core::result_status &rs)
+void deep::xml::detail::element_data::set_attribute_namespace(deep::xml::detail::attribute_data &attr_data, const deep::xml::namespace_id &ns, deep::core::result_status &rs)
 {
     this->update_attribute_info(attr_data, attr_data.name_, &ns, rs);
 }
@@ -645,7 +709,7 @@ void deep::xml::detail::element_data::set_attribute_namespace(deep::xml::detail:
 void deep::xml::detail::element_data::set_attribute_name_and_namespace(deep::xml::detail::attribute_data &attr_data,
                                                                        const std::string &name,
                                                                        const deep::xml::namespace_id &ns,
-                                                                       deepfw::core::result_status &rs)
+                                                                       deep::core::result_status &rs)
 {
     this->update_attribute_info(attr_data, name, &ns, rs);
 }
@@ -655,27 +719,27 @@ std::size_t deep::xml::detail::element_data::get_attribute_count() const noexcep
     return this->attributes_.size();
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::attribute>::iterator deep::xml::detail::element_data::get_attribute_begin() noexcept
+deep::core::basic_double_linked_list<deep::xml::attribute>::iterator deep::xml::detail::element_data::get_attribute_begin() noexcept
 {
     return this->attributes_.begin();
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::attribute>::const_iterator deep::xml::detail::element_data::get_attribute_begin() const noexcept
+deep::core::basic_double_linked_list<deep::xml::attribute>::const_iterator deep::xml::detail::element_data::get_attribute_begin() const noexcept
 {
     return this->attributes_.begin();
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::attribute>::iterator deep::xml::detail::element_data::get_attribute_end() noexcept
+deep::core::basic_double_linked_list<deep::xml::attribute>::iterator deep::xml::detail::element_data::get_attribute_end() noexcept
 {
     return this->attributes_.end();
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::attribute>::const_iterator deep::xml::detail::element_data::get_attribute_end() const noexcept
+deep::core::basic_double_linked_list<deep::xml::attribute>::const_iterator deep::xml::detail::element_data::get_attribute_end() const noexcept
 {
     return this->attributes_.end();
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::attribute>::iterator deep::xml::detail::element_data::find_attribute(const std::string &name, const std::string &ns_prefix)
+deep::core::basic_double_linked_list<deep::xml::attribute>::iterator deep::xml::detail::element_data::find_attribute(const std::string &name, const std::string &ns_prefix)
 {
     return std::find_if(this->attributes_.begin(),
                         this->attributes_.end(),
@@ -692,7 +756,7 @@ deepfw::core::basic_double_linked_list<deep::xml::attribute>::iterator deep::xml
                         });
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::attribute>::const_iterator deep::xml::detail::element_data::find_attribute(const std::string &name, const std::string &ns_prefix) const
+deep::core::basic_double_linked_list<deep::xml::attribute>::const_iterator deep::xml::detail::element_data::find_attribute(const std::string &name, const std::string &ns_prefix) const
 {
     return std::find_if(this->attributes_.begin(),
                         this->attributes_.end(),
@@ -709,7 +773,7 @@ deepfw::core::basic_double_linked_list<deep::xml::attribute>::const_iterator dee
                         });
 }
 
-deep::xml::attribute *deep::xml::detail::element_data::append_attribute(const deep::xml::attribute &attr, deepfw::core::result_status &rs)
+deep::xml::attribute *deep::xml::detail::element_data::append_attribute(const deep::xml::attribute &attr, deep::core::result_status &rs)
 {
     auto it = this->insert_attribute(this->get_attribute_end(), attr, rs);
 
@@ -719,7 +783,7 @@ deep::xml::attribute *deep::xml::detail::element_data::append_attribute(const de
     return nullptr;
 }
 
-deep::xml::attribute *deep::xml::detail::element_data::prepend_attribute(const deep::xml::attribute &attr, deepfw::core::result_status &rs)
+deep::xml::attribute *deep::xml::detail::element_data::prepend_attribute(const deep::xml::attribute &attr, deep::core::result_status &rs)
 {
     auto it = this->insert_attribute(this->get_attribute_begin(), attr, rs);
 
@@ -729,17 +793,17 @@ deep::xml::attribute *deep::xml::detail::element_data::prepend_attribute(const d
     return nullptr;
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::attribute>::iterator deep::xml::detail::element_data::insert_attribute(
-        deepfw::core::basic_double_linked_list<deep::xml::attribute>::const_iterator pos,
+deep::core::basic_double_linked_list<deep::xml::attribute>::iterator deep::xml::detail::element_data::insert_attribute(
+        deep::core::basic_double_linked_list<deep::xml::attribute>::const_iterator pos,
         const deep::xml::attribute &attr,
-        deepfw::core::result_status &rs)
+        deep::core::result_status &rs)
 {
     /* 1. Valida o namespace do novo atributo */
     const deep::xml::namespace_id * const new_attr_ns = attr.get_namespace();
     deep::xml::namespace_id *ns_found = nullptr;
 
     if(new_attr_ns != nullptr) {
-        deepfw::core::result_status match_rs;
+        deep::core::result_status match_rs;
 
         ns_found = this->search_best_namespace_match(*new_attr_ns, match_rs);
 
@@ -790,9 +854,9 @@ deepfw::core::basic_double_linked_list<deep::xml::attribute>::iterator deep::xml
     return it;
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::attribute>::iterator deep::xml::detail::element_data::erase_attribute(
-        deepfw::core::basic_double_linked_list<deep::xml::attribute>::const_iterator pos,
-        deepfw::core::result_status &)
+deep::core::basic_double_linked_list<deep::xml::attribute>::iterator deep::xml::detail::element_data::erase_attribute(
+        deep::core::basic_double_linked_list<deep::xml::attribute>::const_iterator pos,
+        deep::core::result_status &)
 {
     return this->attributes_.erase(pos);
 }
@@ -802,22 +866,22 @@ std::size_t deep::xml::detail::element_data::get_node_count() const noexcept
     return this->child_nodes_.size();
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::detail::element_data::get_node_begin() noexcept
+deep::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::detail::element_data::get_node_begin() noexcept
 {
     return this->child_nodes_.begin();
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::node>::const_iterator deep::xml::detail::element_data::get_node_begin() const noexcept
+deep::core::basic_double_linked_list<deep::xml::node>::const_iterator deep::xml::detail::element_data::get_node_begin() const noexcept
 {
     return this->child_nodes_.begin();
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::detail::element_data::get_node_end() noexcept
+deep::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::detail::element_data::get_node_end() noexcept
 {
     return this->child_nodes_.end();
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::node>::const_iterator deep::xml::detail::element_data::get_node_end() const noexcept
+deep::core::basic_double_linked_list<deep::xml::node>::const_iterator deep::xml::detail::element_data::get_node_end() const noexcept
 {
     return this->child_nodes_.end();
 }
@@ -872,8 +936,8 @@ deep::xml::element *deep::xml::detail::element_data::prepend_node(const deep::xm
     return this->insert_node(this->get_node_begin(), e)->as_element();
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::detail::element_data::insert_node(
-        deepfw::core::basic_double_linked_list<deep::xml::node>::const_iterator pos,
+deep::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::detail::element_data::insert_node(
+        deep::core::basic_double_linked_list<deep::xml::node>::const_iterator pos,
         deep::xml::text &&t)
 {
     auto it = this->child_nodes_.emplace(pos, std::move(t));
@@ -883,8 +947,8 @@ deepfw::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::det
     return it;
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::detail::element_data::insert_node(
-        deepfw::core::basic_double_linked_list<deep::xml::node>::const_iterator pos,
+deep::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::detail::element_data::insert_node(
+        deep::core::basic_double_linked_list<deep::xml::node>::const_iterator pos,
         const deep::xml::text &t)
 {
     auto it = this->child_nodes_.emplace(pos, t);
@@ -894,8 +958,8 @@ deepfw::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::det
     return it;
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::detail::element_data::insert_node(
-        deepfw::core::basic_double_linked_list<deep::xml::node>::const_iterator pos,
+deep::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::detail::element_data::insert_node(
+        deep::core::basic_double_linked_list<deep::xml::node>::const_iterator pos,
         deep::xml::cdata_section &&cdata)
 {
     auto it = this->child_nodes_.emplace(pos, std::move(cdata));
@@ -905,8 +969,8 @@ deepfw::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::det
     return it;
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::detail::element_data::insert_node(
-        deepfw::core::basic_double_linked_list<deep::xml::node>::const_iterator pos,
+deep::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::detail::element_data::insert_node(
+        deep::core::basic_double_linked_list<deep::xml::node>::const_iterator pos,
         const deep::xml::cdata_section &cdata)
 {
     auto it = this->child_nodes_.emplace(pos, cdata);
@@ -916,8 +980,8 @@ deepfw::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::det
     return it;
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::detail::element_data::insert_node(
-        deepfw::core::basic_double_linked_list<deep::xml::node>::const_iterator pos,
+deep::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::detail::element_data::insert_node(
+        deep::core::basic_double_linked_list<deep::xml::node>::const_iterator pos,
         const deep::xml::element &e)
 {
     auto it = this->child_nodes_.emplace(pos, deep::xml::element(e.get_name()));
@@ -928,8 +992,8 @@ deepfw::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::det
     return it;
 }
 
-deepfw::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::detail::element_data::erase_node(
-        deepfw::core::basic_double_linked_list<deep::xml::node>::const_iterator pos)
+deep::core::basic_double_linked_list<deep::xml::node>::iterator deep::xml::detail::element_data::erase_node(
+        deep::core::basic_double_linked_list<deep::xml::node>::const_iterator pos)
 {
     return this->child_nodes_.erase(pos);
 }
@@ -946,21 +1010,23 @@ const deep::xml::element *deep::xml::detail::element_data::get_element() const n
 
 void deep::xml::detail::element_data::assign(const deep::xml::detail::element_data &other)
 {
-    deepfw::core::double_linked_list<deep::xml::node> nodes_backup;
-    deepfw::core::double_linked_list<deep::xml::attribute> attributes_backup;
-    deepfw::core::double_linked_list<deep::xml::namespace_id> namespaces_backup;
+    deep::core::double_linked_list<deep::xml::namespace_id> namespaces_backup;
+    deep::core::double_linked_list<deep::xml::node> nodes_backup;
+    deep::core::double_linked_list<deep::xml::attribute> attributes_backup;
     deep::xml::namespace_id *associated_ns_backup = nullptr;
+    std::string name_backup = other.name_;
 
+    this->name_.swap(name_backup);
     this->child_nodes_.swap(nodes_backup);
     this->attributes_.swap(attributes_backup);
     this->declared_namespaces_.swap(namespaces_backup);
     std::swap(this->associated_namespace_, associated_ns_backup);
 
     try {
-        deepfw::core::result_status rs;
+        deep::core::result_status rs;
 
         /* 1. Copiar os namespaces */
-        auto ensure_namespace_exists = [this](const deep::xml::namespace_id *other_ns, deepfw::core::result_status &search_rs) -> deep::xml::namespace_id * {
+        auto ensure_namespace_exists = [this](const deep::xml::namespace_id *other_ns, deep::core::result_status &search_rs) -> deep::xml::namespace_id * {
             if(other_ns == nullptr)
                 return this->element_->find_default_namespace();
 
@@ -970,7 +1036,6 @@ void deep::xml::detail::element_data::assign(const deep::xml::detail::element_da
                 return ns_found;
 
             search_rs.reset();
-
             return this->append_namespace(*other_ns, search_rs);
         };
 
@@ -981,24 +1046,21 @@ void deep::xml::detail::element_data::assign(const deep::xml::detail::element_da
                 this->append_namespace(ns, rs);
             }
 
-            if(rs.has_failed()) {
-                /* FIXME: abort */
-            }
+            if(rs.has_failed())
+                deep::core::show_message_and_exit(1, "Erro ao copiar um declared_namespace para outro element: %s", rs.get_message().data());
         }
 
         this->associated_namespace_ = ensure_namespace_exists(other.associated_namespace_, rs);
 
-        if(rs.has_failed()) {
-            /* FIXME: abort */
-        }
+        if(rs.has_failed())
+            deep::core::show_message_and_exit(1, "Erro ao copiar o namespace associado para outro element: %s", rs.get_message().data());
 
         /* 2. Copiar os atributos */
         for(const deep::xml::attribute &attr : other.attributes_) {
             this->append_attribute(attr, rs);
 
-            if(rs.has_failed()) {
-                /* FIXME: abort */
-            }
+            if(rs.has_failed())
+                deep::core::show_message_and_exit(1, "Erro ao copiar um atributo para outro element: %s", rs.get_message().data());
         }
 
         /* 3. Copiar os nós filhos */
@@ -1020,20 +1082,21 @@ void deep::xml::detail::element_data::assign(const deep::xml::detail::element_da
     } catch(...) {
         this->child_nodes_.swap(nodes_backup);        this->attributes_.swap(attributes_backup);
         this->declared_namespaces_.swap(namespaces_backup);
+        this->name_.swap(name_backup);
         std::swap(this->associated_namespace_, associated_ns_backup);
 
         throw;
     }
 }
 
-deep::xml::namespace_id *deep::xml::detail::element_data::search_best_namespace_match(const deep::xml::namespace_id &ns, deepfw::core::result_status &rs)
+deep::xml::namespace_id *deep::xml::detail::element_data::search_best_namespace_match(const deep::xml::namespace_id &ns, deep::core::result_status &rs)
 {
     return this->search_best_namespace_match(ns, {}, rs);
 }
 
 deep::xml::namespace_id *deep::xml::detail::element_data::search_best_namespace_match(const deep::xml::namespace_id &ns,
-                                                                                      deepfw::core::basic_double_linked_list<deep::xml::namespace_id>::const_iterator ignored_it,
-                                                                                      deepfw::core::result_status &rs)
+                                                                                      deep::core::basic_double_linked_list<deep::xml::namespace_id>::const_iterator ignored_it,
+                                                                                      deep::core::result_status &rs)
 {
     deep::xml::namespace_id *best_ns_match = nullptr;
     std::unordered_set<std::string> visible_prefix_list;
@@ -1085,10 +1148,10 @@ deep::xml::namespace_id *deep::xml::detail::element_data::search_best_namespace_
 void deep::xml::detail::element_data::update_attribute_info(deep::xml::detail::attribute_data &attr_data,
                                                             const std::string &name,
                                                             const deep::xml::namespace_id *ns,
-                                                            deepfw::core::result_status &rs)
+                                                            deep::core::result_status &rs)
 {
     /* 1. Verifica se alguma alteração precisa ser feita */
-    const bool name_differs = attr_data.name_ == name;
+    const bool name_differs = attr_data.name_ != name;
     const bool ns_differs = ns != nullptr && (attr_data.namespace_ == nullptr || *attr_data.namespace_ != *ns);
 
     if(!name_differs && !ns_differs)

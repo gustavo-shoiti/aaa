@@ -1,18 +1,18 @@
 #ifndef DEEP_XML_ATTRIBUTERANGE_HPP_INCLUDED
 #define DEEP_XML_ATTRIBUTERANGE_HPP_INCLUDED
 
-#include "deepfw/xml/detail/config.hpp"
-#include "deepfw/xml/attribute.hpp"
+#include "deep/xml/config.hpp"
+#include "deep/xml/attribute.hpp"
 
-#include "deepfw/core/pimpl.hpp"
-#include "deepfw/core/result_status.hpp"
-#include "deepfw/core/double_linked_list.hpp"
+#include "deep/core/pimpl.hpp"
+#include "deep/core/result_status.hpp"
+#include "deep/core/double_linked_list.hpp"
 
 #include <utility>
 
 namespace deep {
 namespace xml {
-DEEPFW_VERSIONNAMESPACE_BEGIN
+DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace detail {
 
 struct element_data;
@@ -21,9 +21,9 @@ struct element_data;
 
 class const_attribute_range;
 
-class DEEP_XMLLIBRARY_PUBLIC mutable_attribute_range
+class DEEPBASE_XML_VISIBILITY_CLASS mutable_attribute_range
 {
-    using list_type = deepfw::core::double_linked_list<deep::xml::attribute>;
+    using list_type = deep::core::double_linked_list<deep::xml::attribute>;
 
 public:
     using value_type             = list_type::value_type;
@@ -44,11 +44,11 @@ public:
     ~mutable_attribute_range();
 
     void swap(mutable_attribute_range &other) noexcept;
-    pointer append(const deep::xml::attribute &attr, deepfw::core::result_status &rs);
-    pointer prepend(const deep::xml::attribute &attr, deepfw::core::result_status &rs);
-    iterator insert(const_iterator pos, const deep::xml::attribute &attr, deepfw::core::result_status &rs);
-    iterator erase(const_iterator pos, deepfw::core::result_status &rs);
-    void remove(const std::string &name, const std::string &ns_prefix, deepfw::core::result_status &rs);
+    pointer append(const deep::xml::attribute &attr, deep::core::result_status &rs);
+    pointer prepend(const deep::xml::attribute &attr, deep::core::result_status &rs);
+    iterator insert(const_iterator pos, const deep::xml::attribute &attr, deep::core::result_status &rs);
+    iterator erase(const_iterator pos, deep::core::result_status &rs);
+    void remove(const std::string &name, const std::string &ns_prefix, deep::core::result_status &rs);
     iterator find(const std::string &name, const std::string &ns_prefix);
     const_iterator find(const std::string &name, const std::string &ns_prefix) const;
 
@@ -85,12 +85,12 @@ private:
 
     struct data;
 
-    deepfw::core::pimpl::container<data> impl_;
+    deep::core::pimpl::container<data> impl_;
 };
 
-class DEEP_XMLLIBRARY_PUBLIC const_attribute_range
+class DEEPBASE_XML_VISIBILITY_CLASS const_attribute_range
 {
-    using list_type = deepfw::core::double_linked_list<deep::xml::attribute>;
+    using list_type = deep::core::double_linked_list<deep::xml::attribute>;
 
 public:
     using value_type             = list_type::value_type;
@@ -138,10 +138,10 @@ public:
 
 private:
     struct data;
-    deepfw::core::pimpl::container<data> impl_;
+    deep::core::pimpl::container<data> impl_;
 };
 
-DEEPFW_VERSIONNAMESPACE_END
+DEEPBASE_VERSIONNAMESPACE_END
 } /* xml */
 } /* deep */
 

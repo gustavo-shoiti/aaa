@@ -1,37 +1,18 @@
 import qbs
 import qbs.Probes
 
-DeepLibrary {
-    Probes.PkgConfigProbe {
-        id: libcryptoProbe
-        name: "libcrypto"
-    }
+SGBSysCppDynamicLibrary {
+    Depends { name: "sgbsys.vcs" }
+    Depends { name: "sgbsys.buildversion" }
+    Depends { name: "lib-core" }
+    Depends { name: "lib-launcher" }
+    Depends { name: "lib-launcher-libxml2" }
 
-    condition: libcryptoProbe.found
+    name: "lib-xml"
 
-    cpp.defines: base.concat(libcryptoProbe.defines)
-    cpp.includePaths: base.concat(libcryptoProbe.includePaths)
-    cpp.libraryPaths: base.concat(libcryptoProbe.libraryPaths)
-    cpp.dynamicLibraries: base.concat(libcryptoProbe.libraries)
-
-    DeepLibraryDependency {
-        moduleName: "base"
-        libraryName: "core"
-    }
-
-    DeepLibraryDependency {
-        moduleName: "base"
-        libraryName: "cryptography"
-    }
-
-    DeepLibraryDependency {
-        moduleName: "launcher"
-        libraryName: "libxml2"
-    }
-
-    deepLibraryName: "xml"
-
-    DeepHeaderGroup {
+    Group {
+        name: "Headers"
+        prefix: "../../include/deep/"
         files: [
             "xml.hpp",
 
@@ -50,10 +31,10 @@ DeepLibrary {
             "xml/status_code.hpp",
             "xml/text.hpp",
             "xml/tree_walker.hpp",
+            "xml/config.hpp",
 
             // xml/detail
             "xml/detail/attribute_data.hpp",
-            "xml/detail/config.hpp",
             "xml/detail/element_data.hpp",
             "xml/detail/load_document.hpp",
             "xml/detail/namespace_data.hpp",
@@ -65,7 +46,9 @@ DeepLibrary {
         ]
     }
 
-    DeepSourceGroup {
+    Group {
+        name: "Sources"
+        prefix: ""
         files: [
             "attribute.cpp",
             "attribute_range.cpp",

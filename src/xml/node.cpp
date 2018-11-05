@@ -1,7 +1,7 @@
-#include "deepfw/xml/node.hpp"
-#include "deepfw/xml/text.hpp"
-#include "deepfw/xml/cdata_section.hpp"
-#include "deepfw/xml/element.hpp"
+#include "deep/xml/node.hpp"
+#include "deep/xml/text.hpp"
+#include "deep/xml/cdata_section.hpp"
+#include "deep/xml/element.hpp"
 
 namespace {
 
@@ -79,7 +79,7 @@ deep_xml_node_function_table deep_xml_get_node_function_table(deep::xml::node_ty
 
 }
 
-struct DEEP_XMLLIBRARY_PRIVATE deep::xml::node::data
+struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::node::data
 {
 public:
     data() noexcept;
@@ -139,32 +139,32 @@ private:
 };
 
 deep::xml::node::node(deep::xml::text &&t)
-    : impl_(deepfw::core::in_place, std::move(t))
+    : impl_(deep::core::in_place_t(), std::move(t))
 {
 }
 
 deep::xml::node::node(const deep::xml::text &t)
-    : impl_(deepfw::core::in_place, t)
+    : impl_(deep::core::in_place_t(), t)
 {
 }
 
 deep::xml::node::node(deep::xml::cdata_section &&cdata)
-    : impl_(deepfw::core::in_place, std::move(cdata))
+    : impl_(deep::core::in_place_t(), std::move(cdata))
 {
 }
 
 deep::xml::node::node(const deep::xml::cdata_section &cdata)
-    : impl_(deepfw::core::in_place, cdata)
+    : impl_(deep::core::in_place_t(), cdata)
 {
 }
 
 deep::xml::node::node(deep::xml::element &&e)
-    : impl_(deepfw::core::in_place, std::move(e))
+    : impl_(deep::core::in_place_t(), std::move(e))
 {
 }
 
 deep::xml::node::node(const deep::xml::element &e)
-    : impl_(deepfw::core::in_place, e)
+    : impl_(deep::core::in_place_t(), e)
 {
 }
 

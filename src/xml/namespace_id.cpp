@@ -1,10 +1,12 @@
-#include "deepfw/xml/namespace_id.hpp"
-#include "deepfw/xml/element.hpp"
-#include "deepfw/xml/status_code.hpp"
-#include "deepfw/xml/detail/element_data.hpp"
-#include "deepfw/xml/detail/namespace_data.hpp"
+#include "deep/xml/namespace_id.hpp"
+#include "deep/xml/element.hpp"
+#include "deep/xml/status_code.hpp"
+#include "deep/xml/detail/element_data.hpp"
+#include "deep/xml/detail/namespace_data.hpp"
 
-struct DEEP_XMLLIBRARY_PRIVATE deep::xml::namespace_id::data : public deep::xml::detail::namespace_data
+#include "deep/core/show_message_and_exit.hpp"
+
+struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::namespace_id::data : public deep::xml::detail::namespace_data
 {
     explicit data(deep::xml::detail::namespace_data &&base_data)
         : deep::xml::detail::namespace_data(std::move(base_data)),
@@ -23,18 +25,18 @@ struct DEEP_XMLLIBRARY_PRIVATE deep::xml::namespace_id::data : public deep::xml:
 };
 
 deep::xml::namespace_id::namespace_id(const std::string &prefix, const std::string &uri)
-    : impl_(deepfw::core::in_place, deep::xml::detail::namespace_data(prefix, uri))
+    : impl_(deep::core::in_place_t(), deep::xml::detail::namespace_data(prefix, uri))
 {
 }
 
 deep::xml::namespace_id::namespace_id(const deep::xml::namespace_id &other)
-    : impl_(deepfw::core::in_place, deep::xml::detail::namespace_data(*other.impl_))
+    : impl_(deep::core::in_place_t(), deep::xml::detail::namespace_data(other.impl_->prefix_, other.impl_->uri_))
 {
 }
 
 deep::xml::namespace_id::~namespace_id() = default;
 
-void deep::xml::namespace_id::set_prefix(const std::string &prefix, deepfw::core::result_status &rs)
+void deep::xml::namespace_id::set_prefix(const std::string &prefix, deep::core::result_status &rs)
 {
     if(this->impl_->element_data_ != nullptr)
         this->impl_->element_data_->set_namespace_prefix(*this->impl_, prefix, rs);
@@ -80,13 +82,12 @@ const deep::xml::element *deep::xml::namespace_id::get_parent_element() const no
 
 deep::xml::namespace_id &deep::xml::namespace_id::operator=(const deep::xml::namespace_id &other)
 {
-    deepfw::core::result_status rs;
+    deep::core::result_status rs;
 
     this->set_prefix(other.get_prefix(), rs);
 
-    if(rs.has_failed()) {
-        /* FIXME: abort */
-    }
+    if(rs.has_failed())
+        deep::core::show_message_and_exit("Erro ao obter o prefixo do namespace na atribuição", 1);
 
     this->set_uri(other.get_uri());
 
@@ -95,9 +96,8 @@ deep::xml::namespace_id &deep::xml::namespace_id::operator=(const deep::xml::nam
 
 void deep::xml::namespace_id::set_element_data(deep::xml::detail::element_data &e_data)
 {
-    if(this->impl_->element_data_ != nullptr) {
-        /* FIXME: abort, esta função não pode ser chamada em um namespace que já esteja associado a um elemento */
-    }
+    if(this->impl_->element_data_ != nullptr)
+        deep::core::show_message_and_exit("Já existe um element associado ao namespace", 1);
 
     this->impl_->element_data_ = &e_data;
 }

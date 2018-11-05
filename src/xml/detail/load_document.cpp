@@ -1,9 +1,10 @@
-#include "deepfw/xml/detail/load_document.hpp"
-#include "deepfw/xml/detail/libxml2/launcher_support.hpp"
-#include "deepfw/xml/status_code.hpp"
-#include "deepfw/xml/element.hpp"
+#include "deep/xml/detail/load_document.hpp"
+#include "deep/xml/detail/libxml2/launcher_support.hpp"
+#include "deep/xml/status_code.hpp"
+#include "deep/xml/element.hpp"
 
-#include "deepfw/core/adjust_integral.hpp"
+#include "deep/core/adjust_integral.hpp"
+#include "deep/core/integral.hpp"
 
 /*
 * CUIDADO!!!!1! Se esta macro for utilizada de maneira errada ela se torna um gerador de
@@ -30,19 +31,63 @@ inline constexpr const T &deep_xml_fix_move_overload_selection(const T &v) noexc
 
 namespace {
 
-deep::xml::element &deep_xml_load_element(deep::xml::element &parent, const xmlNode *, deepfw::core::result_status &);
+class libxml2_error_handler
+{
+public:
+    libxml2_error_handler() {
+        xmlGenericErrorFunc local_generic_function = libxml2_error_handler::generic_error_function;
+        deep::xml::detail::libxml2::get_functions()->initGenericErrorDefaultFunc(&local_generic_function);
+    }
+
+    ~libxml2_error_handler() {
+        deep::xml::detail::libxml2::get_functions()->initGenericErrorDefaultFunc(nullptr);
+        rs_.reset();
+    }
+
+    libxml2_error_handler(const libxml2_error_handler &) = delete;
+    libxml2_error_handler(libxml2_error_handler &&) = delete;
+
+    deep::core::result_status get_result_status() {
+        return rs_;
+    }
+
+private:
+    static void generic_error_function(void *, const char * msg, ...) {
+        static unsigned int sequence_value = 1;
+
+        if(!rs_.has_failed())
+            rs_ = deep::xml::load_status_code::read_error;
+
+        std::vector<char> buffer(2048, '\0');
+
+        va_list vlist;
+        va_start(vlist, msg);
+        std::vsnprintf(&buffer[0], buffer.size(), msg, vlist);
+        va_end(vlist);
+
+        std::string cpp_str(buffer.begin(), buffer.end());
+
+        rs_.set_argument("value-"+(deep::core::integral_to_string(sequence_value++)), cpp_str);
+    }
+
+    thread_local static deep::core::result_status rs_;
+};
+
+thread_local deep::core::result_status libxml2_error_handler::rs_;
+
+deep::xml::element &deep_xml_load_element(deep::xml::element &parent, const xmlNode *, deep::core::result_status &);
 
 std::string deep_xml_to_string(const xmlChar *str)
 {
     if(str == nullptr)
         return {};
 
-    std::size_t size = deepfw::core::adjust_integral<std::size_t>(deep::xml::detail::libxml2::get_functions()->xmlStrlen(str));
+    std::size_t size = deep::core::adjust_integral<std::size_t>(deep::xml::detail::libxml2::get_functions()->xmlStrlen(str));
 
     return std::string(reinterpret_cast<const char *>(str), size);
 }
 
-deep::xml::text deep_xml_load_text(const xmlNode *node, deepfw::core::result_status &rs)
+deep::xml::text deep_xml_load_text(const xmlNode *node, deep::core::result_status &rs)
 {
     if(node->type != XML_TEXT_NODE) {
         rs = deep::xml::load_status_code::unexpected_node_type;
@@ -54,7 +99,7 @@ deep::xml::text deep_xml_load_text(const xmlNode *node, deepfw::core::result_sta
     return deep::xml::text(deep_xml_to_string(node->content));
 }
 
-deep::xml::cdata_section deep_xml_load_cdata_section(const xmlNode *node, deepfw::core::result_status &rs)
+deep::xml::cdata_section deep_xml_load_cdata_section(const xmlNode *node, deep::core::result_status &rs)
 {
     if(node->type != XML_CDATA_SECTION_NODE) {
         rs = deep::xml::load_status_code::unexpected_node_type;
@@ -66,7 +111,7 @@ deep::xml::cdata_section deep_xml_load_cdata_section(const xmlNode *node, deepfw
     return deep::xml::cdata_section(deep_xml_to_string(node->content));
 }
 
-deep::xml::namespace_id deep_xml_load_namespace(const xmlNs *ns, deepfw::core::result_status &rs)
+deep::xml::namespace_id deep_xml_load_namespace(const xmlNs *ns, deep::core::result_status &rs)
 {
     deep::xml::namespace_id new_ns("_dummy_name", "_dummy_uri");
 
@@ -80,7 +125,7 @@ deep::xml::namespace_id deep_xml_load_namespace(const xmlNs *ns, deepfw::core::r
     return DEEP_XML_FIX_DELETED_MOVE_OVERLOAD_SELECTION(deep::xml::namespace_id(deep_xml_to_string(ns->prefix), deep_xml_to_string(ns->href)));
 }
 
-deep::xml::attribute deep_xml_load_attribute(const xmlAttr *attr, deepfw::core::result_status &rs)
+deep::xml::attribute deep_xml_load_attribute(const xmlAttr *attr, deep::core::result_status &rs)
 {
     const deep::xml::attribute error_attr("_dummy_name", "_dummy_value");
 
@@ -120,7 +165,7 @@ deep::xml::attribute deep_xml_load_attribute(const xmlAttr *attr, deepfw::core::
     return DEEP_XML_FIX_DELETED_MOVE_OVERLOAD_SELECTION(deep::xml::attribute(deep_xml_to_string(attr->name), attr_contents));
 }
 
-void deep_xml_load_element_namespaces(deep::xml::element &element, const xmlNs *ns, deepfw::core::result_status &rs)
+void deep_xml_load_element_namespaces(deep::xml::element &element, const xmlNs *ns, deep::core::result_status &rs)
 {
     while(ns != nullptr) {
         deep::xml::namespace_id new_ns = DEEP_XML_FIX_DELETED_MOVE_OVERLOAD_SELECTION(deep_xml_load_namespace(ns, rs));
@@ -137,7 +182,7 @@ void deep_xml_load_element_namespaces(deep::xml::element &element, const xmlNs *
     }
 }
 
-void deep_xml_load_element_attributes(deep::xml::element &element, const xmlAttr *attr, deepfw::core::result_status &rs)
+void deep_xml_load_element_attributes(deep::xml::element &element, const xmlAttr *attr, deep::core::result_status &rs)
 {
     while(attr != nullptr) {
         deep::xml::attribute new_attr = DEEP_XML_FIX_DELETED_MOVE_OVERLOAD_SELECTION(deep_xml_load_attribute(attr, rs));
@@ -154,7 +199,7 @@ void deep_xml_load_element_attributes(deep::xml::element &element, const xmlAttr
     }
 }
 
-void deep_xml_load_element_children(deep::xml::element &element, const xmlNode *child, deepfw::core::result_status &rs)
+void deep_xml_load_element_children(deep::xml::element &element, const xmlNode *child, deep::core::result_status &rs)
 {
     while(child != nullptr) {
         switch(child->type) {
@@ -197,7 +242,7 @@ void deep_xml_load_element_children(deep::xml::element &element, const xmlNode *
     }
 }
 
-deep::xml::element &deep_xml_load_element(deep::xml::element &parent, const xmlNode *node, deepfw::core::result_status &rs)
+deep::xml::element &deep_xml_load_element(deep::xml::element &parent, const xmlNode *node, deep::core::result_status &rs)
 {
     deep::xml::element &new_element = *parent.append_node(deep::xml::element(deep_xml_to_string(node->name))); //(deep_xml_to_string(node->name));
 
@@ -235,7 +280,7 @@ deep::xml::element &deep_xml_load_element(deep::xml::element &parent, const xmlN
     return new_element;
 }
 
-void deep_xml_load_document_children(deep::xml::document &doc, const xmlNode *child, deepfw::core::result_status &rs)
+void deep_xml_load_document_children(deep::xml::document &doc, const xmlNode *child, deep::core::result_status &rs)
 {
     deep::xml::element dummy("temp");
 
@@ -254,7 +299,7 @@ void deep_xml_load_document_children(deep::xml::document &doc, const xmlNode *ch
     }
 }
 
-deep::xml::document deep_xml_load_document(const xmlDoc *doc, deepfw::core::result_status &rs)
+deep::xml::document deep_xml_load_document(const xmlDoc *doc, deep::core::result_status &rs)
 {
     deep::xml::document loaded_doc;
 
@@ -268,18 +313,21 @@ deep::xml::document deep_xml_load_document(const xmlDoc *doc, deepfw::core::resu
 
 }
 
-deep::xml::document deep::xml::detail::load_document(const deepfw::core::byte_array &bytes, deepfw::core::result_status &rs)
+deep::xml::document deep::xml::detail::load_document(const deep::core::byte_array &bytes, deep::core::result_status &rs)
 {
+    libxml2_error_handler error_handler;
+
     xmlDoc *xml_doc = deep::xml::detail::libxml2::get_functions()->xmlReadMemory(reinterpret_cast<const char *>(bytes.data()),
-                                                                                 deepfw::core::adjust_integral<int>(bytes.size()),
+                                                                                 deep::core::adjust_integral<int>(bytes.size()),
                                                                                  nullptr, /* URL */
                                                                                  nullptr, /* encoding */
                                                                                  0); /* options */
 
-    if(xml_doc == nullptr) {
-        rs = deep::xml::load_status_code::read_error; /* FIXME: set error from libxml2 */
+    deep::xml::detail::libxml2::get_functions()->initGenericErrorDefaultFunc(nullptr);
+
+    rs = error_handler.get_result_status();
+    if(rs.has_failed())
         return {};
-    }
 
     deep::xml::document doc = deep_xml_load_document(xml_doc, rs);
 

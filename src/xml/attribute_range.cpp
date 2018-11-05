@@ -1,8 +1,8 @@
-#include "deepfw/xml/attribute_range.hpp"
-#include "deepfw/xml/status_code.hpp"
-#include "deepfw/xml/detail/element_data.hpp"
+#include "deep/xml/attribute_range.hpp"
+#include "deep/xml/status_code.hpp"
+#include "deep/xml/detail/element_data.hpp"
 
-struct DEEP_XMLLIBRARY_PRIVATE deep::xml::mutable_attribute_range::data
+struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::mutable_attribute_range::data
 {
     explicit constexpr data(deep::xml::detail::element_data *p) noexcept
         : element_data_(p)
@@ -12,7 +12,7 @@ struct DEEP_XMLLIBRARY_PRIVATE deep::xml::mutable_attribute_range::data
     deep::xml::detail::element_data *element_data_;
 };
 
-struct DEEP_XMLLIBRARY_PRIVATE deep::xml::const_attribute_range::data
+struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::const_attribute_range::data
 {
     explicit constexpr data(const deep::xml::detail::element_data *p) noexcept
         : element_data_(p)
@@ -37,29 +37,29 @@ void deep::xml::mutable_attribute_range::swap(deep::xml::mutable_attribute_range
     swap(this->impl_->element_data_, other.impl_->element_data_);
 }
 
-deep::xml::mutable_attribute_range::pointer deep::xml::mutable_attribute_range::append(const deep::xml::attribute &attr, deepfw::core::result_status &rs)
+deep::xml::mutable_attribute_range::pointer deep::xml::mutable_attribute_range::append(const deep::xml::attribute &attr, deep::core::result_status &rs)
 {
     return this->impl_->element_data_->append_attribute(attr, rs);
 }
 
-deep::xml::mutable_attribute_range::pointer deep::xml::mutable_attribute_range::prepend(const deep::xml::attribute &attr, deepfw::core::result_status &rs)
+deep::xml::mutable_attribute_range::pointer deep::xml::mutable_attribute_range::prepend(const deep::xml::attribute &attr, deep::core::result_status &rs)
 {
     return this->impl_->element_data_->prepend_attribute(attr, rs);
 }
 
 deep::xml::mutable_attribute_range::iterator deep::xml::mutable_attribute_range::insert(deep::xml::mutable_attribute_range::const_iterator pos,
                                                                                         const deep::xml::attribute &attr,
-                                                                                        deepfw::core::result_status &rs)
+                                                                                        deep::core::result_status &rs)
 {
     return this->impl_->element_data_->insert_attribute(pos, attr, rs);
 }
 
-deep::xml::mutable_attribute_range::iterator deep::xml::mutable_attribute_range::erase(deep::xml::mutable_attribute_range::const_iterator pos, deepfw::core::result_status &rs)
+deep::xml::mutable_attribute_range::iterator deep::xml::mutable_attribute_range::erase(deep::xml::mutable_attribute_range::const_iterator pos, deep::core::result_status &rs)
 {
     return this->impl_->element_data_->erase_attribute(pos, rs);
 }
 
-void deep::xml::mutable_attribute_range::remove(const std::string &name, const std::string &ns_prefix, deepfw::core::result_status &rs)
+void deep::xml::mutable_attribute_range::remove(const std::string &name, const std::string &ns_prefix, deep::core::result_status &rs)
 {
     auto it = this->find(name, ns_prefix);
 

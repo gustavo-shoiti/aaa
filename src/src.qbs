@@ -7,8 +7,8 @@ Project {
         "launcher/launcher.qbs",
         "launcher/curl/curl.qbs",
         "launcher/libxml2/libxml2.qbs",
-        "launcher/openssl/openssl.qbs"
-        //"xml/xml.qbs",
+        "launcher/openssl/openssl.qbs",
+        "xml/xml.qbs"
         //"cryptography/cryptography.qbs",
         //"cryptography-xml/cryptography-xml.qbs",
     ]

@@ -1,19 +1,19 @@
 #ifndef DEEP_XML_DETAIL_ATTRIBUTEDATA_HPP_INCLUDED
 #define DEEP_XML_DETAIL_ATTRIBUTEDATA_HPP_INCLUDED
 
-#include "deepfw/xml/detail/config.hpp"
+#include "deep/xml/config.hpp"
 
 #include <string>
 
 namespace deep {
 namespace xml {
-DEEPFW_VERSIONNAMESPACE_BEGIN
+DEEPBASE_VERSIONNAMESPACE_BEGIN
 
 class namespace_id;
 
 namespace detail {
 
-struct DEEP_XMLLIBRARY_PRIVATE attribute_data
+struct DEEPBASE_XML_VISIBILITY_HIDDEN attribute_data
 {
     attribute_data(const std::string &name, const std::string &value)
         : name_(name),
@@ -35,7 +35,7 @@ struct DEEP_XMLLIBRARY_PRIVATE attribute_data
 };
 
 } /* detail */
-DEEPFW_VERSIONNAMESPACE_END
+DEEPBASE_VERSIONNAMESPACE_END
 } /* xml */
 } /* deep */
 
