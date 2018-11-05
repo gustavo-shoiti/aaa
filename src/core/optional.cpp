@@ -1,16 +1,3 @@
-#include "deepfw/core/optional.hpp"
+#include "deep/core/optional.hpp"
 
-deepfw::core::nullopt_t deepfw::core::nullopt = deepfw::core::nullopt_t();
-
-deepfw::core::bad_optional_access::bad_optional_access()
-{
-}
-
-deepfw::core::bad_optional_access::~bad_optional_access() noexcept
-{
-}
-
-const char *deepfw::core::bad_optional_access::what() const noexcept
-{
-    return "bad_optional_access";
-}
+deep::core::nullopt_t deep::core::nullopt{deep::core::nullopt_t::dummy_t{}};

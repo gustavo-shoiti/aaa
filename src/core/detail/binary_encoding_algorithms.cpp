@@ -1,27 +1,27 @@
-#include "deepfw/core/detail/binary_encoding_algorithms.hpp"
-#include "deepfw/core/detail/binary_encoding_algorithms/hex.hpp"
-#include "deepfw/core/detail/binary_encoding_algorithms/base64.hpp"
+#include "deep/core/detail/binary_encoding_algorithms.hpp"
+#include "deep/core/detail/binary_encoding_algorithms/hex.hpp"
+#include "deep/core/detail/binary_encoding_algorithms/base64.hpp"
 
 #include <stdexcept>
 
 namespace {
 
-static deepfw::core::detail::binary_encoding_algorithms::hex hex_binary_alg_instance;
-static deepfw::core::detail::binary_encoding_algorithms::base64 base64_binary_alg_instance;
+static deep::core::detail::binary_encoding_algorithms::hex hex_binary_alg_instance;
+static deep::core::detail::binary_encoding_algorithms::base64 base64_binary_alg_instance;
 
 }
 
-deepfw::core::detail::binary_encoding_algorithm_base::~binary_encoding_algorithm_base()
+deep::core::detail::binary_encoding_algorithm_base::~binary_encoding_algorithm_base()
 {
 }
 
-deepfw::core::detail::binary_encoding_algorithm_base &deepfw::core::detail::get_binary_encoding_algorithm(deepfw::core::binary_encoding enc)
+deep::core::detail::binary_encoding_algorithm_base &deep::core::detail::get_binary_encoding_algorithm(deep::core::binary_encoding enc)
 {
     switch(enc) {
-    case deepfw::core::binary_encoding::hex:
+    case deep::core::binary_encoding::hex:
         return hex_binary_alg_instance;
 
-    case deepfw::core::binary_encoding::base64:
+    case deep::core::binary_encoding::base64:
         return base64_binary_alg_instance;
     }
 

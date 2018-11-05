@@ -1,39 +1,34 @@
-#include "deepfw/core/result_category.hpp"
+#include "deep/core/result_category.hpp"
 
-deepfw::core::result_category::result_category() noexcept
+deep::core::result_category::result_category() noexcept = default;
+deep::core::result_category::~result_category() = default;
+
+bool deep::core::result_category::operator==(const deep::core::result_category &other) const noexcept
 {
+    return this == &other;
 }
 
-deepfw::core::result_category::~result_category()
+bool deep::core::result_category::operator!=(const deep::core::result_category &other) const noexcept
 {
+    return !(*this == other);
 }
 
-bool deepfw::core::operator==(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept
+bool deep::core::result_category::operator<(const deep::core::result_category &other) const noexcept
 {
-    return &a == &b;
+    return this < &other;
 }
 
-bool deepfw::core::operator!=(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept
+bool deep::core::result_category::operator<=(const deep::core::result_category &other) const noexcept
 {
-    return !(a == b);
+    return !(*this > other);
 }
 
-bool deepfw::core::operator<(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept
+bool deep::core::result_category::operator>(const deep::core::result_category &other) const noexcept
 {
-    return &a < &b;
+    return &other < this;
 }
 
-bool deepfw::core::operator<=(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept
+bool deep::core::result_category::operator>=(const deep::core::result_category &other) const noexcept
 {
-    return !(a > b);
-}
-
-bool deepfw::core::operator>(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept
-{
-    return b < a;
-}
-
-bool deepfw::core::operator>=(const deepfw::core::result_category &a, const deepfw::core::result_category &b) noexcept
-{
-    return !(a < b);
+    return !(*this < other);
 }

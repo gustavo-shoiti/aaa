@@ -1,129 +1,99 @@
-#include "deepfw/core/stopwatch.hpp"
+#include "deep/core/stopwatch.hpp"
+#include "deep/core/show_message_and_exit.hpp"
 
-namespace {
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::stopwatch::data {
+    data() noexcept : start_time_ptr_(nullptr)
+    {
+    }
 
-struct stopwatch_data {
+    data(const data &other) : start_time_ptr_(nullptr) {
+        if(other.start_time_ptr_ != nullptr) {
+            this->start_time_ptr_ = new clock_type::time_point(*other.start_time_ptr_);
+        }
+    }
+
+    data(data &&other) noexcept : start_time_ptr_(nullptr) {
+        this->swap(other);
+    }
+
+    ~data() {
+        if(start_time_ptr_ != nullptr)
+            delete start_time_ptr_;
+    }
+
+    void start() {
+        /* Caso o método start() seja chamado sequencialmente sem o slipt(), o atributo 'start_time_ptr_' não será nullptr, */
+        /* assim é necessário cancelar a "contagem" anterior e iniciar um nova time_poit */
+        this->reset();
+        this->start_time_ptr_ = new clock_type::time_point(deep::core::stopwatch::data::clock_type::now());
+    }
+
+    void reset() {
+        if(this->start_time_ptr_ != nullptr) {
+            delete this->start_time_ptr_;
+            this->start_time_ptr_ = nullptr;
+        }
+    }
+
+    std::chrono::milliseconds split() {
+        if(this->start_time_ptr_ == nullptr) {
+            deep::core::show_message_and_exit("BUG FOUND! O método start() da classe stopwatch deve ser chamado antes do método split()", 1);
+        }
+
+        const auto current_time = deep::core::stopwatch::data::clock_type::now();
+        auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(current_time - *this->start_time_ptr_);
+
+        *this->start_time_ptr_ = current_time;
+
+        return ms;
+    }
+
+    void swap(data &other) {
+        using std::swap;
+        swap(this->start_time_ptr_, other.start_time_ptr_);
+    }
+
+    data& operator=(const data &other) {
+        data tmp{other};
+        this->swap(tmp);
+        return *this;
+    }
+
+    data& operator=(data &&other) noexcept {
+        data tmp{std::move(other)};
+        this->swap(tmp);
+        return *this;
+    }
+
     using clock_type = std::chrono::steady_clock;
-
-    clock_type::time_point start_time_;
+    clock_type::time_point * start_time_ptr_;
 };
 
-void deepfw_stopwatch_ensure_data_created(stopwatch_data *&data)
+deep::core::stopwatch::stopwatch() = default;
+deep::core::stopwatch::stopwatch(deep::core::stopwatch &&) noexcept = default;
+deep::core::stopwatch::stopwatch(const deep::core::stopwatch &) = default;
+deep::core::stopwatch::~stopwatch() = default;
+
+void deep::core::stopwatch::start()
 {
-    if(data == nullptr)
-        data = new stopwatch_data{};
+    this->impl_->start();
 }
 
-}
-
-deepfw::core::bad_split_call::bad_split_call()
+void deep::core::stopwatch::reset()
 {
+    this->impl_->reset();
 }
 
-deepfw::core::bad_split_call::~bad_split_call() noexcept
+std::chrono::milliseconds deep::core::stopwatch::split()
 {
+    return this->impl_->split();
 }
 
-const char *deepfw::core::bad_split_call::what() const noexcept
+void deep::core::stopwatch::swap(deep::core::stopwatch &other) noexcept
 {
-    return "bad_split_call";
+    this->impl_->swap(*other.impl_);
 }
 
-DEEPFW_DEFINE_PIMPL(deepfw::core::stopwatch, stopwatch_data *)
-
-deepfw::core::stopwatch::stopwatch() noexcept(noexcept(deepfw::core::pimpl::construct_data(std::declval<deepfw::core::stopwatch *>(), nullptr)))
-{
-    deepfw::core::pimpl::construct_data(this, nullptr);
-}
-
-deepfw::core::stopwatch::stopwatch(deepfw::core::stopwatch &&other) noexcept
-    : deepfw::core::stopwatch()
-{
-    this->swap(other);
-}
-
-deepfw::core::stopwatch::stopwatch(const deepfw::core::stopwatch &other)
-{
-    const stopwatch_data * const &other_d = deepfw::core::pimpl::get_data(&other);
-
-    if(other_d != nullptr)
-        deepfw::core::pimpl::construct_data(this, new stopwatch_data{*other_d});
-    else
-        deepfw::core::pimpl::construct_data(this, nullptr);
-}
-
-deepfw::core::stopwatch::~stopwatch()
-{
-    {
-        DEEPFW_D(this);
-
-        if(d != nullptr)
-            delete d;
-    }
-
-    deepfw::core::pimpl::destruct_data(this);
-}
-
-void deepfw::core::stopwatch::start()
-{
-    DEEPFW_D(this);
-
-    deepfw_stopwatch_ensure_data_created(d);
-
-    d->start_time_ = stopwatch_data::clock_type::now();
-}
-
-void deepfw::core::stopwatch::reset()
-{
-    DEEPFW_D(this);
-
-    if(d != nullptr)
-        d->start_time_ = stopwatch_data::clock_type::time_point{};
-}
-
-std::chrono::milliseconds deepfw::core::stopwatch::split()
-{
-    DEEPFW_D(this);
-
-    if(d == nullptr) {
-        throw deepfw::core::bad_split_call();
-    }
-
-    const auto current_time = stopwatch_data::clock_type::now();
-    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(current_time - d->start_time_);
-
-    d->start_time_ = current_time;
-
-    return ms;
-}
-
-void deepfw::core::stopwatch::swap(deepfw::core::stopwatch &other) noexcept
-{
-    using std::swap;
-    swap(deepfw::core::pimpl::get_data(this), deepfw::core::pimpl::get_data(&other));
-}
-
-deepfw::core::stopwatch &deepfw::core::stopwatch::operator=(deepfw::core::stopwatch &&other) noexcept
-{
-    deepfw::core::stopwatch tmp{std::move(other)};
-    this->swap(tmp);
-    return *this;
-}
-
-deepfw::core::stopwatch &deepfw::core::stopwatch::operator=(const deepfw::core::stopwatch &other)
-{
-    const stopwatch_data * const &other_d = deepfw::core::pimpl::get_data(&other);
-
-    if(other_d == nullptr) {
-        this->reset();
-    } else {
-        DEEPFW_D(this);
-
-        deepfw_stopwatch_ensure_data_created(d);
-
-        d->start_time_ = other_d->start_time_;
-    }
-
-    return *this;
-}
+deep::core::stopwatch &deep::core::stopwatch::operator=(deep::core::stopwatch &&other) noexcept = default;
+deep::core::stopwatch &deep::core::stopwatch::operator=(const deep::core::stopwatch &other) = default;
 

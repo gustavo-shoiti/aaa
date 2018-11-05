@@ -1,16 +1,16 @@
-#include "deepfw/core/detail/binary_encoding_algorithms/hex.hpp"
+#include "deep/core/detail/binary_encoding_algorithms/hex.hpp"
 
-deepfw::core::detail::binary_encoding_algorithms::hex::~hex()
+deep::core::detail::binary_encoding_algorithms::hex::~hex()
 {
 }
 
-std::string deepfw::core::detail::binary_encoding_algorithms::hex::finalize_encoded_string(const std::string &encoded_string, const deepfw::core::byte_array &)
+std::string deep::core::detail::binary_encoding_algorithms::hex::finalize_encoded_string(const std::string &encoded_string, const deep::core::byte_array &)
 {
     return encoded_string;
 }
 
-deepfw::core::byte_array deepfw::core::detail::binary_encoding_algorithms::hex::update_encoded_string(std::string &encoded_string,
-                                                                                                      const deepfw::core::detail::binary_encoding_algorithm_base::data_vector *vec,
+deep::core::byte_array deep::core::detail::binary_encoding_algorithms::hex::update_encoded_string(std::string &encoded_string,
+                                                                                                      const deep::core::detail::binary_encoding_algorithm_base::data_vector *vec,
                                                                                                       unsigned int vec_size)
 {
     static const char hex_bytes[] = "0123456789abcdef";
@@ -25,5 +25,5 @@ deepfw::core::byte_array deepfw::core::detail::binary_encoding_algorithms::hex::
         }
     }
 
-    return deepfw::core::byte_array();
+    return deep::core::byte_array();
 }

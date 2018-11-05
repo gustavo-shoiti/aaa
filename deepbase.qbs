@@ -4,6 +4,7 @@ SGBSysModuleProject {
     sgbsysFrameworkName: "deep"
     sgbsysModuleName: "base"
     sgbsysModuleHasScope: false
+    sgbsysMainLibraryName: "core"
 
     references: [
         "src/src.qbs",

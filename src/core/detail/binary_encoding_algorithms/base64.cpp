@@ -1,5 +1,6 @@
-#include "deepfw/core/detail/binary_encoding_algorithms/base64.hpp"
-#include "deepfw/core/adjust_integral.hpp"
+#include "deep/core/detail/binary_encoding_algorithms/base64.hpp"
+#include "deep/core/adjust_integral.hpp"
+#include "deep/core/show_message_and_exit.hpp"
 
 #include <cstring>
 
@@ -9,11 +10,11 @@ const char base64_alphabet[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuv
 
 }
 
-deepfw::core::detail::binary_encoding_algorithms::base64::~base64()
+deep::core::detail::binary_encoding_algorithms::base64::~base64()
 {
 }
 
-std::string deepfw::core::detail::binary_encoding_algorithms::base64::finalize_encoded_string(const std::string &encoded_string, const deepfw::core::byte_array &remaining_data)
+std::string deep::core::detail::binary_encoding_algorithms::base64::finalize_encoded_string(const std::string &encoded_string, const deep::core::byte_array &remaining_data)
 {
     if(remaining_data.empty())
         return encoded_string;
@@ -47,14 +48,13 @@ std::string deepfw::core::detail::binary_encoding_algorithms::base64::finalize_e
         break;
     }
 
-    /* FIXME: set error, erro interno: a this->update_encoded_string() nunca pode retornar mais do que 2 bytes restantes */
-    return std::string();
+    deep::core::show_message_and_exit("O método update_encoded_string() nunca pode retornar mais do que 2 bytes restantes", 1);
 }
 
 /* https://tools.ietf.org/html/rfc4648#section-4 */
-deepfw::core::byte_array deepfw::core::detail::binary_encoding_algorithms::base64::update_encoded_string(std::string &encoded_string,
-                                                                                                         const deepfw::core::detail::binary_encoding_algorithm_base::data_vector *vec,
-                                                                                                         unsigned int vec_size)
+deep::core::byte_array deep::core::detail::binary_encoding_algorithms::base64::update_encoded_string(std::string &encoded_string,
+                                                                                                     const deep::core::detail::binary_encoding_algorithm_base::data_vector *vec,
+                                                                                                     unsigned int vec_size)
 {
     static const unsigned int required_input_group_length = 3;
 
@@ -68,7 +68,7 @@ deepfw::core::byte_array deepfw::core::detail::binary_encoding_algorithms::base6
 
         while(bytes_encoded < data_size) {
             const unsigned long remaining_size = data_size - bytes_encoded;
-            const unsigned int input_bytes_needed = std::min(required_input_group_length - input_group_length, deepfw::core::adjust_integral<unsigned int>(remaining_size));
+            const unsigned int input_bytes_needed = std::min(required_input_group_length - input_group_length, deep::core::adjust_integral<unsigned int>(remaining_size));
 
             std::memcpy(input_group + input_group_length, data_ptr + bytes_encoded, input_bytes_needed);
 
@@ -86,5 +86,5 @@ deepfw::core::byte_array deepfw::core::detail::binary_encoding_algorithms::base6
         }
     }
 
-    return deepfw::core::byte_array(input_group, input_group + input_group_length);
+    return deep::core::byte_array(input_group, input_group + input_group_length);
 }

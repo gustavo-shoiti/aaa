@@ -1,73 +1,92 @@
-#include "deepfw/core/date.hpp"
-#include "deepfw/core/utility.hpp"
-#include "deepfw/core/detail/datetime.hpp"
+#include "deep/core/date.hpp"
+#include "deep/core/integral.hpp"
+#include "deep/core/detail/datetime.hpp"
 
-DEEPFW_DEFINE_PIMPL(deepfw::core::date, deepfw::core::detail::julian_day_number)
+namespace {
 
-deepfw::core::date::date()
+class error_date_category final : public deep::core::result_category
 {
-    deepfw::core::pimpl::construct_data(this);
+public:
+    const char *get_name() const noexcept override {
+        return "deep-core-error-date";
+    }
+
+    std::string get_message(deep::core::result_severity, int value) const override {
+        switch(static_cast<deep::core::error_date>(value)) {
+        case deep::core::error_date::invalid_format:
+            return "O formato informado está fora do esperado";
+        }
+
+        return {};
+    }
+};
+
 }
 
-deepfw::core::date::date(unsigned int d, unsigned int m, int y)
+namespace deep {
+namespace core {
+DEEPBASE_VERSIONNAMESPACE_BEGIN
+
+template <> struct result_category_for_enum<deep::core::error_date>
 {
-    deepfw::core::detail::julian_day_number jd;
-    jd.set_dmy(d, m, y);
-    deepfw::core::pimpl::construct_data(this, jd);
+    static deep::core::result_category& get(const deep::core::error_date &) noexcept {
+        static error_date_category e;
+        return e;
+    }
+};
+
+DEEPBASE_VERSIONNAMESPACE_END
+} /* core */
+} /* deep */
+
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::date::data
+{
+    deep::core::detail::julian_day_number jd_;
+};
+
+deep::core::date::date() = default;
+
+deep::core::date::date(unsigned int d, unsigned int m, int y)
+{
+    this->impl_->jd_.set_dmy(d, m, y);
 }
 
-deepfw::core::date::date(const deepfw::core::date &other)
+deep::core::date::date(const deep::core::date &) = default;
+
+deep::core::date::date(deep::core::date &&) noexcept = default;
+deep::core::date::~date() = default;
+
+void deep::core::date::set_day(unsigned int day)
 {
-    deepfw::core::pimpl::copy_construct_data(this, &other);
+    this->impl_->jd_.set_day(day);
 }
 
-deepfw::core::date::date(deepfw::core::date &&other) noexcept (noexcept (deepfw::core::pimpl::move_construct_data(std::declval<deepfw::core::date*>(), &other)))
+unsigned int deep::core::date::get_day() const noexcept
 {
-    deepfw::core::pimpl::move_construct_data(this, &other);
+    return this->impl_->jd_.get_day();
 }
 
-deepfw::core::date::~date()
+void deep::core::date::set_month(unsigned int month)
 {
-    deepfw::core::pimpl::destruct_data(this);
+    this->impl_->jd_.set_month(month);
 }
 
-void deepfw::core::date::set_day(unsigned int day)
+unsigned int deep::core::date::get_month() const noexcept
 {
-    DEEPFW_D(this);
-    d.set_day(day);
+    return this->impl_->jd_.get_month();
 }
 
-unsigned int deepfw::core::date::get_day() const noexcept
+void deep::core::date::set_year(int year)
 {
-    DEEPFW_D(this);
-    return d.get_day();
+    this->impl_->jd_.set_year(year);
 }
 
-void deepfw::core::date::set_month(unsigned int month)
+int deep::core::date::get_year() const noexcept
 {
-    DEEPFW_D(this);
-    d.set_month(month);
+    return this->impl_->jd_.get_year();
 }
 
-unsigned int deepfw::core::date::get_month() const noexcept
-{
-    DEEPFW_D(this);
-    return d.get_month();
-}
-
-void deepfw::core::date::set_year(int year)
-{
-    DEEPFW_D(this);
-    d.set_year(year);
-}
-
-int deepfw::core::date::get_year() const noexcept
-{
-    DEEPFW_D(this);
-    return d.get_year();
-}
-
-std::string deepfw::core::date::to_string() const
+std::string deep::core::date::to_string() const
 {
     std::string str;
     int year = this->get_year();
@@ -75,80 +94,80 @@ std::string deepfw::core::date::to_string() const
     if(year < 0)
         str = "-";
 
-    str += deepfw::core::integral_to_string(deepfw::core::adjust_integral<unsigned int>(deepfw::core::absolute_number(this->get_year())), 4) + '-' +
-            deepfw::core::integral_to_string(this->get_month(), 2) + '-' +
-            deepfw::core::integral_to_string(this->get_day(), 2);
+    str += deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(deep::core::absolute_number(this->get_year())), 4) + '-' +
+            deep::core::integral_to_string(this->get_month(), 2) + '-' +
+            deep::core::integral_to_string(this->get_day(), 2);
 
     return str;
 }
 
-std::int64_t deepfw::core::date::to_julian_day() const noexcept
+long long int deep::core::date::to_julian_day() const noexcept
 {
-    DEEPFW_D(this);
-    return d.get_value_in_julian_day_number();
+    return this->impl_->jd_.get_value_in_julian_day_number();
 }
 
-deepfw::core::date deepfw::core::date::from_string(const std::string &str)
+deep::core::date deep::core::date::from_string(const std::string &str, deep::core::result_status &rs)
 {
-    static const deepfw::core::date invalid_date{0, 0, 0};
+    static const deep::core::date invalid_date{0, 0, 0};
 
     if(str.length() != 10 || str[4] != '-' || str[7] != '-') {
-        /* FIXME: set error, invalid format */
+        rs = deep::core::error_date::invalid_format;
+        rs.set_argument("expected-format", "YYYY-mm-dd");
+        rs.set_argument("received-value", str);
         return invalid_date;
     }
 
-    const auto y = deepfw::core::string_to_integral<unsigned int>(str.substr(0, 4));
-    const auto m = deepfw::core::string_to_integral<unsigned int>(str.substr(5, 2));
-    const auto d = deepfw::core::string_to_integral<unsigned int>(str.substr(8, 2));
+    const auto y = deep::core::string_to_integral<unsigned int>(str.substr(0, 4), rs);
+    if(rs.has_failed())
+            return invalid_date;
 
-    return deepfw::core::date{d, m, deepfw::core::adjust_integral<int>(y)};
+    const auto m = deep::core::string_to_integral<unsigned int>(str.substr(5, 2), rs);
+    if(rs.has_failed())
+            return invalid_date;
+
+    const auto d = deep::core::string_to_integral<unsigned int>(str.substr(8, 2), rs);
+    if(rs.has_failed())
+            return invalid_date;
+
+    return deep::core::date{d, m, deep::core::adjust_integral<int>(y)};
 }
 
-deepfw::core::date deepfw::core::date::from_julian_day(std::int64_t julian_day)
+deep::core::date deep::core::date::from_julian_day(long long int julian_day)
 {
-    deepfw::core::date d;
-    deepfw::core::pimpl::get_data(&d).set_value_in_julian_day_number(julian_day);
+    deep::core::date d;
+    d.impl_->jd_.set_value_in_julian_day_number(julian_day);
     return d;
 }
 
-bool deepfw::core::date::operator<(const deepfw::core::date &other)
+bool deep::core::date::operator<(const deep::core::date &other)
 {
     return this->to_julian_day() < other.to_julian_day();
 }
 
-bool deepfw::core::date::operator>(const deepfw::core::date &other)
+bool deep::core::date::operator>(const deep::core::date &other)
 {
     return this->to_julian_day() > other.to_julian_day();
 }
 
-bool deepfw::core::date::operator<=(const deepfw::core::date &other)
+bool deep::core::date::operator<=(const deep::core::date &other)
 {
     return this->to_julian_day() <= other.to_julian_day();
 }
 
-bool deepfw::core::date::operator>=(const deepfw::core::date &other)
+bool deep::core::date::operator>=(const deep::core::date &other)
 {
     return this->to_julian_day() >= other.to_julian_day();
 }
 
-bool deepfw::core::date::operator==(const deepfw::core::date &other)
+bool deep::core::date::operator==(const deep::core::date &other)
 {
     return this->to_julian_day() == other.to_julian_day();
 }
 
-bool deepfw::core::date::operator!=(const deepfw::core::date &other)
+bool deep::core::date::operator!=(const deep::core::date &other)
 {
     return this->to_julian_day() != other.to_julian_day();
 }
 
-deepfw::core::date &deepfw::core::date::operator=(const deepfw::core::date &other)
-{
-    deepfw::core::pimpl::copy_assign_data(this, &other);
-    return *this;
-}
-
-deepfw::core::date &deepfw::core::date::operator=(deepfw::core::date &&other) noexcept (noexcept (deepfw::core::pimpl::move_assign_data(std::declval<deepfw::core::date*>(), &other)))
-{
-    deepfw::core::pimpl::move_assign_data(this, &other);
-    return *this;
-}
+deep::core::date &deep::core::date::operator=(const deep::core::date &) = default;
+deep::core::date &deep::core::date::operator=(deep::core::date &&) noexcept = default;

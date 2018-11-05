@@ -1,6 +1,6 @@
-#include "deepfw/core/decimal.hpp"
-#include "deepfw/core/adjust_integral.hpp"
-#include "deepfw/core/math.hpp"
+#include "deep/core/decimal.hpp"
+#include "deep/core/adjust_integral.hpp"
+#include "deep/core/math.hpp"
 
 #include <cmath>
 #include <locale>
@@ -27,31 +27,35 @@ private:
 
 }
 
-deepfw::core::decimal::decimal() : factor_(0), number_(0)
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::decimal::data
 {
+    signed short int factor_;
+    signed long long int number_;
+};
+
+deep::core::decimal::decimal() = default;
+
+deep::core::decimal::decimal(signed long long number, signed short factor)
+{
+    this->impl_->number_ = number;
+    this->impl_->factor_ = factor;
 }
 
-deepfw::core::decimal::decimal(signed long long number, signed short factor)
-    : factor_(factor),
-      number_(number)
+deep::core::decimal::decimal(const deep::core::decimal &) = default;
+deep::core::decimal::decimal(deep::core::decimal &&) = default;
+deep::core::decimal::~decimal() = default;
+
+signed short deep::core::decimal::get_factor() const noexcept
 {
+    return this->impl_->factor_;
 }
 
-deepfw::core::decimal::~decimal()
+signed long long deep::core::decimal::get_number() const noexcept
 {
+    return this->impl_->number_;
 }
 
-signed short deepfw::core::decimal::get_factor() const
-{
-    return this->factor_;
-}
-
-signed long long deepfw::core::decimal::get_number() const
-{
-    return this->number_;
-}
-
-std::string deepfw::core::decimal::to_string(unsigned int len_fractional, char separator) const
+std::string deep::core::decimal::to_string(unsigned int len_fractional, char separator) const
 {
     long double numero = this->get_number() * std::pow(10.0L, this->get_factor());
 
@@ -59,37 +63,40 @@ std::string deepfw::core::decimal::to_string(unsigned int len_fractional, char s
     str.imbue(std::locale(str.getloc(), new ::lc_separator(separator)));
 
     str << std::fixed;
-    str << std::setprecision(deepfw::core::adjust_integral<int>(len_fractional)) << numero;
+    str << std::setprecision(deep::core::adjust_integral<int>(len_fractional)) << numero;
 
     return str.str();
 }
 
-deepfw::core::decimal deepfw::core::operator+(const deepfw::core::decimal &a, const deepfw::core::decimal &b)
-{
-    long long int a_number = a.get_number();
-    long long int b_number = b.get_number();
-    const short int result_factor = std::min(a.get_factor(), b.get_factor());
+deep::core::decimal& deep::core::decimal::operator=(const decimal &other) = default;
+deep::core::decimal& deep::core::decimal::operator=(decimal &&other) = default;
 
-    if(a.get_factor() > result_factor)
-        a_number *= static_cast<long long int>(std::pow(10.0L, a.get_factor() - result_factor));
+deep::core::decimal deep::core::decimal::operator+(const deep::core::decimal &b)
+{
+    long long int a_number = this->get_number();
+    long long int b_number = b.get_number();
+    const short int result_factor = std::min(this->get_factor(), b.get_factor());
+
+    if(this->get_factor() > result_factor)
+        a_number *= static_cast<long long int>(std::pow(10.0L, this->get_factor() - result_factor));
 
     if(b.get_factor() > result_factor)
         b_number *= static_cast<long long int>(std::pow(10.0L, b.get_factor() - result_factor));
 
-    return deepfw::core::decimal(a_number + b_number, result_factor);
+    return deep::core::decimal(a_number + b_number, result_factor);
 }
 
-deepfw::core::decimal deepfw::core::operator-(const deepfw::core::decimal &a, const deepfw::core::decimal &b)
+deep::core::decimal deep::core::decimal::operator-(const deep::core::decimal &b)
 {
-    long long int a_number = a.get_number();
+    long long int a_number = this->get_number();
     long long int b_number = b.get_number();
-    const short int result_factor = std::min(a.get_factor(), b.get_factor());
+    const short int result_factor = std::min(this->get_factor(), b.get_factor());
 
-    if(a.get_factor() > result_factor)
-        a_number *= static_cast<long long int>(std::pow(10.0L, a.get_factor() - result_factor));
+    if(this->get_factor() > result_factor)
+        a_number *= static_cast<long long int>(std::pow(10.0L, this->get_factor() - result_factor));
 
     if(b.get_factor() > result_factor)
         b_number *= static_cast<long long int>(std::pow(10.0L, b.get_factor() - result_factor));
 
-    return deepfw::core::decimal(a_number - b_number, result_factor);
+    return deep::core::decimal(a_number - b_number, result_factor);
 }

@@ -1,8 +1,9 @@
-#include "deepfw/core/datetime.hpp"
-#include "deepfw/core/utility.hpp"
+#include "deep/core/datetime.hpp"
+#include "deep/core/utility.hpp"
 
-#include "deepfw/core/detail/datetime.hpp"
-#include "deepfw/core/adjust_integral.hpp"
+#include "deep/core/detail/datetime.hpp"
+#include "deep/core/adjust_integral.hpp"
+#include "deep/core/integral.hpp"
 
 #if defined(WIN32) || defined(_WIN32) || defined(__WIN32__)
 #include <windows.h>
@@ -12,79 +13,96 @@
 
 #include <regex>
 
-DEEPFW_DEFINE_PIMPL(deepfw::core::datetime, deepfw::core::detail::timestamp)
+namespace {
 
-deepfw::core::datetime::datetime()
+class error_datetime_category final : public deep::core::result_category
 {
-    deepfw::core::pimpl::construct_data(this);
+public:
+    const char *get_name() const noexcept override {
+        return "deep-core-error-datetime";
+    }
+
+    std::string get_message(deep::core::result_severity, int value) const override {
+        switch(static_cast<deep::core::error_datetime>(value)) {
+        case deep::core::error_datetime::invalid_format:
+            return "O formato informado está fora do esperado";
+        }
+
+        return {};
+    }
+};
+
 }
 
-deepfw::core::datetime::datetime(const deepfw::core::date &d, const deepfw::core::time &t, int offset)
-{
-    deepfw::core::detail::timestamp ts;
-    ts.set_julian_day(d.to_julian_day());
-    ts.set_time_in_msecs(t.to_milliseconds());
-    ts.set_offset(offset);
+namespace deep {
+namespace core {
+DEEPBASE_VERSIONNAMESPACE_BEGIN
 
-    deepfw::core::pimpl::construct_data(this, ts);
+template <> struct result_category_for_enum<deep::core::error_datetime>
+{
+    static deep::core::result_category& get(const deep::core::error_datetime &) noexcept {
+        static error_datetime_category e;
+        return e;
+    }
+};
+
+DEEPBASE_VERSIONNAMESPACE_END
+} /* core */
+} /* deep */
+
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::datetime::data
+{
+    deep::core::detail::timestamp ts_;
+};
+
+deep::core::datetime::datetime() = default;
+
+deep::core::datetime::datetime(const deep::core::date &d, const deep::core::time &t, int offset)
+{
+    this->impl_->ts_.set_julian_day(d.to_julian_day());
+    this->impl_->ts_.set_time_in_msecs(t.to_milliseconds());
+    this->impl_->ts_.set_offset(offset);
 }
 
-deepfw::core::datetime::datetime(const deepfw::core::datetime &other)
+deep::core::datetime::datetime(const deep::core::datetime &) = default;
+deep::core::datetime::datetime(deep::core::datetime &&) noexcept (noexcept (std::is_nothrow_move_constructible<deep::core::detail::timestamp>::value)) = default;
+deep::core::datetime::~datetime() = default;
+
+void deep::core::datetime::set_date(const deep::core::date &date)
 {
-    deepfw::core::pimpl::copy_construct_data(this, &other);
+    this->impl_->ts_.set_julian_day(date.to_julian_day());
 }
 
-deepfw::core::datetime::datetime(deepfw::core::datetime &&other) noexcept (noexcept (deepfw::core::pimpl::move_construct_data(std::declval<deepfw::core::datetime*>(), &other)))
+deep::core::date deep::core::datetime::get_date() const noexcept
 {
-    deepfw::core::pimpl::move_construct_data(this, &other);
+    return deep::core::date::from_julian_day(this->impl_->ts_.get_julian_day());
 }
 
-deepfw::core::datetime::~datetime()
+void deep::core::datetime::set_time(const deep::core::time &time)
 {
-    deepfw::core::pimpl::destruct_data(this);
+    this->impl_->ts_.set_time_in_msecs(time.to_milliseconds());
 }
 
-void deepfw::core::datetime::set_date(const deepfw::core::date &date)
+deep::core::time deep::core::datetime::get_time() const noexcept
 {
-    DEEPFW_D(this);
-    d.set_julian_day(date.to_julian_day());
+    return deep::core::time::from_milliseconds(this->impl_->ts_.get_time_in_msecs());
 }
 
-deepfw::core::date deepfw::core::datetime::get_date() const noexcept
+void deep::core::datetime::set_offset(int offset)
 {
-    DEEPFW_D(this);
-    return deepfw::core::date::from_julian_day(d.get_julian_day());
+    this->impl_->ts_.set_offset(offset);
 }
 
-void deepfw::core::datetime::set_time(const deepfw::core::time &time)
+int deep::core::datetime::get_offset() const noexcept
 {
-    DEEPFW_D(this);
-    d.set_time_in_msecs(time.to_milliseconds());
+    return this->impl_->ts_.get_offset();
 }
 
-deepfw::core::time deepfw::core::datetime::get_time() const noexcept
-{
-    DEEPFW_D(this);
-    return deepfw::core::time::from_milliseconds(d.get_time_in_msecs());
-}
-
-void deepfw::core::datetime::set_offset(int offset)
-{
-    DEEPFW_D(this);
-    d.set_offset(offset);
-}
-
-int deepfw::core::datetime::get_offset() const noexcept
-{
-    DEEPFW_D(this);
-    return d.get_offset();
-}
-
-std::string deepfw::core::datetime::to_string() const
+std::string deep::core::datetime::to_string() const
 {
     /* https://tools.ietf.org/html/rfc3339 */
 
-    deepfw::core::time time = this->get_time();
+    deep::core::time time = this->get_time();
     time.set_milliseconds(0);
     std::string str = this->get_date().to_string() + 'T' + time.to_string();
 
@@ -102,42 +120,48 @@ std::string deepfw::core::datetime::to_string() const
         }
 
         uoff /= 60;
-        str += deepfw::core::integral_to_string(uoff / 60, 2);
+        str += deep::core::integral_to_string(uoff / 60, 2);
         str += ':';
-        str += deepfw::core::integral_to_string(uoff % 60, 2);
+        str += deep::core::integral_to_string(uoff % 60, 2);
     }
 
     return str;
 }
 
-long long int deepfw::core::datetime::to_msecs_since_epoch() const
+long long int deep::core::datetime::to_msecs_since_epoch() const
 {
-    DEEPFW_D(this);
-    return d.get_msec_since_epoch();
+    return this->impl_->ts_.get_msec_since_epoch();
 }
 
-deepfw::core::datetime deepfw::core::datetime::to_offset(int secs_offset)
+deep::core::datetime deep::core::datetime::to_offset(int secs_offset)
 {
-    DEEPFW_D(this);
-    deepfw::core::datetime dt = deepfw::core::datetime::from_msecs_since_epoch(d.get_msec_since_epoch() + (secs_offset * 1000));
+    deep::core::datetime dt = deep::core::datetime::from_msecs_since_epoch(this->impl_->ts_.get_msec_since_epoch() + (secs_offset * 1000));
     dt.set_offset(secs_offset);
     return dt;
 }
 
-deepfw::core::datetime deepfw::core::datetime::from_string(const std::string &str)
+deep::core::datetime deep::core::datetime::from_string(const std::string &str, deep::core::result_status &rs)
 {
-    static const deepfw::core::datetime invalid_dt{{0,0,0},{0,0,0},0};
+    static const deep::core::datetime invalid_dt{{0,0,0},{0,0,0},0};
 
     std::regex dt_regex{"^ *(\\d{4}-\\d{2}-\\d{2})T(\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?)(Z|(?:\\+|-)\\d{2}:\\d{2}) *$"};
     std::smatch dt_match;
 
     if(!std::regex_match(str, dt_match, dt_regex)) {
-        /* FIXME: set error, invalid format */
+        rs = deep::core::error_datetime::invalid_format;
+        rs.set_argument("expected_format", "YYYY-mm-ddTHH:MM:SS[.sssss](Z|(+|-)HH:MM)");
+        rs.set_argument("received_value", str);
         return invalid_dt;
     }
 
-    const deepfw::core::date d = deepfw::core::date::from_string(dt_match[1]);
-    const deepfw::core::time t = deepfw::core::time::from_string(dt_match[2]);
+    const deep::core::date d = deep::core::date::from_string(dt_match[1], rs);
+    if(rs.has_failed())
+        return {};
+
+    const deep::core::time t = deep::core::time::from_string(dt_match[2], rs);
+    if(rs.has_failed())
+        return {};
+
     const std::string off_str = dt_match[3];
 
     int off_int = 0;
@@ -156,32 +180,32 @@ deepfw::core::datetime deepfw::core::datetime::from_string(const std::string &st
             off_int *= -1;
     }
 
-    return deepfw::core::datetime{d, t, off_int};
+    return deep::core::datetime{d, t, off_int};
 }
 
-deepfw::core::datetime deepfw::core::datetime::from_msecs_since_epoch(std::int64_t msecs_since_epoch)
+deep::core::datetime deep::core::datetime::from_msecs_since_epoch(long long int msecs_since_epoch)
 {
-    deepfw::core::detail::timestamp t;
+    deep::core::detail::timestamp t;
     t.set_epoch_in_msecs(msecs_since_epoch);
 
-    deepfw::core::datetime dt;
-    deepfw::core::pimpl::get_data(&dt) = t;
+    deep::core::datetime dt;
+    dt.impl_->ts_ = t;
 
     return dt;
 }
 
-deepfw::core::datetime deepfw::core::datetime::now()
+deep::core::datetime deep::core::datetime::now()
 {
-    deepfw::core::detail::timestamp ts;
+    deep::core::detail::timestamp ts;
 
 #if defined(WIN32) || defined(_WIN32) || defined(__WIN32__)
     SYSTEMTIME st;
     std::memset(&st, 0, sizeof(SYSTEMTIME));
 
-    deepfw::core::detail::julian_day_number jd;
-    jd.set_dmy(st.wDay, st.wMonth, st.wYear);
+    deep::core::detail::julian_day_number jd;
+    this->impl_->ts_.set_dmy(st.wDay, st.wMonth, st.wYear);
 
-    ts.set_julian_day(jd.get_value_in_julian_day_number());
+    ts.set_julian_day(jthis->impl_->ts_.get_value_in_julian_day_number());
     ts.set_time_in_msecs(((st.wHour * 60 * 60) + (st.wMinute * 60) + st.wSecond) * 1000 + st.wMilliseconds);
 #else
     timeval tv;
@@ -189,50 +213,41 @@ deepfw::core::datetime deepfw::core::datetime::now()
     ts.set_epoch_in_msecs(tv.tv_sec * 1000); /* passa o argumento em millisegundos */
 #endif
 
-    deepfw::core::date d = deepfw::core::date::from_julian_day(ts.get_julian_day());
-    deepfw::core::time t = deepfw::core::time::from_milliseconds(ts.get_time_in_msecs());
+    deep::core::date d = deep::core::date::from_julian_day(ts.get_julian_day());
+    deep::core::time t = deep::core::time::from_milliseconds(ts.get_time_in_msecs());
 
-    return deepfw::core::datetime{d, t, 0};
+    return deep::core::datetime{d, t, 0};
 }
 
-bool deepfw::core::datetime::operator>(const deepfw::core::datetime &other)
+bool deep::core::datetime::operator>(const deep::core::datetime &other)
 {
     return this->to_msecs_since_epoch() > other.to_msecs_since_epoch();
 }
 
-bool deepfw::core::datetime::operator<(const deepfw::core::datetime &other)
+bool deep::core::datetime::operator<(const deep::core::datetime &other)
 {
     return this->to_msecs_since_epoch() < other.to_msecs_since_epoch();
 }
 
-bool deepfw::core::datetime::operator>=(const deepfw::core::datetime &other)
+bool deep::core::datetime::operator>=(const deep::core::datetime &other)
 {
     return this->to_msecs_since_epoch() >= other.to_msecs_since_epoch();
 }
 
-bool deepfw::core::datetime::operator<=(const deepfw::core::datetime &other)
+bool deep::core::datetime::operator<=(const deep::core::datetime &other)
 {
     return this->to_msecs_since_epoch() <= other.to_msecs_since_epoch();
 }
 
-bool deepfw::core::datetime::operator==(const deepfw::core::datetime &other)
+bool deep::core::datetime::operator==(const deep::core::datetime &other)
 {
     return this->to_msecs_since_epoch() == other.to_msecs_since_epoch();
 }
 
-bool deepfw::core::datetime::operator!=(const deepfw::core::datetime &other)
+bool deep::core::datetime::operator!=(const deep::core::datetime &other)
 {
     return this->to_msecs_since_epoch() != other.to_msecs_since_epoch();
 }
 
-deepfw::core::datetime &deepfw::core::datetime::operator=(const deepfw::core::datetime &other)
-{
-    deepfw::core::pimpl::copy_assign_data(this, &other);
-    return *this;
-}
-
-deepfw::core::datetime &deepfw::core::datetime::operator=(deepfw::core::datetime &&other) noexcept  (noexcept (deepfw::core::pimpl::move_assign_data(std::declval<deepfw::core::datetime*>(), &other)))
-{
-    deepfw::core::pimpl::move_assign_data(this, &other);
-    return *this;
-}
+deep::core::datetime &deep::core::datetime::operator=(const deep::core::datetime &) = default;
+deep::core::datetime &deep::core::datetime::operator=(deep::core::datetime &&other) noexcept  (noexcept (std::is_nothrow_move_assignable<deep::core::detail::timestamp>::value)) = default;

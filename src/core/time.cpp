@@ -1,82 +1,102 @@
-#include "deepfw/core/time.hpp"
-#include "deepfw/core/utility.hpp"
+#include "deep/core/time.hpp"
+#include "deep/core/utility.hpp"
+#include "deep/core/integral.hpp"
+#include "deep/core/detail/datetime.hpp"
 
-#include "deepfw/core/detail/datetime.hpp"
+namespace {
 
-DEEPFW_DEFINE_PIMPL(deepfw::core::time, deepfw::core::detail::time_in_msecs)
-
-deepfw::core::time::time()
+class error_time_category final : public deep::core::result_category
 {
-    deepfw::core::pimpl::construct_data(this);
+public:
+    const char *get_name() const noexcept override {
+        return "deep-core-error-time";
+    }
+
+    std::string get_message(deep::core::result_severity, int value) const override {
+        switch(static_cast<deep::core::error_time>(value)) {
+        case deep::core::error_time::invalid_format:
+            return "O formato informado está fora do esperado";
+        }
+
+        return {};
+    }
+};
+
 }
 
-deepfw::core::time::time(const deepfw::core::time &other)
+namespace deep {
+namespace core {
+DEEPBASE_VERSIONNAMESPACE_BEGIN
+
+template <> struct result_category_for_enum<deep::core::error_time>
 {
-    deepfw::core::pimpl::copy_construct_data(this, &other);
+    static deep::core::result_category& get(const deep::core::error_time &) noexcept {
+        static error_time_category e;
+        return e;
+    }
+};
+
+DEEPBASE_VERSIONNAMESPACE_END
+} /* core */
+} /* deep */
+
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::time::data
+{
+    deep::core::detail::time_in_msecs tm_;
+};
+
+deep::core::time::time() = default;
+deep::core::time::time(const deep::core::time &) = default;
+deep::core::time::time(deep::core::time &&) noexcept (noexcept(std::is_nothrow_move_constructible<deep::core::time::data>::value)) = default;
+
+deep::core::time::time(int hour, unsigned int minute, unsigned int second, unsigned int milliseconds)
+{
+    this->impl_->tm_.set_hms(hour, minute, second, milliseconds);
 }
 
-deepfw::core::time::time(deepfw::core::time &&other) noexcept (noexcept (deepfw::core::pimpl::move_construct_data(std::declval<deepfw::core::time*>(), &other)))
+deep::core::time::~time() = default;
+
+void deep::core::time::set_hour(int hour)
 {
-    deepfw::core::pimpl::move_construct_data(this, &other);
+    this->impl_->tm_.set_hour(hour);
 }
 
-deepfw::core::time::time(int hour, unsigned int minute, unsigned int second, unsigned int milliseconds)
+int deep::core::time::get_hour() const noexcept
 {
-    deepfw::core::detail::time_in_msecs t;
-    t.set_hms(hour, minute, second, milliseconds);
-
-    deepfw::core::pimpl::construct_data(this, t);
+    return this->impl_->tm_.get_hour();
 }
 
-void deepfw::core::time::set_hour(int hour)
+void deep::core::time::set_minute(unsigned int minute)
 {
-    DEEPFW_D(this);
-    d.set_hour(hour);
+    this->impl_->tm_.set_minute(minute);
 }
 
-int deepfw::core::time::get_hour() const noexcept
+unsigned int deep::core::time::get_minute() const noexcept
 {
-    DEEPFW_D(this);
-    return d.get_hour();
+    return this->impl_->tm_.get_minute();
 }
 
-void deepfw::core::time::set_minute(unsigned int minute)
+void deep::core::time::set_second(unsigned int second)
 {
-    DEEPFW_D(this);
-    d.set_minute(minute);
+    this->impl_->tm_.set_second(second);
 }
 
-unsigned int deepfw::core::time::get_minute() const noexcept
+unsigned int deep::core::time::get_second() const noexcept
 {
-    DEEPFW_D(this);
-    return d.get_minute();
+    return this->impl_->tm_.get_second();
 }
 
-void deepfw::core::time::set_second(unsigned int second)
+void deep::core::time::set_milliseconds(unsigned int milliseconds)
 {
-    DEEPFW_D(this);
-    d.set_second(second);
+    this->impl_->tm_.set_milliseconds(milliseconds);
 }
 
-unsigned int deepfw::core::time::get_second() const noexcept
+unsigned int deep::core::time::get_milliseconds() const noexcept
 {
-    DEEPFW_D(this);
-    return d.get_second();
+    return this->impl_->tm_.get_milliseconds();
 }
 
-void deepfw::core::time::set_milliseconds(unsigned int milliseconds)
-{
-    DEEPFW_D(this);
-    d.set_milliseconds(milliseconds);
-}
-
-unsigned int deepfw::core::time::get_milliseconds() const noexcept
-{
-    DEEPFW_D(this);
-    return d.get_milliseconds();
-}
-
-std::string deepfw::core::time::to_string() const
+std::string deep::core::time::to_string() const
 {
     std::string str;
 
@@ -84,92 +104,97 @@ std::string deepfw::core::time::to_string() const
     if(hour < 0)
         str = "-";
 
-    str += deepfw::core::integral_to_string(deepfw::core::adjust_integral<unsigned int>(deepfw::core::absolute_number(hour)), 2) + ":" +
-            deepfw::core::integral_to_string(this->get_minute(), 2) + ':' +
-            deepfw::core::integral_to_string(this->get_second(), 2);
+    str += deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(deep::core::absolute_number(hour)), 2) + ":" +
+            deep::core::integral_to_string(this->get_minute(), 2) + ':' +
+            deep::core::integral_to_string(this->get_second(), 2);
 
     if(this->get_milliseconds() > 0) {
         str += '.';
-        str += deepfw::core::integral_to_string(this->get_milliseconds(), 3);
+        str += deep::core::integral_to_string(this->get_milliseconds(), 3);
     }
 
     return str;
 }
 
-std::int32_t deepfw::core::time::to_milliseconds() const
+std::int32_t deep::core::time::to_milliseconds() const
 {
-    DEEPFW_D(this);
-    return d.get_value_in_milliseconds();
+    return this->impl_->tm_.get_value_in_milliseconds();
 }
 
-deepfw::core::time deepfw::core::time::from_string(const std::string &str)
+deep::core::time deep::core::time::from_string(const std::string &str, deep::core::result_status &rs)
 {
-    static const deepfw::core::time invalid_time{0, 0, 0};
+    static const deep::core::time invalid_time{0, 0, 0};
 
     if(str.length() < 8 || str.length() == 9 || str[2] != ':' || str[5] != ':' || (str.length() > 8 && str[8] != '.')) {
-        /* FIXME: set error, invalid format */
+        rs = deep::core::error_time::invalid_format;
+        rs.set_argument("expected-format", "HH:MM:SS[.ssssssss]");
+        rs.set_argument("received-value", str);
         return invalid_time;
     }
 
     /* 01234567890123456 */
     /* 00:00:00.00000000 */
 
-    int h = deepfw::core::adjust_integral<int>(deepfw::core::string_to_integral<unsigned int>(str.substr(0, 2)));
-    const auto m = deepfw::core::string_to_integral<unsigned int>(str.substr(3, 2));
-    const auto s = deepfw::core::string_to_integral<unsigned int>(str.substr(6, 2));
+    unsigned int temp = deep::core::string_to_integral<unsigned int>(str.substr(0, 2), rs);
+    if(rs.has_failed())
+        return invalid_time;
+
+    int h = deep::core::adjust_integral<int>(temp);
+    const auto m = deep::core::string_to_integral<unsigned int>(str.substr(3, 2), rs);
+    if(rs.has_failed())
+        return invalid_time;
+
+    const auto s = deep::core::string_to_integral<unsigned int>(str.substr(6, 2), rs);
+    if(rs.has_failed())
+        return invalid_time;
+
     unsigned int ms = 0;
 
-    if(str.length() > 8)
-        ms = deepfw::core::string_to_integral<unsigned int>(str.substr(9));
+    if(str.length() > 8) {
+        ms = deep::core::string_to_integral<unsigned int>(str.substr(9), rs);
+        if(rs.has_failed())
+            return invalid_time;
+    }
 
-    return deepfw::core::time{h, m, s, ms};
+    return deep::core::time{h, m, s, ms};
 }
 
-deepfw::core::time deepfw::core::time::from_milliseconds(std::int32_t milliseconds)
+deep::core::time deep::core::time::from_milliseconds(std::int32_t milliseconds)
 {
-    deepfw::core::time t;
-    deepfw::core::pimpl::get_data(&t).set_value_in_milliseconds(milliseconds);
+    deep::core::time t;
+    t.impl_->tm_.set_value_in_milliseconds(milliseconds);
     return t;
 }
 
-bool deepfw::core::time::operator<(const deepfw::core::time &other)
+bool deep::core::time::operator<(const deep::core::time &other)
 {
     return this->to_milliseconds() < other.to_milliseconds();
 }
 
-bool deepfw::core::time::operator>(const deepfw::core::time &other)
+bool deep::core::time::operator>(const deep::core::time &other)
 {
     return this->to_milliseconds() > other.to_milliseconds();
 }
 
-bool deepfw::core::time::operator<=(const deepfw::core::time &other)
+bool deep::core::time::operator<=(const deep::core::time &other)
 {
     return this->to_milliseconds() <= other.to_milliseconds();
 }
 
-bool deepfw::core::time::operator>=(const deepfw::core::time &other)
+bool deep::core::time::operator>=(const deep::core::time &other)
 {
     return this->to_milliseconds() >= other.to_milliseconds();
 }
 
-bool deepfw::core::time::operator==(const deepfw::core::time &other)
+bool deep::core::time::operator==(const deep::core::time &other)
 {
     return this->to_milliseconds() == other.to_milliseconds();
 }
 
-bool deepfw::core::time::operator!=(const deepfw::core::time &other)
+bool deep::core::time::operator!=(const deep::core::time &other)
 {
     return this->to_milliseconds() != other.to_milliseconds();
 }
 
-deepfw::core::time &deepfw::core::time::operator=(const deepfw::core::time &other)
-{
-    deepfw::core::pimpl::copy_assign_data(this, &other);
-    return *this;
-}
-
-deepfw::core::time &deepfw::core::time::operator=(deepfw::core::time &&other) noexcept (noexcept (deepfw::core::pimpl::move_assign_data(std::declval<deepfw::core::time*>(), &other)))
-{
-    deepfw::core::pimpl::move_assign_data(this, &other);
-    return *this;
-}
+deep::core::time &deep::core::time::operator=(const deep::core::time &) = default;
+deep::core::time &deep::core::time::operator=(deep::core::time &&) noexcept (noexcept (std::is_nothrow_move_assignable<deep::core::time::data>::value)) = default;

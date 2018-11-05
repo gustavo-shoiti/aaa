@@ -1,0 +1,489 @@
+#ifndef DEEP_CORE_TYPETRAITS_HPP_INCLUDED
+#define DEEP_CORE_TYPETRAITS_HPP_INCLUDED
+
+#include "deep/core/config.hpp"
+
+#include <type_traits>
+#include <utility>
+#include <functional>
+
+/*
+* Antes do C++17 as "exception specifications" não faziam parte do tipo das funções.
+* Isso torna impossível implementar algo 100% compatível com o std::is_nothrow_invocable[_r]
+* no C++11 ou C++14.
+*
+* A macro abaixo pode ser descomentada para habilitar o deep::core::is_nothrow_invocable[_r]
+* mais isso não é recomendável porque pode gerar incompatibilidade binária entre libs compiladas
+* no C++17 (ou superior) e no C++14 (ou inferior).
+*/
+//#define DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE 1
+
+namespace deep {
+namespace core {
+DEEPBASE_VERSIONNAMESPACE_BEGIN
+
+/* [C++20]: std::remove_cvref */
+template <typename T> struct remove_cvref {
+    using type = std::remove_cv_t<std::remove_reference_t<T>>;
+};
+
+template <typename T>
+using remove_cvref_t = typename deep::core::remove_cvref<T>::type;
+
+/* [C++17]: std::conjunction */
+template <typename...> struct conjunction;
+template <> struct conjunction<> : std::true_type {};
+template <typename B> struct conjunction<B> : B {};
+
+template <typename B0, typename B1>
+struct conjunction<B0, B1> : std::conditional_t<bool(B0::value), B1, B0>
+{
+};
+
+template <typename B0, typename B1, typename B2, typename... BN>
+struct conjunction<B0, B1, B2, BN...> : std::conditional_t<bool(B0::value), deep::core::conjunction<B1, B2, BN...>, B0>
+{
+};
+
+/* [C++17]: std::disjunction */
+template <typename...> struct disjunction;
+template <> struct disjunction<> : std::false_type {};
+template <typename B> struct disjunction<B> : B {};
+
+template <typename B0, typename B1>
+struct disjunction<B0, B1> : std::conditional_t<bool(B0::value), B0, B1>
+{
+};
+
+template <typename B0, typename B1, typename B2, typename... BN>
+struct disjunction<B0, B1, B2, BN...> : std::conditional_t<bool(B0::value), B0, deep::core::disjunction<B1, B2, BN...>>
+{
+};
+
+/* [C++17]: std::negation */
+template <typename B>
+struct negation : std::conditional_t<bool(B::value), std::false_type, std::true_type>
+{
+};
+
+namespace detail {
+
+struct is_refereceable_impl
+{
+    struct dummy_t {};
+
+    template <typename T> static T &test(int);
+    template <typename T> static dummy_t test(...);
+};
+
+template <typename T>
+struct is_refereceable : std::integral_constant<bool, !std::is_same<decltype(is_refereceable_impl::test<T>(0)), is_refereceable_impl::dummy_t>::value>
+{
+};
+
+template <typename T> struct is_reference_wrapper : std::false_type {};
+template <typename T> struct is_reference_wrapper<std::reference_wrapper<T>> : std::true_type {};
+
+template <typename T, typename U, bool BothTypesAreVoid = std::is_void<T>::value && std::is_void<U>::value>
+struct is_swappable_with_impl;
+
+template <typename T, typename U>
+struct is_swappable_with_impl<T, U, true> : std::false_type {};
+
+template <typename T, typename U>
+struct is_swappable_with_impl<T, U, false>
+{
+private:
+    struct dummy_t {};
+
+    template <typename L, typename R>
+    static decltype(swap(std::declval<L>(), std::declval<R>())) test(int);
+
+    template <typename, typename>
+    static is_swappable_with_impl::dummy_t test(long);
+
+    using swap_return_type_1 = decltype(is_swappable_with_impl::test<T, U>(0));
+    using swap_return_type_2 = decltype(is_swappable_with_impl::test<U, T>(0));
+
+public:
+    static constexpr bool value = !std::is_same<is_swappable_with_impl::swap_return_type_1, is_swappable_with_impl::dummy_t>::value &&
+                                  !std::is_same<is_swappable_with_impl::swap_return_type_2, is_swappable_with_impl::dummy_t>::value;
+};
+
+template <typename T, typename U, bool IsSwappable = deep::core::detail::is_swappable_with_impl<T, U>::value>
+struct is_nothrow_swappable_with_impl;
+
+template <typename T, typename U>
+struct is_nothrow_swappable_with_impl<T, U, false> : std::false_type {};
+
+template <typename T, typename U>
+struct is_nothrow_swappable_with_impl<T, U, true> {
+    static constexpr bool value = noexcept(swap(std::declval<T>(), std::declval<U>())) &&
+                                  noexcept(swap(std::declval<U>(), std::declval<T>()));
+};
+
+/* Esta struct contém os detalhes de implementação da expressão INVOKE() definido no n4762 (item 19.14.3, paragrafo 1) */
+template <typename Func> struct invoke_traits_base
+{
+    using functor_type = Func;
+
+    template <typename... Args>
+    static constexpr std::enable_if_t<sizeof...(Args) == 0, bool> first_argument_is_a_reference_wrapper() noexcept {
+        return false;
+    }
+
+    template <typename... Args>
+    static constexpr std::enable_if_t<sizeof...(Args) != 0, bool> first_argument_is_a_reference_wrapper() noexcept {
+        return deep::core::detail::is_reference_wrapper<deep::core::remove_cvref_t<std::tuple_element_t<0, std::tuple<Args...>>>>::value;
+    }
+};
+
+template <typename Func> struct invoke_traits_impl : deep::core::detail::invoke_traits_base<Func>
+{
+    template <typename...>
+    static constexpr bool first_argument_can_be_used_as_an_object() noexcept {
+        return false;
+    }
+};
+
+template <typename MemberType, typename ClassType>
+struct invoke_traits_impl<MemberType ClassType:: *> : deep::core::detail::invoke_traits_base<MemberType ClassType:: *>
+{
+    using class_type = ClassType;
+    using member_type = MemberType;
+
+    template <typename... Args>
+    static constexpr std::enable_if_t<sizeof...(Args) == 0, bool> first_argument_can_be_used_as_an_object() noexcept {
+        return false;
+    }
+
+    template <typename... Args>
+    static constexpr std::enable_if_t<sizeof...(Args) != 0, bool> first_argument_can_be_used_as_an_object() noexcept {
+        return std::is_base_of<invoke_traits_impl::class_type, std::remove_reference_t<std::tuple_element_t<0, std::tuple<Args...>>>>::value;
+    }
+};
+
+template <typename Func> struct invoke_traits : private deep::core::detail::invoke_traits_impl<std::decay_t<Func>>
+{
+private:
+    using base_type = deep::core::detail::invoke_traits_impl<std::decay_t<Func>>;
+
+public:
+    using functor_type = typename base_type::functor_type;
+
+    template <typename... Args>
+    static constexpr bool satisfy_the_bullet_1() noexcept {
+        return std::is_member_function_pointer<invoke_traits::functor_type>::value &&
+               base_type::template first_argument_can_be_used_as_an_object<Args...>();
+    }
+
+    template <typename... Args>
+    static constexpr bool satisfy_the_bullet_2() noexcept {
+        return std::is_member_function_pointer<invoke_traits::functor_type>::value &&
+               base_type::template first_argument_is_a_reference_wrapper<Args...>();
+    }
+
+    template <typename... Args>
+    static constexpr bool satisfy_the_bullet_3() noexcept {
+        return std::is_member_function_pointer<invoke_traits::functor_type>::value &&
+               !invoke_traits::satisfy_the_bullet_1<Args...>() &&
+               !invoke_traits::satisfy_the_bullet_2<Args...>();
+    }
+
+    template <typename... Args>
+    static constexpr bool satisfy_the_bullet_4() noexcept {
+        return sizeof...(Args) == 1 &&
+               std::is_member_object_pointer<invoke_traits::functor_type>::value &&
+               base_type::template first_argument_can_be_used_as_an_object<Args...>();
+    }
+
+    template <typename... Args>
+    static constexpr bool satisfy_the_bullet_5() noexcept {
+        return sizeof...(Args) == 0 &&
+               std::is_member_object_pointer<invoke_traits::functor_type>::value &&
+               base_type::template first_argument_is_a_reference_wrapper<Args...>();
+    }
+
+    template <typename... Args>
+    static constexpr bool satisfy_the_bullet_6() noexcept {
+        return sizeof...(Args) == 1 &&
+               std::is_member_object_pointer<invoke_traits::functor_type>::value &&
+               !invoke_traits::satisfy_the_bullet_4<Args...>() &&
+               !invoke_traits::satisfy_the_bullet_5<Args...>();
+    }
+
+    template <typename... Args>
+    static constexpr bool satisfy_the_bullet_7() noexcept {
+        return !invoke_traits::satisfy_the_bullet_1<Args...>() &&
+               !invoke_traits::satisfy_the_bullet_2<Args...>() &&
+               !invoke_traits::satisfy_the_bullet_3<Args...>() &&
+               !invoke_traits::satisfy_the_bullet_4<Args...>() &&
+               !invoke_traits::satisfy_the_bullet_5<Args...>() &&
+               !invoke_traits::satisfy_the_bullet_6<Args...>();
+    }
+};
+
+struct invoke_impl
+{
+private:
+    struct dummy_t {};
+    struct any_t { any_t(...); };
+
+    template <typename T, typename = void> struct can_be_used_in_invoke_impl : std::false_type {};
+    template <typename T> struct can_be_used_in_invoke_impl<T, decltype(void(sizeof(T)))> : std::true_type {};
+
+    template <typename T> struct can_be_used_in_invoke : std::conditional_t<std::is_void<T>::value, std::true_type, invoke_impl::can_be_used_in_invoke_impl<T>> {};
+
+    template <typename R, typename... Args>
+    struct can_be_used_in_invoke<R(*)(Args...)> : deep::core::conjunction<
+                                                      invoke_impl::can_be_used_in_invoke<R>,
+                                                      invoke_impl::can_be_used_in_invoke<Args>...
+                                                  > {};
+
+    template <typename R, typename C, typename... Args>
+    struct can_be_used_in_invoke<R (C::*)(Args...)> : deep::core::conjunction<
+                                                          invoke_impl::can_be_used_in_invoke<R>,
+                                                          invoke_impl::can_be_used_in_invoke<C>,
+                                                          invoke_impl::can_be_used_in_invoke<Args>...
+                                                      > {};
+
+    template <typename R, typename C>
+    struct can_be_used_in_invoke<R C::*> : deep::core::conjunction<
+                                               invoke_impl::can_be_used_in_invoke<R>,
+                                               invoke_impl::can_be_used_in_invoke<C>
+                                           > {};
+
+    template <typename R, typename... Args> struct can_be_used_in_invoke<R(&)(Args...)> : invoke_impl::can_be_used_in_invoke<R(*)(Args...)> {};
+    template <typename R, typename... Args> struct can_be_used_in_invoke<R(&&)(Args...)> : invoke_impl::can_be_used_in_invoke<R(*)(Args...)> {};
+    template <typename T> struct can_be_used_in_invoke<T &> : invoke_impl::can_be_used_in_invoke<T> {};
+    template <typename T> struct can_be_used_in_invoke<T &&> : invoke_impl::can_be_used_in_invoke<T> {};
+
+public:
+    template <typename... Args>
+    static invoke_impl::dummy_t do_invoke(invoke_impl::any_t, Args&&...);
+
+    template <typename... Args>
+    static invoke_impl::dummy_t do_invoke_constexpr(invoke_impl::any_t, Args&&...);
+
+#define DEEPBASE_GENERATE_INVOKE_BODY(...) \
+    noexcept(noexcept(__VA_ARGS__)) -> decltype(__VA_ARGS__) \
+    { \
+        return __VA_ARGS__; \
+    }
+
+    template <
+        typename Func,
+        typename Class,
+        typename... Args,
+        std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_1<Class &&, Args&&...>(), int> = 0
+    > static auto do_invoke(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY((std::forward<Class>(obj).*f)(std::forward<Args>(a)...))
+
+    template <
+        typename Func,
+        typename Class,
+        typename... Args,
+        std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_1<Class &&, Args&&...>(), int> = 0
+    > static constexpr auto do_invoke_constexpr(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY((std::forward<Class>(obj).*f)(std::forward<Args>(a)...))
+
+    template <
+        typename Func,
+        typename Class,
+        typename... Args,
+        std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_2<Class &&, Args&&...>(), int> = 0
+    > static auto do_invoke(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY((obj.get().*f)(std::forward<Args>(a)...))
+
+    template <
+        typename Func,
+        typename Class,
+        typename... Args,
+        std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_2<Class &&, Args&&...>(), int> = 0
+    > static constexpr auto do_invoke_constexpr(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY((obj.get().*f)(std::forward<Args>(a)...))
+
+    template <
+        typename Func,
+        typename Class,
+        typename... Args,
+        std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_3<Class &&, Args&&...>(), int> = 0
+    > static auto do_invoke(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY(((*std::forward<Class>(obj)).*f)(std::forward<Args>(a)...))
+
+    template <
+        typename Func,
+        typename Class,
+        typename... Args,
+        std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_3<Class &&, Args&&...>(), int> = 0
+    > static constexpr auto do_invoke_constexpr(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY(((*std::forward<Class>(obj)).*f)(std::forward<Args>(a)...))
+
+    template <
+        typename Func,
+        typename Arg,
+        std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_4<Arg &&>(), int> = 0
+    > static auto do_invoke(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY(std::forward<Arg>(a).*f)
+
+    template <
+        typename Func,
+        typename Arg,
+        std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_4<Arg &&>(), int> = 0
+    > static constexpr auto do_invoke_constexpr(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY(std::forward<Arg>(a).*f)
+
+    template <
+        typename Func,
+        typename Arg,
+        std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_5<Arg &&>(), int> = 0
+    > static auto do_invoke(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY(a.get().*f)
+
+    template <
+        typename Func,
+        typename Arg,
+        std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_5<Arg &&>(), int> = 0
+    > static constexpr auto do_invoke_constexpr(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY(a.get().*f)
+
+    template <
+        typename Func,
+        typename Arg,
+        std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_6<Arg &&>(), int> = 0
+    > static auto do_invoke(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY((*std::forward<Arg>(a)).*f)
+
+    template <
+        typename Func,
+        typename Arg,
+        std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_6<Arg &&>(), int> = 0
+    > static constexpr auto do_invoke_constexpr(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY((*std::forward<Arg>(a)).*f)
+
+    template <
+        typename Func,
+        typename... Args,
+        std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_7<Args&&...>(), int> = 0
+    > static auto do_invoke(Func &&f, Args &&... a) DEEPBASE_GENERATE_INVOKE_BODY(std::forward<Func>(f)(std::forward<Args>(a)...))
+
+    template <
+        typename Func,
+        typename... Args,
+        std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_7<Args&&...>(), int> = 0
+    > static constexpr auto do_invoke_constexpr(Func &&f, Args &&... a) DEEPBASE_GENERATE_INVOKE_BODY(std::forward<Func>(f)(std::forward<Args>(a)...))
+
+#undef DEEPBASE_GENERATE_INVOKE_BODY
+
+private:
+    template <typename Result, typename Func, typename... Args> struct is_invocable_impl {
+        using result_type = decltype(invoke_impl::do_invoke(std::declval<Func>(), std::declval<Args>()...));
+
+        static constexpr bool value = !std::is_same<result_type, invoke_impl::dummy_t>::value &&
+                                      (std::is_void<Result>::value || std::is_convertible<result_type, Result>::value);
+    };
+
+
+    template <typename Result, typename Func, typename... Args> struct is_nothrow_invocable_impl : private invoke_impl::is_invocable_impl<Result, Func, Args...>
+    {
+    private:
+        using base_type = invoke_impl::is_invocable_impl<Result, Func, Args...>;
+
+    public:
+        using result_type = typename base_type::result_type;
+        static constexpr bool value = base_type::value && noexcept(invoke_impl::do_invoke(std::declval<Func>(), std::declval<Args>()...));
+    };
+
+public:
+    template <typename Result, typename Func, typename... Args>
+    struct is_invocable : std::conditional_t<
+                              deep::core::conjunction<
+                                  invoke_impl::can_be_used_in_invoke<Result>,
+                                  invoke_impl::can_be_used_in_invoke<Func>,
+                                  invoke_impl::can_be_used_in_invoke<Args>...
+                              >::value,
+                              invoke_impl::is_invocable_impl<Result, Func, Args...>,
+                              std::false_type
+                          > {};
+
+#if defined(DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE)
+#if DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE
+    template <typename Result, typename Func, typename... Args>
+    struct is_nothrow_invocable : std::conditional_t<
+                                      deep::core::conjunction<
+                                          invoke_impl::can_be_used_in_invoke<Result>,
+                                          invoke_impl::can_be_used_in_invoke<Func>,
+                                          invoke_impl::can_be_used_in_invoke<Args>...
+                                      >::value,
+                                      invoke_impl::is_nothrow_invocable_impl<Result, Func, Args...>,
+                                      std::false_type
+                                  > {};
+#endif
+#endif
+
+};
+
+template <bool IsInvocable, typename Func, typename... Args> struct invoke_result_impl;
+
+template <typename Func, typename... Args> struct invoke_result_impl<false, Func, Args...> {};
+template <typename Func, typename... Args> struct invoke_result_impl<true, Func, Args...> {
+    using type = typename deep::core::detail::invoke_impl::is_invocable<void, Func, Args...>::result_type;
+};
+
+} /* detail */
+
+/* [C++17]: std::is[_nothrow]_swappable[_with] */
+template <typename T, typename U>
+struct DEEPBASE_CORE_VISIBILITY_TEMPLATECLASS is_swappable_with : std::integral_constant<bool, deep::core::detail::is_swappable_with_impl<T, U>::value> {};
+
+template <typename T, typename U>
+struct DEEPBASE_CORE_VISIBILITY_TEMPLATECLASS is_nothrow_swappable_with : std::integral_constant<bool, deep::core::detail::is_nothrow_swappable_with_impl<T, U>::value> {};
+
+template <typename T>
+struct DEEPBASE_CORE_VISIBILITY_TEMPLATECLASS is_swappable
+    : std::conditional_t<
+          deep::core::detail::is_refereceable<T>::value,
+          deep::core::is_swappable_with<
+              std::add_lvalue_reference_t<T>,
+              std::add_lvalue_reference_t<T>
+          >,
+          std::false_type
+      >
+{
+};
+
+template <typename T>
+struct DEEPBASE_CORE_VISIBILITY_TEMPLATECLASS is_nothrow_swappable
+    : std::conditional_t<
+          deep::core::detail::is_refereceable<T>::value,
+          deep::core::is_nothrow_swappable_with<
+              std::add_lvalue_reference_t<T>,
+              std::add_lvalue_reference_t<T>
+          >,
+          std::false_type
+      >
+{
+};
+
+/* [C++17]: std::is_invocable */
+template <typename Func, typename... Args>
+struct is_invocable : std::integral_constant<bool, deep::core::detail::invoke_impl::is_invocable<void, Func, Args...>::value> {};
+
+/* [C++17]: std::is_invocable_r */
+template <typename Result, typename Func, typename... Args>
+struct is_invocable_r : std::integral_constant<bool, deep::core::detail::invoke_impl::is_invocable<Result, Func, Args...>::value> {};
+
+#if defined(DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE)
+#if DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE
+
+/* [C++17]: std::is_nothrow_invocable */
+template <typename Func, typename... Args>
+struct is_nothrow_invocable : std::integral_constant<bool, deep::core::detail::invoke_impl::is_nothrow_invocable<void, Func, Args...>::value> {};
+
+/* [C++17]: std::is_nothrow_invocable_r */
+template <typename Result, typename Func, typename... Args>
+struct is_nothrow_invocable_r : std::integral_constant<bool, deep::core::detail::invoke_impl::is_nothrow_invocable<Result, Func, Args...>::value> {};
+
+#endif
+#endif
+
+/* [C++17]: std::invoke_result */
+template <typename Func, typename... Args>
+struct invoke_result : deep::core::detail::invoke_result_impl<deep::core::is_invocable<Func, Args...>::value, Func, Args...> {};
+
+template <typename Func, typename... Args>
+using invoke_result_t = typename deep::core::invoke_result<Func, Args...>::type;
+
+DEEPBASE_VERSIONNAMESPACE_END
+} /* core */
+} /* deep */
+
+#endif /* DEEP_CORE_TYPETRAITS_HPP_INCLUDED */
