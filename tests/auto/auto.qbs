@@ -4,6 +4,7 @@ Project {
     references: [
         "archive/archive.qbs",
         "core/core.qbs",
+        "cryptography/cryptography.qbs",
         "xml/xml.qbs"
     ]
 
