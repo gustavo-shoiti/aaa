@@ -1,11 +1,14 @@
-#include "deepfw/xml/element.hpp"
-#include "deepfw/xml/status_code.hpp"
+#include "deep/xml/document.hpp"
+#include "deep/xml/element.hpp"
+#include "deep/xml/status_code.hpp"
+
+#include "deep/launcher/initialization.hpp"
 
 #include "gtest/gtest.h"
 
 TEST(XmlElementTest, NamespaceDeclarationWorks) {
     deep::xml::element e("test01");
-    deepfw::core::result_status rs;
+    deep::core::result_status rs;
 
     ASSERT_EQ(0, e.get_namespace_range().size());
 
@@ -23,7 +26,7 @@ TEST(XmlElementTest, DontAllowDuplicatedNamespaceDeclaration) {
     deep::xml::namespace_id ns01("a", "http://example.com/schemas/v1");
     deep::xml::namespace_id ns02("a", "http://example.com/schemas/v1");
     deep::xml::namespace_id ns03("a", "http://example.com/schemas/v2");
-    deepfw::core::result_status rs;
+    deep::core::result_status rs;
 
     ASSERT_EQ(0, e.get_namespace_range().size());
 
@@ -49,7 +52,7 @@ TEST(XmlElementTest, DontAllowDuplicatedNamespaceDeclaration) {
 
 TEST(XmlElementTest, AttributeDeclarationWorks) {
     deep::xml::element e("el");
-    deepfw::core::result_status rs;
+    deep::core::result_status rs;
 
     ASSERT_EQ(0, e.get_attribute_range().size());
 
@@ -67,7 +70,7 @@ TEST(XmlElementTest, DontAllowDuplicatedAttributeDeclaration) {
     deep::xml::namespace_id ns01("ns01", "http://example.com");
     deep::xml::attribute attr01("attr01", "attr_value");
     deep::xml::attribute attr01_with_ns("attr01", "attr_value", ns01);
-    deepfw::core::result_status rs;
+    deep::core::result_status rs;
 
     e.append_namespace(ns01, rs);
 
@@ -99,7 +102,7 @@ TEST(XmlElementTest, DontAllowDuplicatedAttributeDeclaration) {
 }
 
 TEST(XmlElementTest, DeclaringDefaultNamespaceUpdatesAllRequiredReferences) {
-    deepfw::core::result_status rs;
+    deep::core::result_status rs;
     deep::xml::element endereco("endereco");
 
     deep::xml::namespace_id * const e2_ns = endereco.append_namespace(deep::xml::namespace_id("e2", "http://example.com/schemas/v2/endereco"), rs);
@@ -137,6 +140,35 @@ TEST(XmlElementTest, DeclaringDefaultNamespaceUpdatesAllRequiredReferences) {
     EXPECT_EQ(default_ns, it++->as_element()->get_associated_namespace());
     EXPECT_EQ(default_ns, it++->as_element()->get_associated_namespace());
     EXPECT_EQ(e2_ns, it++->as_element()->get_associated_namespace());
+}
+
+TEST(XmlElementTest, DocumentAssign) {
+    deep::core::result_status rs;
+
+    deep::launcher::global_initialize(rs);
+    ASSERT_TRUE(rs.has_succedded());
+
+    deep::core::byte_array bytes1 = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><retEnviNFe xmlns=\"http://www.portalfiscal.inf.br/nf\" versao=\"4.00\"><tpAmb>2</tpAmb><verAplic>SP_NFE_PL009_V4</verAplic><cStat>103</cStat><xMotivo>Lote recebido com sucesso</xMotivo><cUF>35</cUF><dhRecbto>2018-10-01T10:42:23-03:00</dhRecbto><infRec><nRec>351000123992786</nRec><tMed>1</tMed></infRec></retEnviNFe>";
+    deep::core::byte_array bytes2 = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><retConsReciNFe xmlns=\"http://www.portalfiscal.inf.br/nfe\" versao=\"4.00\"><tpAmb>2</tpAmb><verAplic>SP_NFE_PL009_V4</verAplic><nRec>351000123991382</nRec><cStat>104</cStat><xMotivo>Lote processado</xMotivo><cUF>35</cUF><dhRecbto>2018-10-01T10:08:09-03:00</dhRecbto><protNFe versao=\"4.00\"><infProt><tpAmb>2</tpAmb><verAplic>SP_NFE_PL_008i2</verAplic><chNFe>35180897531835000100550360256860071082655982</chNFe><dhRecbto>2018-10-01T10:08:08-03:00</dhRecbto><cStat>502</cStat><xMotivo>Rejeição: Erro na Chave de Acesso - Campo Id não corresponde à concatenação dos campos correspondentes</xMotivo></infProt></protNFe></retConsReciNFe>";
+
+    deep::xml::document doc1 = deep::xml::document::load(bytes1, rs);
+    ASSERT_TRUE(rs.has_succedded());
+
+    deep::xml::document doc2 = deep::xml::document::load(bytes2, rs);
+    ASSERT_TRUE(rs.has_succedded());
+
+    doc1 = doc2;
+
+    deep::core::byte_array doc1_saved = deep::xml::document::save(doc1, rs);
+    ASSERT_TRUE(rs.has_succedded());
+
+    deep::core::byte_array doc2_saved = deep::xml::document::save(doc2, rs);
+    ASSERT_TRUE(rs.has_succedded());
+
+    std::string str_1(doc1_saved.data(), doc1_saved.data() + doc1_saved.size());
+    std::string str_2(doc2_saved.data(), doc2_saved.data() + doc2_saved.size());
+
+    ASSERT_TRUE(str_1 == str_2);
 }
 
 int main(int argc, char **argv)

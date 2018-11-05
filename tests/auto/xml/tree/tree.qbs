@@ -1,18 +1,11 @@
 import qbs
 
-DeepTest {
-    deepTestName: "xml_tree"
+SGBSysCppAutotest {
+    Depends { name: "lib-core" }
+    Depends { name: "lib-xml" }
+    Depends { name: "lib-launcher" }
 
-    DeepLibraryDependency {
-        moduleName: "base"
-        libraryName: "core"
-    }
-
-    DeepLibraryDependency {
-        moduleName: "base"
-        libraryName: "xml"
-    }
-
+    deepTestName: "tree"
     files: [
         "element.cpp"
     ]

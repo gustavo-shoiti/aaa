@@ -1,6 +1,8 @@
 import qbs
 
-Project {
+SGBSysTestProject {
+    deepTestGroupName: "xml"
+
     references: [
         "tree/tree.qbs"
     ]
