@@ -2,6 +2,9 @@ import qbs
 
 Project {
     references: [
-        "xml/xml.qbs"
     ]
+
+    AutotestRunner {
+        name: "autotest-deep-base"
+    }
 }
