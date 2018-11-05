@@ -1,16 +1,12 @@
 import qbs
 
-DeepModule {
-    deepModuleName: "base"
-    deepModuleMajorVersion: 0
-    deepModuleMinorVersion: 0
-    deepModulePatchVersion: 1
-    deepModuleStatusVersion: "dev"
+SGBSysModuleProject {
+    sgbsysFrameworkName: "deep"
+    sgbsysModuleName: "base"
+    sgbsysModuleHasScope: false
 
     references: [
         "src/src.qbs",
-        "tests/tests.qbs"
+        //"tests/tests.qbs"
     ]
-
-    AutotestRunner {}
 }
