@@ -1,33 +1,29 @@
 import qbs
 import qbs.Probes
 
-DeepLibrary {
-    deepLibraryName: "cryptography"
+SGBSysCppDynamicLibrary {
+    Depends { name: "sgbsys.vcs" }
+    Depends { name: "sgbsys.buildversion" }
+    Depends { name: "lib-core" }
+    Depends { name: "lib-launcher" }
+    Depends { name: "lib-launcher-openssl" }
 
-    DeepLibraryDependency {
-        moduleName: "base"
-        libraryName: "core"
-    }
+    name: "lib-cryptography"
 
-    DeepLibraryDependency {
-        moduleName: "launcher"
-        libraryName: "openssl"
-    }
-
-    DeepHeaderGroup {
+    Group {
+        name: "Headers"
+        prefix: "../../include/deep/"
         files: [
             "cryptography.hpp",
 
             // cryptography
+            "cryptography/config.hpp",
             "cryptography/cryptographic_hash.hpp",
             "cryptography/cryptographic_system.hpp",
             "cryptography/encoding.hpp",
             "cryptography/evp_private_key.hpp",
             "cryptography/pkcs12.hpp",
             "cryptography/x509_certificate.hpp",
-
-            // cryptography/detail
-            "cryptography/detail/config.hpp",
 
             // cryptography/detail/openssl
             "cryptography/detail/openssl/evp_md_ctx.hpp",
@@ -43,7 +39,9 @@ DeepLibrary {
         ]
     }
 
-    DeepSourceGroup {
+    Group {
+        name: "Sources"
+        prefix: ""
         files: [
             "cryptographic_hash.cpp",
             "cryptographic_system.cpp",

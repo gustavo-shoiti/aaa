@@ -1,25 +1,25 @@
-#include "deepfw/cryptography/detail/openssl/evp_md_ctx.hpp"
-#include "deepfw/cryptography/detail/openssl/launcher_support.hpp"
+#include "deep/cryptography/detail/openssl/evp_md_ctx.hpp"
+#include "deep/cryptography/detail/openssl/launcher_support.hpp"
+
+#include "deep/core/show_message_and_exit.hpp"
 
 namespace {
 
 EVP_MD_CTX * evp_md_ctx_dup(const EVP_MD_CTX * evp_md_ctx)
 {
-    EVP_MD_CTX * temp = deepfw::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_create();
+    EVP_MD_CTX * temp = deep::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_create();
 
-    if(temp == nullptr) {
-        /* FIXME: set error */
-        return nullptr;
-    }
+    if(temp == nullptr)
+        deep::core::show_message_and_exit("Falha ao duplicar um 'EVP_MD_CTX'", 1);
 
-    deepfw::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_copy(temp, evp_md_ctx);
+    deep::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_copy(temp, evp_md_ctx);
     return temp;
 }
 
 void destroy_evp_md_ctx(EVP_MD_CTX *&ptr)
 {
     if(ptr != nullptr) {
-        deepfw::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_destroy(ptr);
+        deep::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_destroy(ptr);
         ptr = nullptr;
     }
 }

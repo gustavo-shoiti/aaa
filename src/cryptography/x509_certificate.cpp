@@ -1,16 +1,17 @@
-#include "deepfw/cryptography/x509_certificate.hpp"
-#include "deepfw/cryptography/detail/openssl/x509.hpp"
-#include "deepfw/cryptography/detail/openssl/launcher_support.hpp"
-#include "deepfw/cryptography/detail/openssl/get_result_status.hpp"
+#include "deep/cryptography/x509_certificate.hpp"
+#include "deep/cryptography/detail/openssl/x509.hpp"
+#include "deep/cryptography/detail/openssl/launcher_support.hpp"
+#include "deep/cryptography/detail/openssl/get_result_status.hpp"
 
-#include "deepfw/core/adjust_integral.hpp"
-#include "deepfw/core/binary_encoding.hpp"
+#include "deep/core/adjust_integral.hpp"
+#include "deep/core/binary_encoding.hpp"
+#include "deep/core/integral.hpp"
 
 #include <regex>
 
 namespace  {
 
-inline deepfw::core::datetime asn1_to_datetime(const ASN1_TIME * asn1_time /*, deepfw::core::result_status &rs*/ )
+inline deep::core::datetime asn1_to_datetime(const ASN1_TIME * asn1_time, deep::core::result_status &rs)
 {
     /* para mais informações
      * https://tools.ietf.org/html/rfc5280#section-4.1.2.5
@@ -19,14 +20,14 @@ inline deepfw::core::datetime asn1_to_datetime(const ASN1_TIME * asn1_time /*, d
     if(asn1_time == nullptr)
         return {};
 
-    deepfw::core::date date;
-    deepfw::core::time time;
+    deep::core::date date;
+    deep::core::time time;
     const std::string str = reinterpret_cast<const char *>(asn1_time->data); /* pesquisar sobre o tipo do asn1_time->data, seria segura fazer a instrução anterior ??!? */
 
     std::smatch match;
     std::regex expression("^([0-9]{2}|[0-9]{4})([0-9]{2})([0-9]{2})([0-9]{2})([0-9]{2})([0-9]{2})Z$");
     if(!std::regex_match(str, match, expression)) {
-        //error = make_error_condition(deepfw::cryptography::detail::autenticate_errors::ValidityError);
+        //error = make_error_condition(deep::cryptography::detail::autenticate_errors::ValidityError);
         return {};
     }
 
@@ -34,7 +35,9 @@ inline deepfw::core::datetime asn1_to_datetime(const ASN1_TIME * asn1_time /*, d
     /* https://tools.ietf.org/html/rfc5280#section-4.1.2.5.2 */
 
     if (asn1_time->type == V_ASN1_UTCTIME) {
-        unsigned short int year = deepfw::core::string_to_integral<unsigned short int>(match[1].str());
+        unsigned short int year = deep::core::string_to_integral<unsigned short int>(match[1].str(), rs);
+        if(rs.has_failed())
+            return {};
 
         if(year >= 50)
             year += 1900;
@@ -45,49 +48,71 @@ inline deepfw::core::datetime asn1_to_datetime(const ASN1_TIME * asn1_time /*, d
     }
 
     else if (asn1_time->type == V_ASN1_GENERALIZEDTIME) {
-        date.set_year(deepfw::core::string_to_integral<unsigned short int>(match[1].str()));
+        date.set_year(deep::core::string_to_integral<unsigned short int>(match[1].str(), rs));
+        if(rs.has_failed())
+            return {};
     }
 
-    date.set_month(deepfw::core::string_to_integral<unsigned char>(match[2].str()));
-    date.set_day(deepfw::core::string_to_integral<unsigned char>(match[3].str()));
-    time.set_hour(deepfw::core::string_to_integral<unsigned char>(match[4].str()));
-    time.set_minute(deepfw::core::string_to_integral<unsigned char>(match[5].str()));
-    time.set_second(deepfw::core::string_to_integral<unsigned char>(match[6].str()));
+    unsigned char month = deep::core::string_to_integral<unsigned char>(match[2].str(), rs);
+    if(rs.has_failed())
+        return {};
 
-    return deepfw::core::datetime(date, time, 0);
+    unsigned char day = deep::core::string_to_integral<unsigned char>(match[3].str(), rs);
+    if(rs.has_failed())
+        return {};
+
+    unsigned char hour = deep::core::string_to_integral<unsigned char>(match[4].str(), rs);
+    if(rs.has_failed())
+        return {};
+
+    unsigned char minute = deep::core::string_to_integral<unsigned char>(match[5].str(), rs);
+    if(rs.has_failed())
+        return {};
+
+    unsigned char second = deep::core::string_to_integral<unsigned char>(match[6].str(), rs);
+    if(rs.has_failed())
+        return {};
+
+    date.set_month(month);
+    date.set_day(day);
+    time.set_hour(hour);
+    time.set_minute(minute);
+    time.set_second(second);
+
+    return deep::core::datetime(date, time, 0);
 }
 
-inline X509 * X509_from_der(const deepfw::core::byte_array &byte_array, deepfw::core::result_status &rs)
+inline X509 * X509_from_der(const deep::core::byte_array &byte_array, deep::core::result_status &rs)
 {
     X509 * x509 = nullptr;
     const unsigned char * buffer = byte_array.data();
     const unsigned char * x509_buffer = buffer;
 
-    deepfw::cryptography::detail::openssl::get_functions()->d2i_X509(&x509, &x509_buffer, deepfw::core::adjust_integral<int>(byte_array.size()));
+    deep::cryptography::detail::openssl::get_functions()->d2i_X509(&x509, &x509_buffer, deep::core::adjust_integral<int>(byte_array.size()));
 
     if(x509 == nullptr)
-        rs = deepfw::cryptography::detail::openssl::get_result_status();
+        rs = deep::cryptography::detail::openssl::get_result_status();
 
     return x509;
 }
 
-inline X509 * X509_from_pem(const deepfw::core::byte_array &byte_array, deepfw::core::result_status &rs)
+inline X509 * X509_from_pem(const deep::core::byte_array &byte_array, deep::core::result_status &rs)
 {
     BIO * bio = nullptr;
-    if(deepfw::cryptography::detail::openssl::get_functions()->BIO_write(bio, byte_array.data(), deepfw::core::adjust_integral<int>(byte_array.size())) > 0) {
+    if(deep::cryptography::detail::openssl::get_functions()->BIO_write(bio, byte_array.data(), deep::core::adjust_integral<int>(byte_array.size())) > 0) {
 
         X509 * x509 = nullptr;
-        x509 = deepfw::cryptography::detail::openssl::get_functions()->PEM_read_bio_X509(bio, &x509, nullptr, nullptr);
+        x509 = deep::cryptography::detail::openssl::get_functions()->PEM_read_bio_X509(bio, &x509, nullptr, nullptr);
 
         if(x509 == nullptr)
-            rs = deepfw::cryptography::detail::openssl::get_result_status();
+            rs = deep::cryptography::detail::openssl::get_result_status();
 
-        deepfw::cryptography::detail::openssl::get_functions()->BIO_free(bio);
+        deep::cryptography::detail::openssl::get_functions()->BIO_free(bio);
 
         return x509;
 
     } else {
-        rs = deepfw::cryptography::detail::openssl::get_result_status();
+        rs = deep::cryptography::detail::openssl::get_result_status();
     }
 
     return nullptr;
@@ -95,67 +120,64 @@ inline X509 * X509_from_pem(const deepfw::core::byte_array &byte_array, deepfw::
 
 }
 
-DEEPFW_DEFINE_PIMPL(deepfw::cryptography::x509_certificate, deepfw::cryptography::detail::openssl::x509)
-
-deepfw::cryptography::x509_certificate deepfw::cryptography::x509_certificate::from_byte_array(deepfw::cryptography::encoding encoding, const deepfw::core::byte_array &bytes_x509_certificate, deepfw::core::result_status &rs)
+struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::x509_certificate::data
 {
-    X509 * x509 = nullptr;
+    data() : x509_(nullptr) {}
+    ~data() = default;
+
+    data(data &&) noexcept = default;
+    data(const data &) = default;
+    data& operator=(data &&) noexcept = default;
+    data& operator=(const data &) = default;
+
+    deep::cryptography::detail::openssl::x509 x509_;
+};
+
+deep::cryptography::x509_certificate deep::cryptography::x509_certificate::from_byte_array(deep::cryptography::encoding encoding, const deep::core::byte_array &bytes_x509_certificate, deep::core::result_status &rs)
+{
+    deep::cryptography::detail::openssl::x509 x509(nullptr);
 
     switch(encoding) {
-    case deepfw::cryptography::encoding::der: x509 = X509_from_der(bytes_x509_certificate, rs); break;
-    case deepfw::cryptography::encoding::pem: x509 = X509_from_pem(bytes_x509_certificate, rs); break;
+    case deep::cryptography::encoding::der: x509 = deep::cryptography::detail::openssl::x509(std::move(X509_from_der(bytes_x509_certificate, rs))); break;
+    case deep::cryptography::encoding::pem: x509 = deep::cryptography::detail::openssl::x509(std::move(X509_from_pem(bytes_x509_certificate, rs))); break;
     }
 
     if(rs.has_failed())
         return {};
 
-    deepfw::cryptography::x509_certificate x509_certificate;
-    deepfw::core::pimpl::construct_data(&x509_certificate, std::move(x509));
+    deep::cryptography::x509_certificate x509_certificate;
+    x509_certificate.impl_->x509_ = std::move(x509);
 
     return x509_certificate;
 }
 
-deepfw::core::byte_array deepfw::cryptography::x509_certificate::to_byte_array(deepfw::cryptography::encoding encoding, deepfw::core::result_status &rs) const
+deep::core::byte_array deep::cryptography::x509_certificate::to_byte_array(deep::cryptography::encoding encoding, deep::core::result_status &rs) const
 {
     switch(encoding) {
-    case deepfw::cryptography::encoding::der:
-        return deepfw::core::pimpl::get_data(this).to_der(rs);
+    case deep::cryptography::encoding::der:
+        return this->impl_->x509_.to_der(rs);
 
-    case deepfw::cryptography::encoding::pem:
-        return deepfw::core::pimpl::get_data(this).to_pem(rs);
+    case deep::cryptography::encoding::pem:
+        return this->impl_->x509_.to_pem(rs);
     }
 
     // unreachable
     return {};
 }
 
-deepfw::cryptography::x509_certificate::x509_certificate()
+deep::cryptography::x509_certificate::x509_certificate() = default;
+deep::cryptography::x509_certificate::~x509_certificate() = default;
+deep::cryptography::x509_certificate::x509_certificate(deep::cryptography::x509_certificate &&) noexcept = default;
+deep::cryptography::x509_certificate::x509_certificate(const deep::cryptography::x509_certificate &) = default;
+deep::cryptography::x509_certificate &deep::cryptography::x509_certificate::operator=(deep::cryptography::x509_certificate &&) noexcept = default;
+deep::cryptography::x509_certificate &deep::cryptography::x509_certificate::operator=(const deep::cryptography::x509_certificate &) = default;
+
+deep::core::datetime deep::cryptography::x509_certificate::get_not_after(deep::core::result_status &rs) const
 {
+    return asn1_to_datetime(this->impl_->x509_.get_not_after(), rs);
 }
 
-deepfw::cryptography::x509_certificate::~x509_certificate()
+deep::core::datetime deep::cryptography::x509_certificate::get_not_before(deep::core::result_status &rs) const
 {
-    deepfw::core::pimpl::destruct_data(this);
-}
-
-deepfw::cryptography::x509_certificate::x509_certificate(const deepfw::cryptography::x509_certificate &other)
-{
-    deepfw::core::pimpl::copy_construct_data(this, &other);
-}
-
-deepfw::cryptography::x509_certificate::x509_certificate(deepfw::cryptography::x509_certificate &&other)
-{
-    deepfw::core::pimpl::move_construct_data(this, &other);
-}
-
-deepfw::core::datetime deepfw::cryptography::x509_certificate::get_not_after()
-{
-    DEEPFW_D(this);
-    return asn1_to_datetime(d.get_not_after());
-}
-
-deepfw::core::datetime deepfw::cryptography::x509_certificate::get_not_before()
-{
-    DEEPFW_D(this);
-    return asn1_to_datetime(d.get_not_before());
+    return asn1_to_datetime(this->impl_->x509_.get_not_before(), rs);
 }

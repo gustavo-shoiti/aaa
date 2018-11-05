@@ -1,16 +1,16 @@
-#ifndef __DEEP_CRYPTOGRAPHY_DETAIL_OPENSSL_EVP_MD_CTX_HPP_INCLUDED
-#define __DEEP_CRYPTOGRAPHY_DETAIL_OPENSSL_EVP_MD_CTX_HPP_INCLUDED
+#ifndef DEEP_CRYPTOGRAPHY_DETAIL_OPENSSL_EVPMDCTX_HPP_INCLUDED
+#define DEEP_CRYPTOGRAPHY_DETAIL_OPENSSL_EVPMDCTX_HPP_INCLUDED
 
-#include "deepfw/cryptography/detail/config.hpp"
+#include "deep/cryptography/config.hpp"
 #include <openssl/ossl_typ.h>
 
 namespace deep {
 namespace cryptography {
-DEEPFW_VERSIONNAMESPACE_BEGIN
+DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace detail {
 namespace openssl {
 
-class DEEPFW_CRYPTOGRAPHYLIBRARY_PRIVATE evp_md_ctx
+class DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN evp_md_ctx
 {
 public:
     explicit evp_md_ctx(EVP_MD_CTX *&&evp_md_ctx) noexcept;
@@ -31,8 +31,8 @@ private:
 
 } /* openssl */
 } /* detail */
-DEEPFW_VERSIONNAMESPACE_END
+DEEPBASE_VERSIONNAMESPACE_END
 } /* cryptography */
 } /* deep */
 
-#endif /* __DEEP_CRYPTOGRAPHY_DETAIL_OPENSSL_EVP_MD_CTX_HPP_INCLUDED */
+#endif /* DEEP_CRYPTOGRAPHY_DETAIL_OPENSSL_EVPMDCTX_HPP_INCLUDED */
