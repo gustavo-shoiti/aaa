@@ -1,0 +1,13 @@
+import qbs
+
+SGBSysTestProject {
+    deepTestGroupName: "core"
+
+    references: [
+        "optional/optional.qbs",
+        "result_status/result_status.qbs",
+        "type_traits/type_traits.qbs",
+        "functional/functional.qbs",
+        "variant/variant.qbs"
+    ]
+}
