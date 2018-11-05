@@ -1,0 +1,157 @@
+#ifndef DEEP_LAUNCHER_OPENSSL_FUNCTIONS_HPP_INCLUDED
+#define DEEP_LAUNCHER_OPENSSL_FUNCTIONS_HPP_INCLUDED
+
+#include "deep/launcher/openssl/config.hpp"
+
+#include "deep/core/pimpl.hpp"
+
+#include <openssl/evp.h>
+#include <openssl/x509.h>
+#include <openssl/pem.h>
+#include <openssl/pkcs12.h>
+#include <openssl/err.h>
+#include <openssl/ssl.h>
+#include <openssl/evp.h>
+
+#include <type_traits>
+#include <functional>
+#include <tuple>
+
+namespace deep {
+namespace launcher {
+DEEPBASE_VERSIONNAMESPACE_BEGIN
+namespace openssl {
+namespace detail {
+
+template <typename From, typename To> struct all_is_convertible;
+template <bool IsFunction, typename, typename...> struct c_function_arguments_match_impl;
+
+template <typename... From>
+struct all_is_convertible<std::tuple<From...>, std::tuple<>> : std::false_type {};
+
+template <typename... To>
+struct all_is_convertible<std::tuple<>, std::tuple<To...>> : std::false_type {};
+
+template <typename From, typename To>
+struct all_is_convertible<std::tuple<From>, std::tuple<To>> : std::is_convertible<From, To> {};
+
+template <>
+struct all_is_convertible<std::tuple<>, std::tuple<>> : std::true_type {};
+
+template <typename From1, typename To1, typename... FromN, typename... ToN>
+struct all_is_convertible<std::tuple<From1, FromN...>, std::tuple<To1, ToN...>>
+        : std::integral_constant<bool, std::is_convertible<From1, To1>::value &&
+                                       all_is_convertible<std::tuple<FromN...>, std::tuple<ToN...>>::value>
+{
+};
+
+template <typename T, typename... U>
+struct c_function_arguments_match_impl<false, T, U...> : std::false_type {};
+
+template <typename R, typename... RArgs, typename... Args>
+struct c_function_arguments_match_impl<true, R(RArgs...), Args...> : all_is_convertible<std::tuple<Args...>, std::tuple<RArgs...>> {};
+
+template <typename F, typename... Args>
+struct c_function_arguments_match : c_function_arguments_match_impl<std::is_function<F>::value, F, Args...> {};
+
+struct functions_data;
+
+} /* detail */
+
+#define DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION_TYPE( _m_Name, _m_Type ) \
+    template <typename... Args> \
+    DEEPBASE_LAUNCHEROPENSSL_VISIBILITY_TEMPLATEMETHODIMPLICITINSTANCIATION \
+    std::enable_if_t< \
+        deep::launcher::openssl::detail::c_function_arguments_match<_m_Type, Args&&...>::value, \
+        std::function<_m_Type>::result_type \
+    > _m_Name(Args &&... a) const noexcept(noexcept(::_m_Name(std::forward<Args>(a)...))) { \
+        return reinterpret_cast<std::add_pointer_t<_m_Type>>(this->get_function_pointer(#_m_Name))(std::forward<Args>(a)...); \
+    }
+
+#define DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION( _m_Name ) DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION_TYPE( _m_Name, decltype(::_m_Name) )
+
+class DEEPBASE_LAUNCHEROPENSSL_VISIBILITY_CLASS functions
+{
+public:
+    functions();
+    functions(functions &&) = delete;
+    functions(const functions &) = delete;
+    ~functions();
+
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(BIO_free)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(BIO_new)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(BIO_new_mem_buf)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(BIO_number_written)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(BIO_read)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(BIO_s_mem)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(BIO_write)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(CRYPTO_free)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(DH_free)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(DSA_free)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EC_KEY_free)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(ERR_error_string)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(ERR_get_error)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_DigestFinal_ex)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_DigestInit_ex)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_DigestUpdate)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_MD_CTX_copy_ex)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_MD_CTX_create)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_MD_CTX_destroy)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_free)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_get1_DH)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_get1_DSA)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_get1_EC_KEY)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_get1_RSA)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_new)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_set1_DH)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_set1_DSA)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_set1_EC_KEY)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_set1_RSA)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_type)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_sha1)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_sha224)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_sha256)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_sha384)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_sha512)
+    // OPENSSL_free -- é uma macro para CRYPTO_free
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(PEM_read_bio_PrivateKey)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(PEM_read_bio_X509)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(PEM_write_bio_X509)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(PKCS12_free)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(PKCS12_parse)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(RSA_free)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(SSL_CTX_use_PrivateKey)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(SSL_CTX_use_certificate)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(X509_dup)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(X509_free)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(d2i_PKCS12_bio)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(d2i_PrivateKey)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(d2i_X509)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(i2d_PrivateKey)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(i2d_X509)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(ERR_error_string_n)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(ERR_get_error_line_data)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_DigestSignInit)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_size)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_DigestSignFinal)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_MD_CTX_copy)
+
+    functions &operator=(functions &&) = delete;
+    functions &operator=(const functions &) = delete;
+
+private:
+    friend deep::launcher::openssl::detail::functions_data;
+    void *get_function_pointer(const std::string &name) const noexcept;
+
+    deep::core::pimpl::container<deep::launcher::openssl::detail::functions_data> impl_;
+};
+
+#undef DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION
+#undef DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION_TYPE
+
+} /* openssl */
+DEEPBASE_VERSIONNAMESPACE_END
+} /* launcher */
+} /* deep */
+
+#endif /*  DEEP_LAUNCHER_OPENSSL_FUNCTIONS_HPP_INCLUDED */
