@@ -325,6 +325,14 @@ deep::xml::document deep::xml::detail::load_document(const deep::core::byte_arra
 
     deep::xml::detail::libxml2::get_functions()->initGenericErrorDefaultFunc(nullptr);
 
+    if(xml_doc == nullptr) {
+        rs = error_handler.get_result_status();
+        if(rs.has_succedded())
+            rs = deep::xml::load_status_code::read_error;
+
+        return {};
+    }
+
     rs = error_handler.get_result_status();
     if(rs.has_failed())
         return {};
