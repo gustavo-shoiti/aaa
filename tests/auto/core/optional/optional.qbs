@@ -1,7 +1,7 @@
 import qbs
 
 SGBSysCppAutotest {
-    Depends { name: "lib-core" }
+    Depends { name: "lib-deep-core" }
 
     deepTestName: "optional"
     files: [

@@ -4,10 +4,10 @@ import qbs.Probes
 SGBSysCppDynamicLibrary {
     Depends { name: "sgbsys.vcs" }
     Depends { name: "sgbsys.buildversion" }
-    Depends { name: "lib-launcher" }
-    Depends { name: "lib-core" }
+    Depends { name: "lib-deep-launcher" }
+    Depends { name: "lib-deep-core" }
 
-    name: "lib-launcher-openssl"
+    name: "lib-deep-launcher-openssl"
 
     Probes.PkgConfigProbe {
         id: opensslProbe
@@ -23,6 +23,8 @@ SGBSysCppDynamicLibrary {
 
     Export {
         Depends { name: "cpp" }
+        Depends { name: "lib-deep-launcher" }
+        Depends { name: "lib-deep-core" }
 
         cpp.defines: base.concat(opensslProbe.defines)
         cpp.includePaths: base.concat(opensslProbe.includePaths)

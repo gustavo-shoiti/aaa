@@ -5,10 +5,10 @@ import qbs.Probes
 SGBSysCppDynamicLibrary {
     Depends { name: "sgbsys.vcs" }
     Depends { name: "sgbsys.buildversion" }
-    Depends { name: "lib-core" }
-    Depends { name: "lib-launcher" }
+    Depends { name: "lib-deep-core" }
+    Depends { name: "lib-deep-launcher" }
 
-    name: "lib-launcher-curl"
+    name: "lib-deep-launcher-curl"
 
     Probes.PkgConfigProbe {
         id: libcurlProbe
@@ -24,6 +24,8 @@ SGBSysCppDynamicLibrary {
 
     Export {
         Depends { name: "cpp" }
+        Depends { name: "lib-deep-core" }
+        Depends { name: "lib-deep-launcher" }
 
         cpp.defines: base.concat(libcurlProbe.defines)
         cpp.includePaths: base.concat(libcurlProbe.includePaths)

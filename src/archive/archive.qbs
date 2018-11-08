@@ -4,9 +4,9 @@ import qbs.Probes
 SGBSysCppDynamicLibrary {
     Depends { name: "sgbsys.vcs" }
     Depends { name: "sgbsys.buildversion" }
-    Depends { name: "lib-core" }
+    Depends { name: "lib-deep-core" }
 
-    name: "lib-archive"
+    name: "lib-deep-archive"
 
     Probes.PkgConfigProbe {
         id: libarchiveProbe
@@ -21,8 +21,11 @@ SGBSysCppDynamicLibrary {
     cpp.dynamicLibraries: base.concat(libarchiveProbe.libraries)
 
     Export {
-        cpp.defines: base.concat(libarchiveProbe.defines)
-        cpp.includePaths: base.concat(libarchiveProbe.includePaths)
+        Depends { name: "cpp" }
+        Depends { name: "lib-deep-core" }
+
+        //cpp.defines: base.concat(libarchiveProbe.defines)
+        //cpp.includePaths: base.concat(libarchiveProbe.includePaths)
         cpp.libraryPaths: base.concat(libarchiveProbe.libraryPaths)
         cpp.dynamicLibraries: base.concat(libarchiveProbe.libraries)
     }

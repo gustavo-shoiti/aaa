@@ -4,11 +4,17 @@ import qbs.Probes
 SGBSysCppDynamicLibrary {
     Depends { name: "sgbsys.vcs" }
     Depends { name: "sgbsys.buildversion" }
-    Depends { name: "lib-core" }
-    Depends { name: "lib-cryptography" }
-    Depends { name: "lib-xml" }
+    Depends { name: "lib-deep-core" }
+    Depends { name: "lib-deep-cryptography" }
+    Depends { name: "lib-deep-xml" }
 
-    name: "lib-cryptography-xml"
+    name: "lib-deep-cryptography-xml"
+
+    Export {
+        Depends { name: "lib-deep-core" }
+        Depends { name: "lib-deep-cryptography" }
+        Depends { name: "lib-deep-xml" }
+    }
 
     Group {
         name: "Headers"

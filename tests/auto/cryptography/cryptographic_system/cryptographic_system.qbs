@@ -1,9 +1,9 @@
 import qbs
 
 SGBSysCppAutotest {
-    Depends { name: "lib-core" }
-    Depends { name: "lib-cryptography" }
-    Depends { name: "lib-launcher" }
+    Depends { name: "lib-deep-core" }
+    Depends { name: "lib-deep-cryptography" }
+    Depends { name: "lib-deep-launcher" }
 
     deepTestName: "cryptographic_system"
     files: [

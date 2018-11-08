@@ -4,7 +4,7 @@ SGBSysCppDynamicLibrary {
     Depends { name: "sgbsys.vcs" }
     Depends { name: "sgbsys.buildversion" }
 
-    name: "lib-core"
+    name: "lib-deep-core"
 
     Group {
         name: "Headers"

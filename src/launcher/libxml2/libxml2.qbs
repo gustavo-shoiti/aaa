@@ -4,10 +4,10 @@ import qbs.Probes
 SGBSysCppDynamicLibrary {
     Depends { name: "sgbsys.vcs" }
     Depends { name: "sgbsys.buildversion" }
-    Depends { name: "lib-core" }
-    Depends { name: "lib-launcher" }
+    Depends { name: "lib-deep-core" }
+    Depends { name: "lib-deep-launcher" }
 
-    name: "lib-launcher-libxml2"
+    name: "lib-deep-launcher-libxml2"
 
     Probes.PkgConfigProbe {
         id: libxmlProbe
@@ -23,6 +23,8 @@ SGBSysCppDynamicLibrary {
 
     Export {
         Depends { name: "cpp" }
+        Depends { name: "lib-deep-core" }
+        Depends { name: "lib-deep-launcher" }
 
         cpp.defines: base.concat(libxmlProbe.defines)
         cpp.includePaths: base.concat(libxmlProbe.includePaths)

@@ -4,11 +4,17 @@ import qbs.Probes
 SGBSysCppDynamicLibrary {
     Depends { name: "sgbsys.vcs" }
     Depends { name: "sgbsys.buildversion" }
-    Depends { name: "lib-core" }
-    Depends { name: "lib-launcher" }
-    Depends { name: "lib-launcher-openssl" }
+    Depends { name: "lib-deep-core" }
+    Depends { name: "lib-deep-launcher" }
+    Depends { name: "lib-deep-launcher-openssl" }
 
-    name: "lib-cryptography"
+    name: "lib-deep-cryptography"
+
+    Export {
+        Depends { name: "lib-deep-core" }
+        Depends { name: "lib-deep-launcher" }
+        //Depends { name: "lib-deep-launcher-openssl" }
+    }
 
     Group {
         name: "Headers"

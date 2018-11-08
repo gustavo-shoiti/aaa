@@ -4,11 +4,17 @@ import qbs.Probes
 SGBSysCppDynamicLibrary {
     Depends { name: "sgbsys.vcs" }
     Depends { name: "sgbsys.buildversion" }
-    Depends { name: "lib-core" }
-    Depends { name: "lib-launcher" }
-    Depends { name: "lib-launcher-libxml2" }
+    Depends { name: "lib-deep-core" }
+    Depends { name: "lib-deep-launcher" }
+    Depends { name: "lib-deep-launcher-libxml2" }
 
-    name: "lib-xml"
+    name: "lib-deep-xml"
+
+    Export {
+        Depends { name: "lib-deep-core" }
+        Depends { name: "lib-deep-launcher" }
+//        Depends { name: "lib-deep-launcher-libxml2" }
+    }
 
     Group {
         name: "Headers"

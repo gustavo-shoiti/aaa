@@ -3,9 +3,13 @@ import qbs
 SGBSysCppDynamicLibrary {
     Depends { name: "sgbsys.vcs" }
     Depends { name: "sgbsys.buildversion" }
-    Depends { name: "lib-core" }
+    Depends { name: "lib-deep-core" }
 
-    name: "lib-launcher"
+    name: "lib-deep-launcher"
+
+    Export {
+        Depends { name: "lib-deep-core" }
+    }
 
     Group {
         name: "Headers"
