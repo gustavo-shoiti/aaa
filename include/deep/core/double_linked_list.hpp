@@ -2,6 +2,7 @@
 #define DEEP_CORE_DOUBLELINKEDLIST_HPP_INCLUDED
 
 #include "deep/core/config.hpp"
+#include "deep/core/show_message_and_exit.hpp"
 
 #include <utility>
 #include <iterator>
@@ -370,31 +371,40 @@ public:
     }
 
     iterator insert(const_iterator pos, T &&value) {
-        auto new_node = std::make_unique<node_type>(std::move(value));
+        node_type * new_node = new (std::nothrow) node_type(std::move(value));
 
-        this->link_nodes(pos.node_, new_node.get(), new_node.get());
+        if(new_node == nullptr)
+            deep::core::show_message_and_exit("Não foi possível alocar um node no método insert(const_iterator, T&&) para a basic_double_linked_list", 1);
+
+        this->link_nodes(pos.node_, new_node, new_node);
         this->size_++;
 
-        return iterator(new_node.release());
+        return iterator(new_node);
     }
 
     iterator insert(const_iterator pos, const T &value) {
-        auto new_node = std::make_unique<node_type>(value);
+        node_type * new_node = new (std::nothrow) node_type(value);
 
-        this->link_nodes(pos.node_, new_node.get(), new_node.get());
+        if(new_node == nullptr)
+            deep::core::show_message_and_exit("Não foi possível alocar um node no método insert(const_iterator, T) para a basic_double_linked_list", 1);
+
+        this->link_nodes(pos.node_, new_node, new_node);
         this->size_++;
 
-        return iterator(new_node.release());
+        return iterator(new_node);
     }
 
     template <typename... Args>
     std::enable_if_t<std::is_constructible<T, Args&&...>::value, iterator> emplace(const_iterator pos, Args&&... a) {
-        auto new_node = std::make_unique<node_type>(std::forward<Args>(a)...);
+        node_type * new_node = new (std::nothrow) node_type(std::forward<Args>(a)...);
 
-        this->link_nodes(pos.node_, new_node.get(), new_node.get());
+        if(new_node == nullptr)
+            deep::core::show_message_and_exit("Não foi possível alocar um node no método emplace(const_iterator, Args&&...) para a basic_double_linked_list", 1);
+
+        this->link_nodes(pos.node_, new_node, new_node);
         this->size_++;
 
-        return iterator(new_node.release());
+        return iterator(new_node);
     }
 
     iterator erase(const_iterator pos) {
