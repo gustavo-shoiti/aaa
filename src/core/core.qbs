@@ -48,7 +48,10 @@ SGBSysCppDynamicLibrary {
 
             // core/detail/binary_encoding_algorithms
             "core/detail/binary_encoding_algorithms/base64.hpp",
-            "core/detail/binary_encoding_algorithms/hex.hpp"
+            "core/detail/binary_encoding_algorithms/hex.hpp",
+
+            // core/result
+            "core/result/category.hpp"
         ]
     }
 
@@ -73,7 +76,10 @@ SGBSysCppDynamicLibrary {
 
             // detail/binary_encoding_algorithms
             "detail/binary_encoding_algorithms/base64.cpp",
-            "detail/binary_encoding_algorithms/hex.cpp"
+            "detail/binary_encoding_algorithms/hex.cpp",
+
+            // result
+            "result/category.cpp"
         ]
     }
 }
