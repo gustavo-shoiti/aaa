@@ -52,6 +52,7 @@ SGBSysCppDynamicLibrary {
             "core/detail/binary_encoding_algorithms/hex.hpp",
 
             // core/result
+            "core/result/argument.hpp",
             "core/result/category.hpp",
             "core/result/range.hpp",
             "core/result/status_code.hpp"
@@ -82,6 +83,7 @@ SGBSysCppDynamicLibrary {
             "detail/binary_encoding_algorithms/hex.cpp",
 
             // result
+            "result/argument.cpp",
             "result/category.cpp"
         ]
     }
