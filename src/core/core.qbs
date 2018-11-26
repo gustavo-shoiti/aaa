@@ -51,7 +51,8 @@ SGBSysCppDynamicLibrary {
             "core/detail/binary_encoding_algorithms/hex.hpp",
 
             // core/result
-            "core/result/category.hpp"
+            "core/result/category.hpp",
+            "core/result/status_code.hpp"
         ]
     }
 
