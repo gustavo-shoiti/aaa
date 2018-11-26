@@ -53,6 +53,7 @@ SGBSysCppDynamicLibrary {
 
             // core/result
             "core/result/category.hpp",
+            "core/result/range.hpp",
             "core/result/status_code.hpp"
         ]
     }
