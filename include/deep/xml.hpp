@@ -12,7 +12,6 @@
 #include "deep/xml/node.hpp"
 #include "deep/xml/node_range.hpp"
 #include "deep/xml/node_type.hpp"
-#include "deep/xml/status_code.hpp"
 #include "deep/xml/text.hpp"
 
 #endif /* DEEP_XML_HPP_INCLUDED */

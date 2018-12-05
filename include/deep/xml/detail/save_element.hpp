@@ -13,7 +13,7 @@ namespace detail {
  * deep::xml::element::get_contents(), caso seja necessário seu uso em outro local, deve ser discutido
  * para avaliar a possibilidade de uma outra solução, pois esta função não pode ser usada deliberadamente.
  */
-DEEPBASE_XML_VISIBILITY_HIDDEN std::string deep_xml_save_element(const deep::xml::element &e);
+DEEPBASE_XML_VISIBILITY_HIDDEN std::string deep_xml_save_element(const deep::xml::element &e, deep::core::result::stack &rs);
 
 } /* detail */
 DEEPBASE_VERSIONNAMESPACE_END
