@@ -7,6 +7,7 @@ Project {
         "cryptography/cryptography.qbs",
         "cryptography-xml/cryptography-xml.qbs",
         "json/json.qbs",
+        "log/log.qbs",
         "xml/xml.qbs"
     ]
 
