@@ -35,6 +35,7 @@ SGBSysCppDynamicLibrary {
             "core/integral.hpp",
             "core/enumeration.hpp",
             "core/static_storage.hpp",
+            "core/string_form.hpp",
 
             // core/detail
             "core/detail/system_detection.hpp",
@@ -68,6 +69,7 @@ SGBSysCppDynamicLibrary {
             "stopwatch.cpp",
             "time.cpp",
             "integral.cpp",
+            "string_form.cpp",
 
             // detail
             "detail/binary_encoding_algorithms.cpp",
