@@ -12,7 +12,7 @@ class environment : public ::testing::Environment
 {
     void SetUp() override
     {
-        deep::core::result_status rs;
+        deep::core::result::status rs;
         deep::launcher::global_initialize(rs);
     }
 
@@ -185,7 +185,7 @@ void generic_test_sign_xml(deep::cryptography::cryptographic_hash::algorithm alg
                            const char * original_xml,
                            const char * expected_signed_xml)
 {
-    deep::core::result_status rs;
+    deep::core::result::status rs;
 
     deep::xml::canonicalization_parameters::version_1_1 canonicalization;
 

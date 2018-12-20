@@ -17,17 +17,21 @@ class vector_device final : public deep::archive::io_device
 public:
     explicit vector_device(std::vector<std::uint8_t> &v) : vec_(v) {}
 
-    void open(deep::archive::io_device::open_mode, deep::core::result_status &) override {
+    void open(deep::archive::io_device::open_mode, deep::core::result::status &) override {
         this->vec_.clear();
     }
 
-    std::size_t read(void *, std::size_t, deep::core::result_status &rs) override {
-        rs.set_severity(deep::core::result_severity::error);
-        rs.set_argument("reason", "unsupported read operation (download xml)");
+    std::size_t read(void *, std::size_t, deep::core::result::status &rs) override {
+        deep::core::result::status_item item;
+        item.set_severity(deep::core::result::severity::error);
+        item.set_argument("reason", "unsupported read operation (download xml)");
+
+        rs.append(item);
+
         return 0;
     }
 
-    std::size_t write(const void *buffer, std::size_t buffer_size, deep::core::result_status &) override {
+    std::size_t write(const void *buffer, std::size_t buffer_size, deep::core::result::status &) override {
         this->vec_.insert(this->vec_.end(), static_cast<const std::uint8_t *>(buffer), static_cast<const std::uint8_t *>(buffer) + buffer_size);
         return buffer_size;
     }
@@ -54,7 +58,7 @@ TEST(WriterText, WriterZipFile) {
         {"Assim mesmo, a consolidação das estruturas cumpre um papel essencial na formulação das posturas dos órgãos dirigentes com relação às suas atribuições."}
     };
 
-    deep::core::result_status rs;
+    deep::core::result::status rs;
     std::vector<uint8_t> compressedData;
     vector_device vectorDevice(compressedData);
 

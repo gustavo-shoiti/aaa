@@ -2,6 +2,6 @@ import qbs
 
 Project {
     references: [
-        //"auto/auto.qbs"
+        "auto/auto.qbs"
     ]
 }
