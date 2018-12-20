@@ -1,36 +1,40 @@
 #include "deep/cryptography/detail/openssl/errors.hpp"
-
 #include "deep/core/show_message_and_exit.hpp"
 
-namespace {
-
-class certificado_category_impl final : public deep::core::result_category
+deep::cryptography::detail::openssl::errors::~errors()
 {
-public:
-    const char *get_name() const noexcept override;
-    std::string get_message(deep::core::result_severity severity, int value) const override;
-};
-
 }
 
-const deep::core::result_category &deep::core::result_category_for_enum<deep::cryptography::detail::openssl::errors>::get(const deep::cryptography::detail::openssl::errors &) noexcept
+deep::cryptography::detail::openssl::errors &deep::cryptography::detail::openssl::errors::instance() noexcept
 {
-    static certificado_category_impl cat;
-    return cat;
+    static deep::cryptography::detail::openssl::errors p;
+    return p;
 }
 
-/*** openssl_category_impl ***/
-const char *certificado_category_impl::get_name() const noexcept
+const char * deep::cryptography::detail::openssl::errors::get_name() const noexcept
 {
     return "deepbase-cryptography-openssl";
 }
 
-std::string certificado_category_impl::get_message(deep::core::result_severity, int value) const
+const char * deep::cryptography::detail::openssl::errors::get_message(deep::core::result::severity, int value) const noexcept
 {
-    switch(static_cast<deep::cryptography::detail::openssl::errors>(value)) {
-    case deep::cryptography::detail::openssl::errors::generic:
+    switch(value) {
+    case generic.get_value():
         return "Ocorreu um erro interno na openssl";
     }
 
-    deep::core::show_message_and_exit("Valor não identificado para o enum 'openssl::errors'", 1);
+    this->item_not_found();
+}
+
+deep::core::result::category::id_value deep::cryptography::detail::openssl::errors::get_id() const noexcept
+{
+    static char p;
+    return reinterpret_cast<deep::core::result::category::id_value>(&p);
+}
+
+deep::core::result::status_item deep::cryptography::detail::openssl::errors::create_generic(const std::unordered_map<std::string, std::string> &arguments) noexcept
+{
+    deep::core::result::status_item item(generic);
+    item.set_arguments(arguments);
+    return item;
 }

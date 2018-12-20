@@ -51,15 +51,14 @@ deep::cryptography::detail::openssl::x509& deep::cryptography::detail::openssl::
     return *this;
 }
 
-deep::core::byte_array deep::cryptography::detail::openssl::x509::to_der(deep::core::result_status &rs) const
+deep::core::byte_array deep::cryptography::detail::openssl::x509::to_der(deep::core::result::status &rs) const
 {
     unsigned char * buffer = nullptr;
     unsigned char ** x509_buffer = &buffer;
 
     if(this->x509_ptr_ == nullptr) {
-        rs = deep::cryptography::detail::openssl::errors::generic;
-        rs.set_argument("openssl_invalid_value", "o atributo interno EVP_PKEY_ptr tem o valor nullptr");
-        rs.set_argument("deepfw_cryptography_function", "deep::cryptography::detail::openssl::x509::to_der(deep::core::result_status &)");
+        rs = deep::cryptography::detail::openssl::errors::create_generic({{"openssl_invalid_value", "o atributo interno EVP_PKEY_ptr tem o valor nullptr"},
+                                                                          {"deepbase_cryptography_function", "deep::cryptography::detail::openssl::x509::to_der(deep::core::result_status &)"}});
         return {};
     }
 
@@ -76,7 +75,7 @@ deep::core::byte_array deep::cryptography::detail::openssl::x509::to_der(deep::c
     return der;
 }
 
-deep::core::byte_array deep::cryptography::detail::openssl::x509::to_pem(deep::core::result_status &rs) const
+deep::core::byte_array deep::cryptography::detail::openssl::x509::to_pem(deep::core::result::status &rs) const
 {
     if(this->x509_ptr_ == nullptr)
         return {};

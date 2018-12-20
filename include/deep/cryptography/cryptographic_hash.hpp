@@ -7,7 +7,7 @@
 #include "deep/core/adjust_integral.hpp"
 
 #include "deep/core/pimpl.hpp"
-#include "deep/core/result_status.hpp"
+#include "deep/core/result/status.hpp"
 
 #include <string>
 #include <type_traits>
@@ -33,15 +33,15 @@ public:
     cryptographic_hash& operator=(cryptographic_hash &&other) noexcept;
     cryptographic_hash& operator=(const cryptographic_hash &other);
 
-    void reset(algorithm alg, deep::core::result_status &rs);
+    void reset(algorithm alg, deep::core::result::status &rs);
     void update(const std::string &str);
     void update(const deep::core::byte_array &ba);
     void update(const unsigned char *data, std::size_t size);
-    deep::core::byte_array finish(deep::core::result_status &rs) const;
+    deep::core::byte_array finish(deep::core::result::status &rs) const;
 
     algorithm get_algorithm() const noexcept;
 
-    static cryptographic_hash from_algorithm(algorithm algorithm, deep::core::result_status &rs);
+    static cryptographic_hash from_algorithm(algorithm algorithm, deep::core::result::status &rs);
 
 private:
     cryptographic_hash();

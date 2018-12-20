@@ -28,18 +28,18 @@ public:
     cryptographic_system& operator=(cryptographic_system &&other) noexcept;
     cryptographic_system& operator=(const cryptographic_system &other);
 
-    void update(const std::string &str, deep::core::result_status &rs);
-    void update(const deep::core::byte_array &ba, deep::core::result_status &rs);
-    void update(const unsigned char *data, std::size_t size, deep::core::result_status &rs);
-    deep::core::byte_array finish(deep::core::result_status &rs) const;
+    void update(const std::string &str, deep::core::result::status &rs);
+    void update(const deep::core::byte_array &ba, deep::core::result::status &rs);
+    void update(const unsigned char *data, std::size_t size, deep::core::result::status &rs);
+    deep::core::byte_array finish(deep::core::result::status &rs) const;
 
     deep::cryptography::cryptographic_system::algorithm get_system_algorithm() const;
     deep::cryptography::cryptographic_hash::algorithm get_hash_algorithm() const;
 
-    static cryptographic_system copy(const cryptographic_system &other, deep::core::result_status &rs);
-    static cryptographic_system from_algorithm(algorithm system, deep::cryptography::cryptographic_hash::algorithm hash, const deep::cryptography::evp_private_key &private_key, deep::core::result_status &rs);
+    static cryptographic_system copy(const cryptographic_system &other, deep::core::result::status &rs);
+    static cryptographic_system from_algorithm(algorithm system, deep::cryptography::cryptographic_hash::algorithm hash, const deep::cryptography::evp_private_key &private_key, deep::core::result::status &rs);
 
-    void reset(algorithm system, deep::cryptography::cryptographic_hash::algorithm hash, const deep::cryptography::evp_private_key &private_key, deep::core::result_status &rs);
+    void reset(algorithm system, deep::cryptography::cryptographic_hash::algorithm hash, const deep::cryptography::evp_private_key &private_key, deep::core::result::status &rs);
 
 private:
     cryptographic_system();

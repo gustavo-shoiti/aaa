@@ -11,7 +11,7 @@
 
 namespace  {
 
-inline deep::core::datetime asn1_to_datetime(const ASN1_TIME * asn1_time, deep::core::result_status &rs)
+inline deep::core::datetime asn1_to_datetime(const ASN1_TIME * asn1_time, deep::core::result::status &rs)
 {
     /* para mais informações
      * https://tools.ietf.org/html/rfc5280#section-4.1.2.5
@@ -82,7 +82,7 @@ inline deep::core::datetime asn1_to_datetime(const ASN1_TIME * asn1_time, deep::
     return deep::core::datetime(date, time, 0);
 }
 
-inline X509 * X509_from_der(const deep::core::byte_array &byte_array, deep::core::result_status &rs)
+inline X509 * X509_from_der(const deep::core::byte_array &byte_array, deep::core::result::status &rs)
 {
     X509 * x509 = nullptr;
     const unsigned char * buffer = byte_array.data();
@@ -96,7 +96,7 @@ inline X509 * X509_from_der(const deep::core::byte_array &byte_array, deep::core
     return x509;
 }
 
-inline X509 * X509_from_pem(const deep::core::byte_array &byte_array, deep::core::result_status &rs)
+inline X509 * X509_from_pem(const deep::core::byte_array &byte_array, deep::core::result::status &rs)
 {
     BIO * bio = nullptr;
     if(deep::cryptography::detail::openssl::get_functions()->BIO_write(bio, byte_array.data(), deep::core::adjust_integral<int>(byte_array.size())) > 0) {
@@ -133,7 +133,7 @@ struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::x509_certific
     deep::cryptography::detail::openssl::x509 x509_;
 };
 
-deep::cryptography::x509_certificate deep::cryptography::x509_certificate::from_byte_array(deep::cryptography::encoding encoding, const deep::core::byte_array &bytes_x509_certificate, deep::core::result_status &rs)
+deep::cryptography::x509_certificate deep::cryptography::x509_certificate::from_byte_array(deep::cryptography::encoding encoding, const deep::core::byte_array &bytes_x509_certificate, deep::core::result::status &rs)
 {
     deep::cryptography::detail::openssl::x509 x509(nullptr);
 
@@ -151,7 +151,7 @@ deep::cryptography::x509_certificate deep::cryptography::x509_certificate::from_
     return x509_certificate;
 }
 
-deep::core::byte_array deep::cryptography::x509_certificate::to_byte_array(deep::cryptography::encoding encoding, deep::core::result_status &rs) const
+deep::core::byte_array deep::cryptography::x509_certificate::to_byte_array(deep::cryptography::encoding encoding, deep::core::result::status &rs) const
 {
     switch(encoding) {
     case deep::cryptography::encoding::der:
@@ -172,12 +172,12 @@ deep::cryptography::x509_certificate::x509_certificate(const deep::cryptography:
 deep::cryptography::x509_certificate &deep::cryptography::x509_certificate::operator=(deep::cryptography::x509_certificate &&) noexcept = default;
 deep::cryptography::x509_certificate &deep::cryptography::x509_certificate::operator=(const deep::cryptography::x509_certificate &) = default;
 
-deep::core::datetime deep::cryptography::x509_certificate::get_not_after(deep::core::result_status &rs) const
+deep::core::datetime deep::cryptography::x509_certificate::get_not_after(deep::core::result::status &rs) const
 {
     return asn1_to_datetime(this->impl_->x509_.get_not_after(), rs);
 }
 
-deep::core::datetime deep::cryptography::x509_certificate::get_not_before(deep::core::result_status &rs) const
+deep::core::datetime deep::cryptography::x509_certificate::get_not_before(deep::core::result::status &rs) const
 {
     return asn1_to_datetime(this->impl_->x509_.get_not_before(), rs);
 }

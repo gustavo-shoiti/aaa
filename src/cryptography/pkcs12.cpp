@@ -65,7 +65,7 @@ struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::pkcs12::data
     pkcs12_impl * pkcs12_;
 };
 
-deep::cryptography::pkcs12 deep::cryptography::pkcs12::from_byte_array(const deep::core::byte_array &bytes_pkcs12, const std::string &password, deep::core::result_status &rs)
+deep::cryptography::pkcs12 deep::cryptography::pkcs12::from_byte_array(const deep::core::byte_array &bytes_pkcs12, const std::string &password, deep::core::result::status &rs)
 {
 #if OPENSSL_VERSION_NUMBER >= 0x1000207fL
     BIO * bio = deep::cryptography::detail::openssl::get_functions()->BIO_new_mem_buf(bytes_pkcs12.data(), deep::core::adjust_integral<int>(bytes_pkcs12.size()));

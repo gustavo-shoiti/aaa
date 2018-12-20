@@ -41,15 +41,14 @@ struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::cryptographic
     data& operator=(data &&) noexcept = default;
     data& operator=(const data &) = default;
 
-    void reset(deep::cryptography::cryptographic_hash::algorithm alg, deep::core::result_status &rs) {
+    void reset(deep::cryptography::cryptographic_hash::algorithm alg, deep::core::result::status &rs) {
 
         this->algorithm_ = alg;
         this->ctx_ = deep::cryptography::detail::openssl::evp_md_ctx(std::move(deep::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_new()));
 
         if(this->ctx_.get() == nullptr) {
-            rs = deep::cryptography::detail::openssl::errors::generic;
-            rs.set_argument("function-name", "EVP_MD_CTX_new");
-            rs.set_argument("returned-value", "nullptr");
+            rs = deep::cryptography::detail::openssl::errors::create_generic({{"function-name", "EVP_MD_CTX_new"},
+                                                                              {"returned-value", "nullptr"}});
             return;
         }
 
@@ -60,15 +59,13 @@ struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::cryptographic
         deep::cryptography::detail::openssl::get_functions()->EVP_DigestUpdate(this->ctx_.get(), data, size);
     }
 
-    deep::core::byte_array finish(deep::core::result_status &rs) const {
+    deep::core::byte_array finish(deep::core::result::status &rs) const {
         unsigned char data[EVP_MAX_MD_SIZE];
         unsigned int data_size = EVP_MAX_MD_SIZE;
 
         if(deep::cryptography::detail::openssl::get_functions()->EVP_DigestFinal_ex(this->ctx_.get(), data, &data_size) != 1) {
-            rs = deep::cryptography::detail::openssl::errors::generic;
-            rs.set_argument("function-name", "EVP_DigestFinal_ex");
-            rs.set_argument("returned-value", "!= 1");
-
+            rs = deep::cryptography::detail::openssl::errors::create_generic({{"function-name", "EVP_DigestFinal_ex"},
+                                                                              {"returned-value", "!= 1"}});
             return deep::core::byte_array();
         }
 
@@ -87,7 +84,7 @@ deep::cryptography::cryptographic_hash& deep::cryptography::cryptographic_hash::
 deep::cryptography::cryptographic_hash& deep::cryptography::cryptographic_hash::operator=(const deep::cryptography::cryptographic_hash &other) = default;
 
 void deep::cryptography::cryptographic_hash::reset(deep::cryptography::cryptographic_hash::algorithm alg,
-                                                   deep::core::result_status &rs)
+                                                   deep::core::result::status &rs)
 {
     this->impl_->reset(alg, rs);
     if(rs.has_failed())
@@ -109,7 +106,7 @@ void deep::cryptography::cryptographic_hash::update(const unsigned char *data, s
     this->impl_->update(data, size);
 }
 
-deep::core::byte_array deep::cryptography::cryptographic_hash::finish(deep::core::result_status &rs) const
+deep::core::byte_array deep::cryptography::cryptographic_hash::finish(deep::core::result::status &rs) const
 {
     return this->impl_->finish(rs);
 }
@@ -119,7 +116,7 @@ deep::cryptography::cryptographic_hash::algorithm deep::cryptography::cryptograp
     return this->impl_->algorithm_;
 }
 
-deep::cryptography::cryptographic_hash deep::cryptography::cryptographic_hash::from_algorithm(algorithm algorithm, deep::core::result_status &rs)
+deep::cryptography::cryptographic_hash deep::cryptography::cryptographic_hash::from_algorithm(algorithm algorithm, deep::core::result::status &rs)
 {
     deep::cryptography::cryptographic_hash c;
     deep::cryptography::detail::openssl::evp_md_ctx ctx(std::move(deep::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_new()));

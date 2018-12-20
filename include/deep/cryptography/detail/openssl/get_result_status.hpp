@@ -3,7 +3,7 @@
 
 #include "deep/cryptography/config.hpp"
 
-#include "deep/core/result_status.hpp"
+#include "deep/core/result/status.hpp"
 #include "deep/core/utility.hpp"
 
 namespace deep {
@@ -12,7 +12,7 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace detail {
 namespace openssl {
 
-DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::core::result_status get_result_status();
+DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::core::result::status get_result_status();
 
 } /* openssl */
 } /* detail */

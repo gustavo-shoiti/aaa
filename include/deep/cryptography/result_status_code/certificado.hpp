@@ -2,30 +2,36 @@
 #define DEEP_CRYPTOGRAPHY_RESULTSTATUSCODE_CERTIFICADO_HPP_INCLUDED
 
 #include "deep/cryptography/config.hpp"
-#include "deep/core/result_status.hpp"
+#include "deep/core/result/status.hpp"
 
 namespace deep {
 namespace cryptography {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace result_status_code {
 
-enum class DEEPBASE_CRYPTOGRAPHY_VISIBILITY_ENUM certificado : int {
-    senha_invalida,
-    invalido,
+class DEEPBASE_CRYPTOGRAPHY_VISIBILITY_CLASS certificado : public deep::core::result::category
+{
+public:
+    static constexpr deep::core::result::status_code<certificado, 2> invalid{};
+    static constexpr deep::core::result::status_code<certificado, 1> invalid_password{};
+
+    ~certificado();
+
+    const char * get_name() const noexcept;
+    const char * get_message(deep::core::result::severity severity, int value) const noexcept;
+    id_value get_id() const noexcept;
+
+    static deep::core::result::status_item create_invalid() noexcept;
+    static deep::core::result::status_item create_invalid_password() noexcept;
+
+private:
+    friend deep::core::result::status_item;
+    static certificado &instance() noexcept;
 };
 
 } /* result_status_code */
 DEEPBASE_VERSIONNAMESPACE_END
 } /* cryptography */
-
-namespace core {
-DEEPBASE_VERSIONNAMESPACE_BEGIN
-
-template <> struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_CLASS result_category_for_enum<deep::cryptography::result_status_code::certificado> { static const deep::core::result_category &get(const deep::cryptography::result_status_code::certificado &) noexcept; };
-template <> struct result_status_can_be_constructed<deep::cryptography::result_status_code::certificado> { static constexpr bool value = true; };
-
-DEEPBASE_VERSIONNAMESPACE_END
-} /* core */
 } /* deep */
 
 #endif /* DEEP_CRYPTOGRAPHY_RESULTSTATUSCODE_CERTIFICADO_HPP_INCLUDED */

@@ -2,7 +2,7 @@
 #define DEEP_CRYPTOGRAPHY_DETAIL_OPENSSL_X509_HPP_INCLUDED
 
 #include "deep/cryptography/config.hpp"
-#include "deep/core/result_status.hpp"
+#include "deep/core/result/status.hpp"
 #include "deep/core/byte_array.hpp"
 #include "deep/core/pimpl.hpp"
 
@@ -25,8 +25,8 @@ public:
     x509& operator=(deep::cryptography::detail::openssl::x509 &&) noexcept;
     x509& operator=(const deep::cryptography::detail::openssl::x509 &) noexcept;
 
-    deep::core::byte_array to_der(deep::core::result_status &rs) const;
-    deep::core::byte_array to_pem(deep::core::result_status &rs) const;
+    deep::core::byte_array to_der(deep::core::result::status &rs) const;
+    deep::core::byte_array to_pem(deep::core::result::status &rs) const;
 
     const ASN1_TIME * get_not_after() const;
     const ASN1_TIME * get_not_before() const;
