@@ -9,9 +9,9 @@ class DEEPBASE_LAUNCHERLIBXML2_VISIBILITY_HIDDEN deep::launcher::libxml2::librar
 public:
     ~data();
 
-    void global_initialize(deep::core::result_status &) override;
+    void global_initialize(deep::core::result::status &) override;
     void global_finalize() noexcept override;
-    void thread_initialize(deep::core::result_status &) override;
+    void thread_initialize(deep::core::result::status &) override;
     void thread_finalize() noexcept override;
 
     deep::launcher::libxml2::functions functions_;
@@ -37,7 +37,7 @@ deep::launcher::libxml2::library_specification::data::~data()
 {
 }
 
-void deep::launcher::libxml2::library_specification::data::global_initialize(deep::core::result_status &)
+void deep::launcher::libxml2::library_specification::data::global_initialize(deep::core::result::status &)
 {
 #define DEEPLAUNCHER_LIBXML2_ADD_FUNCTION(_m_Name) \
     deep::launcher::libxml2::detail::functions_data::emplace(this->functions_, #_m_Name, reinterpret_cast<void *>(&::_m_Name))
@@ -87,7 +87,7 @@ void deep::launcher::libxml2::library_specification::data::global_finalize() noe
     deep::launcher::libxml2::detail::functions_data::clear(this->functions_);
 }
 
-void deep::launcher::libxml2::library_specification::data::thread_initialize(deep::core::result_status &)
+void deep::launcher::libxml2::library_specification::data::thread_initialize(deep::core::result::status &)
 {
 }
 
