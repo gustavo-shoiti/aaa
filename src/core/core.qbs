@@ -38,6 +38,7 @@ SGBSysCppDynamicLibrary {
             "core/variant.hpp",
             "core/integral.hpp",
             "core/integral_conversion_error.hpp",
+            "core/enumeration.hpp",
 
             // core/detail
             "core/detail/system_detection.hpp",
