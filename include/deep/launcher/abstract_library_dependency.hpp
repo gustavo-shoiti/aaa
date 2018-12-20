@@ -4,7 +4,7 @@
 #include "deep/launcher/config.hpp"
 
 #include "deep/core/pimpl.hpp"
-#include "deep/core/result_status.hpp"
+#include "deep/core/result/status.hpp"
 
 #include <functional>
 
@@ -28,9 +28,9 @@ public:
     abstract_library_dependency(const abstract_library_dependency &) = delete;
     virtual ~abstract_library_dependency();
 
-    virtual void global_initialize(deep::core::result_status &rs) = 0;
+    virtual void global_initialize(deep::core::result::status &rs) = 0;
     virtual void global_finalize() noexcept = 0;
-    virtual void thread_initialize(deep::core::result_status &rs) = 0;
+    virtual void thread_initialize(deep::core::result::status &rs) = 0;
     virtual void thread_finalize() noexcept = 0;
 
     abstract_library_dependency &operator=(abstract_library_dependency &&) = delete;
