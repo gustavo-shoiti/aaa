@@ -67,7 +67,7 @@ std::string deep::cryptography::xml::object::get_encoding() const
     return {};
 }
 
-deep::xml::element deep::cryptography::xml::object::get_element_template(deep::core::result_status &rs) const
+deep::xml::element deep::cryptography::xml::object::get_element_template(deep::core::result::status &rs) const
 {
     deep::xml::element object{"Object"};
 

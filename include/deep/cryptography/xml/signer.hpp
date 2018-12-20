@@ -21,8 +21,8 @@ public:
     void set_certificate(const deep::cryptography::x509_certificate &certificate);
     void set_key(const deep::cryptography::evp_private_key &key);
 
-    void execute(deep::xml::document &document, deep::core::result_status &rs);
-    void execute(deep::xml::element &root, deep::core::result_status &rs);
+    void execute(deep::xml::document &document, deep::core::result::status &rs);
+    void execute(deep::xml::element &root, deep::core::result::status &rs);
 
     signer& operator=(const signer &other);
     signer& operator=(signer &&other);

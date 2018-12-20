@@ -92,7 +92,7 @@ deep::cryptography::xml::method::canonicalization::canonicalization(const canoni
 deep::cryptography::xml::method::canonicalization::canonicalization(canonicalization &&) = default;
 deep::cryptography::xml::method::canonicalization::~canonicalization() = default;
 
-deep::cryptography::xml::method::canonicalization deep::cryptography::xml::method::canonicalization::from_identifier(const std::string &identifier, deep::core::result_status &rs)
+deep::cryptography::xml::method::canonicalization deep::cryptography::xml::method::canonicalization::from_identifier(const std::string &identifier, deep::core::result::status &rs)
 {
     for(const auto &it : internal_map_of_canonical_method) {
         if(it.second.compare(0, identifier.length(), identifier) == 0) {
@@ -127,9 +127,7 @@ deep::cryptography::xml::method::canonicalization deep::cryptography::xml::metho
         }
     }
 
-    rs = deep::cryptography::xml::result_status_code::method::identificador_nao_encontrado;
-    rs.set_argument("identificador", identifier);
-
+    rs = deep::cryptography::xml::result_status_code::method::create_identificador_nao_encontrado(identifier);
     return {};
 }
 
@@ -138,7 +136,7 @@ std::string deep::cryptography::xml::method::canonicalization::get_identifier() 
     std::string identifier;
 
     for(auto it : internal_map_of_canonical_method) {
-       deep::core::visit([&identifier, &it](const auto &method) {
+       deep::core::visit([&identifier](const auto &method) {
             identifier = get_identifier_from_canonicalization_parameters(method);
 
             if(method.get_with_comments()) {
@@ -153,7 +151,7 @@ std::string deep::cryptography::xml::method::canonicalization::get_identifier() 
     return identifier;
 }
 
-deep::core::byte_array deep::cryptography::xml::method::canonicalization::execute(const deep::core::byte_array &buffer, deep::core::result_status &rs) const
+deep::core::byte_array deep::cryptography::xml::method::canonicalization::execute(const deep::core::byte_array &buffer, deep::core::result::status &rs) const
 {
     deep::core::byte_array bytes;
     deep::core::visit([&bytes, &buffer, &rs](const auto &method) {

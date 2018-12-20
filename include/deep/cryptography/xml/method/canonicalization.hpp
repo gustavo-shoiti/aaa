@@ -4,7 +4,7 @@
 #include "deep/cryptography/xml/config.hpp"
 #include "deep/xml/canonicalization.hpp"
 
-#include "deep/core/result_status.hpp"
+#include "deep/core/result/status.hpp"
 
 namespace deep {
 namespace cryptography {
@@ -23,10 +23,10 @@ public:
     canonicalization(canonicalization &&other);
     ~canonicalization();
 
-    static canonicalization from_identifier(const std::string &identifier, deep::core::result_status &rs);
+    static canonicalization from_identifier(const std::string &identifier, deep::core::result::status &rs);
 
     std::string get_identifier() const;
-    deep::core::byte_array execute(const deep::core::byte_array &buffer, deep::core::result_status &rs) const;
+    deep::core::byte_array execute(const deep::core::byte_array &buffer, deep::core::result::status &rs) const;
 
     canonicalization& operator=(const canonicalization &other);
     canonicalization& operator=(canonicalization &&other);

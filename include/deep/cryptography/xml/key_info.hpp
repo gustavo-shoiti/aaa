@@ -26,7 +26,7 @@ public:
 
     void add_X509();
 
-    deep::xml::element get_element_template(deep::core::result_status &rs) const;
+    deep::xml::element get_element_template(deep::core::result::status &rs) const;
 
     key_info& operator=(const key_info &other);
     key_info& operator=(key_info &&other);

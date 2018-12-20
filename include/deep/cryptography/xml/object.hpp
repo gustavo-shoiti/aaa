@@ -33,7 +33,7 @@ public:
     void set_encoding(const std::string &encoding);
     std::string get_encoding() const;
 
-    deep::xml::element get_element_template(deep::core::result_status &rs) const;
+    deep::xml::element get_element_template(deep::core::result::status &rs) const;
 
     object& operator=(const object &other);
     object& operator=(object &&other);

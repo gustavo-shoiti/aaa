@@ -35,7 +35,7 @@ public:
     void set_digest_method(const deep::cryptography::xml::method::digest &method);
     deep::cryptography::xml::method::digest get_digest_method() const;
 
-    deep::xml::element get_element_template(deep::core::result_status &rs) const;
+    deep::xml::element get_element_template(deep::core::result::status &rs) const;
 
     reference& operator=(const reference &other);
     reference& operator=(reference &&other);

@@ -1,38 +1,57 @@
 #include "deep/cryptography/xml/result_status_code/method.hpp"
-
 #include "deep/core/show_message_and_exit.hpp"
 
-namespace {
-
-class method_category_impl final : public deep::core::result_category
+deep::cryptography::xml::result_status_code::method::~method()
 {
-public:
-    const char *get_name() const noexcept override;
-    std::string get_message(deep::core::result_severity severity, int value) const override;
-};
-
 }
 
-const deep::core::result_category &deep::core::result_category_for_enum<deep::cryptography::xml::result_status_code::method>::get(const deep::cryptography::xml::result_status_code::method &) noexcept
+deep::cryptography::xml::result_status_code::method &deep::cryptography::xml::result_status_code::method::instance() noexcept
 {
-    static method_category_impl cat;
-    return cat;
+    static deep::cryptography::xml::result_status_code::method p;
+    return p;
 }
 
-/*** method_category_impl ***/
-const char *method_category_impl::get_name() const noexcept
+const char * deep::cryptography::xml::result_status_code::method::get_name() const noexcept
 {
     return "deepbase-cryptography-xml-method";
 }
 
-std::string method_category_impl::get_message(deep::core::result_severity, int value) const
+const char * deep::cryptography::xml::result_status_code::method::get_message(deep::core::result::severity, int value) const noexcept
 {
-    switch(static_cast<deep::cryptography::xml::result_status_code::method>(value)) {
-    case deep::cryptography::xml::result_status_code::method::identificador_nao_encontrado:
+    switch(value) {
+    case deep::cryptography::xml::result_status_code::method::identificador_nao_encontrado.get_value():
         return "O identificador requisitado não foi encontrado";
-    case deep::cryptography::xml::result_status_code::method::valor_invalido:
+    case deep::cryptography::xml::result_status_code::method::valor_invalido.get_value():
         return "O método requisitado não foi encontrado";
     }
 
-    deep::core::show_message_and_exit("Valor não identificado para o enum 'deep::cryptography::xml::result_status_code::method'", 1);
+    this->item_not_found();
+}
+
+deep::core::result::category::id_value deep::cryptography::xml::result_status_code::method::get_id() const noexcept
+{
+    static char p;
+    return reinterpret_cast<deep::core::result::category::id_value>(&p);
+}
+
+deep::core::result::status_item deep::cryptography::xml::result_status_code::method::create_identificador_nao_encontrado(const std::string &identifier) noexcept
+{
+    deep::core::result::status_item item(deep::cryptography::xml::result_status_code::method::identificador_nao_encontrado);
+    item.set_argument("identifier", identifier);
+    return item;
+}
+
+deep::core::result::status_item deep::cryptography::xml::result_status_code::method::create_valor_invalido(const std::string &method_type, const std::string &method_value) noexcept
+{
+    deep::core::result::status_item item(deep::cryptography::xml::result_status_code::method::valor_invalido);
+    item.set_argument("method-type", method_type);
+    item.set_argument("method-value", method_value);
+    return item;
+}
+
+deep::core::result::status_item deep::cryptography::xml::result_status_code::method::create_documento_vazio(const std::string &method_name) noexcept
+{
+    deep::core::result::status_item item(deep::cryptography::xml::result_status_code::method::documento_vazio);
+    item.set_argument("method-name", method_name);
+    return item;
 }

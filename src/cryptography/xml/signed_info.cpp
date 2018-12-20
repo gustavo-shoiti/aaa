@@ -54,7 +54,7 @@ void deep::cryptography::xml::signed_info::add_reference(const deep::cryptograph
     this->impl_->references_.insert(this->impl_->references_.end(), reference);
 }
 
-deep::xml::element deep::cryptography::xml::signed_info::get_element_template(deep::core::result_status &rs) const
+deep::xml::element deep::cryptography::xml::signed_info::get_element_template(deep::core::result::status &rs) const
 {
     deep::xml::element signed_info{"SignedInfo"};
 

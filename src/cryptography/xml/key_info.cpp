@@ -20,7 +20,7 @@ void deep::cryptography::xml::key_info::add_X509()
     this->impl_->elements_.insert(this->impl_->elements_.end(), x509_data);
 }
 
-deep::xml::element deep::cryptography::xml::key_info::get_element_template(deep::core::result_status &) const
+deep::xml::element deep::cryptography::xml::key_info::get_element_template(deep::core::result::status &) const
 {
     deep::xml::element key_info{"KeyInfo"};
     for(const auto &e : this->impl_->elements_)

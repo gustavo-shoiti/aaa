@@ -34,7 +34,7 @@ public:
 
     //void append_object();
 
-    deep::xml::element get_element_template(deep::core::result_status &rs) const;
+    deep::xml::element get_element_template(deep::core::result::status &rs) const;
 
     signature_template& operator=(const signature_template &other);
     signature_template& operator=(signature_template &&other);
