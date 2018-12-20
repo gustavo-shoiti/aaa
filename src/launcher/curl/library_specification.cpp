@@ -8,9 +8,9 @@ class DEEPBASE_LAUNCHERCURL_VISIBILITY_HIDDEN deep::launcher::curl::library_spec
 public:
     ~data();
 
-    void global_initialize(deep::core::result_status &) override;
+    void global_initialize(deep::core::result::status &) override;
     void global_finalize() noexcept override;
-    void thread_initialize(deep::core::result_status &) override;
+    void thread_initialize(deep::core::result::status &) override;
     void thread_finalize() noexcept override;
 
     deep::launcher::curl::functions functions_;
@@ -36,7 +36,7 @@ deep::launcher::curl::library_specification::data::~data()
 {
 }
 
-void deep::launcher::curl::library_specification::data::global_initialize(deep::core::result_status &)
+void deep::launcher::curl::library_specification::data::global_initialize(deep::core::result::status &)
 {
 #define DEEPLAUNCHER_CURL_ADD_FUNCTION(_m_Name) \
     deep::launcher::curl::detail::functions_data::emplace(this->functions_, #_m_Name, reinterpret_cast<void *>(&::_m_Name))
@@ -65,7 +65,7 @@ void deep::launcher::curl::library_specification::data::global_finalize() noexce
    deep::launcher::curl::detail::functions_data::clear(this->functions_);
 }
 
-void deep::launcher::curl::library_specification::data::thread_initialize(deep::core::result_status &)
+void deep::launcher::curl::library_specification::data::thread_initialize(deep::core::result::status &)
 {
 }
 
