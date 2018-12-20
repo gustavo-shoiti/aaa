@@ -25,11 +25,9 @@ SGBSysCppDynamicLibrary {
             "core/datetime.hpp",
             "core/decimal.hpp",
             "core/double_linked_list.hpp",
-            //"core/integer_sequence.hpp",
             "core/math.hpp",
             "core/optional.hpp",
             "core/pimpl.hpp",
-            //"core/pimpl_old.hpp",
             "core/result_category.hpp",
             "core/result_status.hpp",
             "core/stopwatch.hpp",
@@ -46,7 +44,6 @@ SGBSysCppDynamicLibrary {
             "core/detail/byte_array_data.hpp",
             "core/detail/compilerdetection.hpp",
             "core/detail/integral_traits.hpp",
-            //"core/detail/iterator.hpp",
             "core/detail/datetime.hpp",
 
             // core/detail/binary_encoding_algorithms
