@@ -3,7 +3,7 @@
 
 #include "deep/xml/config.hpp"
 
-#include "deep/core/result_status.hpp"
+#include "deep/core/result/status.hpp"
 #include "deep/core/pimpl.hpp"
 
 namespace deep {
@@ -22,13 +22,13 @@ public:
     tree_walker(const deep::xml::tree_walker &other);
     virtual ~tree_walker();
 
-    void traverse_document(const deep::xml::document &doc, deep::core::result_status &rs);
-    void traverse_element(const  deep::xml::element &e, deep::core::result_status &rs);
+    void traverse_document(const deep::xml::document &doc, deep::core::result::status &rs);
+    void traverse_element(const  deep::xml::element &e, deep::core::result::status &rs);
 
-    virtual bool begin_visit_node(const deep::xml::element &e, deep::core::result_status &rs) = 0;
-    virtual void end_visit_node(const deep::xml::element &e, deep::core::result_status &rs) = 0;
-    virtual void visit_node(const deep::xml::text &t, deep::core::result_status &rs) = 0;
-    virtual void visit_node(const deep::xml::cdata_section &cs, deep::core::result_status &rs) = 0;
+    virtual bool begin_visit_node(const deep::xml::element &e, deep::core::result::status &rs) = 0;
+    virtual void end_visit_node(const deep::xml::element &e, deep::core::result::status &rs) = 0;
+    virtual void visit_node(const deep::xml::text &t, deep::core::result::status &rs) = 0;
+    virtual void visit_node(const deep::xml::cdata_section &cs, deep::core::result::status &rs) = 0;
 
     tree_walker &operator=(const tree_walker &other);
 
@@ -47,13 +47,13 @@ public:
     mutable_tree_walker(const deep::xml::mutable_tree_walker &other);
     virtual ~mutable_tree_walker();
 
-    void traverse_document(deep::xml::document &doc, deep::core::result_status &rs);
-    void traverse_element(deep::xml::element &e, deep::core::result_status &rs);
+    void traverse_document(deep::xml::document &doc, deep::core::result::status &rs);
+    void traverse_element(deep::xml::element &e, deep::core::result::status &rs);
 
-    virtual bool begin_visit_node(deep::xml::element &e, deep::core::result_status &rs) = 0;
-    virtual void end_visit_node(deep::xml::element &e, deep::core::result_status &rs) = 0;
-    virtual void visit_node(deep::xml::text &t, deep::core::result_status &rs) = 0;
-    virtual void visit_node(deep::xml::cdata_section &cs, deep::core::result_status &rs) = 0;
+    virtual bool begin_visit_node(deep::xml::element &e, deep::core::result::status &rs) = 0;
+    virtual void end_visit_node(deep::xml::element &e, deep::core::result::status &rs) = 0;
+    virtual void visit_node(deep::xml::text &t, deep::core::result::status &rs) = 0;
+    virtual void visit_node(deep::xml::cdata_section &cs, deep::core::result::status &rs) = 0;
 
     mutable_tree_walker &operator=(const mutable_tree_walker &other);
 

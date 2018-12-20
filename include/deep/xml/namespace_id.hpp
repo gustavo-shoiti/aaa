@@ -4,7 +4,7 @@
 #include "deep/xml/config.hpp"
 
 #include "deep/core/pimpl.hpp"
-#include "deep/core/result_status.hpp"
+#include "deep/core/result/status.hpp"
 
 #include <string>
 
@@ -28,7 +28,7 @@ public:
     namespace_id(const namespace_id &other);
     ~namespace_id();
 
-    void set_prefix(const std::string &prefix, deep::core::result_status &rs);
+    void set_prefix(const std::string &prefix, deep::core::result::status &rs);
     std::string get_prefix() const;
 
     void set_uri(const std::string &uri);

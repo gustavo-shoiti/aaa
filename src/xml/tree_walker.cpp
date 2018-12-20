@@ -17,17 +17,17 @@ class tree_walker_data
 public:
     explicit tree_walker_data(PublicWalker * public_walker) : public_walker_(public_walker){}
 
-    void traverse_document(apply_const_if<UseConstNodes, deep::xml::document> &doc, deep::core::result_status &rs) {
+    void traverse_document(apply_const_if<UseConstNodes, deep::xml::document> &doc, deep::core::result::status &rs) {
         apply_const_if<UseConstNodes, deep::xml::element> * root = doc.get_root_element();
         if(root == nullptr) {
-            rs = deep::xml::status_code::root_element_not_exists;
+            rs = deep::xml::status_code::create_root_element_not_exists();
             return;
         }
 
         this->traverse_element(*root, rs);
     }
 
-    void traverse_element(apply_const_if<UseConstNodes, deep::xml::element> &e, deep::core::result_status &rs) {
+    void traverse_element(apply_const_if<UseConstNodes, deep::xml::element> &e, deep::core::result::status &rs) {
         this->current_path_components_.push_back(e.get_name());
 
         if(this->public_walker_->begin_visit_node(e, rs)) {
@@ -54,7 +54,7 @@ public:
     PublicWalker * public_walker_;
 
 private:
-    void select_and_visit(apply_const_if<UseConstNodes, deep::xml::node> &n, deep::core::result_status &rs) {
+    void select_and_visit(apply_const_if<UseConstNodes, deep::xml::node> &n, deep::core::result::status &rs) {
         switch(n.get_type()) {
         case deep::xml::node_type::element: {
             this->traverse_element(*n.as_element(), rs);
@@ -71,7 +71,7 @@ private:
         }
     }
 
-    void visit_children(apply_const_if<UseConstNodes, deep::xml::element> &e, deep::core::result_status &rs) {
+    void visit_children(apply_const_if<UseConstNodes, deep::xml::element> &e, deep::core::result::status &rs) {
         for(decltype(auto) child : e.get_node_range()) {
             this->select_and_visit(child, rs);
 
@@ -106,12 +106,12 @@ deep::xml::tree_walker::tree_walker()
 deep::xml::tree_walker::tree_walker(const deep::xml::tree_walker &) = default;
 deep::xml::tree_walker::~tree_walker() = default;
 
-void deep::xml::tree_walker::traverse_document(const deep::xml::document &doc, deep::core::result_status &rs)
+void deep::xml::tree_walker::traverse_document(const deep::xml::document &doc, deep::core::result::status &rs)
 {
     this->impl_->internal_walker_.traverse_document(doc, rs);
 }
 
-void deep::xml::tree_walker::traverse_element(const  deep::xml::element &e, deep::core::result_status &rs)
+void deep::xml::tree_walker::traverse_element(const  deep::xml::element &e, deep::core::result::status &rs)
 {
     this->impl_->internal_walker_.traverse_element(e, rs);
 }
@@ -136,12 +136,12 @@ deep::xml::mutable_tree_walker::mutable_tree_walker()
 deep::xml::mutable_tree_walker::mutable_tree_walker(const deep::xml::mutable_tree_walker &) = default;
 deep::xml::mutable_tree_walker::~mutable_tree_walker() = default;
 
-void deep::xml::mutable_tree_walker::traverse_document(deep::xml::document &doc, deep::core::result_status &rs)
+void deep::xml::mutable_tree_walker::traverse_document(deep::xml::document &doc, deep::core::result::status &rs)
 {
     this->impl_->internal_mutable_walker_.traverse_document(doc, rs);
 }
 
-void deep::xml::mutable_tree_walker::traverse_element(deep::xml::element &e, deep::core::result_status &rs)
+void deep::xml::mutable_tree_walker::traverse_element(deep::xml::element &e, deep::core::result::status &rs)
 {
     this->impl_->internal_mutable_walker_.traverse_element(e, rs);
 }

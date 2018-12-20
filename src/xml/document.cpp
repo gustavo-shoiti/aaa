@@ -41,10 +41,10 @@ std::string deep::xml::document::get_enconding() const
     return "UTF-8";
 }
 
-deep::xml::element *deep::xml::document::append_node(deep::xml::element &&e, deep::core::result_status &rs)
+deep::xml::element *deep::xml::document::append_node(deep::xml::element &&e, deep::core::result::status &rs)
 {
     if(this->impl_->root_element_.has_value()) {
-        rs = deep::xml::status_code::root_element_already_exists;
+        rs = deep::xml::status_code::create_root_element_already_exists();
         return nullptr;
     }
 
@@ -53,10 +53,10 @@ deep::xml::element *deep::xml::document::append_node(deep::xml::element &&e, dee
     return this->get_root_element();
 }
 
-deep::xml::element *deep::xml::document::append_node(const deep::xml::element &e, deep::core::result_status &rs)
+deep::xml::element *deep::xml::document::append_node(const deep::xml::element &e, deep::core::result::status &rs)
 {
     if(this->impl_->root_element_.has_value()) {
-        rs = deep::xml::status_code::root_element_already_exists;
+        rs = deep::xml::status_code::create_root_element_already_exists();
         return nullptr;
     }
 
@@ -68,12 +68,12 @@ deep::xml::element *deep::xml::document::append_node(const deep::xml::element &e
 deep::xml::document &deep::xml::document::operator=(deep::xml::document &&) = default;
 deep::xml::document &deep::xml::document::operator=(const deep::xml::document &) = default;
 
-deep::xml::document deep::xml::document::load(const deep::core::byte_array &bytes, deep::core::result_status &rs)
+deep::xml::document deep::xml::document::load(const deep::core::byte_array &bytes, deep::core::result::status &rs)
 {
     return deep::xml::detail::load_document(bytes, rs);
 }
 
-deep::core::byte_array deep::xml::document::save(const deep::xml::document &doc, deep::core::result_status &rs)
+deep::core::byte_array deep::xml::document::save(const deep::xml::document &doc, deep::core::result::status &rs)
 {
     return deep::xml::detail::save_document(doc, rs);
 }

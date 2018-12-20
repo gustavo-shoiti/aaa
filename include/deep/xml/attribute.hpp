@@ -4,7 +4,7 @@
 #include "deep/xml/config.hpp"
 
 #include "deep/core/pimpl.hpp"
-#include "deep/core/result_status.hpp"
+#include "deep/core/result/status.hpp"
 
 #include <string>
 
@@ -29,16 +29,16 @@ public:
     attribute(const attribute &other);
     ~attribute();
 
-    void assign(const std::string &name, const std::string &value, deep::core::result_status &rs);
-    void assign(const std::string &name, const std::string &value, const deep::xml::namespace_id &ns, deep::core::result_status &rs);
+    void assign(const std::string &name, const std::string &value, deep::core::result::status &rs);
+    void assign(const std::string &name, const std::string &value, const deep::xml::namespace_id &ns, deep::core::result::status &rs);
 
-    void set_name(const std::string &name, deep::core::result_status &rs);
+    void set_name(const std::string &name, deep::core::result::status &rs);
     std::string get_name() const;
 
     void set_value(const std::string &value);
     std::string get_value() const;
 
-    void set_namespace(const deep::xml::namespace_id &ns, deep::core::result_status &rs);
+    void set_namespace(const deep::xml::namespace_id &ns, deep::core::result::status &rs);
     deep::xml::namespace_id *get_namespace();
     const deep::xml::namespace_id *get_namespace() const;
 

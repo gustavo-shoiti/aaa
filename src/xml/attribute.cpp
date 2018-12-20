@@ -56,7 +56,7 @@ deep::xml::attribute::attribute(const deep::xml::attribute &other)
 
 deep::xml::attribute::~attribute() = default;
 
-void deep::xml::attribute::assign(const std::string &name, const std::string &value, deep::core::result_status &rs)
+void deep::xml::attribute::assign(const std::string &name, const std::string &value, deep::core::result::status &rs)
 {
     this->set_name(name, rs);
 
@@ -64,7 +64,7 @@ void deep::xml::attribute::assign(const std::string &name, const std::string &va
         this->set_value(value);
 }
 
-void deep::xml::attribute::assign(const std::string &name, const std::string &value, const deep::xml::namespace_id &ns, deep::core::result_status &rs)
+void deep::xml::attribute::assign(const std::string &name, const std::string &value, const deep::xml::namespace_id &ns, deep::core::result::status &rs)
 {
     if(this->impl_->is_associated_to_an_element()) {
         this->impl_->element_data_->set_attribute_name_and_namespace(*this->impl_, name, ns, rs);
@@ -80,7 +80,7 @@ void deep::xml::attribute::assign(const std::string &name, const std::string &va
     }
 }
 
-void deep::xml::attribute::set_name(const std::string &name, deep::core::result_status &rs)
+void deep::xml::attribute::set_name(const std::string &name, deep::core::result::status &rs)
 {
     if(this->impl_->is_associated_to_an_element())
         this->impl_->element_data_->set_attribute_name(*this->impl_, name, rs);
@@ -103,7 +103,7 @@ std::string deep::xml::attribute::get_value() const
     return this->impl_->value_;
 }
 
-void deep::xml::attribute::set_namespace(const deep::xml::namespace_id &ns, deep::core::result_status &rs)
+void deep::xml::attribute::set_namespace(const deep::xml::namespace_id &ns, deep::core::result::status &rs)
 {
     if(this->impl_->is_associated_to_an_element()) {
         this->impl_->element_data_->set_attribute_namespace(*this->impl_, ns, rs);
@@ -154,7 +154,7 @@ const deep::xml::element *deep::xml::attribute::get_parent_element() const noexc
 deep::xml::attribute &deep::xml::attribute::operator=(const deep::xml::attribute &other)
 {
     const deep::xml::namespace_id *other_ns = other.get_namespace();
-    deep::core::result_status rs;
+    deep::core::result::status rs;
 
     if(other_ns != nullptr)
         this->assign(other.get_name(), other.get_value(), *other_ns, rs);
@@ -162,7 +162,7 @@ deep::xml::attribute &deep::xml::attribute::operator=(const deep::xml::attribute
         this->assign(other.get_name(), other.get_value(), rs);
 
     if(rs.has_failed())
-        deep::core::show_message_and_exit(1, "Falha no processo de atribuição de um objeto 'deep::xml::attribute': %s", rs.get_message().data());
+        deep::core::show_message_and_exit(1, "Falha no processo de atribuição de um objeto 'deep::xml::attribute': %s", rs.get_top().get_message());
 
     return *this;
 }

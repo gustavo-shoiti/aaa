@@ -11,7 +11,7 @@
 #include "deep/xml/node_range.hpp"
 
 #include "deep/core/pimpl.hpp"
-#include "deep/core/result_status.hpp"
+#include "deep/core/result/status.hpp"
 
 #include <string>
 
@@ -47,8 +47,8 @@ public:
     deep::xml::mutable_namespace_range get_namespace_range() & noexcept;
     deep::xml::const_namespace_range get_namespace_range() const & noexcept;
 
-    deep::xml::namespace_id *append_namespace(const deep::xml::namespace_id &ns, deep::core::result_status &rs);
-    deep::xml::namespace_id *prepend_namespace(const deep::xml::namespace_id &ns, deep::core::result_status &rs);
+    deep::xml::namespace_id *append_namespace(const deep::xml::namespace_id &ns, deep::core::result::status &rs);
+    deep::xml::namespace_id *prepend_namespace(const deep::xml::namespace_id &ns, deep::core::result::status &rs);
 
     deep::xml::namespace_id *find_namespace(const std::string &prefix);
     const deep::xml::namespace_id *find_namespace(const std::string &prefix) const;
@@ -59,8 +59,8 @@ public:
     deep::xml::namespace_id *find_default_namespace();
     const deep::xml::namespace_id *find_default_namespace() const;
 
-    void set_associated_namespace(const std::string &prefix, deep::core::result_status &rs);
-    void set_associated_namespace(const deep::xml::namespace_id &ns, deep::core::result_status &rs);
+    void set_associated_namespace(const std::string &prefix, deep::core::result::status &rs);
+    void set_associated_namespace(const deep::xml::namespace_id &ns, deep::core::result::status &rs);
     deep::xml::namespace_id *get_associated_namespace() noexcept;
     const deep::xml::namespace_id *get_associated_namespace() const noexcept;
 
@@ -68,8 +68,8 @@ public:
     deep::xml::mutable_attribute_range get_attribute_range() & noexcept;
     deep::xml::const_attribute_range get_attribute_range() const & noexcept;
 
-    deep::xml::attribute *append_attribute(const deep::xml::attribute &attr, deep::core::result_status &rs);
-    deep::xml::attribute *prepend_attribute(const deep::xml::attribute &attr, deep::core::result_status &rs);
+    deep::xml::attribute *append_attribute(const deep::xml::attribute &attr, deep::core::result::status &rs);
+    deep::xml::attribute *prepend_attribute(const deep::xml::attribute &attr, deep::core::result::status &rs);
 
     deep::xml::attribute *find_attribute(const std::string &name, const std::string &ns_prefix);
     const deep::xml::attribute *find_attribute(const std::string &name, const std::string &ns_prefix) const;

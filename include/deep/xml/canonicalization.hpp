@@ -4,7 +4,7 @@
 #include "deep/xml/config.hpp"
 
 #include "deep/core/byte_array.hpp"
-#include "deep/core/result_status.hpp"
+#include "deep/core/result/status.hpp"
 #include "deep/core/pimpl.hpp"
 
 #include <vector>
@@ -77,9 +77,9 @@ private:
 
 } /* canonicalization_parameters */
 
-DEEPBASE_XML_VISIBILITY_FUNCTION deep::core::byte_array canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_0 &params, deep::core::result_status &rs);
-DEEPBASE_XML_VISIBILITY_FUNCTION deep::core::byte_array canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_0_exclusive &params, deep::core::result_status &rs);
-DEEPBASE_XML_VISIBILITY_FUNCTION deep::core::byte_array canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_1 &params, deep::core::result_status &rs);
+DEEPBASE_XML_VISIBILITY_FUNCTION deep::core::byte_array canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_0 &params, deep::core::result::status &rs);
+DEEPBASE_XML_VISIBILITY_FUNCTION deep::core::byte_array canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_0_exclusive &params, deep::core::result::status &rs);
+DEEPBASE_XML_VISIBILITY_FUNCTION deep::core::byte_array canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_1 &params, deep::core::result::status &rs);
 
 DEEPBASE_VERSIONNAMESPACE_END
 } /* xml */
