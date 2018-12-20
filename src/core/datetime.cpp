@@ -13,42 +13,44 @@
 
 #include <regex>
 
-namespace {
-
-class error_datetime_category final : public deep::core::result_category
+deep::core::error_datetime::~error_datetime()
 {
-public:
-    const char *get_name() const noexcept override {
-        return "deep-core-error-datetime";
-    }
-
-    std::string get_message(deep::core::result_severity, int value) const override {
-        switch(static_cast<deep::core::error_datetime>(value)) {
-        case deep::core::error_datetime::invalid_format:
-            return "O formato informado está fora do esperado";
-        }
-
-        return {};
-    }
-};
-
 }
 
-namespace deep {
-namespace core {
-DEEPBASE_VERSIONNAMESPACE_BEGIN
-
-template <> struct result_category_for_enum<deep::core::error_datetime>
+deep::core::error_datetime &deep::core::error_datetime::instance() noexcept
 {
-    static deep::core::result_category& get(const deep::core::error_datetime &) noexcept {
-        static error_datetime_category e;
-        return e;
-    }
-};
+    static deep::core::error_datetime p;
+    return p;
+}
 
-DEEPBASE_VERSIONNAMESPACE_END
-} /* core */
-} /* deep */
+const char * deep::core::error_datetime::get_name() const noexcept
+{
+    return "deep-core-error-date";
+}
+
+const char * deep::core::error_datetime::get_message(deep::core::result::severity, int value) const noexcept
+{
+    switch(value) {
+    case deep::core::error_datetime::invalid_format.get_value():
+        return "O formato informado está fora do esperado";
+    }
+
+    this->item_not_found();
+}
+
+deep::core::result::category::id_value deep::core::error_datetime::get_id() const noexcept
+{
+    static char p;
+    return reinterpret_cast<deep::core::result::category::id_value>(&p);
+}
+
+deep::core::result::status_item deep::core::error_datetime::create_invalid_format(const std::string &received_value) noexcept
+{
+    deep::core::result::status_item item(invalid_format);
+    item.set_argument("expected-format", "YYYY-mm-ddTHH:MM:SS[.sssss](Z|(+|-)HH:MM)");
+    item.set_argument("received-value", received_value);
+    return item;
+}
 
 struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::datetime::data
 {
@@ -140,7 +142,7 @@ deep::core::datetime deep::core::datetime::to_offset(int secs_offset)
     return dt;
 }
 
-deep::core::datetime deep::core::datetime::from_string(const std::string &str, deep::core::result_status &rs)
+deep::core::datetime deep::core::datetime::from_string(const std::string &str, deep::core::result::status &rs)
 {
     static const deep::core::datetime invalid_dt{{0,0,0},{0,0,0},0};
 
@@ -148,9 +150,7 @@ deep::core::datetime deep::core::datetime::from_string(const std::string &str, d
     std::smatch dt_match;
 
     if(!std::regex_match(str, dt_match, dt_regex)) {
-        rs = deep::core::error_datetime::invalid_format;
-        rs.set_argument("expected_format", "YYYY-mm-ddTHH:MM:SS[.sssss](Z|(+|-)HH:MM)");
-        rs.set_argument("received_value", str);
+        rs = deep::core::error_datetime::create_invalid_format(str);
         return invalid_dt;
     }
 

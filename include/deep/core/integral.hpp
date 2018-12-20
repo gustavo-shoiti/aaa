@@ -2,7 +2,7 @@
 #define DEEP_CORE_INTEGRAL_HPP_INCLUDED
 
 #include "deep/core/config.hpp"
-#include "deep/core/result_status.hpp"
+#include "deep/core/result/status.hpp"
 #include "deep/core/integral_conversion_error.hpp"
 
 #include <string>
@@ -56,7 +56,7 @@ DEEPBASE_CORE_VISIBILITY_HIDDEN
 inline typename std::enable_if<
                     deep::core::detail::is_numeric_type<T>::value && std::is_unsigned<T>::value,
                     T
-                >::type string_to_integral(const std::string &str, deep::core::result_status &rs)
+                >::type string_to_integral(const std::string &str, deep::core::result::status &rs)
 {
     const char *data = str.data();
     std::size_t remaining_length = str.length();
@@ -76,17 +76,14 @@ inline typename std::enable_if<
         const char c = *data;
 
         if(c < '0' || c > '9') {
-            rs = deep::core::integral_conversion_error::valor_invalido;
-            rs.set_argument("value", str);
-            rs.set_argument("char", std::string({c}));
-            rs.set_argument("index", deep::core::integral_to_string(str.length() - remaining_length));
+            rs = deep::core::integral_conversion_error::create_valor_invalido(str);
             return 0;
         }
 
         constexpr auto maximum_value = std::numeric_limits<T>::max();
 
         if(value > (maximum_value / 10)) {
-            rs = deep::core::integral_conversion_error::overflow;
+            rs = deep::core::integral_conversion_error::create_overflow();
             return 0;
         }
 
@@ -96,7 +93,7 @@ inline typename std::enable_if<
         const unsigned int n = static_cast<unsigned int>(c - '0');
 
         if(value > (maximum_value - n)) {
-            rs = deep::core::integral_conversion_error::overflow;
+            rs = deep::core::integral_conversion_error::create_overflow();
             return 0;
         }
 

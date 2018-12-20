@@ -10,13 +10,22 @@ namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 
 /* TODO: alterar erros de formato para algo mais elaborado */
-enum class error_datetime : int {
-    invalid_format
-};
-
-template <> struct result_status_can_be_constructed<deep::core::error_datetime>
+class DEEPBASE_CORE_VISIBILITY_CLASS error_datetime : public deep::core::result::category
 {
-    static constexpr bool value = true;
+public:
+    static constexpr deep::core::result::status_code<error_datetime, 1> invalid_format{};
+
+    ~error_datetime();
+
+    const char * get_name() const noexcept;
+    const char * get_message(deep::core::result::severity severity, int value) const noexcept;
+    id_value get_id() const noexcept;
+
+    static deep::core::result::status_item create_invalid_format(const std::string &received_value) noexcept;
+
+private:
+    friend deep::core::result::status_item;
+    static error_datetime &instance() noexcept;
 };
 
 class DEEPBASE_CORE_VISIBILITY_CLASS datetime
@@ -41,7 +50,7 @@ public:
     long long int to_msecs_since_epoch() const;
     datetime to_offset(int secs_offset);
 
-    static datetime from_string(const std::string &str, deep::core::result_status &rs);
+    static datetime from_string(const std::string &str, deep::core::result::status &rs);
     static datetime from_msecs_since_epoch(long long int msecs_since_epoch);
     static datetime now();
 

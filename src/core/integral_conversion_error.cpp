@@ -1,38 +1,48 @@
 #include "deep/core/integral_conversion_error.hpp"
-
 #include "deep/core/show_message_and_exit.hpp"
 
-namespace {
-
-class integral_conversion_error_category_impl final : public deep::core::result_category
+deep::core::integral_conversion_error::~integral_conversion_error()
 {
-public:
-    const char *get_name() const noexcept override;
-    std::string get_message(deep::core::result_severity severity, int value) const override;
-};
-
 }
 
-const deep::core::result_category &deep::core::result_category_for_enum<deep::core::integral_conversion_error>::get(const deep::core::integral_conversion_error &) noexcept
+deep::core::integral_conversion_error &deep::core::integral_conversion_error::instance() noexcept
 {
-    static integral_conversion_error_category_impl cat;
-    return cat;
+    static deep::core::integral_conversion_error p;
+    return p;
 }
 
-/*** servico_evento_category_impl ***/
-const char *integral_conversion_error_category_impl::get_name() const noexcept
+const char * deep::core::integral_conversion_error::get_name() const noexcept
 {
     return "deepbase-cryptography-certificado";
 }
 
-std::string integral_conversion_error_category_impl::get_message(deep::core::result_severity, int value) const
+const char * deep::core::integral_conversion_error::get_message(deep::core::result::severity, int value) const noexcept
 {
-    switch(static_cast<deep::core::integral_conversion_error>(value)) {
-    case deep::core::integral_conversion_error::overflow:
+    switch(value) {
+    case deep::core::integral_conversion_error::overflow.get_value():
         return "Ocorreu um overflow ao converter um número inteiro";
-    case deep::core::integral_conversion_error::valor_invalido:
+    case deep::core::integral_conversion_error::valor_invalido.get_value():
         return "Um valor inválido foi encontrado durante a conversão";
     }
 
-    deep::core::show_message_and_exit("Valor não identificado para o enum 'integral_conversion_error'", 1);
+    this->item_not_found();
+}
+
+deep::core::integral_conversion_error::id_value deep::core::integral_conversion_error::get_id() const noexcept
+{
+    static char p;
+    return reinterpret_cast<deep::core::integral_conversion_error::id_value>(&p);
+}
+
+deep::core::result::status_item deep::core::integral_conversion_error::create_overflow() noexcept
+{
+    deep::core::result::status_item item(deep::core::integral_conversion_error::overflow);
+    return item;
+}
+
+deep::core::result::status_item deep::core::integral_conversion_error::create_valor_invalido(const std::string &value) noexcept
+{
+    deep::core::result::status_item item(deep::core::integral_conversion_error::valor_invalido);
+    item.set_argument("value", value);
+    return item;
 }

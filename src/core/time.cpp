@@ -3,42 +3,44 @@
 #include "deep/core/integral.hpp"
 #include "deep/core/detail/datetime.hpp"
 
-namespace {
-
-class error_time_category final : public deep::core::result_category
+deep::core::error_time::~error_time()
 {
-public:
-    const char *get_name() const noexcept override {
-        return "deep-core-error-time";
-    }
-
-    std::string get_message(deep::core::result_severity, int value) const override {
-        switch(static_cast<deep::core::error_time>(value)) {
-        case deep::core::error_time::invalid_format:
-            return "O formato informado está fora do esperado";
-        }
-
-        return {};
-    }
-};
-
 }
 
-namespace deep {
-namespace core {
-DEEPBASE_VERSIONNAMESPACE_BEGIN
-
-template <> struct result_category_for_enum<deep::core::error_time>
+const char * deep::core::error_time::get_name() const noexcept
 {
-    static deep::core::result_category& get(const deep::core::error_time &) noexcept {
-        static error_time_category e;
-        return e;
-    }
-};
+    return "deep-core-error-time";
+}
 
-DEEPBASE_VERSIONNAMESPACE_END
-} /* core */
-} /* deep */
+deep::core::error_time &deep::core::error_time::instance() noexcept
+{
+    static deep::core::error_time p;
+    return p;
+}
+
+const char * deep::core::error_time::get_message(deep::core::result::severity, int value) const noexcept
+{
+    switch(value) {
+    case deep::core::error_time::invalid_format.get_value():
+        return "O formato informado está fora do esperado";
+    }
+
+    this->item_not_found();
+}
+
+deep::core::result::category::id_value deep::core::error_time::get_id() const noexcept
+{
+    static char p;
+    return reinterpret_cast<deep::core::result::category::id_value>(&p);
+}
+
+deep::core::result::status_item deep::core::error_time::create_invalid_format(const std::string &received_value) noexcept
+{
+    deep::core::result::status_item item(invalid_format);
+    item.set_argument("expected-format", "HH:MM:SS[.ssssssss]");
+    item.set_argument("received-value", received_value);
+    return item;
+}
 
 struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::time::data
 {
@@ -121,14 +123,12 @@ std::int32_t deep::core::time::to_milliseconds() const
     return this->impl_->tm_.get_value_in_milliseconds();
 }
 
-deep::core::time deep::core::time::from_string(const std::string &str, deep::core::result_status &rs)
+deep::core::time deep::core::time::from_string(const std::string &str, deep::core::result::status &rs)
 {
     static const deep::core::time invalid_time{0, 0, 0};
 
     if(str.length() < 8 || str.length() == 9 || str[2] != ':' || str[5] != ':' || (str.length() > 8 && str[8] != '.')) {
-        rs = deep::core::error_time::invalid_format;
-        rs.set_argument("expected-format", "HH:MM:SS[.ssssssss]");
-        rs.set_argument("received-value", str);
+        rs = deep::core::error_time::create_invalid_format(str);
         return invalid_time;
     }
 

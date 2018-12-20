@@ -3,7 +3,7 @@
 
 #include "deep/core/config.hpp"
 #include "deep/core/pimpl.hpp"
-#include "deep/core/result_status.hpp"
+#include "deep/core/result/status.hpp"
 
 #include <string>
 
@@ -12,13 +12,22 @@ namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 
 /* TODO: alterar erros de formato para algo mais elaborado */
-enum class error_date : int {
-    invalid_format
-};
-
-template <> struct result_status_can_be_constructed<deep::core::error_date>
+class DEEPBASE_CORE_VISIBILITY_CLASS error_date : public deep::core::result::category
 {
-    static constexpr bool value = true;
+public:
+    static constexpr deep::core::result::status_code<error_date, 1> invalid_format{};
+
+    ~error_date();
+
+    const char * get_name() const noexcept;
+    const char * get_message(deep::core::result::severity severity, int value) const noexcept;
+    id_value get_id() const noexcept;
+
+    static deep::core::result::status_item create_invalid_format(const std::string &received_value) noexcept;
+
+private:
+    friend deep::core::result::status_item;
+    static error_date &instance() noexcept;
 };
 
 class DEEPBASE_CORE_VISIBILITY_CLASS date
@@ -42,7 +51,7 @@ public:
     std::string to_string() const;
     long long int to_julian_day() const noexcept;
 
-    static date from_string(const std::string &str, deep::core::result_status &rs);
+    static date from_string(const std::string &str, deep::core::result::status &rs);
     static date from_julian_day(long long int julian_day);
 
     bool operator<(const deep::core::date &other) const;
