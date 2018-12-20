@@ -6,7 +6,7 @@
 #include "deep/archive/filter.hpp"
 #include "deep/archive/format.hpp"
 
-#include "deep/core/result_status.hpp"
+#include "deep/core/result/status.hpp"
 
 #include <vector>
 #include <utility>
@@ -27,10 +27,10 @@ public:
     ~writer();
 
     void swap(writer &other) noexcept;
-    void set_format(deep::archive::format fmt, deep::core::result_status &rs);
-    void add_filter(deep::archive::filter f, deep::core::result_status &rs);
-    deep::archive::entry_writer add_entry(const deep::archive::entry &e, deep::core::result_status &rs);
-    void finish(deep::core::result_status &rs);
+    void set_format(deep::archive::format fmt, deep::core::result::status &rs);
+    void add_filter(deep::archive::filter f, deep::core::result::status &rs);
+    deep::archive::entry_writer add_entry(const deep::archive::entry &e, deep::core::result::status &rs);
+    void finish(deep::core::result::status &rs);
 
     writer &operator=(writer &&) = delete;
     writer &operator=(const writer &) = delete;
@@ -50,8 +50,8 @@ public:
     ~entry_writer();
 
     void swap(entry_writer &other) noexcept;
-    std::size_t write_data(const void *buffer, std::size_t buffer_size, deep::core::result_status &rs);
-    void finish(deep::core::result_status &rs);
+    std::size_t write_data(const void *buffer, std::size_t buffer_size, deep::core::result::status &rs);
+    void finish(deep::core::result::status &rs);
 
     entry_writer &operator=(entry_writer &&other) noexcept;
     entry_writer &operator=(const entry_writer &) = delete;

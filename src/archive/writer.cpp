@@ -16,21 +16,21 @@ namespace {
 
 void set_entry_type(archive_entry * entry,
                     deep::archive::entry_type type,
-                    deep::core::result_status &rs)
+                    deep::core::result::status &rs)
 {
     if(type == deep::archive::entry_type::directory) {
         ::archive_entry_set_filetype(entry, AE_IFDIR);
     } else if(type == deep::archive::entry_type::regular_file) {
         ::archive_entry_set_filetype(entry, AE_IFREG);
     } else {
-        rs = deep::archive::error_code::entry_type_invalid;
+        rs = deep::archive::error_code::create_entry_type_invalid();
         return;
     }
 }
 
 void set_entry_permissions(archive_entry * entry,
                            const deep::core::flags<deep::archive::entry_permission> &permissions,
-                           deep::core::result_status &)
+                           deep::core::result::status &)
 {
     mode_t m = 0;
 
@@ -80,11 +80,11 @@ void set_entry_datetime(archive_entry * entry, const deep::core::datetime dateti
     set_date(entry, seconds, nano_seconds);
 }
 
-archive_entry * construct_archive_entry(const deep::archive::entry &e, deep::core::result_status &rs)
+archive_entry * construct_archive_entry(const deep::archive::entry &e, deep::core::result::status &rs)
 {
     archive_entry * entry = ::archive_entry_new();
     if(entry == nullptr) {
-        rs = deep::archive::error_code::entry_allocating_error;
+        rs = deep::archive::error_code::create_entry_allocating_error();
         return nullptr;
     }
 
@@ -110,21 +110,29 @@ archive_entry * construct_archive_entry(const deep::archive::entry &e, deep::cor
     return entry;
 }
 
-void deep_set_archive_error(const deep::core::result_status &rs, struct ::archive *a)
+void deep_set_archive_error(const deep::core::result::status &rs, struct ::archive *a)
 {
-    std::string str_args;
+    std::string str = "[";
 
-    for(auto &arg : rs.get_arguments()) {
+    for(decltype(auto) item : rs.get_item_range()) {
+        std::string str_args;
+
+        for(auto &arg : item.get_argument_range()) {
+            if(!str_args.empty())
+                str_args += ", ";
+
+            str_args += std::string("{") + arg.get_name() + " = " + arg.get_value() + "}";
+        }
+
+        if(!str.empty())
+            str += ", ";
+
+        str += std::to_string(item.get_value()) + " - " + item.get_message();
         if(!str_args.empty())
-            str_args += ", ";
-
-        str_args += "{" + arg.first + " = " + arg.second + "}";
+            str += ": " + str_args;
     }
 
-    std::string str = std::to_string(rs.get_value()) + " - " + rs.get_message();
-
-    if(!str_args.empty())
-        str += ": " + str_args;
+    str += "]";
 
     ::archive_set_error(a, -1, "%s", str.data());
 }
@@ -132,7 +140,7 @@ void deep_set_archive_error(const deep::core::result_status &rs, struct ::archiv
 int deep_open_callback(struct archive *a, void *data)
 {
     auto dev = reinterpret_cast<deep::archive::io_device *>(data);
-    deep::core::result_status rs;
+    deep::core::result::status rs;
 
     dev->open(deep::archive::io_device::open_mode::write_only, rs);
 
@@ -147,7 +155,7 @@ int deep_open_callback(struct archive *a, void *data)
 ssize_t deep_write_callback(struct archive *a, void *data, const void *buffer, std::size_t buffer_size)
 {
     auto dev = reinterpret_cast<deep::archive::io_device *>(data);
-    deep::core::result_status rs;
+    deep::core::result::status rs;
 
     const std::size_t bytes_written = dev->write(buffer, buffer_size, rs);
 
@@ -213,7 +221,7 @@ deep::archive::writer::writer(deep::archive::io_device &dev)
 
 deep::archive::writer::~writer() = default;
 
-void deep::archive::writer::set_format(deep::archive::format fmt, deep::core::result_status &rs)
+void deep::archive::writer::set_format(deep::archive::format fmt, deep::core::result::status &rs)
 {
     int (*set_format_func)(struct ::archive *) = nullptr;
 
@@ -236,15 +244,14 @@ void deep::archive::writer::set_format(deep::archive::format fmt, deep::core::re
     }
 
     if(set_format_func == nullptr) {
-        rs = deep::archive::error_code::unsupported_format;
-        rs.set_argument("format_code", std::to_string(static_cast<int>(fmt)));
+        rs = deep::archive::error_code::create_unsupported_format(fmt);
         return;
     }
 
     deep::archive::detail::execute_archive_function(rs, set_format_func, this->impl_->ptr_);
 }
 
-void deep::archive::writer::add_filter(deep::archive::filter f, deep::core::result_status &rs)
+void deep::archive::writer::add_filter(deep::archive::filter f, deep::core::result::status &rs)
 {
     int (*add_filter_func)(struct ::archive *) = nullptr;
 
@@ -271,15 +278,14 @@ void deep::archive::writer::add_filter(deep::archive::filter f, deep::core::resu
     }
 
     if(add_filter_func == nullptr) {
-        rs = deep::archive::error_code::unsupported_filter;
-        rs.set_argument("filter_code", std::to_string(static_cast<int>(f)));
+        rs = deep::archive::error_code::create_unsupported_filter(f);
         return;
     }
 
     deep::archive::detail::execute_archive_function(rs, add_filter_func, this->impl_->ptr_);
 }
 
-deep::archive::entry_writer deep::archive::writer::add_entry(const deep::archive::entry &e, deep::core::result_status &rs)
+deep::archive::entry_writer deep::archive::writer::add_entry(const deep::archive::entry &e, deep::core::result::status &rs)
 {
     if(!this->impl_->is_open_) {
         deep::archive::detail::execute_archive_function(rs, &::archive_write_open, this->impl_->ptr_, this->impl_->device_, &deep_open_callback, &deep_write_callback, &deep_close_callback);
@@ -291,7 +297,7 @@ deep::archive::entry_writer deep::archive::writer::add_entry(const deep::archive
     }
 
     if(this->impl_->current_entry_writer_ != nullptr) {
-        rs = deep::archive::error_code::entry_already_active;
+        rs = deep::archive::error_code::create_entry_already_active();
         return deep::archive::entry_writer(deep::archive::entry_writer::data(&*this->impl_));
     }
 
@@ -307,7 +313,7 @@ deep::archive::entry_writer deep::archive::writer::add_entry(const deep::archive
     return deep::archive::entry_writer(deep::archive::entry_writer::data(&*this->impl_));
 }
 
-void deep::archive::writer::finish(deep::core::result_status &rs)
+void deep::archive::writer::finish(deep::core::result::status &rs)
 {
     deep::archive::detail::execute_archive_function(rs, &::archive_write_close, this->impl_->ptr_);
 }
@@ -325,7 +331,7 @@ deep::archive::entry_writer::entry_writer(deep::archive::entry_writer &&other) n
 
 deep::archive::entry_writer::~entry_writer()
 {
-    deep::core::result_status ignored_rs;
+    deep::core::result::status ignored_rs;
     this->finish(ignored_rs);
 }
 
@@ -334,7 +340,7 @@ void deep::archive::entry_writer::swap(deep::archive::entry_writer &other) noexc
     this->impl_->swap(*other.impl_);
 }
 
-std::size_t deep::archive::entry_writer::write_data(const void *buffer, std::size_t buffer_size, deep::core::result_status &rs)
+std::size_t deep::archive::entry_writer::write_data(const void *buffer, std::size_t buffer_size, deep::core::result::status &rs)
 {
     if(this->impl_->writer_data_ != nullptr && this->impl_->writer_data_->current_entry_writer_ == &*this->impl_) {
         const ssize_t bytes_written = ::archive_write_data(this->impl_->writer_data_->ptr_, buffer, buffer_size);
@@ -347,12 +353,12 @@ std::size_t deep::archive::entry_writer::write_data(const void *buffer, std::siz
         return deep::core::adjust_integral<std::size_t>(bytes_written);
     }
 
-    rs = deep::archive::error_code::inactive_entry;
+    rs = deep::archive::error_code::create_inactive_entry();
 
     return 0;
 }
 
-void deep::archive::entry_writer::finish(deep::core::result_status &rs)
+void deep::archive::entry_writer::finish(deep::core::result::status &rs)
 {
     if(this->impl_->writer_data_ != nullptr && this->impl_->writer_data_->current_entry_writer_ == &*this->impl_) {
         deep::archive::detail::execute_archive_function(rs, &::archive_write_finish_entry, this->impl_->writer_data_->ptr_);
