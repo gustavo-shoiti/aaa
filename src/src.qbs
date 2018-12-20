@@ -10,7 +10,7 @@ Project {
         "launcher/curl/curl.qbs",
         "launcher/libxml2/libxml2.qbs",
         "launcher/openssl/openssl.qbs",
-        //"network/network.qbs",
+        "network/network.qbs",
         //"xml/xml.qbs"
     ]
 }
