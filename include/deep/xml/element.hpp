@@ -37,6 +37,8 @@ public:
     void set_name(const std::string &name);
 
     std::string get_contents() const;
+    void set_contents(const deep::xml::text &text);
+    void set_contents(const deep::xml::cdata_section &cdata);
 
     deep::xml::element *get_parent_element() noexcept;
     const deep::xml::element *get_parent_element() const noexcept;

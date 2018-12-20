@@ -133,6 +133,18 @@ std::string deep::xml::element::get_contents() const
     return contents;
 }
 
+void deep::xml::element::set_contents(const deep::xml::text &text)
+{
+    this->impl_->child_nodes_.clear();
+    this->append_node(text);
+}
+
+void deep::xml::element::set_contents(const deep::xml::cdata_section &cdata)
+{
+    this->impl_->child_nodes_.clear();
+    this->append_node(cdata);
+}
+
 deep::xml::element *deep::xml::element::get_parent_element() noexcept
 {
     return this->impl_->parent_element_;
