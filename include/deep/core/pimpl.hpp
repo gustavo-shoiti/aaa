@@ -38,7 +38,7 @@ public:
     template <typename T, typename Data, typename... Args>
     static std::enable_if_t<!must_allocate_dynamically<T>::value> construct(Data &data, Args &&... a) noexcept (std::is_nothrow_constructible<T, Args&&...>::value)
     {
-        new (static_cast<void *>(&data.storage_)) T(std::forward<Args>(a)...);
+        new (static_cast<void *>(data.storage_)) T(std::forward<Args>(a)...);
     }
 
     template <typename T, typename Data, typename... Args>
@@ -50,7 +50,16 @@ public:
     template <typename T, typename Data>
     static std::enable_if_t<!must_allocate_dynamically<T>::value> destruct(Data &data) noexcept(std::is_nothrow_destructible<T>::value)
     {
-        reinterpret_cast<T *>(&data.storage_)->~T();
+        /*
+        * Em todas as versões anteriores à 7.1 do GCC testadas ocorre o erro abaixo caso este código
+        * esteja em uma linha só:
+        *
+        * ...../deep/core/pimpl.hpp:53:9: error: dereferencing type-punned pointer will break strict-aliasing rules [-Werror=strict-aliasing]
+        *          reinterpret_cast<T *>(&data.storage_)->~T();
+        *          ^
+        */
+        T *p = reinterpret_cast<T *>(data.storage_);
+        p->~T();
     }
 
     template <typename T, typename Data>
