@@ -101,7 +101,7 @@ struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::cryptographic
         }
 
         data c {
-            deep::cryptography::detail::openssl::evp_md_ctx{deep::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_create()},
+            deep::cryptography::detail::openssl::evp_md_ctx{deep::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_new()},
             deep::cryptography::detail::openssl::evp_pkey::from_evp_private_key(private_key, rs)
         };
 
@@ -138,7 +138,7 @@ struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::cryptographic
 
         } else {
             rs = deep::cryptography::detail::openssl::errors::generic;
-            rs.set_argument("function-name", "EVP_MD_CTX_create");
+            rs.set_argument("function-name", "EVP_MD_CTX_new");
             rs.set_argument("returned-value", "nullptr");
             return {};
         }

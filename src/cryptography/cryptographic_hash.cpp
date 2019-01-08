@@ -44,11 +44,11 @@ struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::cryptographic
     void reset(deep::cryptography::cryptographic_hash::algorithm alg, deep::core::result_status &rs) {
 
         this->algorithm_ = alg;
-        this->ctx_ = deep::cryptography::detail::openssl::evp_md_ctx(std::move(deep::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_create()));
+        this->ctx_ = deep::cryptography::detail::openssl::evp_md_ctx(std::move(deep::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_new()));
 
         if(this->ctx_.get() == nullptr) {
             rs = deep::cryptography::detail::openssl::errors::generic;
-            rs.set_argument("function-name", "EVP_MD_CTX_create");
+            rs.set_argument("function-name", "EVP_MD_CTX_new");
             rs.set_argument("returned-value", "nullptr");
             return;
         }
@@ -122,7 +122,7 @@ deep::cryptography::cryptographic_hash::algorithm deep::cryptography::cryptograp
 deep::cryptography::cryptographic_hash deep::cryptography::cryptographic_hash::from_algorithm(algorithm algorithm, deep::core::result_status &rs)
 {
     deep::cryptography::cryptographic_hash c;
-    deep::cryptography::detail::openssl::evp_md_ctx ctx(std::move(deep::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_create()));
+    deep::cryptography::detail::openssl::evp_md_ctx ctx(std::move(deep::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_new()));
 
     if(ctx.get() == nullptr) {
         rs = deep::cryptography::detail::openssl::get_result_status();

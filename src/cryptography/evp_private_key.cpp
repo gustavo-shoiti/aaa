@@ -102,6 +102,6 @@ deep::core::byte_array deep::cryptography::evp_private_key::to_byte_array(deep::
 
 deep::cryptography::evp_private_key::type deep::cryptography::evp_private_key::get_type() const
 {
-    return deep::cryptography::detail::openssl::to_type(this->impl_->evp_pkey_.get()->type);
+    return deep::cryptography::detail::openssl::to_type(deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_base_id(this->impl_->evp_pkey_.get()));
 }
 

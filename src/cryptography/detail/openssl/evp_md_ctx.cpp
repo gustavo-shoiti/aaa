@@ -7,7 +7,7 @@ namespace {
 
 EVP_MD_CTX * evp_md_ctx_dup(const EVP_MD_CTX * evp_md_ctx)
 {
-    EVP_MD_CTX * temp = deep::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_create();
+    EVP_MD_CTX * temp = deep::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_new();
 
     if(temp == nullptr)
         deep::core::show_message_and_exit("Falha ao duplicar um 'EVP_MD_CTX'", 1);
@@ -19,7 +19,7 @@ EVP_MD_CTX * evp_md_ctx_dup(const EVP_MD_CTX * evp_md_ctx)
 void destroy_evp_md_ctx(EVP_MD_CTX *&ptr)
 {
     if(ptr != nullptr) {
-        deep::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_destroy(ptr);
+        deep::cryptography::detail::openssl::get_functions()->EVP_MD_CTX_free(ptr);
         ptr = nullptr;
     }
 }

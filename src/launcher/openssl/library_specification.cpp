@@ -64,8 +64,16 @@ void deep::launcher::openssl::library_specification::data::global_initialize(dee
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_DigestInit_ex);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_DigestUpdate);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_MD_CTX_copy_ex);
+
+#if OPENSSL_VERSION_NUMBER >= 0x10100000L
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_MD_CTX_new);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_MD_CTX_free);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_base_id);
+#else
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_MD_CTX_create);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_MD_CTX_destroy);
+#endif
+
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_free);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_get1_DH);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_get1_DSA);
@@ -111,21 +119,29 @@ void deep::launcher::openssl::library_specification::data::global_initialize(dee
 
     ::CONF_modules_load_file(nullptr, nullptr, CONF_MFLAGS_DEFAULT_SECTION | CONF_MFLAGS_IGNORE_MISSING_FILE);
 
+    /*
+    * Aparentemente o OpenSSL 1.1.0 (e posterior) gerencia a inicialização/finalização
+    * automaticamente.
+    */
+#if OPENSSL_VERSION_NUMBER < 0x10100000L
     ::SSL_load_error_strings();
     ::SSL_library_init();
 
     ::ERR_load_crypto_strings();
     ::OpenSSL_add_all_algorithms();
+#endif
 }
 
 void deep::launcher::openssl::library_specification::data::global_finalize() noexcept
 {
+#if OPENSSL_VERSION_NUMBER < 0x10100000L
     /*
     * A documentação do OpenSSL não é nada clara sobre como trabalhar com threads e nem como
     * "finalizar" a lib. Isso é algo que tem que ser pesquisado melhor. [deep/deeplauncher#2]
     */
     ::EVP_cleanup();
     ::ERR_free_strings();
+#endif
 
     deep::launcher::openssl::detail::functions_data::clear(this->functions_);
 }

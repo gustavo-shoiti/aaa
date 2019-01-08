@@ -16,25 +16,25 @@ inline EVP_PKEY * env_pkey_dup(EVP_PKEY * evp_pkey)
 
     EVP_PKEY * evp_pkey_dup = deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_new();
 
-    if(deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_type(evp_pkey->type) == EVP_PKEY_RSA) {
+    if(deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_base_id(evp_pkey) == EVP_PKEY_RSA) {
 
         RSA * rsa = deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_get1_RSA(evp_pkey);
         deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_set1_RSA(evp_pkey_dup, rsa);
         deep::cryptography::detail::openssl::get_functions()->RSA_free(rsa);
 
-    } else if(deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_type(evp_pkey->type) == EVP_PKEY_DSA) {
+    } else if(deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_base_id(evp_pkey) == EVP_PKEY_DSA) {
 
         DSA * dsa = deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_get1_DSA(evp_pkey);
         deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_set1_DSA(evp_pkey_dup, dsa);
         deep::cryptography::detail::openssl::get_functions()->DSA_free(dsa);
 
-    } else if(deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_type(evp_pkey->type) == EVP_PKEY_DH) {
+    } else if(deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_base_id(evp_pkey) == EVP_PKEY_DH) {
 
         DH * dh = deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_get1_DH(evp_pkey);
         deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_set1_DH(evp_pkey_dup, dh);
         deep::cryptography::detail::openssl::get_functions()->DH_free(dh);
 
-    } else if(deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_type(evp_pkey->type) == EVP_PKEY_EC) {
+    } else if(deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_base_id(evp_pkey) == EVP_PKEY_EC) {
 
         EC_KEY * ec = deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_get1_EC_KEY(evp_pkey);
         deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_set1_EC_KEY(evp_pkey_dup, ec);

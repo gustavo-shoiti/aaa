@@ -108,7 +108,7 @@ deep::cryptography::pkcs12 deep::cryptography::pkcs12::from_byte_array(const dee
     if(!rs.has_succedded())
         return {};
 
-    deep::cryptography::evp_private_key::type type = deep::cryptography::detail::openssl::to_type(pkey->type);
+    deep::cryptography::evp_private_key::type type = deep::cryptography::detail::openssl::to_type(deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_base_id(pkey));
 
     deep::core::byte_array bytes_evp_pkey = deep::cryptography::detail::openssl::evp_pkey(std::move(pkey)).to_der(rs);
 

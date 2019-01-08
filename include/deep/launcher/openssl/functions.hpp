@@ -95,8 +95,25 @@ public:
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_DigestInit_ex)
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_DigestUpdate)
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_MD_CTX_copy_ex)
-    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_MD_CTX_create)
-    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_MD_CTX_destroy)
+
+#if OPENSSL_VERSION_NUMBER >= 0x10100000L
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_MD_CTX_new)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_MD_CTX_free)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_base_id)
+#else
+    ::EVP_MD_CTX *EVP_MD_CTX_new() const {
+        return reinterpret_cast<std::add_pointer_t<decltype(::EVP_MD_CTX_create)>>(this->get_function_pointer("EVP_MD_CTX_create"))();
+    }
+
+    void EVP_MD_CTX_free(::EVP_MD_CTX *ctx) const {
+        reinterpret_cast<std::add_pointer_t<decltype(::EVP_MD_CTX_destroy)>>(this->get_function_pointer("EVP_MD_CTX_destroy"))(ctx);
+    }
+
+    int EVP_PKEY_base_id(const ::EVP_PKEY *pkey) const {
+        return this->EVP_PKEY_type(pkey->type);
+    }
+#endif
+
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_free)
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_get1_DH)
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_get1_DSA)

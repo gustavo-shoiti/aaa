@@ -2,8 +2,8 @@
 #define DEEP_CRYPTOGRAPHY_DETAIL_OPENSSL_EVPPKEYTYPE_HPP_INCLUDED
 
 #include "deep/cryptography/config.hpp"
-
 #include "deep/cryptography/evp_private_key.hpp"
+
 #include "deep/core/optional.hpp"
 
 namespace deep {
