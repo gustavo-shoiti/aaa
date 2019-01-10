@@ -77,7 +77,9 @@ inline typename std::enable_if<
 
         if(c < '0' || c > '9') {
             rs = deep::core::integral_conversion_error::valor_invalido;
-            rs.set_argument("value", std::string({c}));
+            rs.set_argument("value", str);
+            rs.set_argument("char", std::string({c}));
+            rs.set_argument("index", deep::core::integral_to_string(str.length() - remaining_length));
             return 0;
         }
 
