@@ -48,12 +48,12 @@ public:
     static time from_string(const std::string &str, deep::core::result_status &rs);
     static time from_milliseconds(std::int32_t milliseconds);
 
-    bool operator<(const deep::core::time &other);
-    bool operator>(const deep::core::time &other);
-    bool operator<=(const deep::core::time &other);
-    bool operator>=(const deep::core::time &other);
-    bool operator==(const deep::core::time &other);
-    bool operator!=(const deep::core::time &other);
+    bool operator<(const deep::core::time &other) const;
+    bool operator>(const deep::core::time &other) const;
+    bool operator<=(const deep::core::time &other) const;
+    bool operator>=(const deep::core::time &other) const;
+    bool operator==(const deep::core::time &other) const;
+    bool operator!=(const deep::core::time &other) const;
 
     time &operator=(const time &other);
     time &operator=(time &&other) noexcept;

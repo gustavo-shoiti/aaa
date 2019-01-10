@@ -139,32 +139,32 @@ deep::core::date deep::core::date::from_julian_day(long long int julian_day)
     return d;
 }
 
-bool deep::core::date::operator<(const deep::core::date &other)
+bool deep::core::date::operator<(const deep::core::date &other) const
 {
     return this->to_julian_day() < other.to_julian_day();
 }
 
-bool deep::core::date::operator>(const deep::core::date &other)
+bool deep::core::date::operator>(const deep::core::date &other) const
 {
     return this->to_julian_day() > other.to_julian_day();
 }
 
-bool deep::core::date::operator<=(const deep::core::date &other)
+bool deep::core::date::operator<=(const deep::core::date &other) const
 {
     return this->to_julian_day() <= other.to_julian_day();
 }
 
-bool deep::core::date::operator>=(const deep::core::date &other)
+bool deep::core::date::operator>=(const deep::core::date &other) const
 {
     return this->to_julian_day() >= other.to_julian_day();
 }
 
-bool deep::core::date::operator==(const deep::core::date &other)
+bool deep::core::date::operator==(const deep::core::date &other) const
 {
     return this->to_julian_day() == other.to_julian_day();
 }
 
-bool deep::core::date::operator!=(const deep::core::date &other)
+bool deep::core::date::operator!=(const deep::core::date &other) const
 {
     return this->to_julian_day() != other.to_julian_day();
 }

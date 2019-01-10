@@ -166,32 +166,32 @@ deep::core::time deep::core::time::from_milliseconds(std::int32_t milliseconds)
     return t;
 }
 
-bool deep::core::time::operator<(const deep::core::time &other)
+bool deep::core::time::operator<(const deep::core::time &other) const
 {
     return this->to_milliseconds() < other.to_milliseconds();
 }
 
-bool deep::core::time::operator>(const deep::core::time &other)
+bool deep::core::time::operator>(const deep::core::time &other) const
 {
     return this->to_milliseconds() > other.to_milliseconds();
 }
 
-bool deep::core::time::operator<=(const deep::core::time &other)
+bool deep::core::time::operator<=(const deep::core::time &other) const
 {
     return this->to_milliseconds() <= other.to_milliseconds();
 }
 
-bool deep::core::time::operator>=(const deep::core::time &other)
+bool deep::core::time::operator>=(const deep::core::time &other) const
 {
     return this->to_milliseconds() >= other.to_milliseconds();
 }
 
-bool deep::core::time::operator==(const deep::core::time &other)
+bool deep::core::time::operator==(const deep::core::time &other) const
 {
     return this->to_milliseconds() == other.to_milliseconds();
 }
 
-bool deep::core::time::operator!=(const deep::core::time &other)
+bool deep::core::time::operator!=(const deep::core::time &other) const
 {
     return this->to_milliseconds() != other.to_milliseconds();
 }

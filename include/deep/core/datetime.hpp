@@ -45,12 +45,12 @@ public:
     static datetime from_msecs_since_epoch(long long int msecs_since_epoch);
     static datetime now();
 
-    bool operator>(const datetime &other);
-    bool operator<(const datetime &other);
-    bool operator>=(const datetime &other);
-    bool operator<=(const datetime &other);
-    bool operator==(const datetime &other);
-    bool operator!=(const datetime &other);
+    bool operator>(const datetime &other) const;
+    bool operator<(const datetime &other) const;
+    bool operator>=(const datetime &other) const;
+    bool operator<=(const datetime &other) const;
+    bool operator==(const datetime &other) const;
+    bool operator!=(const datetime &other) const;
 
     datetime &operator=(const datetime &other);
     datetime &operator=(datetime &&other) noexcept;

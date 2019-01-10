@@ -219,32 +219,32 @@ deep::core::datetime deep::core::datetime::now()
     return deep::core::datetime{d, t, 0};
 }
 
-bool deep::core::datetime::operator>(const deep::core::datetime &other)
+bool deep::core::datetime::operator>(const deep::core::datetime &other) const
 {
     return this->to_msecs_since_epoch() > other.to_msecs_since_epoch();
 }
 
-bool deep::core::datetime::operator<(const deep::core::datetime &other)
+bool deep::core::datetime::operator<(const deep::core::datetime &other) const
 {
     return this->to_msecs_since_epoch() < other.to_msecs_since_epoch();
 }
 
-bool deep::core::datetime::operator>=(const deep::core::datetime &other)
+bool deep::core::datetime::operator>=(const deep::core::datetime &other) const
 {
     return this->to_msecs_since_epoch() >= other.to_msecs_since_epoch();
 }
 
-bool deep::core::datetime::operator<=(const deep::core::datetime &other)
+bool deep::core::datetime::operator<=(const deep::core::datetime &other) const
 {
     return this->to_msecs_since_epoch() <= other.to_msecs_since_epoch();
 }
 
-bool deep::core::datetime::operator==(const deep::core::datetime &other)
+bool deep::core::datetime::operator==(const deep::core::datetime &other) const
 {
     return this->to_msecs_since_epoch() == other.to_msecs_since_epoch();
 }
 
-bool deep::core::datetime::operator!=(const deep::core::datetime &other)
+bool deep::core::datetime::operator!=(const deep::core::datetime &other) const
 {
     return this->to_msecs_since_epoch() != other.to_msecs_since_epoch();
 }

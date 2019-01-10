@@ -45,12 +45,12 @@ public:
     static date from_string(const std::string &str, deep::core::result_status &rs);
     static date from_julian_day(long long int julian_day);
 
-    bool operator<(const deep::core::date &other);
-    bool operator>(const deep::core::date &other);
-    bool operator<=(const deep::core::date &other);
-    bool operator>=(const deep::core::date &other);
-    bool operator==(const deep::core::date &other);
-    bool operator!=(const deep::core::date &other);
+    bool operator<(const deep::core::date &other) const;
+    bool operator>(const deep::core::date &other) const;
+    bool operator<=(const deep::core::date &other) const;
+    bool operator>=(const deep::core::date &other) const;
+    bool operator==(const deep::core::date &other) const;
+    bool operator!=(const deep::core::date &other) const;
 
     date &operator=(const date &other);
     date &operator=(date &&other) noexcept;
