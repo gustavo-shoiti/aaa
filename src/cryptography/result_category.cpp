@@ -17,6 +17,9 @@ const char *deep::cryptography::certificate_result_category::get_message(deep::c
 
     case deep::cryptography::certificate_result_code::invalid_password_t::get_value():
         return "The password is not valid";
+
+    case deep::cryptography::certificate_result_code::invalid_datetime_t::get_value():
+        return "The datetime is not valid";
     }
 
     this->show_invalid_value_message_and_exit(value);
@@ -28,6 +31,11 @@ void deep::cryptography::certificate_result_category::create(deep::core::result:
 
 void deep::cryptography::certificate_result_category::create(deep::core::result::stack::item &, deep::cryptography::certificate_result_code::invalid_password_t) const
 {
+}
+
+void deep::cryptography::certificate_result_category::create(deep::core::result::stack::item &i, deep::cryptography::certificate_result_code::invalid_datetime_t, const std::string &datetime) const
+{
+    i.set_argument("value", datetime);
 }
 
 const deep::cryptography::certificate_result_category &deep::cryptography::certificate_result_category::instance() noexcept

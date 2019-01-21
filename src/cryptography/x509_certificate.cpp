@@ -2,12 +2,11 @@
 #include "deep/cryptography/detail/openssl/x509.hpp"
 #include "deep/cryptography/detail/openssl/launcher_support.hpp"
 #include "deep/cryptography/detail/openssl/get_result_status.hpp"
+#include "deep/cryptography/result_category.hpp"
 
 #include "deep/core/adjust_integral.hpp"
 #include "deep/core/binary_encoding.hpp"
-#include "deep/core/integral.hpp"
-
-#include <regex>
+#include "deep/core/string_form.hpp"
 
 namespace  {
 
@@ -24,20 +23,21 @@ inline deep::core::datetime asn1_to_datetime(const ASN1_TIME * asn1_time, deep::
     deep::core::time time;
     const std::string str = reinterpret_cast<const char *>(asn1_time->data); /* pesquisar sobre o tipo do asn1_time->data, seria segura fazer a instrução anterior ??!? */
 
-    std::smatch match;
-    std::regex expression("^([0-9]{2}|[0-9]{4})([0-9]{2})([0-9]{2})([0-9]{2})([0-9]{2})([0-9]{2})Z$");
-    if(!std::regex_match(str, match, expression)) {
-        //error = make_error_condition(deep::cryptography::detail::autenticate_errors::ValidityError);
-        return {};
-    }
+    unsigned long int dh;
 
-    /* https://tools.ietf.org/html/rfc5280#section-4.1.2.5.1 */
-    /* https://tools.ietf.org/html/rfc5280#section-4.1.2.5.2 */
-
-    if (asn1_time->type == V_ASN1_UTCTIME) {
-        unsigned short int year = deep::core::string_to_integral<unsigned short int>(match[1].str(), rs);
-        if(rs.has_failed())
+    if (str.size() == 13) {
+        if (str[12] != 'Z') {
+            rs.assign(deep::cryptography::certificate_result_code::invalid_datetime_t(),  str);
             return {};
+        }
+
+        if (deep::core::from_chars(str.data(), 12, dh) != deep::core::formatter_status::success) {
+            rs.assign(deep::cryptography::certificate_result_code::invalid_datetime_t(),  str);
+            return {};
+        }
+
+        /* 99 99 99 99 99 99 */
+        unsigned short int year = (dh % 1000000000000) / 10000000000;
 
         if(year >= 50)
             year += 1900;
@@ -45,39 +45,31 @@ inline deep::core::datetime asn1_to_datetime(const ASN1_TIME * asn1_time, deep::
             year += 2000;
 
         date.set_year(year);
-    }
 
-    else if (asn1_time->type == V_ASN1_GENERALIZEDTIME) {
-        date.set_year(deep::core::string_to_integral<unsigned short int>(match[1].str(), rs));
-        if(rs.has_failed())
+    } else if (str.size() == 15) {
+        if (str[14] != 'Z') {
+            rs.assign(deep::cryptography::certificate_result_code::invalid_datetime_t(),  str);
             return {};
+        }
+
+        if (deep::core::from_chars(str.data(), 14, dh) != deep::core::formatter_status::success) {
+            rs.assign(deep::cryptography::certificate_result_code::invalid_datetime_t(),  str);
+            return {};
+        }
+
+        /* 9999 99 99 99 99 99 */
+        date.set_year((dh % 100000000000000) / 1000000000000);
+
+    } else {
+        rs.assign(deep::cryptography::certificate_result_code::invalid_datetime_t(),  str);
+        return {};
     }
 
-    unsigned char month = deep::core::string_to_integral<unsigned char>(match[2].str(), rs);
-    if(rs.has_failed())
-        return {};
-
-    unsigned char day = deep::core::string_to_integral<unsigned char>(match[3].str(), rs);
-    if(rs.has_failed())
-        return {};
-
-    unsigned char hour = deep::core::string_to_integral<unsigned char>(match[4].str(), rs);
-    if(rs.has_failed())
-        return {};
-
-    unsigned char minute = deep::core::string_to_integral<unsigned char>(match[5].str(), rs);
-    if(rs.has_failed())
-        return {};
-
-    unsigned char second = deep::core::string_to_integral<unsigned char>(match[6].str(), rs);
-    if(rs.has_failed())
-        return {};
-
-    date.set_month(month);
-    date.set_day(day);
-    time.set_hour(hour);
-    time.set_minute(minute);
-    time.set_second(second);
+    time.set_second(dh % 100);
+    time.set_minute((dh % 10000) / 100);
+    time.set_hour((dh % 1000000) / 10000);
+    date.set_day((dh % 100000000) / 1000000);
+    date.set_month((dh % 10000000000) / 100000000);
 
     return deep::core::datetime(date, time, 0);
 }
@@ -131,6 +123,8 @@ struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::x509_certific
     data& operator=(const data &) = default;
 
     deep::cryptography::detail::openssl::x509 x509_;
+    deep::core::datetime not_after_;
+    deep::core::datetime not_before_;
 };
 
 deep::cryptography::x509_certificate deep::cryptography::x509_certificate::from_byte_array(deep::cryptography::encoding encoding, const deep::core::byte_array &bytes_x509_certificate, deep::core::result::stack &rs)
@@ -147,6 +141,14 @@ deep::cryptography::x509_certificate deep::cryptography::x509_certificate::from_
 
     deep::cryptography::x509_certificate x509_certificate;
     x509_certificate.impl_->x509_ = std::move(x509);
+
+    x509_certificate.impl_->not_after_ = asn1_to_datetime(x509_certificate.impl_->x509_.get_not_after(), rs);
+    if (rs.has_failed())
+        return {};
+
+    x509_certificate.impl_->not_before_ = asn1_to_datetime(x509_certificate.impl_->x509_.get_not_before(), rs);
+    if (rs.has_failed())
+        return {};
 
     return x509_certificate;
 }
@@ -167,17 +169,17 @@ deep::core::byte_array deep::cryptography::x509_certificate::to_byte_array(deep:
 
 deep::cryptography::x509_certificate::x509_certificate() = default;
 deep::cryptography::x509_certificate::~x509_certificate() = default;
-deep::cryptography::x509_certificate::x509_certificate(deep::cryptography::x509_certificate &&) noexcept = default;
+//deep::cryptography::x509_certificate::x509_certificate(deep::cryptography::x509_certificate &&) noexcept = default;
 deep::cryptography::x509_certificate::x509_certificate(const deep::cryptography::x509_certificate &) = default;
-deep::cryptography::x509_certificate &deep::cryptography::x509_certificate::operator=(deep::cryptography::x509_certificate &&) noexcept = default;
+//deep::cryptography::x509_certificate &deep::cryptography::x509_certificate::operator=(deep::cryptography::x509_certificate &&) noexcept = default;
 deep::cryptography::x509_certificate &deep::cryptography::x509_certificate::operator=(const deep::cryptography::x509_certificate &) = default;
 
-deep::core::datetime deep::cryptography::x509_certificate::get_not_after(deep::core::result::stack &rs) const
+deep::core::datetime deep::cryptography::x509_certificate::get_not_after() const
 {
-    return asn1_to_datetime(this->impl_->x509_.get_not_after(), rs);
+    return this->impl_->not_after_;
 }
 
-deep::core::datetime deep::cryptography::x509_certificate::get_not_before(deep::core::result::stack &rs) const
+deep::core::datetime deep::cryptography::x509_certificate::get_not_before() const
 {
-    return asn1_to_datetime(this->impl_->x509_.get_not_before(), rs);
+    return this->impl_->not_before_;
 }

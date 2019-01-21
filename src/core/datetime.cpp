@@ -3,7 +3,6 @@
 
 #include "deep/core/detail/datetime.hpp"
 #include "deep/core/adjust_integral.hpp"
-#include "deep/core/integral.hpp"
 
 #if defined(WIN32) || defined(_WIN32) || defined(__WIN32__)
 #include <windows.h>
@@ -92,36 +91,6 @@ int deep::core::datetime::get_offset() const noexcept
     return this->impl_->ts_.get_offset();
 }
 
-std::string deep::core::datetime::to_string() const
-{
-    /* https://tools.ietf.org/html/rfc3339 */
-
-    deep::core::time time = this->get_time();
-    time.set_milliseconds(0);
-    std::string str = this->get_date().to_string() + 'T' + time.to_string();
-
-    if(this->get_offset() == 0) {
-        str += 'Z';
-    } else {
-        unsigned int uoff;
-
-        if(this->get_offset() < 0) {
-            str += '-';
-            uoff = static_cast<unsigned int>(-this->get_offset());
-        } else {
-            str += '+';
-            uoff = static_cast<unsigned int>(this->get_offset());
-        }
-
-        uoff /= 60;
-        str += deep::core::integral_to_string(uoff / 60, 2);
-        str += ':';
-        str += deep::core::integral_to_string(uoff % 60, 2);
-    }
-
-    return str;
-}
-
 long long int deep::core::datetime::to_msecs_since_epoch() const
 {
     return this->impl_->ts_.get_msec_since_epoch();
@@ -132,47 +101,6 @@ deep::core::datetime deep::core::datetime::to_offset(int secs_offset)
     deep::core::datetime dt = deep::core::datetime::from_msecs_since_epoch(this->impl_->ts_.get_msec_since_epoch() + (secs_offset * 1000));
     dt.set_offset(secs_offset);
     return dt;
-}
-
-deep::core::datetime deep::core::datetime::from_string(const std::string &str, deep::core::result::stack &rs)
-{
-    static const deep::core::datetime invalid_dt{{0,0,0},{0,0,0},0};
-
-    std::regex dt_regex{"^ *(\\d{4}-\\d{2}-\\d{2})T(\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?)(Z|(?:\\+|-)\\d{2}:\\d{2}) *$"};
-    std::smatch dt_match;
-
-    if(!std::regex_match(str, dt_match, dt_regex)) {
-        rs.assign(deep::core::error_datetime::invalid_format_t(), str);
-        return invalid_dt;
-    }
-
-    const deep::core::date d = deep::core::date::from_string(dt_match[1], rs);
-    if(rs.has_failed())
-        return {};
-
-    const deep::core::time t = deep::core::time::from_string(dt_match[2], rs);
-    if(rs.has_failed())
-        return {};
-
-    const std::string off_str = dt_match[3];
-
-    int off_int = 0;
-
-    if(off_str != "Z") {
-        /* 012345 */
-        /* +00:00 */
-        off_int += (off_str[1] - '0') * 10;
-        off_int += off_str[2] - '0';
-        off_int *= 60;
-        off_int += (off_str[4] - '0') * 10;
-        off_int += off_str[5] - '0';
-        off_int *= 60;
-
-        if(off_str[0] == '-')
-            off_int *= -1;
-    }
-
-    return deep::core::datetime{d, t, off_int};
 }
 
 deep::core::datetime deep::core::datetime::from_msecs_since_epoch(long long int msecs_since_epoch)
@@ -243,3 +171,133 @@ bool deep::core::datetime::operator!=(const deep::core::datetime &other) const
 
 deep::core::datetime &deep::core::datetime::operator=(const deep::core::datetime &) = default;
 deep::core::datetime &deep::core::datetime::operator=(deep::core::datetime &&other) noexcept  (noexcept (std::is_nothrow_move_assignable<deep::core::detail::timestamp>::value)) = default;
+
+namespace {
+
+template <typename T>
+deep::core::formatter_status get_value(deep::core::chars_formatter<T> fmt, char *ptr, std::size_t &begin, std::size_t &end, T value)
+{
+    deep::core::formatter_status fs;
+    std::size_t size = end - begin;
+
+    fs = deep::core::to_chars(fmt, &ptr[begin], size, value);
+    if (fs != deep::core::formatter_status::success) {
+        end = size + begin;
+        return fs;
+    }
+
+    begin += size;
+    return deep::core::formatter_status::success;
+}
+
+template <typename T>
+deep::core::formatter_status get_value(char *ptr, std::size_t &begin, std::size_t &end, T value)
+{
+    return get_value(deep::core::chars_formatter<T>{}, ptr, begin, end, value);
+}
+
+}
+
+deep::core::formatter_status deep::core::chars_formatter<deep::core::datetime>::make_chars(char *buffer, std::size_t &buffer_size, deep::core::datetime datetime)
+{
+    /* https://tools.ietf.org/html/rfc3339 */
+
+    char str[128];
+    std::size_t index = 0;
+    std::size_t end = 128;
+
+    deep::core::time time = datetime.get_time();
+    time.set_milliseconds(0);
+
+    deep::core::formatter_status fs;
+    fs = get_value(str, index, end, datetime.get_date());
+    if (fs != deep::core::formatter_status::success)
+        return fs;
+
+    str[index++] = 'T';
+    fs = get_value(str, index, end, time);
+    if (fs != deep::core::formatter_status::success)
+        return fs;
+
+    if(datetime.get_offset() == 0) {
+        str[index++] = 'Z';
+
+    } else {
+        unsigned int uoff;
+
+        if(datetime.get_offset() < 0) {
+            str[index++] = '-';
+            uoff = static_cast<unsigned int>(-datetime.get_offset());
+        } else {
+            str[index++] = '+';
+            uoff = static_cast<unsigned int>(datetime.get_offset());
+        }
+
+        deep::core::chars_formatter<unsigned int> fmt;
+        fmt.minimum_ = 2;
+        fmt.maximum_ = 2;
+
+        uoff /= 60;
+        fs = get_value(fmt, str, index, end, uoff / 60);
+        if (fs != deep::core::formatter_status::success)
+            return fs;
+
+        str[index++] = ':';
+        fs = get_value(fmt, str, index, end, uoff % 60);
+        if (fs != deep::core::formatter_status::success)
+            return fs;
+    }
+
+    if (index > buffer_size) {
+        buffer_size = index;
+        return deep::core::formatter_status::insufficient_buffer;
+    }
+
+    std::memcpy(buffer, str, index);
+    buffer_size = index;
+    return deep::core::formatter_status::success;
+}
+
+deep::core::formatter_status deep::core::value_formatter<deep::core::datetime>::make_value(const char *str, std::size_t size, deep::core::datetime &datetime)
+{
+    static const deep::core::datetime invalid_dt{{0,0,0},{0,0,0},0};
+
+    std::regex dt_regex{"^ *(\\d{4}-\\d{2}-\\d{2})T(\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?)(Z|(?:\\+|-)\\d{2}:\\d{2}) *$"};
+    std::cmatch dt_match;
+
+    if(!std::regex_match(str, str + size, dt_match, dt_regex)) {
+        datetime = invalid_dt;
+        return deep::core::formatter_status::unsupported_argument;
+    }
+
+    deep::core::formatter_status fs;
+    deep::core::date d;
+    fs = deep::core::from_chars(dt_match[1].str().data(), dt_match[1].str().size(), d);
+    if (fs != deep::core::formatter_status::success)
+        return fs;
+
+    deep::core::time t;
+    fs = deep::core::from_chars(dt_match[2].str().data(), dt_match[2].str().size(), t);
+    if (fs != deep::core::formatter_status::success)
+        return fs;
+
+    const std::string off_str = dt_match[3];
+
+    int off_int = 0;
+
+    if(off_str != "Z") {
+        /* +00:00 */
+        off_int += (off_str[1] - '0') * 10;
+        off_int += off_str[2] - '0';
+        off_int *= 60;
+        off_int += (off_str[4] - '0') * 10;
+        off_int += off_str[5] - '0';
+        off_int *= 60;
+
+        if(off_str[0] == '-')
+            off_int *= -1;
+    }
+
+    datetime = deep::core::datetime{d, t, off_int};
+    return deep::core::formatter_status::success;
+}

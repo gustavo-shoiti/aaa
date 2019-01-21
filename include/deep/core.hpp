@@ -8,7 +8,6 @@
 #include "deep/core/datetime.hpp"
 #include "deep/core/decimal.hpp"
 #include "deep/core/double_linked_list.hpp"
-#include "deep/core/enumeration.hpp"
 #include "deep/core/flags.hpp"
 #include "deep/core/functional.hpp"
 #include "deep/core/integral.hpp"

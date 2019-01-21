@@ -4,6 +4,9 @@
 #include "deep/core/config.hpp"
 #include "deep/core/date.hpp"
 #include "deep/core/time.hpp"
+#include "deep/core/string_form.hpp"
+
+#include <regex>
 
 namespace deep {
 namespace core {
@@ -43,11 +46,9 @@ public:
     void set_offset(int offset);
     int get_offset() const noexcept;
 
-    std::string to_string() const;
     long long int to_msecs_since_epoch() const;
     datetime to_offset(int secs_offset);
 
-    static datetime from_string(const std::string &str, deep::core::result::stack &rs);
     static datetime from_msecs_since_epoch(long long int msecs_since_epoch);
     static datetime now();
 
@@ -64,6 +65,16 @@ public:
 private:
     struct data;
     deep::core::pimpl::container<data> impl_;
+};
+
+template <> struct DEEPBASE_CORE_VISIBILITY_CLASS chars_formatter<deep::core::datetime>
+{
+    deep::core::formatter_status make_chars(char *buffer, std::size_t &buffer_size, deep::core::datetime datetime);
+};
+
+template <> struct DEEPBASE_CORE_VISIBILITY_CLASS value_formatter<deep::core::datetime>
+{
+    deep::core::formatter_status make_value(const char *str, std::size_t size, deep::core::datetime &datetime);
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

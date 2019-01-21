@@ -4,28 +4,13 @@
 #include "deep/core/config.hpp"
 #include "deep/core/pimpl.hpp"
 #include "deep/core/result/stack.hpp"
+#include "deep/core/string_form.hpp"
 
 #include <string>
 
 namespace deep {
 namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
-
-/* TODO: alterar erros de formato para algo mais elaborado */
-class DEEPBASE_CORE_VISIBILITY_CLASS error_time : public deep::core::result::category
-{
-public:
-    using invalid_format_t = deep::core::result::code<error_time, 1>;
-
-    ~error_time();
-
-    const char *get_name() const noexcept override;
-    const char *get_message(deep::core::result::severity severity, int value) const noexcept override;
-
-    void create(deep::core::result::stack::item &i, error_time::invalid_format_t, const std::string &received_value) const;
-
-    static const error_time &instance() noexcept;
-};
 
 class DEEPBASE_CORE_VISIBILITY_CLASS time
 {
@@ -48,10 +33,8 @@ public:
     void set_milliseconds(unsigned int milliseconds);
     unsigned int get_milliseconds() const noexcept;
 
-    std::string to_string() const;
     std::int32_t to_milliseconds() const;
 
-    static time from_string(const std::string &str, deep::core::result::stack &rs);
     static time from_milliseconds(std::int32_t milliseconds);
 
     bool operator<(const deep::core::time &other) const;
@@ -67,6 +50,16 @@ public:
 private:
     struct data;
     deep::core::pimpl::container<data> impl_;
+};
+
+template <> struct DEEPBASE_CORE_VISIBILITY_CLASS chars_formatter<deep::core::time>
+{
+    deep::core::formatter_status make_chars(char *buffer, std::size_t &buffer_size, deep::core::time time);
+};
+
+template <> struct DEEPBASE_CORE_VISIBILITY_CLASS value_formatter<deep::core::time>
+{
+    deep::core::formatter_status make_value(const char *str, std::size_t size, deep::core::time &time);
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

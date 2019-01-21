@@ -1,38 +1,6 @@
 #include "deep/core/time.hpp"
 #include "deep/core/utility.hpp"
-#include "deep/core/integral.hpp"
 #include "deep/core/detail/datetime.hpp"
-
-deep::core::error_time::~error_time()
-{
-}
-
-const char * deep::core::error_time::get_name() const noexcept
-{
-    return "deep-core-error-time";
-}
-
-const deep::core::error_time &deep::core::error_time::instance() noexcept
-{
-    static deep::core::error_time p;
-    return p;
-}
-
-const char * deep::core::error_time::get_message(deep::core::result::severity, int value) const noexcept
-{
-    switch(value) {
-    case deep::core::error_time::invalid_format_t::get_value():
-        return "O formato informado está fora do esperado";
-    }
-
-    this->show_invalid_value_message_and_exit(value);
-}
-
-void deep::core::error_time::create(deep::core::result::stack::item &i, deep::core::error_time::invalid_format_t, const std::string &received_value) const
-{
-    i.set_argument("expected-format", "HH:MM:SS[.ssssssss]");
-    i.set_argument("received-value", received_value);
-}
 
 struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::time::data
 {
@@ -90,65 +58,9 @@ unsigned int deep::core::time::get_milliseconds() const noexcept
     return this->impl_->tm_.get_milliseconds();
 }
 
-std::string deep::core::time::to_string() const
-{
-    std::string str;
-
-    auto hour = this->get_hour();
-    if(hour < 0)
-        str = "-";
-
-    str += deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(deep::core::absolute_number(hour)), 2) + ":" +
-            deep::core::integral_to_string(this->get_minute(), 2) + ':' +
-            deep::core::integral_to_string(this->get_second(), 2);
-
-    if(this->get_milliseconds() > 0) {
-        str += '.';
-        str += deep::core::integral_to_string(this->get_milliseconds(), 3);
-    }
-
-    return str;
-}
-
 std::int32_t deep::core::time::to_milliseconds() const
 {
     return this->impl_->tm_.get_value_in_milliseconds();
-}
-
-deep::core::time deep::core::time::from_string(const std::string &str, deep::core::result::stack &rs)
-{
-    static const deep::core::time invalid_time{0, 0, 0};
-
-    if(str.length() < 8 || str.length() == 9 || str[2] != ':' || str[5] != ':' || (str.length() > 8 && str[8] != '.')) {
-        rs.assign(deep::core::error_time::invalid_format_t(), str);
-        return invalid_time;
-    }
-
-    /* 01234567890123456 */
-    /* 00:00:00.00000000 */
-
-    unsigned int temp = deep::core::string_to_integral<unsigned int>(str.substr(0, 2), rs);
-    if(rs.has_failed())
-        return invalid_time;
-
-    int h = deep::core::adjust_integral<int>(temp);
-    const auto m = deep::core::string_to_integral<unsigned int>(str.substr(3, 2), rs);
-    if(rs.has_failed())
-        return invalid_time;
-
-    const auto s = deep::core::string_to_integral<unsigned int>(str.substr(6, 2), rs);
-    if(rs.has_failed())
-        return invalid_time;
-
-    unsigned int ms = 0;
-
-    if(str.length() > 8) {
-        ms = deep::core::string_to_integral<unsigned int>(str.substr(9), rs);
-        if(rs.has_failed())
-            return invalid_time;
-    }
-
-    return deep::core::time{h, m, s, ms};
 }
 
 deep::core::time deep::core::time::from_milliseconds(std::int32_t milliseconds)
@@ -190,3 +102,124 @@ bool deep::core::time::operator!=(const deep::core::time &other) const
 
 deep::core::time &deep::core::time::operator=(const deep::core::time &) = default;
 deep::core::time &deep::core::time::operator=(deep::core::time &&) noexcept = default;
+
+namespace  {
+
+template <typename T>
+deep::core::formatter_status get_value(deep::core::chars_formatter<T> form, char *str, std::size_t &begin, std::size_t &end, T value)
+{
+    if (begin == 8 || begin == 9) {
+        str[begin++] = '.';
+
+    } else if (begin != 0) {
+        str[begin++] = ':';
+    }
+
+    std::size_t size = end - begin;
+    deep::core::formatter_status fs;
+
+    fs = deep::core::to_chars(form, &str[begin], size, value);
+    if (fs != deep::core::formatter_status::success) {
+        end = size + begin;
+        return fs;
+    }
+
+    begin += size;
+    return deep::core::formatter_status::success;
+}
+
+}
+
+deep::core::formatter_status deep::core::chars_formatter<deep::core::time>::make_chars(char *buffer, std::size_t &buffer_size, deep::core::time time)
+{
+    /* -00:00:00.000 */
+    if (buffer_size < 13) {
+        buffer_size = 13;
+        return deep::core::formatter_status::insufficient_buffer;
+    }
+
+    char str[13];
+    std::size_t index = 0;
+    std::size_t end = 13;
+
+    deep::core::chars_formatter<int> formatter;
+    formatter.minimum_ = 2;
+    formatter.maximum_ = 3;
+
+    deep::core::chars_formatter<unsigned int> uformatter;
+    uformatter.minimum_ = 2;
+    uformatter.maximum_ = 2;
+
+    deep::core::formatter_status fs;
+
+    fs = get_value(formatter, str, index, end, time.get_hour());
+    if (fs != deep::core::formatter_status::success)
+        return fs;
+
+    fs = get_value(uformatter, str, index, end, time.get_minute());
+    if (fs != deep::core::formatter_status::success)
+        return fs;
+
+    fs = get_value(uformatter, str, index, end, time.get_second());
+    if (fs != deep::core::formatter_status::success)
+        return fs;
+
+    if (time.get_milliseconds() > 0) {
+        uformatter.minimum_ = 3;
+        uformatter.maximum_ = 3;
+
+        fs = get_value(uformatter, str, index, end, time.get_milliseconds());
+        if (fs != deep::core::formatter_status::success)
+            return fs;
+    }
+
+    std::memcpy(buffer, str, index);
+    buffer_size = index;
+
+    return deep::core::formatter_status::success;
+}
+
+deep::core::formatter_status deep::core::value_formatter<deep::core::time>::make_value(const char *str, std::size_t size, deep::core::time &time)
+{
+    /* 00:00:00.00000000 */
+    static const deep::core::time invalid_time{0, 0, 0};
+
+    if(size < 8 || size == 9 || str[2] != ':' || str[5] != ':' || (size > 8 && str[8] != '.')) {
+        time = invalid_time;
+        return deep::core::formatter_status::unsupported_argument;
+    }
+
+    int h;
+    deep::core::formatter_status fs;
+    fs = deep::core::from_chars(str, 2, h);
+    if (fs != deep::core::formatter_status::success) {
+        time = invalid_time;
+        return fs;
+    }
+
+    unsigned m;
+    fs = deep::core::from_chars(&str[3], 2, m);
+    if (fs != deep::core::formatter_status::success) {
+        time = invalid_time;
+        return fs;
+    }
+
+    unsigned int s;
+    fs = deep::core::from_chars<unsigned int>(&str[6], 2, s);
+    if (fs != deep::core::formatter_status::success) {
+        time = invalid_time;
+        return fs;
+    }
+
+    unsigned int ms = 0;
+    if(size > 8) {
+        fs = deep::core::from_chars<unsigned int>(&str[9], size - 9, ms);
+        if (fs != deep::core::formatter_status::success) {
+            time = invalid_time;
+            return fs;
+        }
+    }
+
+    time = deep::core::time{h, m, s, ms};
+    return deep::core::formatter_status::success;
+}

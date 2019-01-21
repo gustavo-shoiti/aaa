@@ -15,6 +15,7 @@ namespace certificate_result_code {
 
 using invalid_t          = deep::core::result::code<deep::cryptography::certificate_result_category, 1>;
 using invalid_password_t = deep::core::result::code<deep::cryptography::certificate_result_category, 2>;
+using invalid_datetime_t = deep::core::result::code<deep::cryptography::certificate_result_category, 3>;
 
 } /* certificate_result_code */
 
@@ -28,6 +29,7 @@ public:
 
     void create(deep::core::result::stack::item &i, deep::cryptography::certificate_result_code::invalid_t) const;
     void create(deep::core::result::stack::item &i, deep::cryptography::certificate_result_code::invalid_password_t) const;
+    void create(deep::core::result::stack::item &i, deep::cryptography::certificate_result_code::invalid_datetime_t, const std::string &datetime) const;
 
     static const certificate_result_category &instance() noexcept;
 };

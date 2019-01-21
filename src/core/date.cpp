@@ -1,37 +1,5 @@
 #include "deep/core/date.hpp"
-#include "deep/core/integral.hpp"
 #include "deep/core/detail/datetime.hpp"
-
-deep::core::error_date::~error_date()
-{
-}
-
-const deep::core::error_date &deep::core::error_date::instance() noexcept
-{
-    static deep::core::error_date p;
-    return p;
-}
-
-const char * deep::core::error_date::get_name() const noexcept
-{
-    return "deep-core-error-date";
-}
-
-const char * deep::core::error_date::get_message(deep::core::result::severity, int value) const noexcept
-{
-    switch(value) {
-    case deep::core::error_date::invalid_format.get_value():
-        return "Invalid format";
-    }
-
-    this->show_invalid_value_message_and_exit(value);
-}
-
-void deep::core::error_date::create(deep::core::result::stack::item &i, decltype(deep::core::error_date::invalid_format), const std::string &received_value) const
-{
-    i.set_argument("expected-format", "YYYY-mm-dd");
-    i.set_argument("received-value", received_value);
-}
 
 struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::date::data
 {
@@ -80,51 +48,9 @@ int deep::core::date::get_year() const noexcept
     return this->impl_->jd_.get_year();
 }
 
-std::string deep::core::date::to_string() const
-{
-    std::string str;
-    int year = this->get_year();
-
-    if(year < 0)
-        str = "-";
-
-    str += deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(deep::core::absolute_number(this->get_year())), 4) + '-' +
-            deep::core::integral_to_string(this->get_month(), 2) + '-' +
-            deep::core::integral_to_string(this->get_day(), 2);
-
-    return str;
-}
-
 long long int deep::core::date::to_julian_day() const noexcept
 {
     return this->impl_->jd_.get_value_in_julian_day_number();
-}
-
-deep::core::date deep::core::date::from_string(const std::string &str, deep::core::result::stack &rs)
-{
-    static const deep::core::date invalid_date{0, 0, 0};
-
-    if(str.length() != 10 || str[4] != '-' || str[7] != '-') {
-        rs.assign(deep::core::error_date::invalid_format, str);
-        return invalid_date;
-    }
-
-    const auto y = deep::core::string_to_integral<unsigned int>(str.substr(0, 4), rs);
-
-    if(rs.has_failed())
-        return invalid_date;
-
-    const auto m = deep::core::string_to_integral<unsigned int>(str.substr(5, 2), rs);
-
-    if(rs.has_failed())
-        return invalid_date;
-
-    const auto d = deep::core::string_to_integral<unsigned int>(str.substr(8, 2), rs);
-
-    if(rs.has_failed())
-        return invalid_date;
-
-    return deep::core::date{d, m, deep::core::adjust_integral<int>(y)};
 }
 
 deep::core::date deep::core::date::from_julian_day(long long int julian_day)
@@ -166,3 +92,101 @@ bool deep::core::date::operator!=(const deep::core::date &other) const
 
 deep::core::date &deep::core::date::operator=(const deep::core::date &) = default;
 deep::core::date &deep::core::date::operator=(deep::core::date &&) noexcept = default;
+
+namespace {
+
+template <typename T>
+deep::core::formatter_status get_value(deep::core::chars_formatter<T> formatter, char *ptr, std::size_t &begin, std::size_t &end, T value)
+{
+    deep::core::formatter_status fs;
+    std::size_t size = end - begin;
+
+    fs = deep::core::to_chars(formatter, &ptr[begin], size, value);
+    if (fs != deep::core::formatter_status::success) {
+        end = size + begin;
+        return fs;
+    }
+
+    begin += size;
+    return deep::core::formatter_status::success;
+}
+
+}
+
+deep::core::formatter_status deep::core::chars_formatter<deep::core::date>::make_chars(char *buffer, std::size_t &buffer_size, deep::core::date date)
+{
+    if (buffer_size < 11) {
+        buffer_size = 11;
+        return deep::core::formatter_status::insufficient_buffer;
+    }
+
+    char str[11];
+    std::size_t index = 0;
+    std::size_t end = 11;
+
+    deep::core::formatter_status fs;
+
+    deep::core::chars_formatter<int> formatter;
+    formatter.minimum_ = 4;
+    formatter.maximum_ = 5;
+
+    fs = get_value(formatter, str, index, end, date.get_year());
+    if (fs != deep::core::formatter_status::success)
+        return fs;
+
+    deep::core::chars_formatter<unsigned int> uformatter;
+    uformatter.minimum_ = 2;
+    uformatter.maximum_ = 2;
+
+    str[index++] = '-';
+
+    fs = get_value(uformatter, str, index, end, date.get_month());
+    if (fs != deep::core::formatter_status::success)
+        return fs;
+
+    str[index++] = '-';
+
+    fs = get_value(uformatter, str, index, end, date.get_day());
+    if (fs != deep::core::formatter_status::success)
+        return fs;
+
+    std::memcpy(buffer, str, index);
+    buffer_size = index;
+
+    return deep::core::formatter_status::success;
+}
+
+deep::core::formatter_status deep::core::value_formatter<deep::core::date>::make_value(const char *str, std::size_t size, deep::core::date &date)
+{
+    static const deep::core::date invalid_date{0, 0, 0};
+
+    if(size != 10 || str[4] != '-' || str[7] != '-') {
+        date = invalid_date;
+        return deep::core::formatter_status::unsupported_argument;
+    }
+
+    int y;
+    deep::core::formatter_status fs;
+    fs = deep::core::from_chars<int>(str, 4, y);
+    if (fs != deep::core::formatter_status::success) {
+        date = invalid_date;
+        return fs;
+    }
+
+    unsigned int m;
+    fs = deep::core::from_chars<unsigned int>(&str[5], 2, m);
+    if (fs != deep::core::formatter_status::success) {
+        date = invalid_date;
+        return fs;
+    }
+
+    unsigned int d;
+    fs = deep::core::from_chars<unsigned int>(&str[8], 2, d);
+    if (fs != deep::core::formatter_status::success) {
+        date = invalid_date;
+        return fs;
+    }
+
+    date = deep::core::date{d, m, y};
+    return deep::core::formatter_status::success;
+}

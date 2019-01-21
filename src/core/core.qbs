@@ -33,7 +33,6 @@ SGBSysCppDynamicLibrary {
             "core/utility.hpp",
             "core/variant.hpp",
             "core/integral.hpp",
-            "core/enumeration.hpp",
             "core/static_storage.hpp",
             "core/string_form.hpp",
 

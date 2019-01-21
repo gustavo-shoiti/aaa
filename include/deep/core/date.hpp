@@ -4,28 +4,13 @@
 #include "deep/core/config.hpp"
 #include "deep/core/pimpl.hpp"
 #include "deep/core/result/stack.hpp"
+#include "deep/core/string_form.hpp"
 
 #include <string>
 
 namespace deep {
 namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
-
-/* TODO: alterar erros de formato para algo mais elaborado */
-class DEEPBASE_CORE_VISIBILITY_CLASS error_date : public deep::core::result::category
-{
-public:
-    static const deep::core::result::code<error_date, 1> invalid_format;
-
-    ~error_date();
-
-    const char *get_name() const noexcept override;
-    const char *get_message(deep::core::result::severity severity, int value) const noexcept override;
-
-    void create(deep::core::result::stack::item &i, decltype(error_date::invalid_format), const std::string &received_value) const;
-
-    static const error_date &instance() noexcept;
-};
 
 class DEEPBASE_CORE_VISIBILITY_CLASS date
 {
@@ -45,10 +30,8 @@ public:
     void set_year(int y);
     int get_year() const noexcept;
 
-    std::string to_string() const;
     long long int to_julian_day() const noexcept;
 
-    static date from_string(const std::string &str, deep::core::result::stack &rs);
     static date from_julian_day(long long int julian_day);
 
     bool operator<(const deep::core::date &other) const;
@@ -64,6 +47,16 @@ public:
 private:
     struct data;
     deep::core::pimpl::container<data> impl_;
+};
+
+template <> struct DEEPBASE_CORE_VISIBILITY_FUNCTION chars_formatter<deep::core::date>
+{
+    deep::core::formatter_status make_chars(char *buffer, std::size_t &buffer_size, deep::core::date date);
+};
+
+template <> struct DEEPBASE_CORE_VISIBILITY_FUNCTION value_formatter<deep::core::date>
+{
+    deep::core::formatter_status make_value(const char *str, std::size_t size, deep::core::date &date);
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

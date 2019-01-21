@@ -4,7 +4,7 @@
 #include "deep/cryptography/result_category.hpp"
 #include "deep/cryptography/detail/openssl/errors.hpp"
 #include "deep/core/adjust_integral.hpp"
-#include "deep/core/integral.hpp"
+#include "deep/core/string_form.hpp"
 
 namespace  {
 
@@ -22,9 +22,13 @@ void push_result_item_from_lib_pkcs12(deep::core::result::stack &rs_ref, int err
         break;
 
     default:
+        std::string str_err_reason;
+        if (deep::core::to_string(str_err_reason, err_reason) != deep::core::formatter_status::success)
+            str_err_reason = "?";
+
         rs_ref.push(deep::cryptography::detail::openssl::errors::generic_t(), std::unordered_map<std::string, std::string>{
                         {"description", "invalid_err_reason"},
-                        {"err_reason", deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(err_reason))},
+                        {"err_reason", str_err_reason},
                         {"openssl-libary", "pkcs12"}
                     });
         break;
@@ -40,9 +44,13 @@ void push_result_item_from_lib_asn1(deep::core::result::stack &rs_ref, int err_r
         break;
 
     default:
+        std::string str_err_reason;
+        if (deep::core::to_string(str_err_reason, err_reason) != deep::core::formatter_status::success)
+            str_err_reason = "?";
+
         rs_ref.push(deep::cryptography::detail::openssl::errors::generic_t(), std::unordered_map<std::string, std::string>{
                         {"description", "invalid_err_reason"},
-                        {"err_reason", deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(err_reason))},
+                        {"err_reason", str_err_reason},
                         {"openssl-libary", "asn1"}
                     });
         break;
@@ -74,7 +82,6 @@ deep::core::result::stack deep::cryptography::detail::openssl::get_result_stack(
 
             char buffer[512];
             deep::cryptography::detail::openssl::get_functions()->ERR_error_string_n(error_code, buffer, 512);
-            const std::string str_number = deep::core::integral_to_string(number);
 
             int err_library = ERR_GET_LIB(error_code);
             int err_reason = ERR_GET_REASON(error_code);
@@ -89,8 +96,16 @@ deep::core::result::stack deep::cryptography::detail::openssl::get_result_stack(
 
             deep::core::result::stack::item &current_item = *rs.begin();
 
+            std::string str_number;
+            if (deep::core::to_string(str_number, number) != deep::core::formatter_status::success)
+                str_number = "?";
+
+            std::string str_line;
+            if (deep::core::to_string(str_line, line) != deep::core::formatter_status::success)
+                str_line = "?";
+
             current_item.set_argument("openssl-file#"   + str_number, file);
-            current_item.set_argument("openssl-line#"   + str_number, deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(line)));
+            current_item.set_argument("openssl-line#"   + str_number, str_line);
             current_item.set_argument("openssl-string#" + str_number, buffer);
 
             if (data && (flags & ERR_TXT_STRING))
