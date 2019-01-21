@@ -7,11 +7,6 @@ SGBSysCppAutotest {
     deepTestName: "rs-out-of-memory"
 
     Group {
-        name: "Headers"
-        files: []
-    }
-
-    Group {
         name: "Sources"
         files: [
             "rs-out-of-memory.cpp"

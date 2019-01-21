@@ -52,10 +52,8 @@ SGBSysCppDynamicLibrary {
             // core/result
             "core/result/argument.hpp",
             "core/result/category.hpp",
-            "core/result/range.hpp",
-            "core/result/status.hpp",
-            "core/result/status_code.hpp",
-            "core/result/status_item.hpp"
+            "core/result/stack.hpp",
+            "core/result/code.hpp"
         ]
     }
 
@@ -83,8 +81,7 @@ SGBSysCppDynamicLibrary {
             // result
             "result/argument.cpp",
             "result/category.cpp",
-            "result/status.cpp",
-            "result/status_item.cpp"
+            "result/stack.cpp"
         ]
     }
 }

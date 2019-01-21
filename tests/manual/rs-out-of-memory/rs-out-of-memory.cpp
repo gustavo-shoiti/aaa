@@ -45,6 +45,12 @@ public:
         return item;
     }
 
+    static deep::core::result::status_item create_valor_truncado(const char * valor) {
+        deep::core::result::status_item item(primeiros_erros::valor_truncado);
+        item.set_argument("valor", valor);
+        return item;
+    }
+
 private:
     friend deep::core::result::status_item;
     static primeiros_erros& instance() {
@@ -85,17 +91,17 @@ int main()
         if(t == nullptr) {
             std::cout << "Allocated: " << x+1 << std::endl;
             rs.append(primeiros_erros::create_ponto_e_virgula("documento.cpp", 9));
-            rs.append(primeiros_erros::create_ponto_e_virgula("element.cpp", 34));
+            rs.append(primeiros_erros::create_valor_truncado("34"));
             rs.append(primeiros_erros::create_ponto_e_virgula("text.cpp", 58));
             break;
         }
     }
 
-    deep::core::result::status other_rs = rs;
-
     for(decltype(auto) item : rs.get_item_range()) {
-        for(decltype(auto) obj : item.get_argument_range()) {
-            std::cout << obj.get_name() << ": " << obj.get_value() << std::endl;
+        std::cout << item.get_message() << std::endl;
+
+        for(decltype(auto) arg : item.get_argument_range()) {
+            std::cout << "\t" << arg.get_name() << ": " << arg.get_value() << std::endl;
         }
     }
 }
