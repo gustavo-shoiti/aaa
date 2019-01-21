@@ -21,13 +21,7 @@ SGBSysCppDynamicLibrary {
     cpp.dynamicLibraries: base.concat(libarchiveProbe.libraries)
 
     Export {
-        Depends { name: "cpp" }
         Depends { name: "lib-deep-core" }
-
-        //cpp.defines: base.concat(libarchiveProbe.defines)
-        //cpp.includePaths: base.concat(libarchiveProbe.includePaths)
-        cpp.libraryPaths: base.concat(libarchiveProbe.libraryPaths)
-        cpp.dynamicLibraries: base.concat(libarchiveProbe.libraries)
     }
 
     Group {
