@@ -1,28 +1,47 @@
 #ifndef DEEP_CORE_STATICSTORAGE_HPP_INCLUDED
 #define DEEP_CORE_STATICSTORAGE_HPP_INCLUDED
 
+#include "deep/core/config.hpp"
 #include "deep/core/show_message_and_exit.hpp"
 
-#include <array>
-#include <limits>
 #include <climits>
 #include <atomic>
+#include <utility>
 
 namespace deep {
 namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 
-template <typename T, std::size_t N> class static_storage
+template <typename T, std::size_t N>
+class DEEPBASE_CORE_VISIBILITY_TEMPLATECLASS static_storage
 {
+    using bitmap_element_type = unsigned char;
+    static constexpr std::size_t bitmap_valid_bits    = N;
+    static constexpr std::size_t bitmap_element_bits  = sizeof(static_storage::bitmap_element_type) * CHAR_BIT;
+    static constexpr std::size_t bitmap_element_count = (static_storage::bitmap_valid_bits / static_storage::bitmap_element_bits) + 1; // FIXME: toda a vez que (N % CHAR_BIT) == 0 está alocando um byte a mais
+
 public:
-    static_storage() noexcept {
-        for(decltype(auto) byte : this->index_) {
-            byte = 0;
-        }
+    static_storage() noexcept : index_bitmap_{}
+    {
     }
 
     ~static_storage() noexcept {
-        this->destruct_all();
+        for(std::size_t n = 0; n < static_storage::bitmap_element_count; ++n) {
+            static_storage::bitmap_element_type value = this->index_bitmap_[n].load(std::memory_order_acquire);
+
+            while(value != 0) {
+                auto least_bit_pos_set = __builtin_ffsll(value);
+
+                if(least_bit_pos_set < 1)
+                    break;
+
+                const static_storage::bitmap_element_type bit_index = least_bit_pos_set - 1;
+
+                reinterpret_cast<T *>(&this->storage_)[(n * static_storage::bitmap_element_bits) + bit_index].~T();
+
+                value &= ~(static_cast<static_storage::bitmap_element_type>(0x01) << bit_index);
+            }
+        }
     }
 
     static_storage(static_storage &&) = delete;
@@ -30,97 +49,123 @@ public:
     static_storage &operator=(static_storage &&) = delete;
     static_storage &operator=(const static_storage &) = delete;
 
-    template <typename ...Args>
-    T * construct(Args... arguments_to_constructor) noexcept
+    template <typename... Args>
+    std::enable_if_t<std::is_constructible<T, Args...>::value, T *> construct(Args &&... arguments_to_constructor) noexcept(std::is_nothrow_constructible<T, Args...>::value)
     {
-        static const unsigned char all_bits_one = std::numeric_limits<unsigned char>::max();
-        std::size_t counter = 0;
+        std::size_t unused_index;
 
-        for(std::atomic_uchar &byte : this->index_) {
+        do {
+            if(!this->get_unused_index(unused_index))
+                return nullptr;
+        } while(!this->set_index_used_flag(unused_index, true));
 
-            if(byte == all_bits_one) {
-                counter++;
+        T *ptr = nullptr;
+
+        try {
+            ptr = new (this->get_pointer_from_index(unused_index)) T(std::forward<Args>(arguments_to_constructor)...);
+        } catch(...) {
+            this->set_index_used_flag(unused_index, false);
+            ptr = nullptr;
+            throw;
+        }
+
+        return ptr;
+    }
+
+    void destruct(T *pointer) noexcept
+    {
+        const std::size_t idx = this->get_index_from_pointer(pointer);
+
+        pointer->~T();
+
+        this->set_index_used_flag(idx, false);
+    }
+
+    bool contains(const T *pointer) const noexcept {
+        const T * const storage_ptr = reinterpret_cast<const T *>(&this->storage_);
+
+        return (pointer >= storage_ptr) && (pointer < (storage_ptr + N));
+    }
+
+private:
+    bool get_unused_index(std::size_t &idx) const {
+        std::size_t total_bits_used = 0;
+
+        for(std::size_t n = 0; n < static_storage::bitmap_element_count; ++n) {
+            static_storage::bitmap_element_type value = this->index_bitmap_[n].load(std::memory_order_acquire);
+
+            if(value == 0) {
+                idx = total_bits_used;
+                return true;
+            }
+
+            value = ~value;
+
+            /* FIXME: criar função genérica */
+            auto least_bit_pos_set = __builtin_ffsll(value);
+
+            if(least_bit_pos_set < 1) {
+                total_bits_used += static_storage::bitmap_element_bits;
                 continue;
             }
 
-            for(std::size_t x = 0; x < CHAR_BIT && (counter * CHAR_BIT + x) < N; ++x) {
-                unsigned char expected_byte = byte & ~static_cast<unsigned char>(1 << x);
+            if(static_storage::bitmap_valid_bits < (least_bit_pos_set + total_bits_used))
+                return false;
 
-                if(byte.compare_exchange_strong(expected_byte, byte | static_cast<unsigned char>(1 << x))) {
-                    T * target = reinterpret_cast<T*>(&this->storage_) + ((counter * CHAR_BIT) + x);
-                    new (target) T(std::forward<Args>(arguments_to_constructor)...);
-                    return target;
-                }
-            }
-
-            counter++;
-        }
-
-        return nullptr;
-    }
-
-    void destruct(T * pointer) noexcept
-    {
-        for(decltype(N) x = 0; x < N; ++x) {
-            if((reinterpret_cast<T*>(&this->storage_) + x) == reinterpret_cast<T*>(pointer)) {
-                std::atomic_uchar * byte = nullptr;
-
-                try {
-                    byte = &this->index_.at(x / CHAR_BIT);
-                } catch(std::out_of_range) {
-                    deep::core::show_message_and_exit("destruct: Não foi possível obter o byte corresponde ao indice do endereço a ser liberado pelo static_storage", 1);
-                } catch(...) {
-                    deep::core::show_message_and_exit("destruct: Foi lançado uma exceção que não está documentada, esperava-se apenas std::out_of_range", 1);
-                }
-
-                unsigned char bit_position = x % CHAR_BIT;
-                unsigned char mask = static_cast<unsigned char>(~(1 << bit_position));
-
-                pointer->~T();
-                *byte &= mask;
-                return;
-            }
-        }
-    }
-
-    bool contains(const T * pointer) const noexcept {
-        for(decltype(N) x = 0; x < N; ++x) {
-            if((reinterpret_cast<const T*>(&this->storage_) + x) == reinterpret_cast<const T*>(pointer)) {
-                return true;
-            }
+            idx = total_bits_used + least_bit_pos_set - 1;
+            return true;
         }
 
         return false;
     }
 
-private:
-    static constexpr std::size_t get_number_of_bytes() noexcept {
-        return (N / CHAR_BIT) + ((N % CHAR_BIT) != 0 ? 1 : 0);
+    bool set_index_used_flag(std::size_t idx, bool used) {
+        const std::size_t bit_index = idx % static_storage::bitmap_element_bits;
+        const std::size_t element_index = idx / static_storage::bitmap_element_bits;
+        const static_storage::bitmap_element_type bit_mask = static_cast<static_storage::bitmap_element_type>(0x01) << bit_index;
+
+        static_storage::bitmap_element_type new_value;
+        static_storage::bitmap_element_type current_value = this->index_bitmap_[element_index].load(std::memory_order_acquire);
+
+        do {
+            if(used) {
+                /*
+                * Se o bit já estiver como 1 significa que outra thread passou
+                * a utilizar o índice.
+                */
+                if(current_value & bit_mask)
+                    return false;
+
+                new_value = current_value | bit_mask;
+            } else {
+                /*
+                * Ignora os casos em que o índice já não esteja sendo utilizado. Este comportamento é correto?
+                */
+                if((current_value & bit_mask) == 0)
+                    return true;
+
+                new_value = current_value & ~bit_mask;
+            }
+        } while(!this->index_bitmap_[element_index].compare_exchange_weak(current_value, new_value, std::memory_order_seq_cst));
+
+        return true;
     }
 
-    void destruct_all() noexcept {
-        for(std::size_t x = 0; x < this->index_.size(); ++x) {
-            std::atomic_uchar * byte = nullptr;
+    void *get_pointer_from_index(std::size_t idx) noexcept {
+        if(idx >= N)
+            deep::core::show_message_and_exit("static_storage::get_pointer_from_index: Index out of range", 1);
 
-            try {
-                byte = &this->index_.at(x);
-            } catch(std::out_of_range) {
-                deep::core::show_message_and_exit("destruct_all: Não foi possível obter um byte disponível no static_storage", 1);
-            } catch(...) {
-                deep::core::show_message_and_exit("destruct_all: Foi lançado uma exceção que não está documentada, esperava-se apenas std::out_of_range", 1);
-            }
-
-            for(std::size_t y = 0; y < CHAR_BIT && (x * CHAR_BIT + y) < N; ++y) {
-                unsigned char expected_byte = *byte | static_cast<unsigned char>(1 << y);
-                if(byte->compare_exchange_strong(expected_byte, *byte & ~static_cast<unsigned char>(1 << y))) {
-                    T * pointer = reinterpret_cast<T*>(&this->storage_) + ((x * CHAR_BIT) + y);
-                    pointer->~T();
-                }
-            }
-        }
+        return reinterpret_cast<T *>(&this->storage_) + idx;
     }
 
-    std::array<std::atomic_uchar, get_number_of_bytes()> index_;
+    std::size_t get_index_from_pointer(const T *ptr) const noexcept {
+        if(!this->contains(ptr))
+            deep::core::show_message_and_exit("static_storage::get_index_from_pointer: The pointer is not within the storage range", 1);
+
+        return (ptr - reinterpret_cast<const T *>(&this->storage_)) / sizeof(T);
+    }
+
+    std::atomic<static_storage::bitmap_element_type> index_bitmap_[static_storage::bitmap_element_count];
     typename std::aligned_storage<sizeof(T) * N, alignof(T)>::type storage_;
 };
 
