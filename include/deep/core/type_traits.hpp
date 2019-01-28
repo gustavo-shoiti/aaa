@@ -21,6 +21,21 @@
 namespace deep {
 namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
+namespace detail {
+
+/*
+* Você pode saber o motivo desse 'make_void' aqui: http://open-std.org/JTC1/SC22/WG21/docs/cwg_defects.html#1558
+*/
+template <typename... T>
+struct make_void {
+    using type = void;
+};
+
+} /* detail */
+
+/* [C++17]: std::void_t */
+template <typename... T>
+using void_t = typename deep::core::detail::make_void<T...>::type;
 
 /* [C++20]: std::remove_cvref */
 template <typename T> struct remove_cvref {
