@@ -28,8 +28,8 @@
 #elif defined(__GNUC__)
     #define DEEP_COMPILER_GCC
 
-    /* A macro __GNU_PATCHLEVEL__ passou a existir no GCC 3.0 */
-    #if defined(__GNU_PATCHLEVEL__)
+    /* A macro __GNUC_PATCHLEVEL__ passou a existir no GCC 3.0 */
+    #if defined(__GNUC_PATCHLEVEL__)
         #define DEEP_COMPILER_VERSION DEEP_COMPILER_MAKEVERSION(__GNUC__, __GNUC_MINOR__, __GNUC_PATCHLEVEL__)
     #else
         #define DEEP_COMPILER_VERSION DEEP_COMPILER_MAKEVERSION(__GNUC__, __GNUC_MINOR__, 0)
