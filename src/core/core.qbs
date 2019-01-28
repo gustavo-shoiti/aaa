@@ -35,6 +35,7 @@ SGBSysCppDynamicLibrary {
             "core/integral.hpp",
             "core/static_storage.hpp",
             "core/string_form.hpp",
+            "core/string_view.hpp",
 
             // core/detail
             "core/detail/system_detection.hpp",

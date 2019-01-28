@@ -10,6 +10,7 @@ SGBSysTestProject {
         "functional/functional.qbs",
         "variant/variant.qbs",
         "math/math.qbs",
-        "byte_array/byte_array.qbs"
+        "byte_array/byte_array.qbs",
+        "string_view/string_view.qbs"
     ]
 }
