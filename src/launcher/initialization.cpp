@@ -1,7 +1,7 @@
 #include "deep/launcher/initialization.hpp"
 #include "deep/launcher/abstract_library_dependency.hpp"
 
-void deep::launcher::global_initialize(deep::core::result::status &rs)
+void deep::launcher::global_initialize(deep::core::result::stack &rs)
 {
     deep::launcher::detail::iterate_registered_dependencies([&](deep::launcher::abstract_library_dependency &dep) {
         if(rs.has_failed())
@@ -18,7 +18,7 @@ void deep::launcher::global_finalize() noexcept
     });
 }
 
-void deep::launcher::thread_initialize(deep::core::result::status &rs)
+void deep::launcher::thread_initialize(deep::core::result::stack &rs)
 {
     deep::launcher::detail::iterate_registered_dependencies([&](deep::launcher::abstract_library_dependency &dep) {
         if(rs.has_failed())

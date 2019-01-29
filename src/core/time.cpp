@@ -12,7 +12,7 @@ const char * deep::core::error_time::get_name() const noexcept
     return "deep-core-error-time";
 }
 
-deep::core::error_time &deep::core::error_time::instance() noexcept
+const deep::core::error_time &deep::core::error_time::instance() noexcept
 {
     static deep::core::error_time p;
     return p;
@@ -21,25 +21,17 @@ deep::core::error_time &deep::core::error_time::instance() noexcept
 const char * deep::core::error_time::get_message(deep::core::result::severity, int value) const noexcept
 {
     switch(value) {
-    case deep::core::error_time::invalid_format.get_value():
+    case deep::core::error_time::invalid_format_t::get_value():
         return "O formato informado está fora do esperado";
     }
 
-    this->item_not_found();
+    this->show_invalid_value_message_and_exit(value);
 }
 
-deep::core::result::category::id_value deep::core::error_time::get_id() const noexcept
+void deep::core::error_time::create(deep::core::result::stack::item &i, deep::core::error_time::invalid_format_t, const std::string &received_value) const
 {
-    static char p;
-    return reinterpret_cast<deep::core::result::category::id_value>(&p);
-}
-
-deep::core::result::status_item deep::core::error_time::create_invalid_format(const std::string &received_value) noexcept
-{
-    deep::core::result::status_item item(invalid_format);
-    item.set_argument("expected-format", "HH:MM:SS[.ssssssss]");
-    item.set_argument("received-value", received_value);
-    return item;
+    i.set_argument("expected-format", "HH:MM:SS[.ssssssss]");
+    i.set_argument("received-value", received_value);
 }
 
 struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::time::data
@@ -49,7 +41,7 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::time::data
 
 deep::core::time::time() = default;
 deep::core::time::time(const deep::core::time &) = default;
-deep::core::time::time(deep::core::time &&) noexcept (noexcept(std::is_nothrow_move_constructible<deep::core::time::data>::value)) = default;
+deep::core::time::time(deep::core::time &&) noexcept = default;
 
 deep::core::time::time(int hour, unsigned int minute, unsigned int second, unsigned int milliseconds)
 {
@@ -123,12 +115,12 @@ std::int32_t deep::core::time::to_milliseconds() const
     return this->impl_->tm_.get_value_in_milliseconds();
 }
 
-deep::core::time deep::core::time::from_string(const std::string &str, deep::core::result::status &rs)
+deep::core::time deep::core::time::from_string(const std::string &str, deep::core::result::stack &rs)
 {
     static const deep::core::time invalid_time{0, 0, 0};
 
     if(str.length() < 8 || str.length() == 9 || str[2] != ':' || str[5] != ':' || (str.length() > 8 && str[8] != '.')) {
-        rs = deep::core::error_time::create_invalid_format(str);
+        rs.assign(deep::core::error_time::invalid_format_t(), str);
         return invalid_time;
     }
 
@@ -197,4 +189,4 @@ bool deep::core::time::operator!=(const deep::core::time &other) const
 }
 
 deep::core::time &deep::core::time::operator=(const deep::core::time &) = default;
-deep::core::time &deep::core::time::operator=(deep::core::time &&) noexcept (noexcept (std::is_nothrow_move_assignable<deep::core::time::data>::value)) = default;
+deep::core::time &deep::core::time::operator=(deep::core::time &&) noexcept = default;

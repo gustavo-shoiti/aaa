@@ -65,7 +65,7 @@ struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::pkcs12::data
     pkcs12_impl * pkcs12_;
 };
 
-deep::cryptography::pkcs12 deep::cryptography::pkcs12::from_byte_array(const deep::core::byte_array &bytes_pkcs12, const std::string &password, deep::core::result::status &rs)
+deep::cryptography::pkcs12 deep::cryptography::pkcs12::from_byte_array(const deep::core::byte_array &bytes_pkcs12, const std::string &password, deep::core::result::stack &rs)
 {
 #if OPENSSL_VERSION_NUMBER >= 0x1000207fL
     BIO * bio = deep::cryptography::detail::openssl::get_functions()->BIO_new_mem_buf(bytes_pkcs12.data(), deep::core::adjust_integral<int>(bytes_pkcs12.size()));
@@ -75,14 +75,14 @@ deep::cryptography::pkcs12 deep::cryptography::pkcs12::from_byte_array(const dee
 #endif
 
     if(nullptr == bio) {
-        rs = deep::cryptography::detail::openssl::get_result_status();
+        rs = deep::cryptography::detail::openssl::get_result_stack();
         return {};
     }
 
     PKCS12 * p12 = deep::cryptography::detail::openssl::get_functions()->d2i_PKCS12_bio(bio, nullptr);
 
     if(p12 == nullptr) {
-        rs = deep::cryptography::detail::openssl::get_result_status();
+        rs = deep::cryptography::detail::openssl::get_result_stack();
         return {};
     }
 
@@ -93,7 +93,7 @@ deep::cryptography::pkcs12 deep::cryptography::pkcs12::from_byte_array(const dee
     STACK_OF(X509) * ca = nullptr;
 
     if(!deep::cryptography::detail::openssl::get_functions()->PKCS12_parse(p12, password.data(), &pkey, &x509, &ca)) {
-        rs = deep::cryptography::detail::openssl::get_result_status();
+        rs = deep::cryptography::detail::openssl::get_result_stack();
         return {};
     }
 

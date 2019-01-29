@@ -1,6 +1,7 @@
 #include "deep/core/result/argument.hpp"
 
 #include <cstring>
+#include <cstdlib>
 
 namespace {
 

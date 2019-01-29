@@ -28,7 +28,7 @@ public:
 
     void add_reference(const deep::cryptography::xml::reference &reference);
 
-    deep::xml::element get_element_template(deep::core::result::status &rs) const;
+    deep::xml::element get_element_template(deep::core::result::stack &rs) const;
 
     signed_info& operator=(const signed_info &other);
     signed_info& operator=(signed_info &&other);

@@ -49,8 +49,6 @@ namespace deep {
 namespace archive {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 
-class writer;
-
 class DEEPBASE_ARCHIVE_VISIBILITY_CLASS entry
 {
 public:
@@ -93,8 +91,6 @@ public:
     entry &operator=(const entry &other);
 
 private:
-    friend deep::archive::writer;
-
     struct data;
     deep::core::pimpl::container<data> impl_;
 };

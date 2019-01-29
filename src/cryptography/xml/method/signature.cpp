@@ -1,5 +1,5 @@
 #include "deep/cryptography/xml/method/signature.hpp"
-#include "deep/cryptography/xml/result_status_code/method.hpp"
+#include "deep/cryptography/xml/result_category.hpp"
 
 #include "deep/cryptography/cryptographic_system.hpp"
 
@@ -119,7 +119,7 @@ std::string deep::cryptography::xml::method::signature::get_identifier() const
     return {};
 }
 
-deep::cryptography::xml::method::signature deep::cryptography::xml::method::signature::from_identifier(const std::string &identifier, deep::core::result::status &rs)
+deep::cryptography::xml::method::signature deep::cryptography::xml::method::signature::from_identifier(const std::string &identifier, deep::core::result::stack &rs)
 {
     deep::cryptography::xml::method::signature s;
 
@@ -128,7 +128,7 @@ deep::cryptography::xml::method::signature deep::cryptography::xml::method::sign
     });
 
     if(it == internal_map_of_signature_methods.end()) {
-        rs = deep::cryptography::xml::result_status_code::method::create_identificador_nao_encontrado(identifier);
+        rs.assign(deep::cryptography::xml::method_result_code::identifier_not_found_t(), identifier);
         return {};
     }
 
@@ -144,7 +144,7 @@ deep::cryptography::xml::method::signature deep::cryptography::xml::method::sign
     return s;
 }
 
-deep::core::byte_array deep::cryptography::xml::method::signature::execute(const deep::cryptography::evp_private_key &private_key, const deep::core::byte_array &message, deep::core::result::status &rs) const
+deep::core::byte_array deep::cryptography::xml::method::signature::execute(const deep::cryptography::evp_private_key &private_key, const deep::core::byte_array &message, deep::core::result::stack &rs) const
 {
     deep::cryptography::cryptographic_system c = deep::cryptography::cryptographic_system::from_algorithm(deep::cryptography::cryptographic_system::algorithm::rsa,
                                                                                                           deep::cryptography::cryptographic_hash::algorithm::sha1,

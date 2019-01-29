@@ -1,6 +1,5 @@
 #include "deep/cryptography/xml/method/transform.hpp"
-#include "deep/cryptography/xml/result_status_code/signer.hpp"
-#include "deep/cryptography/xml/result_status_code/method.hpp"
+#include "deep/cryptography/xml/result_category.hpp"
 
 #include "deep/core/variant.hpp"
 #include "deep/core/binary_encoding.hpp"
@@ -15,7 +14,7 @@
 
 namespace {
 
-deep::core::byte_array execute_enveloped_signature(const deep::core::byte_array &input, deep::core::result::status &rs)
+deep::core::byte_array execute_enveloped_signature(const deep::core::byte_array &input, deep::core::result::stack &rs)
 {
     deep::xml::document doc = deep::xml::document::load(input, rs);
     if(rs.has_failed())
@@ -23,7 +22,7 @@ deep::core::byte_array execute_enveloped_signature(const deep::core::byte_array 
 
     deep::xml::element * root = doc.get_root_element();
     if(root == nullptr) {
-        deep::cryptography::xml::result_status_code::method::create_documento_vazio("enveloped-signature");
+        rs.assign(deep::cryptography::xml::method_result_code::empty_document_t(), "enveloped-signature");
         return {};
     }
 
@@ -68,11 +67,11 @@ std::string get_identifier_impl(const deep::cryptography::xml::method::canonical
     return method.get_identifier();
 }
 
-deep::core::byte_array execute_impl(const deep::cryptography::xml::method::canonicalization &method, const deep::core::byte_array &input, deep::core::result::status &rs) {
+deep::core::byte_array execute_impl(const deep::cryptography::xml::method::canonicalization &method, const deep::core::byte_array &input, deep::core::result::stack &rs) {
     return method.execute(input, rs);
 }
 
-deep::core::byte_array execute_impl(transform_algorithm method, const deep::core::byte_array &input, deep::core::result::status &rs) {
+deep::core::byte_array execute_impl(transform_algorithm method, const deep::core::byte_array &input, deep::core::result::stack &rs) {
 
     if(method == transform_algorithm::base64) {
         std::string encoded = deep::core::binary_encoder::encode(deep::core::binary_encoding::base64, input);
@@ -84,7 +83,7 @@ deep::core::byte_array execute_impl(transform_algorithm method, const deep::core
         return execute_enveloped_signature(input, rs);
     }
 
-    rs = deep::cryptography::xml::result_status_code::method::create_valor_invalido("transform", deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(static_cast<int>(method))));
+    rs.assign(deep::cryptography::xml::method_result_code::invalid_value_t(), "transform", deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(static_cast<int>(method))));
     return {};
 }
 
@@ -118,7 +117,7 @@ std::string deep::cryptography::xml::method::transform::get_identifier() const
     return identifier;
 }
 
-deep::cryptography::xml::method::transform deep::cryptography::xml::method::transform::from_identifier(const std::string &identifier, deep::core::result::status &rs)
+deep::cryptography::xml::method::transform deep::cryptography::xml::method::transform::from_identifier(const std::string &identifier, deep::core::result::stack &rs)
 {
     deep::cryptography::xml::method::transform t;
 
@@ -161,7 +160,7 @@ deep::cryptography::xml::method::transform deep::cryptography::xml::method::tran
     return t;
 }
 
-deep::core::byte_array deep::cryptography::xml::method::transform::execute(const deep::core::byte_array &input, deep::core::result::status &rs) const
+deep::core::byte_array deep::cryptography::xml::method::transform::execute(const deep::core::byte_array &input, deep::core::result::stack &rs) const
 {
     deep::core::byte_array output;
     deep::core::visit([&output, &input, &rs](const auto &method) {

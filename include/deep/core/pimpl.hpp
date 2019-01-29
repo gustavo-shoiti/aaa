@@ -3,7 +3,6 @@
 
 #include "deep/core/config.hpp"
 #include "deep/core/utility.hpp"
-
 #include "deep/core/type_traits.hpp"
 
 #include <new>
@@ -131,7 +130,7 @@ public:
         impl_type::template construct<T>(this->data_, std::forward<U>(u));
     }
 
-    template <typename... Args, typename = std::enable_if_t<std::is_constructible<T, Args...>::value>>
+    template <typename... Args, typename = std::enable_if_t<std::is_constructible<T, Args &&...>::value>>
     container(deep::core::in_place_t, Args &&... a) noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>(), std::forward<Args>(a)...)))
     {
         impl_type::template construct<T>(this->data_, std::forward<Args>(a)...);

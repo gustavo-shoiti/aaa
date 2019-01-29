@@ -1,5 +1,5 @@
 #include "deep/cryptography/xml/method/canonicalization.hpp"
-#include "deep/cryptography/xml/result_status_code/method.hpp"
+#include "deep/cryptography/xml/result_category.hpp"
 
 #include "deep/core/variant.hpp"
 
@@ -92,7 +92,7 @@ deep::cryptography::xml::method::canonicalization::canonicalization(const canoni
 deep::cryptography::xml::method::canonicalization::canonicalization(canonicalization &&) = default;
 deep::cryptography::xml::method::canonicalization::~canonicalization() = default;
 
-deep::cryptography::xml::method::canonicalization deep::cryptography::xml::method::canonicalization::from_identifier(const std::string &identifier, deep::core::result::status &rs)
+deep::cryptography::xml::method::canonicalization deep::cryptography::xml::method::canonicalization::from_identifier(const std::string &identifier, deep::core::result::stack &rs)
 {
     for(const auto &it : internal_map_of_canonical_method) {
         if(it.second.compare(0, identifier.length(), identifier) == 0) {
@@ -127,7 +127,7 @@ deep::cryptography::xml::method::canonicalization deep::cryptography::xml::metho
         }
     }
 
-    rs = deep::cryptography::xml::result_status_code::method::create_identificador_nao_encontrado(identifier);
+    rs.assign(deep::cryptography::xml::method_result_code::identifier_not_found_t(), identifier);
     return {};
 }
 
@@ -151,7 +151,7 @@ std::string deep::cryptography::xml::method::canonicalization::get_identifier() 
     return identifier;
 }
 
-deep::core::byte_array deep::cryptography::xml::method::canonicalization::execute(const deep::core::byte_array &buffer, deep::core::result::status &rs) const
+deep::core::byte_array deep::cryptography::xml::method::canonicalization::execute(const deep::core::byte_array &buffer, deep::core::result::stack &rs) const
 {
     deep::core::byte_array bytes;
     deep::core::visit([&bytes, &buffer, &rs](const auto &method) {

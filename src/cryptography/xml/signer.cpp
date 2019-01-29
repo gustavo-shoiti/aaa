@@ -3,7 +3,7 @@
 #include "deep/xml/document.hpp"
 
 #include "deep/cryptography/xml/signature_template.hpp"
-#include "deep/cryptography/xml/result_status_code/signer.hpp"
+#include "deep/cryptography/xml/result_category.hpp"
 
 #include "deep/core/binary_encoding.hpp"
 #include "deep/core/variant.hpp"
@@ -78,14 +78,14 @@ std::vector<deep::xml::element *> get_signature_templates(deep::xml::element &ro
     return signature_templates;
 }
 
-deep::xml::element * get_pointer_to_signed_info(deep::xml::element &signature_template, deep::core::result::status &rs)
+deep::xml::element * get_pointer_to_signed_info(deep::xml::element &signature_template, deep::core::result::stack &rs)
 {
     for(auto &n : signature_template.get_node_range()) {
         if(n.get_type() == deep::xml::node_type::element && n.as_element()->get_name() == "SignedInfo")
             return n.as_element();
     }
 
-    rs = deep::cryptography::xml::result_status_code::signer::create_element_not_found("SignedInfo");
+    rs.assign(deep::cryptography::xml::signer_result_code::element_not_found_t(), "SignedInfo");
     return nullptr;
 }
 
@@ -104,7 +104,7 @@ std::vector<deep::xml::element *> get_references(deep::xml::element &signed_info
     return references;
 }
 
-std::vector<deep::cryptography::xml::method::transform> get_transforms_in_reference(const deep::xml::element &reference, deep::core::result::status &rs)
+std::vector<deep::cryptography::xml::method::transform> get_transforms_in_reference(const deep::xml::element &reference, deep::core::result::stack &rs)
 {
     for(const auto &node : reference.get_node_range()) {
         if(node.get_type() == deep::xml::node_type::element && node.as_element()->get_name() == "Transforms") {
@@ -118,7 +118,7 @@ std::vector<deep::cryptography::xml::method::transform> get_transforms_in_refere
 
                 auto attribute_iterator = transform.as_element()->get_attribute_range().find("Algorithm", "");
                 if(attribute_iterator == attribute_range.end()) {
-                    rs = deep::cryptography::xml::result_status_code::signer::create_attribute_not_found("Algorithm", *transform.as_element());
+                    rs.assign(deep::cryptography::xml::signer_result_code::attribute_not_found_t(), "Algorithm", *transform.as_element());
                     return {};
                 }
 
@@ -133,7 +133,7 @@ std::vector<deep::cryptography::xml::method::transform> get_transforms_in_refere
         }
     }
 
-    rs = deep::cryptography::xml::result_status_code::signer::create_element_not_found("Transforms");
+    rs.assign(deep::cryptography::xml::signer_result_code::element_not_found_t(), "Transforms");
     return {};
 }
 
@@ -163,7 +163,7 @@ deep::xml::element * find_element_by_id(deep::xml::element &root, const std::str
     return nullptr;
 }
 
-deep::xml::element * get_referenced_element(deep::xml::element &reference, deep::xml::element &root, deep::core::result::status &rs)
+deep::xml::element * get_referenced_element(deep::xml::element &reference, deep::xml::element &root, deep::core::result::stack &rs)
 {
     /* TODO: pode ter URI, Type e Id */
 
@@ -171,12 +171,12 @@ deep::xml::element * get_referenced_element(deep::xml::element &reference, deep:
     auto it = reference_attributes.find("URI", "");
 
     if(it == reference_attributes.end()) {
-        rs = deep::cryptography::xml::result_status_code::signer::create_attribute_not_found("URI", reference);
+        rs.assign(deep::cryptography::xml::signer_result_code::attribute_not_found_t(), "URI", reference);
         return nullptr;
     }
 
     if(it->get_value().front() != '#') {
-        rs = deep::cryptography::xml::result_status_code::signer::create_invalid_attribute(*it);
+        rs.assign(deep::cryptography::xml::signer_result_code::invalid_attribute_t(), *it);
         return nullptr;
     }
 
@@ -185,14 +185,14 @@ deep::xml::element * get_referenced_element(deep::xml::element &reference, deep:
 
     deep::xml::element * referenced_element = find_element_by_id(root, id);
     if(referenced_element == nullptr) {
-        rs = deep::cryptography::xml::result_status_code::signer::create_referenced_element_not_found(id);
+        rs.assign(deep::cryptography::xml::signer_result_code::referenced_element_not_found_t(), id);
         return nullptr;
     }
 
     return referenced_element;
 }
 
-void set_digest_value_in_reference(deep::xml::element &reference, const std::string &digest_value, deep::core::result::status &rs)
+void set_digest_value_in_reference(deep::xml::element &reference, const std::string &digest_value, deep::core::result::stack &rs)
 {
     for(auto &node : reference.get_node_range()) {
         if(node.get_type() == deep::xml::node_type::element && node.as_element()->get_name() == "DigestValue") {
@@ -201,17 +201,17 @@ void set_digest_value_in_reference(deep::xml::element &reference, const std::str
         }
     }
 
-    rs = deep::cryptography::xml::result_status_code::signer::create_element_not_found("DigestValue");
+    rs.assign(deep::cryptography::xml::signer_result_code::element_not_found_t(), "DigestValue");
 }
 
-std::string get_algorithm_identifier(const deep::xml::element &parent, const std::string &child_name, deep::core::result::status &rs)
+std::string get_algorithm_identifier(const deep::xml::element &parent, const std::string &child_name, deep::core::result::stack &rs)
 {
     for(auto &node : parent.get_node_range()) {
         if(node.get_type() == deep::xml::node_type::element && node.as_element()->get_name() == child_name) {
             deep::xml::mutable_attribute_range::const_iterator it = node.as_element()->get_attribute_range().find("Algorithm", "");
 
             if(it == node.as_element()->get_attribute_range().end()) {
-                rs = deep::cryptography::xml::result_status_code::signer::create_attribute_not_found("Algorithm", *node.as_element());
+                rs.assign(deep::cryptography::xml::signer_result_code::attribute_not_found_t(), "Algorithm", *node.as_element());
                 return {};
             }
 
@@ -219,11 +219,11 @@ std::string get_algorithm_identifier(const deep::xml::element &parent, const std
         }
     }
 
-    rs = deep::cryptography::xml::result_status_code::signer::create_element_not_found(child_name);
+    rs.assign(deep::cryptography::xml::signer_result_code::element_not_found_t(), child_name);
     return {};
 }
 
-void set_signature_value_in_signature(deep::xml::element &signature_template, const std::string &signature_value, deep::core::result::status &rs)
+void set_signature_value_in_signature(deep::xml::element &signature_template, const std::string &signature_value, deep::core::result::stack &rs)
 {
     for(auto &node : signature_template.get_node_range()) {
         if(node.get_type() == deep::xml::node_type::element && node.as_element()->get_name() == "SignatureValue") {
@@ -232,10 +232,10 @@ void set_signature_value_in_signature(deep::xml::element &signature_template, co
         }
     }
 
-    rs = deep::cryptography::xml::result_status_code::signer::create_element_not_found("SignatureValue");
+    rs.assign(deep::cryptography::xml::signer_result_code::element_not_found_t(), "SignatureValue");
 }
 
-void set_key_info_in_signature_template(deep::xml::element &signature_template, const deep::cryptography::x509_certificate &certificate, deep::core::result::status &rs)
+void set_key_info_in_signature_template(deep::xml::element &signature_template, const deep::cryptography::x509_certificate &certificate, deep::core::result::stack &rs)
 {
     for(auto &key_info_node: signature_template.get_node_range()) {
         if(key_info_node.get_type() == deep::xml::node_type::element && key_info_node.as_element()->get_name() == "KeyInfo") {
@@ -255,18 +255,18 @@ void set_key_info_in_signature_template(deep::xml::element &signature_template, 
                         }
                     }
 
-                    rs = deep::cryptography::xml::result_status_code::signer::create_element_not_found("X509Certificate");
+                    rs.assign(deep::cryptography::xml::signer_result_code::element_not_found_t(), "X509Certificate");
                     return;
                 }
             }
 
-            rs = deep::cryptography::xml::result_status_code::signer::create_element_not_found("X509Data");
+            rs.assign(deep::cryptography::xml::signer_result_code::element_not_found_t(), "X509Data");
             return;
 
         }
     }
 
-    rs = deep::cryptography::xml::result_status_code::signer::create_element_not_found("KeyInfo");
+    rs.assign(deep::cryptography::xml::signer_result_code::element_not_found_t(), "KeyInfo");
 }
 
 template <typename T, typename ...Args>
@@ -274,13 +274,13 @@ typename std::enable_if<std::is_same<
                             typename std::tuple_element<
                                 sizeof... (Args) -1,
                                 std::tuple<Args...>
-                            >::type, deep::core::result::status&>::value &&
+                            >::type, deep::core::result::stack &>::value &&
                         (std::is_same<typename std::decay<T>::type, deep::cryptography::xml::method::canonicalization>::value ||
                          std::is_same<typename std::decay<T>::type, deep::cryptography::xml::method::signature>::value ||
                          std::is_same<typename std::decay<T>::type, deep::cryptography::xml::method::digest>::value), deep::core::byte_array>::type
 execute_method(const deep::xml::element &parent, const std::string &element_of_identifier, Args&&... a)
 {
-    deep::core::result::status &rs = std::get<sizeof... (Args)-1>(std::forward_as_tuple(std::forward<Args>(a)...));
+    deep::core::result::stack &rs = std::get<sizeof... (Args)-1>(std::forward_as_tuple(std::forward<Args>(a)...));
 
     std::string identifier = get_algorithm_identifier(parent, element_of_identifier, rs);
     if(rs.has_failed())
@@ -293,7 +293,7 @@ execute_method(const deep::xml::element &parent, const std::string &element_of_i
     return method.execute(a...);
 }
 
-deep::core::byte_array apply_tranforms_on_referenced_element(deep::xml::element &reference, deep::xml::element &referenced_element, deep::core::result::status &rs)
+deep::core::byte_array apply_tranforms_on_referenced_element(deep::xml::element &reference, deep::xml::element &referenced_element, deep::core::result::stack &rs)
 {
     std::vector<deep::cryptography::xml::method::transform> transforms = get_transforms_in_reference(reference, rs);
     if(rs.has_failed())
@@ -320,7 +320,7 @@ deep::core::byte_array apply_tranforms_on_referenced_element(deep::xml::element 
     return digest_value;
 }
 
-void set_digest_value(deep::xml::element &root, deep::xml::element &reference, deep::core::result::status &rs)
+void set_digest_value(deep::xml::element &root, deep::xml::element &reference, deep::core::result::stack &rs)
 {
     deep::xml::element * referenced_element = get_referenced_element(reference, root, rs);
     if(rs.has_failed())
@@ -344,7 +344,7 @@ void set_signature_value(deep::xml::element &signature_template,
                          const deep::xml::element &signed_info,
                          const type_of_certificate &certificate,
                          const type_of_key &key,
-                         deep::core::result::status &rs)
+                         deep::core::result::stack &rs)
 {
     deep::xml::document document_signed_info;
     document_signed_info.append_node(signed_info, rs);
@@ -428,20 +428,18 @@ void deep::cryptography::xml::signer::set_key(const deep::cryptography::evp_priv
     this->impl_->key_ = key;
 }
 
-void deep::cryptography::xml::signer::execute(deep::xml::document &document,
-                                              deep::core::result::status &rs)
+void deep::cryptography::xml::signer::execute(deep::xml::document &document, deep::core::result::stack &rs)
 {
     deep::xml::element * root = document.get_root_element();
     if(root == nullptr) {
-        rs = deep::cryptography::xml::result_status_code::signer::create_empty_document();
+        rs.assign(deep::cryptography::xml::signer_result_code::empty_document_t());
         return;
     }
 
     this->execute(*root, rs);
 }
 
-void deep::cryptography::xml::signer::execute(deep::xml::element &root,
-                                              deep::core::result::status &rs)
+void deep::cryptography::xml::signer::execute(deep::xml::element &root, deep::core::result::stack &rs)
 {
     std::vector<deep::xml::element *> signature_templates = get_signature_templates(root);
 
@@ -468,7 +466,7 @@ void deep::cryptography::xml::signer::execute(deep::xml::element &root,
         std::vector<deep::xml::element *> references = get_references(*signed_info);
 
         if(references.empty()) {
-            rs = deep::cryptography::xml::result_status_code::signer::create_no_reference_found();
+            rs.assign(deep::cryptography::xml::signer_result_code::no_reference_found_t());
             return;
         }
 
@@ -484,8 +482,6 @@ void deep::cryptography::xml::signer::execute(deep::xml::element &root,
             return;
     }
 }
-
-
 
 deep::cryptography::xml::signer& deep::cryptography::xml::signer::operator=(const deep::cryptography::xml::signer &) = default;
 deep::cryptography::xml::signer& deep::cryptography::xml::signer::operator=(deep::cryptography::xml::signer &&) = default;

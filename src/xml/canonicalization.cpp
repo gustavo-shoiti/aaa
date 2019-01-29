@@ -1,5 +1,5 @@
 #include "deep/xml/canonicalization.hpp"
-#include "deep/xml/status_code.hpp"
+#include "deep/xml/result_category.hpp"
 #include "deep/xml/detail/libxml2/launcher_support.hpp"
 
 #include "deep/core/adjust_integral.hpp"
@@ -113,7 +113,7 @@ deep::core::byte_array deep_xml_canonicalize_impl(const deep::core::byte_array &
                                                     xmlC14NMode mode,
                                                     bool with_comments,
                                                     const std::vector<std::string> &ns_prefixes,
-                                                    deep::core::result::status &rs)
+                                                    deep::core::result::stack &rs)
 {
     std::unique_ptr<xmlDoc, deep_xml_libxml2_deleter> doc{deep::xml::detail::libxml2::get_functions()->xmlReadMemory(reinterpret_cast<const char *>(xml.data()),
                                                                                                                      deep::core::adjust_integral<int>(xml.size()),
@@ -122,14 +122,14 @@ deep::core::byte_array deep_xml_canonicalize_impl(const deep::core::byte_array &
                                                                                                                      0)}; /* options */
 
     if(doc == nullptr) {
-        rs = deep::xml::c14n_status_code::create_read_error();
+        rs.assign(deep::xml::c14n_result_code::read_error_t());
         return {};
     }
 
     xmlNode * const root_node = deep::xml::detail::libxml2::get_functions()->xmlDocGetRootElement(doc.get());
 
     if(root_node == nullptr) {
-        rs = deep::xml::c14n_status_code::create_root_not_found();
+        rs.assign(deep::xml::c14n_result_code::root_not_found_t());
         return {};
     }
 
@@ -140,14 +140,14 @@ deep::core::byte_array deep_xml_canonicalize_impl(const deep::core::byte_array &
                                                                                                                                                   nullptr)};
 
     if(output_buffer == nullptr) {
-        rs = deep::xml::c14n_status_code::create_unknown_error("xmlOutputBufferCreateIO");
+        rs.assign(deep::xml::c14n_result_code::unknown_error_t(), "xmlOutputBufferCreateIO");
         return {};
     }
 
     std::unique_ptr<xmlNodeSet, deep_xml_libxml2_deleter> node_set{deep::xml::detail::libxml2::get_functions()->xmlXPathNodeSetCreate(root_node)};
 
     if(node_set == nullptr) {
-        rs = deep::xml::c14n_status_code::create_unknown_error("xmlXPathNodeSetCreate");
+        rs.assign(deep::xml::c14n_result_code::unknown_error_t(), "xmlXPathNodeSetCreate");
         return {};
     }
 
@@ -179,8 +179,7 @@ deep::core::byte_array deep_xml_canonicalize_impl(const deep::core::byte_array &
                                                                                         output_buffer.get());
 
     if(c14n_result < 0) {
-        rs = deep::xml::c14n_status_code::create_unknown_error("xmlC14NExecute");
-        //rs.set_argument("code", std::to_string(c14n_result));
+        rs.assign(deep::xml::c14n_result_code::unknown_error_t(), "xmlC14NExecute");
         return {};
     }
 
@@ -273,17 +272,17 @@ deep::xml::canonicalization_parameters::version_1_1 &deep::xml::canonicalization
 deep::xml::canonicalization_parameters::version_1_1 &deep::xml::canonicalization_parameters::version_1_1::operator=(const deep::xml::canonicalization_parameters::version_1_1 &) = default;
 
 /* canonicalization */
-deep::core::byte_array deep::xml::canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_0 &params, deep::core::result::status &rs)
+deep::core::byte_array deep::xml::canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_0 &params, deep::core::result::stack &rs)
 {
     return deep_xml_canonicalize_impl(xml, XML_C14N_1_0, params.get_with_comments(), {}, rs);
 }
 
-deep::core::byte_array deep::xml::canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_0_exclusive &params, deep::core::result::status &rs)
+deep::core::byte_array deep::xml::canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_0_exclusive &params, deep::core::result::stack &rs)
 {
     return deep_xml_canonicalize_impl(xml, XML_C14N_EXCLUSIVE_1_0, params.get_with_comments(), params.get_inclusive_namespace_prefixes(), rs);
 }
 
-deep::core::byte_array deep::xml::canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_1 &params, deep::core::result::status &rs)
+deep::core::byte_array deep::xml::canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_1 &params, deep::core::result::stack &rs)
 {
     return deep_xml_canonicalize_impl(xml, XML_C14N_1_1, params.get_with_comments(), {}, rs);
 }

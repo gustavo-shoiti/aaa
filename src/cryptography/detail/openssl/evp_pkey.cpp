@@ -100,8 +100,8 @@ deep::cryptography::detail::openssl::evp_pkey& deep::cryptography::detail::opens
 }
 
 deep::cryptography::detail::openssl::evp_pkey deep::cryptography::detail::openssl::evp_pkey::from_der(const deep::core::byte_array &der,
-                                                                                                          deep::cryptography::evp_private_key::type type,
-                                                                                                          deep::core::result::status &rs)
+                                                                                                      deep::cryptography::evp_private_key::type type,
+                                                                                                      deep::core::result::stack &rs)
 {
     EVP_PKEY * pkey = nullptr;
 
@@ -116,7 +116,7 @@ deep::cryptography::detail::openssl::evp_pkey deep::cryptography::detail::openss
     return deep::cryptography::detail::openssl::evp_pkey{std::move(pkey)};
 }
 
-deep::cryptography::detail::openssl::evp_pkey deep::cryptography::detail::openssl::evp_pkey::from_evp_private_key(const deep::cryptography::evp_private_key &evp_private_key, deep::core::result::status &rs)
+deep::cryptography::detail::openssl::evp_pkey deep::cryptography::detail::openssl::evp_pkey::from_evp_private_key(const deep::cryptography::evp_private_key &evp_private_key, deep::core::result::stack &rs)
 {
     deep::core::byte_array der = evp_private_key.to_byte_array(deep::cryptography::encoding::der, rs);
     if(rs.has_failed())
@@ -130,14 +130,16 @@ EVP_PKEY * deep::cryptography::detail::openssl::evp_pkey::get() const noexcept
     return this->EVP_PKEY_ptr_;
 }
 
-deep::core::byte_array deep::cryptography::detail::openssl::evp_pkey::to_der(deep::core::result::status &rs) const
+deep::core::byte_array deep::cryptography::detail::openssl::evp_pkey::to_der(deep::core::result::stack &rs) const
 {
     unsigned char *buffer = nullptr;
     unsigned char **x509_buffer = &buffer;
 
     if(this->EVP_PKEY_ptr_ == nullptr) {
-        rs = deep::cryptography::detail::openssl::errors::create_generic({{"openssl_invalid_value", "o atributo interno EVP_PKEY_ptr tem o valor nullptr"},
-                                                                          {"deepbase_cryptography_function", "deep::cryptography::detail::openssl::evp_pkey::to_der(deep::core::result_status &)"}});
+        rs.assign(deep::cryptography::detail::openssl::errors::generic_t(), std::unordered_map<std::string, std::string>{
+                      {"openssl_invalid_value", "o atributo interno EVP_PKEY_ptr tem o valor nullptr"},
+                      {"deepbase_cryptography_function", "deep::cryptography::detail::openssl::evp_pkey::to_der(deep::core::result::stack &)"}
+                  });
 
         return {};
     }
@@ -145,7 +147,7 @@ deep::core::byte_array deep::cryptography::detail::openssl::evp_pkey::to_der(dee
     int size = deep::cryptography::detail::openssl::get_functions()->i2d_PrivateKey(this->EVP_PKEY_ptr_, x509_buffer);
 
     if(size == 0) {
-        rs = deep::cryptography::detail::openssl::get_result_status();
+        rs = deep::cryptography::detail::openssl::get_result_stack();
         return {};
     }
 
@@ -156,7 +158,7 @@ deep::core::byte_array deep::cryptography::detail::openssl::evp_pkey::to_der(dee
     return byte_array;
 }
 
-deep::core::byte_array deep::cryptography::detail::openssl::evp_pkey::to_pem(deep::core::result::status &rs) const
+deep::core::byte_array deep::cryptography::detail::openssl::evp_pkey::to_pem(deep::core::result::stack &rs) const
 {
     deep::core::byte_array der = this->to_der(rs);
 

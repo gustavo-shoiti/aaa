@@ -6,8 +6,8 @@
 
 #include "deep/core/byte_array.hpp"
 #include "deep/core/datetime.hpp"
-#include "deep/core/result/status.hpp"
 #include "deep/core/optional.hpp"
+#include "deep/core/result/stack.hpp"
 
 
 #include <string>
@@ -25,11 +25,11 @@ public:
     x509_certificate &operator=(x509_certificate &&other) noexcept;
     x509_certificate &operator=(const x509_certificate &other);
 
-    static deep::cryptography::x509_certificate from_byte_array(deep::cryptography::encoding encoding, const deep::core::byte_array &bytes_x509_certificate, deep::core::result::status &rs);
-    deep::core::byte_array to_byte_array(deep::cryptography::encoding encoding, deep::core::result::status &rs) const;
+    static deep::cryptography::x509_certificate from_byte_array(deep::cryptography::encoding encoding, const deep::core::byte_array &bytes_x509_certificate, deep::core::result::stack &rs);
+    deep::core::byte_array to_byte_array(deep::cryptography::encoding encoding, deep::core::result::stack &rs) const;
 
-    deep::core::datetime get_not_after(deep::core::result::status &rs) const;
-    deep::core::datetime get_not_before(deep::core::result::status &rs) const;
+    deep::core::datetime get_not_after(deep::core::result::stack &rs) const;
+    deep::core::datetime get_not_before(deep::core::result::stack &rs) const;
 
 private:
     x509_certificate();

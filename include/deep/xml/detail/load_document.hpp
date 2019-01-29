@@ -9,7 +9,7 @@ namespace xml {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace detail {
 
-DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::document load_document(const deep::core::byte_array &bytes, deep::core::result::status &rs);
+DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::document load_document(const deep::core::byte_array &bytes, deep::core::result::stack &rs);
 
 } /* detail */
 DEEPBASE_VERSIONNAMESPACE_END

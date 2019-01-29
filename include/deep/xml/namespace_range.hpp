@@ -5,7 +5,7 @@
 #include "deep/xml/namespace_id.hpp"
 
 #include "deep/core/pimpl.hpp"
-#include "deep/core/result/status.hpp"
+#include "deep/core/result/stack.hpp"
 #include "deep/core/double_linked_list.hpp"
 
 #include <utility>
@@ -44,11 +44,11 @@ public:
     ~mutable_namespace_range();
 
     void swap(mutable_namespace_range &other) noexcept;
-    pointer append(const deep::xml::namespace_id &ns, deep::core::result::status &rs);
-    pointer prepend(const deep::xml::namespace_id &ns, deep::core::result::status &rs);
-    iterator insert(const_iterator pos, const deep::xml::namespace_id &ns, deep::core::result::status &rs);
-    iterator erase(const_iterator pos, deep::core::result::status &rs);
-    void remove(const std::string &prefix, deep::core::result::status &rs);
+    pointer append(const deep::xml::namespace_id &ns, deep::core::result::stack &rs);
+    pointer prepend(const deep::xml::namespace_id &ns, deep::core::result::stack &rs);
+    iterator insert(const_iterator pos, const deep::xml::namespace_id &ns, deep::core::result::stack &rs);
+    iterator erase(const_iterator pos, deep::core::result::stack &rs);
+    void remove(const std::string &prefix, deep::core::result::stack &rs);
 
     /* std iterators support */
     std::size_t size() const noexcept;

@@ -52,7 +52,7 @@ deep::core::optional<deep::cryptography::xml::key_info> deep::cryptography::xml:
 //    /* TODO */
 //}
 
-deep::xml::element deep::cryptography::xml::signature_template::get_element_template(deep::core::result::status &rs) const
+deep::xml::element deep::cryptography::xml::signature_template::get_element_template(deep::core::result::stack &rs) const
 {
     deep::xml::element signature{"Signature"};
     signature.append_namespace(deep::xml::namespace_id(std::string(), "http://www.w3.org/2000/09/xmldsig#"), rs);

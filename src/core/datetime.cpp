@@ -17,7 +17,7 @@ deep::core::error_datetime::~error_datetime()
 {
 }
 
-deep::core::error_datetime &deep::core::error_datetime::instance() noexcept
+const deep::core::error_datetime &deep::core::error_datetime::instance() noexcept
 {
     static deep::core::error_datetime p;
     return p;
@@ -31,25 +31,17 @@ const char * deep::core::error_datetime::get_name() const noexcept
 const char * deep::core::error_datetime::get_message(deep::core::result::severity, int value) const noexcept
 {
     switch(value) {
-    case deep::core::error_datetime::invalid_format.get_value():
+    case deep::core::error_datetime::invalid_format_t::get_value():
         return "O formato informado está fora do esperado";
     }
 
-    this->item_not_found();
+    this->show_invalid_value_message_and_exit(value);
 }
 
-deep::core::result::category::id_value deep::core::error_datetime::get_id() const noexcept
+void deep::core::error_datetime::create(deep::core::result::stack::item &i, deep::core::error_datetime::invalid_format_t, const std::string &received_value) const
 {
-    static char p;
-    return reinterpret_cast<deep::core::result::category::id_value>(&p);
-}
-
-deep::core::result::status_item deep::core::error_datetime::create_invalid_format(const std::string &received_value) noexcept
-{
-    deep::core::result::status_item item(invalid_format);
-    item.set_argument("expected-format", "YYYY-mm-ddTHH:MM:SS[.sssss](Z|(+|-)HH:MM)");
-    item.set_argument("received-value", received_value);
-    return item;
+    i.set_argument("expected-format", "YYYY-mm-ddTHH:MM:SS[.sssss](Z|(+|-)HH:MM)");
+    i.set_argument("received-value", received_value);
 }
 
 struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::datetime::data
@@ -142,7 +134,7 @@ deep::core::datetime deep::core::datetime::to_offset(int secs_offset)
     return dt;
 }
 
-deep::core::datetime deep::core::datetime::from_string(const std::string &str, deep::core::result::status &rs)
+deep::core::datetime deep::core::datetime::from_string(const std::string &str, deep::core::result::stack &rs)
 {
     static const deep::core::datetime invalid_dt{{0,0,0},{0,0,0},0};
 
@@ -150,7 +142,7 @@ deep::core::datetime deep::core::datetime::from_string(const std::string &str, d
     std::smatch dt_match;
 
     if(!std::regex_match(str, dt_match, dt_regex)) {
-        rs = deep::core::error_datetime::create_invalid_format(str);
+        rs.assign(deep::core::error_datetime::invalid_format_t(), str);
         return invalid_dt;
     }
 

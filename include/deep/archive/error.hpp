@@ -5,41 +5,47 @@
 #include "deep/archive/format.hpp"
 #include "deep/archive/filter.hpp"
 
-#include "deep/core/result/status.hpp"
+#include "deep/core/result/stack.hpp"
 
 namespace deep {
 namespace archive {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 
-class DEEPBASE_ARCHIVE_VISIBILITY_CLASS error_code : public deep::core::result::category
+class result_category;
+
+namespace result_code {
+
+using inactive_entry_t        = deep::core::result::code<deep::archive::result_category, 1>;
+using entry_already_active_t  = deep::core::result::code<deep::archive::result_category, 2>;
+using invalid_entry_type_t    = deep::core::result::code<deep::archive::result_category, 3>;
+using cannot_allocate_entry_t = deep::core::result::code<deep::archive::result_category, 4>;
+using unsupported_format_t    = deep::core::result::code<deep::archive::result_category, 5>;
+using unsupported_filter_t    = deep::core::result::code<deep::archive::result_category, 6>;
+using device_not_set_t        = deep::core::result::code<deep::archive::result_category, 7>;
+using out_of_memory_t         = deep::core::result::code<deep::archive::result_category, 8>;
+using generic_error_t         = deep::core::result::code<deep::archive::result_category, 9>;
+
+} /* result_code */
+
+class DEEPBASE_ARCHIVE_VISIBILITY_CLASS result_category : public deep::core::result::category
 {
 public:
+    ~result_category() override;
 
-    static constexpr deep::core::result::status_code<error_code, 1> inactive_entry{};
-    static constexpr deep::core::result::status_code<error_code, 2> entry_already_active{};
-    static constexpr deep::core::result::status_code<error_code, 3> entry_type_invalid{};
-    static constexpr deep::core::result::status_code<error_code, 4> entry_allocating_error{};
-    static constexpr deep::core::result::status_code<error_code, 5> unsupported_format{};
-    static constexpr deep::core::result::status_code<error_code, 6> unsupported_filter{};
-    static constexpr deep::core::result::status_code<error_code, 7> generic_error{};
+    const char *get_name() const noexcept override;
+    const char *get_message(core::result::severity severity, int value) const noexcept override;
 
-    ~error_code();
+    void create(deep::core::result::stack::item &i, deep::archive::result_code::inactive_entry_t) const;
+    void create(deep::core::result::stack::item &i, deep::archive::result_code::entry_already_active_t) const;
+    void create(deep::core::result::stack::item &i, deep::archive::result_code::invalid_entry_type_t) const;
+    void create(deep::core::result::stack::item &i, deep::archive::result_code::cannot_allocate_entry_t) const;
+    void create(deep::core::result::stack::item &i, deep::archive::result_code::unsupported_format_t, deep::archive::format fmt) const;
+    void create(deep::core::result::stack::item &i, deep::archive::result_code::unsupported_filter_t, deep::archive::filter f) const;
+    void create(deep::core::result::stack::item &i, deep::archive::result_code::device_not_set_t) const;
+    void create(deep::core::result::stack::item &i, deep::archive::result_code::out_of_memory_t) const;
+    void create(deep::core::result::stack::item &i, deep::archive::result_code::generic_error_t, int return_value, int error_code, const std::string &message) const;
 
-    const char * get_name() const noexcept;
-    const char * get_message(deep::core::result::severity severity, int value) const noexcept;
-    id_value get_id() const noexcept;
-
-    static deep::core::result::status_item create_inactive_entry() noexcept;
-    static deep::core::result::status_item create_entry_already_active() noexcept;
-    static deep::core::result::status_item create_entry_type_invalid() noexcept;
-    static deep::core::result::status_item create_entry_allocating_error() noexcept;
-    static deep::core::result::status_item create_unsupported_format(deep::archive::format fmt) noexcept;
-    static deep::core::result::status_item create_unsupported_filter(deep::archive::filter f) noexcept;
-    static deep::core::result::status_item create_generic_error(int return_value, int error_code, const std::string &message) noexcept;
-
-private:
-    friend deep::core::result::status_item;
-    static error_code &instance() noexcept;
+    static const result_category &instance();
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

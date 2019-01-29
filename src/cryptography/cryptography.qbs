@@ -29,6 +29,7 @@ SGBSysCppDynamicLibrary {
             "cryptography/encoding.hpp",
             "cryptography/evp_private_key.hpp",
             "cryptography/pkcs12.hpp",
+            "cryptography/result_category.hpp",
             "cryptography/x509_certificate.hpp",
 
             // cryptography/detail/openssl
@@ -38,10 +39,7 @@ SGBSysCppDynamicLibrary {
             "cryptography/detail/openssl/errors.hpp",
             "cryptography/detail/openssl/get_result_status.hpp",
             "cryptography/detail/openssl/launcher_support.hpp",
-            "cryptography/detail/openssl/x509.hpp",
-
-            // cryptography/result_status_code
-            "cryptography/result_status_code/certificado.hpp"
+            "cryptography/detail/openssl/x509.hpp"
         ]
     }
 
@@ -53,6 +51,7 @@ SGBSysCppDynamicLibrary {
             "cryptographic_system.cpp",
             "evp_private_key.cpp",
             "pkcs12.cpp",
+            "result_category.cpp",
             "x509_certificate.cpp",
 
             // detail/openssl
@@ -62,10 +61,7 @@ SGBSysCppDynamicLibrary {
             "detail/openssl/errors.cpp",
             "detail/openssl/get_result_status.cpp",
             "detail/openssl/launcher_support.cpp",
-            "detail/openssl/x509.cpp",
-
-            // result_status_code
-            "result_status_code/certificado.cpp"
+            "detail/openssl/x509.cpp"
         ]
     }
 }

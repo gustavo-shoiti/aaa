@@ -6,7 +6,7 @@ deep::core::error_date::~error_date()
 {
 }
 
-deep::core::error_date &deep::core::error_date::instance() noexcept
+const deep::core::error_date &deep::core::error_date::instance() noexcept
 {
     static deep::core::error_date p;
     return p;
@@ -21,24 +21,16 @@ const char * deep::core::error_date::get_message(deep::core::result::severity, i
 {
     switch(value) {
     case deep::core::error_date::invalid_format.get_value():
-        return "O formato informado está fora do esperado";
+        return "Invalid format";
     }
 
-    this->item_not_found();
+    this->show_invalid_value_message_and_exit(value);
 }
 
-deep::core::result::category::id_value deep::core::error_date::get_id() const noexcept
+void deep::core::error_date::create(deep::core::result::stack::item &i, decltype(deep::core::error_date::invalid_format), const std::string &received_value) const
 {
-    static char p;
-    return reinterpret_cast<deep::core::result::category::id_value>(&p);
-}
-
-deep::core::result::status_item deep::core::error_date::create_invalid_format(const std::string &received_value) noexcept
-{
-    deep::core::result::status_item item(invalid_format);
-    item.set_argument("expected-format", "YYYY-mm-dd");
-    item.set_argument("received-value", received_value);
-    return item;
+    i.set_argument("expected-format", "YYYY-mm-dd");
+    i.set_argument("received-value", received_value);
 }
 
 struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::date::data
@@ -108,26 +100,29 @@ long long int deep::core::date::to_julian_day() const noexcept
     return this->impl_->jd_.get_value_in_julian_day_number();
 }
 
-deep::core::date deep::core::date::from_string(const std::string &str, deep::core::result::status &rs)
+deep::core::date deep::core::date::from_string(const std::string &str, deep::core::result::stack &rs)
 {
     static const deep::core::date invalid_date{0, 0, 0};
 
     if(str.length() != 10 || str[4] != '-' || str[7] != '-') {
-        rs = deep::core::error_date::create_invalid_format(str);
+        rs.assign(deep::core::error_date::invalid_format, str);
         return invalid_date;
     }
 
     const auto y = deep::core::string_to_integral<unsigned int>(str.substr(0, 4), rs);
+
     if(rs.has_failed())
-            return invalid_date;
+        return invalid_date;
 
     const auto m = deep::core::string_to_integral<unsigned int>(str.substr(5, 2), rs);
+
     if(rs.has_failed())
-            return invalid_date;
+        return invalid_date;
 
     const auto d = deep::core::string_to_integral<unsigned int>(str.substr(8, 2), rs);
+
     if(rs.has_failed())
-            return invalid_date;
+        return invalid_date;
 
     return deep::core::date{d, m, deep::core::adjust_integral<int>(y)};
 }

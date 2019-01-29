@@ -1,5 +1,5 @@
 #include "deep/cryptography/xml/method/digest.hpp"
-#include "deep/cryptography/xml/result_status_code/method.hpp"
+#include "deep/cryptography/xml/result_category.hpp"
 
 #include "deep/cryptography/cryptographic_hash.hpp"
 
@@ -41,7 +41,7 @@ std::string deep::cryptography::xml::method::digest::get_identifier() const
     return {};
 }
 
-deep::cryptography::xml::method::digest deep::cryptography::xml::method::digest::from_identifier(const std::string &identifier, deep::core::result::status &rs)
+deep::cryptography::xml::method::digest deep::cryptography::xml::method::digest::from_identifier(const std::string &identifier, deep::core::result::stack &rs)
 {
     auto it = std::find_if(digest_algorithm_identifiers.begin(), digest_algorithm_identifiers.end(), [&identifier](const std::pair<deep::cryptography::cryptographic_hash::algorithm, std::string> &digest) {
         return digest.second == identifier;
@@ -50,7 +50,7 @@ deep::cryptography::xml::method::digest deep::cryptography::xml::method::digest:
     deep::cryptography::xml::method::digest d;
 
     if(it == digest_algorithm_identifiers.end()) {
-        rs = deep::cryptography::xml::result_status_code::method::create_identificador_nao_encontrado(identifier);
+        rs.assign(deep::cryptography::xml::method_result_code::identifier_not_found_t(), identifier);
         return {};
     }
 
@@ -93,7 +93,7 @@ deep::cryptography::xml::method::digest deep::cryptography::xml::method::digest:
     return d;
 }
 
-deep::core::byte_array deep::cryptography::xml::method::digest::execute(const deep::core::byte_array &input, deep::core::result::status &rs) const
+deep::core::byte_array deep::cryptography::xml::method::digest::execute(const deep::core::byte_array &input, deep::core::result::stack &rs) const
 {
     deep::cryptography::cryptographic_hash hash = deep::cryptography::cryptographic_hash::from_algorithm(this->impl_->algorithm_, rs);
 

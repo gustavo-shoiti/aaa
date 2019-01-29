@@ -2,7 +2,10 @@
 #define DEEP_CRYPTOGRAPHY_DETAIL_OPENSSL_ERRORS_HPP_INCLUDED
 
 #include "deep/cryptography/config.hpp"
-#include "deep/core/result/status.hpp"
+
+#include "deep/core/result/stack.hpp"
+
+#include <unordered_map>
 
 namespace deep {
 namespace cryptography {
@@ -13,19 +16,16 @@ namespace openssl {
 class DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN errors : public deep::core::result::category
 {
 public:
-    static constexpr deep::core::result::status_code<errors, 1> generic{};
+    using generic_t = deep::core::result::code<errors, 1>;
 
-    ~errors();
+    ~errors() override;
 
-    const char * get_name() const noexcept;
-    const char * get_message(deep::core::result::severity severity, int value) const noexcept;
-    id_value get_id() const noexcept;
+    const char *get_name() const noexcept override;
+    const char *get_message(deep::core::result::severity severity, int value) const noexcept override;
 
-    static deep::core::result::status_item create_generic(const std::unordered_map<std::string, std::string> &arguments) noexcept;
+    void create(deep::core::result::stack::item &i, errors::generic_t, const std::unordered_map<std::string, std::string> &arguments) const;
 
-private:
-    friend deep::core::result::status_item;
-    static errors &instance() noexcept;
+    static const errors &instance() noexcept;
 };
 
 } /* openssl */

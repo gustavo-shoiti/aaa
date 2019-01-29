@@ -6,7 +6,7 @@
 #include "deep/cryptography/cryptographic_hash.hpp"
 #include "deep/cryptography/evp_private_key.hpp"
 
-#include "deep/core/result/status.hpp"
+#include "deep/core/result/stack.hpp"
 
 namespace deep {
 namespace cryptography {
@@ -23,12 +23,12 @@ public:
 
     std::string get_identifier() const;
 
-    static signature from_identifier(const std::string &identifier, deep::core::result::status &rs);
+    static signature from_identifier(const std::string &identifier, deep::core::result::stack &rs);
     static signature from_rsa(deep::cryptography::cryptographic_hash::algorithm hash_algorithm);
     ///static signature from_dsa();
     ///static signature from_ecdsa();
 
-    deep::core::byte_array execute(const deep::cryptography::evp_private_key &private_key, const deep::core::byte_array &message, deep::core::result::status &rs) const;
+    deep::core::byte_array execute(const deep::cryptography::evp_private_key &private_key, const deep::core::byte_array &message, deep::core::result::stack &rs) const;
 
     signature& operator=(const signature &other);
     signature& operator=(signature &&other);

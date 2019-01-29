@@ -11,9 +11,9 @@ class DEEPBASE_LAUNCHEROPENSSL_VISIBILITY_HIDDEN deep::launcher::openssl::librar
 public:
     ~data();
 
-    void global_initialize(deep::core::result::status &) override;
+    void global_initialize(deep::core::result::stack &) override;
     void global_finalize() noexcept override;
-    void thread_initialize(deep::core::result::status &) override;
+    void thread_initialize(deep::core::result::stack &) override;
     void thread_finalize() noexcept override;
 
     deep::launcher::openssl::functions functions_;
@@ -39,7 +39,7 @@ deep::launcher::openssl::library_specification::data::~data()
 {
 }
 
-void deep::launcher::openssl::library_specification::data::global_initialize(deep::core::result::status &)
+void deep::launcher::openssl::library_specification::data::global_initialize(deep::core::result::stack &)
 {
 #define DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(_m_Name) \
     deep::launcher::openssl::detail::functions_data::emplace(this->functions_, #_m_Name, reinterpret_cast<void *>(&::_m_Name))
@@ -146,7 +146,7 @@ void deep::launcher::openssl::library_specification::data::global_finalize() noe
     deep::launcher::openssl::detail::functions_data::clear(this->functions_);
 }
 
-void deep::launcher::openssl::library_specification::data::thread_initialize(deep::core::result::status &)
+void deep::launcher::openssl::library_specification::data::thread_initialize(deep::core::result::stack &)
 {
 }
 

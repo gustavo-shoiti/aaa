@@ -4,7 +4,7 @@
 #include "deep/xml/config.hpp"
 
 #include "deep/core/pimpl.hpp"
-#include "deep/core/result/status.hpp"
+#include "deep/core/result/stack.hpp"
 
 #include <string>
 
@@ -24,11 +24,10 @@ class DEEPBASE_XML_VISIBILITY_CLASS namespace_id
 {
 public:
     explicit namespace_id(const std::string &prefix, const std::string &uri);
-    namespace_id(namespace_id &&) = delete;
     namespace_id(const namespace_id &other);
     ~namespace_id();
 
-    void set_prefix(const std::string &prefix, deep::core::result::status &rs);
+    void set_prefix(const std::string &prefix, deep::core::result::stack &rs);
     std::string get_prefix() const;
 
     void set_uri(const std::string &uri);
@@ -39,7 +38,6 @@ public:
     deep::xml::element *get_parent_element() noexcept;
     const deep::xml::element *get_parent_element() const noexcept;
 
-    namespace_id& operator=(namespace_id &&) = delete;
     namespace_id& operator=(const namespace_id &other);
 
 private:

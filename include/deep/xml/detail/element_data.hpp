@@ -7,7 +7,7 @@
 #include "deep/xml/node.hpp"
 
 #include "deep/core/double_linked_list.hpp"
-#include "deep/core/result/status.hpp"
+#include "deep/core/result/stack.hpp"
 
 #include <string>
 #include <vector>
@@ -17,7 +17,7 @@ namespace xml {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace detail {
 
-class attribute_data;
+struct attribute_data;
 
 struct DEEPBASE_XML_VISIBILITY_HIDDEN element_data
 {
@@ -28,7 +28,7 @@ public:
     ~element_data() = default;
 
     /* namespace */
-    void set_namespace_prefix(deep::xml::detail::namespace_data &ns_data, const std::string &prefix, deep::core::result::status &rs);
+    void set_namespace_prefix(deep::xml::detail::namespace_data &ns_data, const std::string &prefix, deep::core::result::stack &rs);
 
     std::size_t get_namespace_count() const noexcept;
 
@@ -41,20 +41,20 @@ public:
     deep::core::double_linked_list<deep::xml::namespace_id>::iterator find_namespace(const std::string &prefix);
     deep::core::double_linked_list<deep::xml::namespace_id>::const_iterator find_namespace(const std::string &prefix) const;
 
-    deep::xml::namespace_id *append_namespace(const deep::xml::namespace_id &ns, deep::core::result::status &rs);
-    deep::xml::namespace_id *prepend_namespace(const deep::xml::namespace_id &ns, deep::core::result::status &rs);
+    deep::xml::namespace_id *append_namespace(const deep::xml::namespace_id &ns, deep::core::result::stack &rs);
+    deep::xml::namespace_id *prepend_namespace(const deep::xml::namespace_id &ns, deep::core::result::stack &rs);
 
     deep::core::double_linked_list<deep::xml::namespace_id>::iterator insert_namespace(deep::core::double_linked_list<deep::xml::namespace_id>::const_iterator pos,
                                                                                          const deep::xml::namespace_id &ns,
-                                                                                         deep::core::result::status &rs);
+                                                                                         deep::core::result::stack &rs);
 
     deep::core::double_linked_list<deep::xml::namespace_id>::iterator erase_namespace(deep::core::double_linked_list<deep::xml::namespace_id>::const_iterator pos,
-                                                                                        deep::core::result::status &rs);
+                                                                                        deep::core::result::stack &rs);
 
     /* attribute */
-    void set_attribute_name(deep::xml::detail::attribute_data &attr_data, const std::string &name, deep::core::result::status &rs);
-    void set_attribute_namespace(deep::xml::detail::attribute_data &attr_data, const deep::xml::namespace_id &ns, deep::core::result::status &rs);
-    void set_attribute_name_and_namespace(deep::xml::detail::attribute_data &attr_data, const std::string &name, const deep::xml::namespace_id &ns, deep::core::result::status &rs);
+    void set_attribute_name(deep::xml::detail::attribute_data &attr_data, const std::string &name, deep::core::result::stack &rs);
+    void set_attribute_namespace(deep::xml::detail::attribute_data &attr_data, const deep::xml::namespace_id &ns, deep::core::result::stack &rs);
+    void set_attribute_name_and_namespace(deep::xml::detail::attribute_data &attr_data, const std::string &name, const deep::xml::namespace_id &ns, deep::core::result::stack &rs);
 
     std::size_t get_attribute_count() const noexcept;
 
@@ -67,15 +67,15 @@ public:
     deep::core::double_linked_list<deep::xml::attribute>::iterator find_attribute(const std::string &name, const std::string &ns_prefix);
     deep::core::double_linked_list<deep::xml::attribute>::const_iterator find_attribute(const std::string &name, const std::string &ns_prefix) const;
 
-    deep::xml::attribute *append_attribute(const deep::xml::attribute &attr, deep::core::result::status &rs);
-    deep::xml::attribute *prepend_attribute(const deep::xml::attribute &attr, deep::core::result::status &rs);
+    deep::xml::attribute *append_attribute(const deep::xml::attribute &attr, deep::core::result::stack &rs);
+    deep::xml::attribute *prepend_attribute(const deep::xml::attribute &attr, deep::core::result::stack &rs);
 
     deep::core::double_linked_list<deep::xml::attribute>::iterator insert_attribute(deep::core::double_linked_list<deep::xml::attribute>::const_iterator pos,
                                                                                       const deep::xml::attribute &attr,
-                                                                                      deep::core::result::status &rs);
+                                                                                      deep::core::result::stack &rs);
 
     deep::core::double_linked_list<deep::xml::attribute>::iterator erase_attribute(deep::core::double_linked_list<deep::xml::attribute>::const_iterator pos,
-                                                                                     deep::core::result::status &rs);
+                                                                                     deep::core::result::stack &rs);
 
     /* node */
     std::size_t get_node_count() const noexcept;
@@ -117,12 +117,12 @@ private:
     friend deep::xml::element;
 
     void assign(const element_data &other);
-    deep::xml::namespace_id *search_best_namespace_match(const deep::xml::namespace_id &ns, deep::core::result::status &rs);
+    deep::xml::namespace_id *search_best_namespace_match(const deep::xml::namespace_id &ns, deep::core::result::stack &rs);
     deep::xml::namespace_id *search_best_namespace_match(const deep::xml::namespace_id &ns,
                                                          deep::core::double_linked_list<deep::xml::namespace_id>::const_iterator ignored_it,
-                                                         deep::core::result::status &rs);
+                                                         deep::core::result::stack &rs);
 
-    void update_attribute_info(deep::xml::detail::attribute_data &attr_data, const std::string &name, const deep::xml::namespace_id *ns, deep::core::result::status &rs);
+    void update_attribute_info(deep::xml::detail::attribute_data &attr_data, const std::string &name, const deep::xml::namespace_id *ns, deep::core::result::stack &rs);
     bool namespace_pointer_is_being_used(const deep::xml::namespace_id *ns_ptr) const;
     void collect_all_items_using_the_namespace_pointer(const deep::xml::namespace_id *ns_ptr, std::vector<deep::xml::attribute *> &attributes, std::vector<deep::xml::element *> &elements);
 

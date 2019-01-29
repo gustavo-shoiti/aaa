@@ -3,7 +3,7 @@
 
 #include "deep/core/config.hpp"
 #include "deep/core/pimpl.hpp"
-#include "deep/core/result/status.hpp"
+#include "deep/core/result/stack.hpp"
 
 #include <string>
 
@@ -15,19 +15,16 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 class DEEPBASE_CORE_VISIBILITY_CLASS error_time : public deep::core::result::category
 {
 public:
-    static constexpr deep::core::result::status_code<error_time, 1> invalid_format{};
+    using invalid_format_t = deep::core::result::code<error_time, 1>;
 
     ~error_time();
 
-    const char * get_name() const noexcept;
-    const char * get_message(deep::core::result::severity severity, int value) const noexcept;
-    id_value get_id() const noexcept;
+    const char *get_name() const noexcept override;
+    const char *get_message(deep::core::result::severity severity, int value) const noexcept override;
 
-    static deep::core::result::status_item create_invalid_format(const std::string &received_value) noexcept;
+    void create(deep::core::result::stack::item &i, error_time::invalid_format_t, const std::string &received_value) const;
 
-private:
-    friend deep::core::result::status_item;
-    static error_time &instance() noexcept;
+    static const error_time &instance() noexcept;
 };
 
 class DEEPBASE_CORE_VISIBILITY_CLASS time
@@ -54,7 +51,7 @@ public:
     std::string to_string() const;
     std::int32_t to_milliseconds() const;
 
-    static time from_string(const std::string &str, deep::core::result::status &rs);
+    static time from_string(const std::string &str, deep::core::result::stack &rs);
     static time from_milliseconds(std::int32_t milliseconds);
 
     bool operator<(const deep::core::time &other) const;

@@ -14,7 +14,6 @@ namespace libxml2 {
 class DEEPBASE_LAUNCHERLIBXML2_VISIBILITY_CLASS library_specification
 {
 public:
-    library_specification(library_specification &&) = delete;
     library_specification(const library_specification &) = delete;
     ~library_specification();
 
@@ -22,11 +21,15 @@ public:
 
     const deep::launcher::libxml2::functions *get_functions() const noexcept;
 
-    library_specification &operator=(library_specification &&) = delete;
     library_specification &operator=(const library_specification &) = delete;
 
 private:
     library_specification();
+
+    /* Esse métodos estão declarados aqui mas não são implementados de propósito */
+    library_specification(library_specification &&) noexcept;
+    library_specification &operator=(library_specification &&) noexcept;
+    /* */
 
     class data;
     deep::core::pimpl::container<data> impl_;

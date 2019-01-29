@@ -1,40 +1,32 @@
 #include "deep/cryptography/detail/openssl/errors.hpp"
-#include "deep/core/show_message_and_exit.hpp"
 
 deep::cryptography::detail::openssl::errors::~errors()
 {
 }
 
-deep::cryptography::detail::openssl::errors &deep::cryptography::detail::openssl::errors::instance() noexcept
-{
-    static deep::cryptography::detail::openssl::errors p;
-    return p;
-}
-
-const char * deep::cryptography::detail::openssl::errors::get_name() const noexcept
+const char *deep::cryptography::detail::openssl::errors::get_name() const noexcept
 {
     return "deepbase-cryptography-openssl";
 }
 
-const char * deep::cryptography::detail::openssl::errors::get_message(deep::core::result::severity, int value) const noexcept
+const char *deep::cryptography::detail::openssl::errors::get_message(deep::core::result::severity, int value) const noexcept
 {
     switch(value) {
-    case generic.get_value():
-        return "Ocorreu um erro interno na openssl";
+    case deep::cryptography::detail::openssl::errors::generic_t::get_value():
+        return "OpenSSL internal error";
     }
 
-    this->item_not_found();
+    this->show_invalid_value_message_and_exit(value);
 }
 
-deep::core::result::category::id_value deep::cryptography::detail::openssl::errors::get_id() const noexcept
+void deep::cryptography::detail::openssl::errors::create(deep::core::result::stack::item &i, deep::cryptography::detail::openssl::errors::generic_t, const std::unordered_map<std::string, std::string> &arguments) const
 {
-    static char p;
-    return reinterpret_cast<deep::core::result::category::id_value>(&p);
+    for(const auto &a : arguments)
+        i.set_argument(a.first, a.second);
 }
 
-deep::core::result::status_item deep::cryptography::detail::openssl::errors::create_generic(const std::unordered_map<std::string, std::string> &arguments) noexcept
+const deep::cryptography::detail::openssl::errors &deep::cryptography::detail::openssl::errors::instance() noexcept
 {
-    deep::core::result::status_item item(generic);
-    item.set_arguments(arguments);
-    return item;
+    static deep::cryptography::detail::openssl::errors cat;
+    return cat;
 }

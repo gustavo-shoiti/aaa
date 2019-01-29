@@ -11,7 +11,7 @@ class environment : public ::testing::Environment
 {
     void SetUp() override
     {
-        deep::core::result::status rs;
+        deep::core::result::stack rs;
         deep::launcher::global_initialize(rs);
     }
 
@@ -183,7 +183,7 @@ void generic_test_rsa_digest(deep::cryptography::cryptographic_hash::algorithm a
                              const char * str_to_encrypt,
                              const char * expect_value)
 {
-    deep::core::result::status rs;
+    deep::core::result::stack rs;
 
     auto pkcs12 = deep::cryptography::pkcs12::from_byte_array(certificate, "senha", rs);
     EXPECT_FALSE(rs.has_failed());

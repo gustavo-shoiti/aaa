@@ -51,21 +51,24 @@ deep::cryptography::detail::openssl::x509& deep::cryptography::detail::openssl::
     return *this;
 }
 
-deep::core::byte_array deep::cryptography::detail::openssl::x509::to_der(deep::core::result::status &rs) const
+deep::core::byte_array deep::cryptography::detail::openssl::x509::to_der(deep::core::result::stack &rs) const
 {
     unsigned char * buffer = nullptr;
     unsigned char ** x509_buffer = &buffer;
 
     if(this->x509_ptr_ == nullptr) {
-        rs = deep::cryptography::detail::openssl::errors::create_generic({{"openssl_invalid_value", "o atributo interno EVP_PKEY_ptr tem o valor nullptr"},
-                                                                          {"deepbase_cryptography_function", "deep::cryptography::detail::openssl::x509::to_der(deep::core::result_status &)"}});
+        rs.assign(deep::cryptography::detail::openssl::errors::generic_t(), std::unordered_map<std::string, std::string>{
+                      {"openssl_invalid_value", "o atributo interno EVP_PKEY_ptr tem o valor nullptr"},
+                      {"deepbase_cryptography_function", "deep::cryptography::detail::openssl::x509::to_der(deep::core::result::stack &)"}
+                  });
+
         return {};
     }
 
     int size = deep::cryptography::detail::openssl::get_functions()->i2d_X509(this->x509_ptr_, x509_buffer);
 
     if(size == 0) {
-        rs = deep::cryptography::detail::openssl::get_result_status();
+        rs = deep::cryptography::detail::openssl::get_result_stack();
         return {};
     }
 
@@ -75,7 +78,7 @@ deep::core::byte_array deep::cryptography::detail::openssl::x509::to_der(deep::c
     return der;
 }
 
-deep::core::byte_array deep::cryptography::detail::openssl::x509::to_pem(deep::core::result::status &rs) const
+deep::core::byte_array deep::cryptography::detail::openssl::x509::to_pem(deep::core::result::stack &rs) const
 {
     if(this->x509_ptr_ == nullptr)
         return {};
@@ -83,12 +86,12 @@ deep::core::byte_array deep::cryptography::detail::openssl::x509::to_pem(deep::c
     BIO * bio = deep::cryptography::detail::openssl::get_functions()->BIO_new(deep::cryptography::detail::openssl::get_functions()->BIO_s_mem());
 
     if(bio == nullptr) {
-        rs = deep::cryptography::detail::openssl::get_result_status();
+        rs = deep::cryptography::detail::openssl::get_result_stack();
         return {};
     }
 
     if(0 == deep::cryptography::detail::openssl::get_functions()->PEM_write_bio_X509(bio, this->x509_ptr_)) {
-        rs = deep::cryptography::detail::openssl::get_result_status();
+        rs = deep::cryptography::detail::openssl::get_result_stack();
         deep::cryptography::detail::openssl::get_functions()->BIO_free(bio);
         return {};
     }
@@ -102,7 +105,7 @@ deep::core::byte_array deep::cryptography::detail::openssl::x509::to_pem(deep::c
     deep::cryptography::detail::openssl::get_functions()->BIO_free(bio);
 
     if(bytes_written < 1) {
-        rs = deep::cryptography::detail::openssl::get_result_status();
+        rs = deep::cryptography::detail::openssl::get_result_stack();
         return {};
     }
 

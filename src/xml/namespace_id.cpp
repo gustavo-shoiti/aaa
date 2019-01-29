@@ -1,6 +1,6 @@
 #include "deep/xml/namespace_id.hpp"
 #include "deep/xml/element.hpp"
-#include "deep/xml/status_code.hpp"
+#include "deep/xml/result_category.hpp"
 #include "deep/xml/detail/element_data.hpp"
 #include "deep/xml/detail/namespace_data.hpp"
 
@@ -36,7 +36,7 @@ deep::xml::namespace_id::namespace_id(const deep::xml::namespace_id &other)
 
 deep::xml::namespace_id::~namespace_id() = default;
 
-void deep::xml::namespace_id::set_prefix(const std::string &prefix, deep::core::result::status &rs)
+void deep::xml::namespace_id::set_prefix(const std::string &prefix, deep::core::result::stack &rs)
 {
     if(this->impl_->element_data_ != nullptr)
         this->impl_->element_data_->set_namespace_prefix(*this->impl_, prefix, rs);
@@ -82,7 +82,7 @@ const deep::xml::element *deep::xml::namespace_id::get_parent_element() const no
 
 deep::xml::namespace_id &deep::xml::namespace_id::operator=(const deep::xml::namespace_id &other)
 {
-    deep::core::result::status rs;
+    deep::core::result::stack rs;
 
     this->set_prefix(other.get_prefix(), rs);
 

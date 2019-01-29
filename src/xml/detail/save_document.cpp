@@ -2,7 +2,7 @@
 #include "deep/xml/detail/save_element.hpp"
 #include "deep/xml/element.hpp"
 
-deep::core::byte_array deep::xml::detail::save_document(const deep::xml::document &doc, deep::core::result::status &)
+deep::core::byte_array deep::xml::detail::save_document(const deep::xml::document &doc, deep::core::result::stack &)
 {
     std::string doc_as_string = "<?xml version=\"1.0\" encoding=\"" + doc.get_enconding() + "\"?>";
 

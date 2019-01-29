@@ -2,7 +2,7 @@
 #define DEEP_CRYPTOGRAPHY_XML_METHOD_DIGEST_HPP_INCLUDED
 
 #include "deep/cryptography/xml/config.hpp"
-#include "deep/core/result/status.hpp"
+#include "deep/core/result/stack.hpp"
 #include "deep/core/byte_array.hpp"
 
 namespace deep {
@@ -20,14 +20,14 @@ public:
 
     std::string get_identifier() const;
 
-    static digest from_identifier(const std::string &identifier, deep::core::result::status &rs);
+    static digest from_identifier(const std::string &identifier, deep::core::result::stack &rs);
     static digest from_sha1();
     static digest from_sha256();
     static digest from_sha224();
     static digest from_sha384();
     static digest from_sha512();
 
-    deep::core::byte_array execute(const deep::core::byte_array &input, deep::core::result::status &rs) const;
+    deep::core::byte_array execute(const deep::core::byte_array &input, deep::core::result::stack &rs) const;
 
     digest& operator=(const digest &other);
     digest& operator=(digest &&other) noexcept;

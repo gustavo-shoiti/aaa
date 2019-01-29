@@ -3,7 +3,7 @@
 
 #include "deep/cryptography/config.hpp"
 #include "deep/cryptography/evp_private_key.hpp"
-#include "deep/core/result/status.hpp"
+#include "deep/core/result/stack.hpp"
 #include "deep/core/byte_array.hpp"
 #include "deep/core/optional.hpp"
 #include "deep/core/pimpl.hpp"
@@ -28,13 +28,13 @@ public:
     evp_pkey& operator=(evp_pkey &&other) noexcept;
     evp_pkey& operator=(const evp_pkey &other);
 
-    static evp_pkey from_der(const deep::core::byte_array &bytes, deep::cryptography::evp_private_key::type type, deep::core::result::status &rs);
-    static evp_pkey from_evp_private_key(const deep::cryptography::evp_private_key &evp_private_key, deep::core::result::status &rs);
+    static evp_pkey from_der(const deep::core::byte_array &bytes, deep::cryptography::evp_private_key::type type, deep::core::result::stack &rs);
+    static evp_pkey from_evp_private_key(const deep::cryptography::evp_private_key &evp_private_key, deep::core::result::stack &rs);
 
     EVP_PKEY * get() const noexcept;
 
-    deep::core::byte_array to_der(deep::core::result::status &status) const;
-    deep::core::byte_array to_pem(deep::core::result::status &status) const;
+    deep::core::byte_array to_der(deep::core::result::stack &status) const;
+    deep::core::byte_array to_pem(deep::core::result::stack &status) const;
 
 private:
     evp_pkey();

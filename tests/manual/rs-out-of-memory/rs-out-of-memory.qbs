@@ -2,7 +2,6 @@ import qbs
 
 SGBSysCppAutotest {
     Depends { name: "lib-deep-core" }
-    Depends { name: "lib-deep-erp-erfb" }
 
     deepTestName: "rs-out-of-memory"
 

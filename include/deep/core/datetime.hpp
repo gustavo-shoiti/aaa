@@ -13,19 +13,16 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 class DEEPBASE_CORE_VISIBILITY_CLASS error_datetime : public deep::core::result::category
 {
 public:
-    static constexpr deep::core::result::status_code<error_datetime, 1> invalid_format{};
+    using invalid_format_t = deep::core::result::code<error_datetime, 1>;
 
     ~error_datetime();
 
-    const char * get_name() const noexcept;
-    const char * get_message(deep::core::result::severity severity, int value) const noexcept;
-    id_value get_id() const noexcept;
+    const char *get_name() const noexcept override;
+    const char *get_message(deep::core::result::severity severity, int value) const noexcept override;
 
-    static deep::core::result::status_item create_invalid_format(const std::string &received_value) noexcept;
+    void create(deep::core::result::stack::item &i, error_datetime::invalid_format_t, const std::string &received_value) const;
 
-private:
-    friend deep::core::result::status_item;
-    static error_datetime &instance() noexcept;
+    static const error_datetime &instance() noexcept;
 };
 
 class DEEPBASE_CORE_VISIBILITY_CLASS datetime
@@ -50,7 +47,7 @@ public:
     long long int to_msecs_since_epoch() const;
     datetime to_offset(int secs_offset);
 
-    static datetime from_string(const std::string &str, deep::core::result::status &rs);
+    static datetime from_string(const std::string &str, deep::core::result::stack &rs);
     static datetime from_msecs_since_epoch(long long int msecs_since_epoch);
     static datetime now();
 

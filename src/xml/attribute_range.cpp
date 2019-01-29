@@ -1,5 +1,5 @@
 #include "deep/xml/attribute_range.hpp"
-#include "deep/xml/status_code.hpp"
+#include "deep/xml/result_category.hpp"
 #include "deep/xml/detail/element_data.hpp"
 
 struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::mutable_attribute_range::data
@@ -37,34 +37,34 @@ void deep::xml::mutable_attribute_range::swap(deep::xml::mutable_attribute_range
     swap(this->impl_->element_data_, other.impl_->element_data_);
 }
 
-deep::xml::mutable_attribute_range::pointer deep::xml::mutable_attribute_range::append(const deep::xml::attribute &attr, deep::core::result::status &rs)
+deep::xml::mutable_attribute_range::pointer deep::xml::mutable_attribute_range::append(const deep::xml::attribute &attr, deep::core::result::stack &rs)
 {
     return this->impl_->element_data_->append_attribute(attr, rs);
 }
 
-deep::xml::mutable_attribute_range::pointer deep::xml::mutable_attribute_range::prepend(const deep::xml::attribute &attr, deep::core::result::status &rs)
+deep::xml::mutable_attribute_range::pointer deep::xml::mutable_attribute_range::prepend(const deep::xml::attribute &attr, deep::core::result::stack &rs)
 {
     return this->impl_->element_data_->prepend_attribute(attr, rs);
 }
 
 deep::xml::mutable_attribute_range::iterator deep::xml::mutable_attribute_range::insert(deep::xml::mutable_attribute_range::const_iterator pos,
                                                                                         const deep::xml::attribute &attr,
-                                                                                        deep::core::result::status &rs)
+                                                                                        deep::core::result::stack &rs)
 {
     return this->impl_->element_data_->insert_attribute(pos, attr, rs);
 }
 
-deep::xml::mutable_attribute_range::iterator deep::xml::mutable_attribute_range::erase(deep::xml::mutable_attribute_range::const_iterator pos, deep::core::result::status &rs)
+deep::xml::mutable_attribute_range::iterator deep::xml::mutable_attribute_range::erase(deep::xml::mutable_attribute_range::const_iterator pos, deep::core::result::stack &rs)
 {
     return this->impl_->element_data_->erase_attribute(pos, rs);
 }
 
-void deep::xml::mutable_attribute_range::remove(const std::string &name, const std::string &ns_prefix, deep::core::result::status &rs)
+void deep::xml::mutable_attribute_range::remove(const std::string &name, const std::string &ns_prefix, deep::core::result::stack &rs)
 {
     auto it = this->find(name, ns_prefix);
 
     if(it == this->end())
-        rs = deep::xml::status_code::create_attribute_not_found(name, ns_prefix);
+        rs.assign(deep::xml::tree_result_code::attribute_not_found_t(), name, ns_prefix);
     else
         this->erase(it, rs);
 }

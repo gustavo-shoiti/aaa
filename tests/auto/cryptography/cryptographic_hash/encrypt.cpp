@@ -10,7 +10,7 @@ class environment : public ::testing::Environment
 {
     void SetUp() override
     {
-        deep::core::result::status rs;
+        deep::core::result::stack rs;
         deep::launcher::global_initialize(rs);
     }
 
@@ -24,7 +24,7 @@ static void generic_test_sha_encrypt(deep::cryptography::cryptographic_hash::alg
                                      const char * expect_value)
 {
 
-    deep::core::result::status rs;
+    deep::core::result::stack rs;
     auto crypt_hash = deep::cryptography::cryptographic_hash::from_algorithm(algorithm, rs);
 
     EXPECT_FALSE(rs.has_failed());

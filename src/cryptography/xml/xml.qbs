@@ -25,6 +25,7 @@ SGBSysCppDynamicLibrary {
             "cryptography/xml/key_info.hpp",
             "cryptography/xml/object.hpp",
             "cryptography/xml/reference.hpp",
+            "cryptography/xml/result_category.hpp",
             "cryptography/xml/signature_template.hpp",
             "cryptography/xml/signed_info.hpp",
             "cryptography/xml/signer.hpp",
@@ -33,11 +34,7 @@ SGBSysCppDynamicLibrary {
             "cryptography/xml/method/canonicalization.hpp",
             "cryptography/xml/method/digest.hpp",
             "cryptography/xml/method/signature.hpp",
-            "cryptography/xml/method/transform.hpp",
-
-            // cryptography/xml/result_status_code
-            "cryptography/xml/result_status_code/method.hpp",
-            "cryptography/xml/result_status_code/signer.hpp"
+            "cryptography/xml/method/transform.hpp"
         ]
     }
 
@@ -49,6 +46,7 @@ SGBSysCppDynamicLibrary {
             "key_info.cpp",
             "object.cpp",
             "reference.cpp",
+            "result_category.cpp",
             "signature_template.cpp",
             "signed_info.cpp",
             "signer.cpp",
@@ -57,11 +55,7 @@ SGBSysCppDynamicLibrary {
             "method/canonicalization.cpp",
             "method/digest.cpp",
             "method/signature.cpp",
-            "method/transform.cpp",
-
-            // result_status_code
-            "result_status_code/method.cpp",
-            "result_status_code/signer.cpp"
+            "method/transform.cpp"
         ]
     }
 }

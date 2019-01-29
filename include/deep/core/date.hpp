@@ -3,7 +3,7 @@
 
 #include "deep/core/config.hpp"
 #include "deep/core/pimpl.hpp"
-#include "deep/core/result/status.hpp"
+#include "deep/core/result/stack.hpp"
 
 #include <string>
 
@@ -15,19 +15,16 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 class DEEPBASE_CORE_VISIBILITY_CLASS error_date : public deep::core::result::category
 {
 public:
-    static constexpr deep::core::result::status_code<error_date, 1> invalid_format{};
+    static const deep::core::result::code<error_date, 1> invalid_format;
 
     ~error_date();
 
-    const char * get_name() const noexcept;
-    const char * get_message(deep::core::result::severity severity, int value) const noexcept;
-    id_value get_id() const noexcept;
+    const char *get_name() const noexcept override;
+    const char *get_message(deep::core::result::severity severity, int value) const noexcept override;
 
-    static deep::core::result::status_item create_invalid_format(const std::string &received_value) noexcept;
+    void create(deep::core::result::stack::item &i, decltype(error_date::invalid_format), const std::string &received_value) const;
 
-private:
-    friend deep::core::result::status_item;
-    static error_date &instance() noexcept;
+    static const error_date &instance() noexcept;
 };
 
 class DEEPBASE_CORE_VISIBILITY_CLASS date
@@ -51,7 +48,7 @@ public:
     std::string to_string() const;
     long long int to_julian_day() const noexcept;
 
-    static date from_string(const std::string &str, deep::core::result::status &rs);
+    static date from_string(const std::string &str, deep::core::result::stack &rs);
     static date from_julian_day(long long int julian_day);
 
     bool operator<(const deep::core::date &other) const;

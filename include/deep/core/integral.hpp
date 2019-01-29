@@ -2,11 +2,10 @@
 #define DEEP_CORE_INTEGRAL_HPP_INCLUDED
 
 #include "deep/core/config.hpp"
-#include "deep/core/result/status.hpp"
-#include "deep/core/integral_conversion_error.hpp"
+#include "deep/core/result/stack.hpp"
+#include "deep/core/type_traits.hpp"
 
 #include <string>
-#include <type_traits>
 #include <limits>
 
 namespace deep {
@@ -14,18 +13,37 @@ namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace detail {
 
-template <typename T> struct DEEPBASE_CORE_VISIBILITY_HIDDEN is_numeric_type_impl : std::integral_constant<bool, std::is_integral<T>::value &&
-                                                                                 !std::is_same<T, bool>::value &&
-                                                                                 !std::is_same<T, char>::value &&
-                                                                                 !std::is_same<T, char16_t>::value &&
-                                                                                 !std::is_same<T, char32_t>::value &&
-                                                                                 !std::is_same<T, wchar_t>::value>
+template <typename T>
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN is_numeric_type_impl : std::integral_constant<bool, std::is_integral<T>::value &&
+                                                                                           !std::is_same<T, bool>::value &&
+                                                                                           !std::is_same<T, char>::value &&
+                                                                                           !std::is_same<T, char16_t>::value &&
+                                                                                           !std::is_same<T, char32_t>::value &&
+                                                                                           !std::is_same<T, wchar_t>::value>
 {
 };
 
-template <typename T> struct DEEPBASE_CORE_VISIBILITY_HIDDEN is_numeric_type : deep::core::detail::is_numeric_type_impl<std::decay_t<T>> {};
+template <typename T>
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN is_numeric_type : deep::core::detail::is_numeric_type_impl<deep::core::remove_cvref_t<T>> {};
 
-}
+} /* detail */
+
+class DEEPBASE_CORE_VISIBILITY_CLASS integral_conversion_error final : public deep::core::result::category
+{
+public:
+    static const deep::core::result::code<integral_conversion_error, 1> overflow;
+    static const deep::core::result::code<integral_conversion_error, 2> invalid_value;
+
+    ~integral_conversion_error() override;
+
+    const char *get_name() const noexcept override;
+    const char *get_message(deep::core::result::severity severity, int value) const noexcept override;
+
+    void create(deep::core::result::stack::item &item, decltype(integral_conversion_error::overflow), const std::string &str) const;
+    void create(deep::core::result::stack::item &item, decltype(integral_conversion_error::invalid_value), const std::string &str) const;
+
+    static const integral_conversion_error &instance() noexcept;
+};
 
 template <typename T>
 inline typename std::enable_if<
@@ -56,7 +74,7 @@ DEEPBASE_CORE_VISIBILITY_HIDDEN
 inline typename std::enable_if<
                     deep::core::detail::is_numeric_type<T>::value && std::is_unsigned<T>::value,
                     T
-                >::type string_to_integral(const std::string &str, deep::core::result::status &rs)
+                >::type string_to_integral(const std::string &str, deep::core::result::stack &rs)
 {
     const char *data = str.data();
     std::size_t remaining_length = str.length();
@@ -76,14 +94,14 @@ inline typename std::enable_if<
         const char c = *data;
 
         if(c < '0' || c > '9') {
-            rs = deep::core::integral_conversion_error::create_valor_invalido(str);
+            rs.assign(deep::core::integral_conversion_error::invalid_value, str);
             return 0;
         }
 
         constexpr auto maximum_value = std::numeric_limits<T>::max();
 
         if(value > (maximum_value / 10)) {
-            rs = deep::core::integral_conversion_error::create_overflow();
+            rs.assign(deep::core::integral_conversion_error::overflow, str);
             return 0;
         }
 
@@ -93,7 +111,7 @@ inline typename std::enable_if<
         const unsigned int n = static_cast<unsigned int>(c - '0');
 
         if(value > (maximum_value - n)) {
-            rs = deep::core::integral_conversion_error::create_overflow();
+            rs.assign(deep::core::integral_conversion_error::overflow, str);
             return 0;
         }
 

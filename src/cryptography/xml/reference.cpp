@@ -102,7 +102,7 @@ deep::cryptography::xml::method::digest deep::cryptography::xml::reference::get_
     return this->impl_->digest_method_;
 }
 
-deep::xml::element deep::cryptography::xml::reference::get_element_template(deep::core::result::status &rs) const
+deep::xml::element deep::cryptography::xml::reference::get_element_template(deep::core::result::stack &rs) const
 {
     deep::xml::element reference{"Reference"};
 

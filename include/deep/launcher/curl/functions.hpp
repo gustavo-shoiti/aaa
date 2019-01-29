@@ -10,6 +10,7 @@
 #include <type_traits>
 #include <functional>
 #include <tuple>
+#include <string>
 
 namespace deep {
 namespace launcher {
@@ -67,7 +68,6 @@ class DEEPBASE_LAUNCHERCURL_VISIBILITY_CLASS functions
 {
 public:
     functions();
-    functions(functions &&) = delete;
     functions(const functions &) = delete;
     ~functions();
 
@@ -93,11 +93,16 @@ public:
         return reinterpret_cast<f_type>(this->get_function_pointer("curl_easy_setopt"))(curl, option, std::forward<Args>(a)...);
     }
 
-    functions &operator=(functions &&) = delete;
     functions &operator=(const functions &) = delete;
 
 private:
     friend deep::launcher::curl::detail::functions_data;
+
+    /* Esse métodos estão declarados aqui mas não são implementados de propósito */
+    functions(functions &&) noexcept;
+    functions &operator=(functions &&) noexcept;
+    /* */
+
     void *get_function_pointer(const std::string &name) const noexcept;
 
     deep::core::pimpl::container<deep::launcher::curl::detail::functions_data> impl_;

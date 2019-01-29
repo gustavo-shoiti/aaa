@@ -11,7 +11,7 @@
 
 namespace  {
 
-inline EVP_PKEY * evp_pkey_from_der(const deep::core::byte_array &byte_array, deep::cryptography::evp_private_key::type type, deep::core::result::status &rs)
+inline EVP_PKEY * evp_pkey_from_der(const deep::core::byte_array &byte_array, deep::cryptography::evp_private_key::type type, deep::core::result::stack &rs)
 {
     EVP_PKEY * evp_pkey = nullptr;
     const unsigned char * buffer = byte_array.data();
@@ -22,12 +22,12 @@ inline EVP_PKEY * evp_pkey_from_der(const deep::core::byte_array &byte_array, de
                                                                            deep::core::adjust_integral<long int>(byte_array.size()));
 
     if(evp_pkey == nullptr)
-        rs = deep::cryptography::detail::openssl::get_result_status();
+        rs = deep::cryptography::detail::openssl::get_result_stack();
 
     return evp_pkey;
 }
 
-inline EVP_PKEY * evp_pkey_from_pem(const deep::core::byte_array &byte_array, deep::core::result::status &rs)
+inline EVP_PKEY * evp_pkey_from_pem(const deep::core::byte_array &byte_array, deep::core::result::stack &rs)
 {
     BIO * bio = nullptr;
 
@@ -37,14 +37,14 @@ inline EVP_PKEY * evp_pkey_from_pem(const deep::core::byte_array &byte_array, de
         evp_pkey = deep::cryptography::detail::openssl::get_functions()->PEM_read_bio_PrivateKey(bio, &evp_pkey, nullptr, nullptr);
 
         if(evp_pkey == nullptr)
-            rs = deep::cryptography::detail::openssl::get_result_status();
+            rs = deep::cryptography::detail::openssl::get_result_stack();
 
         deep::cryptography::detail::openssl::get_functions()->BIO_free(bio);
 
         return evp_pkey;
 
     } else {
-        rs = deep::cryptography::detail::openssl::get_result_status();
+        rs = deep::cryptography::detail::openssl::get_result_stack();
     }
 
     return nullptr;
@@ -72,7 +72,7 @@ deep::cryptography::evp_private_key::evp_private_key(const deep::cryptography::e
 deep::cryptography::evp_private_key& deep::cryptography::evp_private_key::operator=(evp_private_key &&) noexcept = default;
 deep::cryptography::evp_private_key& deep::cryptography::evp_private_key::operator=(const evp_private_key &) = default;
 
-deep::cryptography::evp_private_key deep::cryptography::evp_private_key::from_byte_array(deep::cryptography::encoding encoding, const deep::core::byte_array &bytes_certificate, deep::cryptography::evp_private_key::type type, deep::core::result::status &rs)
+deep::cryptography::evp_private_key deep::cryptography::evp_private_key::from_byte_array(deep::cryptography::encoding encoding, const deep::core::byte_array &bytes_certificate, deep::cryptography::evp_private_key::type type, deep::core::result::stack &rs)
 {
     deep::cryptography::detail::openssl::evp_pkey evp_pkey(nullptr);
 
@@ -90,7 +90,7 @@ deep::cryptography::evp_private_key deep::cryptography::evp_private_key::from_by
     return evp_private_key;
 }
 
-deep::core::byte_array deep::cryptography::evp_private_key::to_byte_array(deep::cryptography::encoding encoding, deep::core::result::status &rs) const
+deep::core::byte_array deep::cryptography::evp_private_key::to_byte_array(deep::cryptography::encoding encoding, deep::core::result::stack &rs) const
 {
     switch(encoding) {
     case deep::cryptography::encoding::der: return this->impl_->evp_pkey_.to_der(rs);

@@ -1,94 +1,91 @@
 #include "deep/archive/error.hpp"
 
-deep::archive::error_code::~error_code()
+deep::archive::result_category::~result_category()
 {
 }
 
-deep::archive::error_code &deep::archive::error_code::instance() noexcept
+const char *deep::archive::result_category::get_name() const noexcept
 {
-    static deep::archive::error_code p;
-    return p;
+    return "deep-archive";
 }
 
-const char * deep::archive::error_code::get_name() const noexcept
-{
-    return "sgdfe-archive";
-}
-
-const char * deep::archive::error_code::get_message(deep::core::result::severity, int value) const noexcept
+const char *deep::archive::result_category::get_message(deep::core::result::severity, int value) const noexcept
 {
     switch(value) {
-    case deep::archive::error_code::inactive_entry.get_value():
+    case deep::archive::result_code::inactive_entry_t::get_value():
         return "The operation could not be completed because the specified entry is not active";
 
-    case deep::archive::error_code::entry_already_active.get_value():
+    case deep::archive::result_code::entry_already_active_t::get_value():
         return "An entry is already active";
 
-    case deep::archive::error_code::entry_type_invalid.get_value():
-        return "The specified type is invalid";
+    case deep::archive::result_code::invalid_entry_type_t::get_value():
+        return "The specified entry type is invalid";
 
-    case deep::archive::error_code::entry_allocating_error.get_value():
-        return "";
+    case deep::archive::result_code::cannot_allocate_entry_t::get_value():
+        return "An entry could not be allocated (probably due to not enough free memory)";
 
-    case deep::archive::error_code::unsupported_format.get_value():
+    case deep::archive::result_code::unsupported_format_t::get_value():
         return "The specified format is not supported";
 
-    case deep::archive::error_code::unsupported_filter.get_value():
+    case deep::archive::result_code::unsupported_filter_t::get_value():
         return "The specified filter is not supported";
 
-    case deep::archive::error_code::generic_error.get_value():
+    case deep::archive::result_code::device_not_set_t::get_value():
+        return "An 'io_device' need to be set in order to complete this operation";
+
+    case deep::archive::result_code::out_of_memory_t::get_value():
+        return "Out of memory";
+
+    case deep::archive::result_code::generic_error_t::get_value():
         return "Generic error";
     }
 
-    this->item_not_found();
+    this->show_invalid_value_message_and_exit(value);
 }
 
-deep::core::result::category::id_value deep::archive::error_code::get_id() const noexcept
+void deep::archive::result_category::create(deep::core::result::stack::item &, deep::archive::result_code::inactive_entry_t) const
 {
-    static char p;
-    return reinterpret_cast<deep::core::result::category::id_value>(&p);
 }
 
-deep::core::result::status_item deep::archive::error_code::create_inactive_entry() noexcept
+void deep::archive::result_category::create(deep::core::result::stack::item &, deep::archive::result_code::entry_already_active_t) const
 {
-    return deep::core::result::status_item(deep::archive::error_code::inactive_entry);
 }
 
-deep::core::result::status_item deep::archive::error_code::create_entry_already_active() noexcept
+void deep::archive::result_category::create(deep::core::result::stack::item &, deep::archive::result_code::invalid_entry_type_t) const
 {
-    return deep::core::result::status_item(deep::archive::error_code::entry_already_active);
 }
 
-deep::core::result::status_item deep::archive::error_code::create_entry_type_invalid() noexcept
+void deep::archive::result_category::create(deep::core::result::stack::item &, deep::archive::result_code::cannot_allocate_entry_t) const
 {
-    return deep::core::result::status_item(deep::archive::error_code::entry_type_invalid);
 }
 
-deep::core::result::status_item deep::archive::error_code::create_entry_allocating_error() noexcept
+void deep::archive::result_category::create(deep::core::result::stack::item &i, deep::archive::result_code::unsupported_format_t, deep::archive::format fmt) const
 {
-    return deep::core::result::status_item(deep::archive::error_code::entry_allocating_error);
+    i.set_argument("format-code", std::to_string(static_cast<std::underlying_type_t<decltype(fmt)>>(fmt)));
 }
 
-deep::core::result::status_item deep::archive::error_code::create_unsupported_format(deep::archive::format fmt) noexcept
+void deep::archive::result_category::create(deep::core::result::stack::item &i, deep::archive::result_code::unsupported_filter_t, deep::archive::filter f) const
 {
-    deep::core::result::status_item item(deep::archive::error_code::unsupported_format);
-    item.set_argument("format-code", std::to_string(static_cast<int>(fmt)));
-    return item;
+    i.set_argument("filter-code", std::to_string(static_cast<std::underlying_type_t<decltype(f)>>(f)));
 }
 
-deep::core::result::status_item deep::archive::error_code::create_unsupported_filter(deep::archive::filter f) noexcept
+void deep::archive::result_category::create(deep::core::result::stack::item &, deep::archive::result_code::device_not_set_t) const
 {
-    deep::core::result::status_item item(deep::archive::error_code::unsupported_filter);
-    item.set_argument("filter-code", std::to_string(static_cast<int>(f)));
-    return item;
 }
 
-deep::core::result::status_item deep::archive::error_code::create_generic_error(int return_value, int error_code, const std::string &message) noexcept
+void deep::archive::result_category::create(deep::core::result::stack::item &, deep::archive::result_code::out_of_memory_t) const
 {
-    deep::core::result::status_item item(deep::archive::error_code::generic_error);
-    item.set_argument("return-value", std::to_string(return_value));
-    item.set_argument("error-code", std::to_string(error_code));
-    item.set_argument("message", message);
-    return item;
 }
 
+void deep::archive::result_category::create(deep::core::result::stack::item &i, deep::archive::result_code::generic_error_t, int return_value, int error_code, const std::string &message) const
+{
+    i.set_argument("return-value", std::to_string(return_value));
+    i.set_argument("error-code", std::to_string(error_code));
+    i.set_argument("message", message);
+}
+
+const deep::archive::result_category &deep::archive::result_category::instance()
+{
+    static deep::archive::result_category cat;
+    return cat;
+}

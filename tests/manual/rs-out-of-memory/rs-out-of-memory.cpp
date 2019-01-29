@@ -1,4 +1,4 @@
-#include "deep/core/result/status.hpp"
+#include "deep/core/result/stack.hpp"
 #include "deep/core/integral.hpp"
 
 #include <iostream>
@@ -7,53 +7,41 @@
 
 namespace {
 
-class primeiros_erros : public deep::core::result::category
+class primeiros_erros final : public deep::core::result::category
 {
 public:
+    using sem_ponto_e_virgula_t      = deep::core::result::code<primeiros_erros, 1>;
+    using valor_truncado_t           = deep::core::result::code<primeiros_erros, 2>;
+    using atribuicao_ou_comparacao_t = deep::core::result::code<primeiros_erros, 3>;
 
-    static constexpr deep::core::result::status_code<primeiros_erros, 1> sem_ponto_e_virgula{};
-    static constexpr deep::core::result::status_code<primeiros_erros, 2> valor_truncado{};
-    static constexpr deep::core::result::status_code<primeiros_erros, 3> atribuicao_ou_comparacao{};
+    ~primeiros_erros() override;
 
-    ~primeiros_erros();
-
-    const char * get_name() const noexcept {
+    const char * get_name() const noexcept override {
         return "primeiros-erros";
     }
 
-    const char * get_message(deep::core::result::severity, int value) const noexcept {
-        if(value == primeiros_erros::sem_ponto_e_virgula.get_value()) {
+    const char * get_message(deep::core::result::severity, int value) const noexcept override {
+        if(value == primeiros_erros::sem_ponto_e_virgula_t::get_value()) {
             return "erro de ponto e virgula";
-        } else if(value == primeiros_erros::valor_truncado.get_value()) {
+        } else if(value == primeiros_erros::valor_truncado_t::get_value()) {
             return "o valor foi truncado";
-        } else if(value == primeiros_erros::atribuicao_ou_comparacao.get_value()) {
+        } else if(value == primeiros_erros::atribuicao_ou_comparacao_t::get_value()) {
             return "Atribuicao ou comparacao";
         }
 
-        deep::core::show_message_and_exit("Valor nao identificado para os primeiros_erros", 1);
+        this->show_invalid_value_message_and_exit(value);
     }
 
-    id_value get_id() const noexcept {
-        static char p;
-        return reinterpret_cast<id_value>(&p);
+    void create(deep::core::result::stack::item &i, primeiros_erros::sem_ponto_e_virgula_t, const char *filename, unsigned int line) const {
+        i.set_argument("filename", filename);
+        i.set_argument("line", deep::core::integral_to_string(line));
     }
 
-    static deep::core::result::status_item create_ponto_e_virgula(const char *filename, unsigned int line) {
-        deep::core::result::status_item item(primeiros_erros::sem_ponto_e_virgula);
-        item.set_argument("filename", filename);
-        item.set_argument("line", deep::core::integral_to_string(line));
-        return item;
+    void create(deep::core::result::stack::item &i, primeiros_erros::valor_truncado_t, const char * valor) const {
+        i.set_argument("valor", valor);
     }
 
-    static deep::core::result::status_item create_valor_truncado(const char * valor) {
-        deep::core::result::status_item item(primeiros_erros::valor_truncado);
-        item.set_argument("valor", valor);
-        return item;
-    }
-
-private:
-    friend deep::core::result::status_item;
-    static primeiros_erros& instance() {
+    static const primeiros_erros &instance() noexcept {
         static primeiros_erros p;
         return p;
     }
@@ -84,23 +72,23 @@ struct _1m {
 int main()
 {
     setmemlimit(128);
-    deep::core::result::status rs;
+    deep::core::result::stack rs;
 
     for(int x = 0; x < 2048; ++x) {
         _1m * t = new (std::nothrow) _1m;
         if(t == nullptr) {
             std::cout << "Allocated: " << x+1 << std::endl;
-            rs.append(primeiros_erros::create_ponto_e_virgula("documento.cpp", 9));
-            rs.append(primeiros_erros::create_valor_truncado("34"));
-            rs.append(primeiros_erros::create_ponto_e_virgula("text.cpp", 58));
+            rs.push(primeiros_erros::sem_ponto_e_virgula_t(), "documento.cpp", 9);
+            rs.push(primeiros_erros::valor_truncado_t(), "34");
+            rs.push(primeiros_erros::sem_ponto_e_virgula_t(), "text.cpp", 58);
             break;
         }
     }
 
-    for(decltype(auto) item : rs.get_item_range()) {
+    for(const auto &item : rs) {
         std::cout << item.get_message() << std::endl;
 
-        for(decltype(auto) arg : item.get_argument_range()) {
+        for(const auto &arg : item.get_argument_range()) {
             std::cout << "\t" << arg.get_name() << ": " << arg.get_value() << std::endl;
         }
     }

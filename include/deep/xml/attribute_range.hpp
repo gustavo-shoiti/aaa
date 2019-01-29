@@ -5,7 +5,7 @@
 #include "deep/xml/attribute.hpp"
 
 #include "deep/core/pimpl.hpp"
-#include "deep/core/result/status.hpp"
+#include "deep/core/result/stack.hpp"
 #include "deep/core/double_linked_list.hpp"
 
 #include <utility>
@@ -44,11 +44,11 @@ public:
     ~mutable_attribute_range();
 
     void swap(mutable_attribute_range &other) noexcept;
-    pointer append(const deep::xml::attribute &attr, deep::core::result::status &rs);
-    pointer prepend(const deep::xml::attribute &attr, deep::core::result::status &rs);
-    iterator insert(const_iterator pos, const deep::xml::attribute &attr, deep::core::result::status &rs);
-    iterator erase(const_iterator pos, deep::core::result::status &rs);
-    void remove(const std::string &name, const std::string &ns_prefix, deep::core::result::status &rs);
+    pointer append(const deep::xml::attribute &attr, deep::core::result::stack &rs);
+    pointer prepend(const deep::xml::attribute &attr, deep::core::result::stack &rs);
+    iterator insert(const_iterator pos, const deep::xml::attribute &attr, deep::core::result::stack &rs);
+    iterator erase(const_iterator pos, deep::core::result::stack &rs);
+    void remove(const std::string &name, const std::string &ns_prefix, deep::core::result::stack &rs);
     iterator find(const std::string &name, const std::string &ns_prefix);
     const_iterator find(const std::string &name, const std::string &ns_prefix) const;
 

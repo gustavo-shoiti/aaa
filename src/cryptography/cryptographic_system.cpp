@@ -74,26 +74,34 @@ struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::cryptographic
     static data initialize(deep::cryptography::cryptographic_system::algorithm system,
                            deep::cryptography::cryptographic_hash::algorithm hash,
                            const deep::cryptography::evp_private_key &private_key,
-                           deep::core::result::status &rs) {
+                           deep::core::result::stack &rs)
+    {
         auto type_of_key = private_key.get_type();
 
         /* Sanity check */
         if(type_of_key == deep::cryptography::evp_private_key::type::rsa && system != deep::cryptography::cryptographic_system::algorithm::rsa) {
-            rs = deep::cryptography::detail::openssl::errors::create_generic({{"description", "algoritmo incompativel com a chave privada"},
-                                                                              {"private-key", "rsa"},
-                                                                              {"cryptographic-algorithm", cryptographic_system_algorithm_to_string(system)}});
-            return {};
+            rs.assign(deep::cryptography::detail::openssl::errors::generic_t(), std::unordered_map<std::string, std::string>{
+                          {"description", "algoritmo incompativel com a chave privada"},
+                          {"private-key", "rsa"},
+                          {"cryptographic-algorithm", cryptographic_system_algorithm_to_string(system)}
+                      });
 
+            return {};
         } else if(type_of_key == deep::cryptography::evp_private_key::type::dsa && system != deep::cryptography::cryptographic_system::algorithm::dsa) {
-            rs = deep::cryptography::detail::openssl::errors::create_generic({{"description", "algoritmo incompativel com a chave privada"},
-                                                                              {"private-key", "dsa"},
-                                                                              {"cryptographic-algorithm", cryptographic_system_algorithm_to_string(system)}});
-            return {};
+            rs.assign(deep::cryptography::detail::openssl::errors::generic_t(), std::unordered_map<std::string, std::string>{
+                          {"description", "algoritmo incompativel com a chave privada"},
+                          {"private-key", "dsa"},
+                          {"cryptographic-algorithm", cryptographic_system_algorithm_to_string(system)}
+                      });
 
+            return {};
         } else if(type_of_key == deep::cryptography::evp_private_key::type::ec && system != deep::cryptography::cryptographic_system::algorithm::ecdsa) {
-            rs = deep::cryptography::detail::openssl::errors::create_generic({{"description", "algoritmo incompativel com a chave privada"},
-                                                                              {"private-key", "ec"},
-                                                                              {"cryptographic-algorithm", cryptographic_system_algorithm_to_string(system)}});
+            rs.assign(deep::cryptography::detail::openssl::errors::generic_t(), std::unordered_map<std::string, std::string>{
+                          {"description", "algoritmo incompativel com a chave privada"},
+                          {"private-key", "ec"},
+                          {"cryptographic-algorithm", cryptographic_system_algorithm_to_string(system)}
+                      });
+
             return {};
         }
 
@@ -113,52 +121,64 @@ struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::cryptographic
                     if((res = deep::cryptography::detail::openssl::get_functions()->EVP_DigestSignInit(c.evp_md_ctx_.get(), nullptr, md, nullptr, c.evp_pkey_.get())) == 1) {
                         return c;
                     } else {
-                        rs = deep::cryptography::detail::openssl::errors::create_generic({{"function-name", "EVP_DigestSignInit"},
-                                                                                          {"returned-value", deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(res))}});
+                        rs.assign(deep::cryptography::detail::openssl::errors::generic_t(), std::unordered_map<std::string, std::string>{
+                                      {"function-name", "EVP_DigestSignInit"},
+                                      {"returned-value", deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(res))}
+                                  });
+
                         return {};
                     }
                 } else {
-                    rs = deep::cryptography::detail::openssl::errors::create_generic({{"function-name", "EVP_DigestInit_ex"},
-                                                                                      {"returned-value", deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(res))}});
+                    rs.assign(deep::cryptography::detail::openssl::errors::generic_t(), std::unordered_map<std::string, std::string>{
+                                  {"function-name", "EVP_DigestInit_ex"},
+                                  {"returned-value", deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(res))}
+                              });
+
                     return {};
                 }
 
             } else {
-                rs = deep::cryptography::detail::openssl::errors::create_generic({{"function-name", "evp_md_from_algorithm"},
-                                                                                  {"hash-parameter", deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(static_cast<int>(hash)))},
-                                                                                  {"returned-value", "nullptr"}});
+                rs.assign(deep::cryptography::detail::openssl::errors::generic_t(), std::unordered_map<std::string, std::string>{
+                              {"function-name", "evp_md_from_algorithm"},
+                              {"hash-parameter", deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(static_cast<int>(hash)))},
+                              {"returned-value", "nullptr"}
+                          });
+
                 return {};
             }
 
         } else {
-            rs = deep::cryptography::detail::openssl::errors::create_generic({{"function-name", "EVP_MD_CTX_new"},
-                                                                              {"returned-value", "nullptr"}});
+            rs.assign(deep::cryptography::detail::openssl::errors::generic_t(), std::unordered_map<std::string, std::string>{
+                          {"function-name", "EVP_MD_CTX_new"},
+                          {"returned-value", "nullptr"}
+                      });
+
             return {};
         }
     }
 
-    void update(const std::string &data, deep::core::result::status &rs) {
+    void update(const std::string &data, deep::core::result::stack &rs) {
         this->update(reinterpret_cast<const unsigned char *>(data.data()), data.length(), rs);
     }
 
-    void update(const deep::core::byte_array &data, deep::core::result::status &rs) {
+    void update(const deep::core::byte_array &data, deep::core::result::stack &rs) {
         this->update(data.data(), data.size(), rs);
     }
 
-    void update(const unsigned char * data, std::size_t size, deep::core::result::status &rs) {
+    void update(const unsigned char * data, std::size_t size, deep::core::result::stack &rs) {
         if(deep::cryptography::detail::openssl::get_functions()->EVP_DigestUpdate(this->evp_md_ctx_.get(), data, size) != 1)
-            rs = deep::cryptography::detail::openssl::get_result_status();
+            rs = deep::cryptography::detail::openssl::get_result_stack();
     }
 
 
-    deep::core::byte_array finish(deep::core::result::status &rs) const {
+    deep::core::byte_array finish(deep::core::result::stack &rs) const {
         std::size_t size_request = deep::core::adjust_integral<std::size_t>(deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_size(this->evp_pkey_.get()));
 
         deep::core::byte_array ba;
         ba.resize(deep::core::adjust_integral<std::size_t>(size_request));
 
         if(deep::cryptography::detail::openssl::get_functions()->EVP_DigestSignFinal(this->evp_md_ctx_.get(), ba.data(), &size_request) != 1) {
-            rs = deep::cryptography::detail::openssl::get_result_status();
+            rs = deep::cryptography::detail::openssl::get_result_stack();
             return {};
         }
 
@@ -188,22 +208,22 @@ deep::cryptography::cryptographic_system::cryptographic_system(const cryptograph
 deep::cryptography::cryptographic_system& deep::cryptography::cryptographic_system::operator=(const deep::cryptography::cryptographic_system &other) = default;
 deep::cryptography::cryptographic_system& deep::cryptography::cryptographic_system::operator=(deep::cryptography::cryptographic_system &&other) noexcept = default;
 
-void deep::cryptography::cryptographic_system::update(const std::string &str, deep::core::result::status &rs)
+void deep::cryptography::cryptographic_system::update(const std::string &str, deep::core::result::stack &rs)
 {
     this->impl_->update(str, rs);
 }
 
-void deep::cryptography::cryptographic_system::update(const deep::core::byte_array &ba, deep::core::result::status &rs)
+void deep::cryptography::cryptographic_system::update(const deep::core::byte_array &ba, deep::core::result::stack &rs)
 {
     this->impl_->update(ba, rs);
 }
 
-void deep::cryptography::cryptographic_system::update(const unsigned char *data, std::size_t size, deep::core::result::status &rs)
+void deep::cryptography::cryptographic_system::update(const unsigned char *data, std::size_t size, deep::core::result::stack &rs)
 {
     this->impl_->update(data, size, rs);
 }
 
-deep::core::byte_array deep::cryptography::cryptographic_system::finish(deep::core::result::status &rs) const
+deep::core::byte_array deep::cryptography::cryptographic_system::finish(deep::core::result::stack &rs) const
 {
     return this->impl_->finish(rs);
 }
@@ -211,13 +231,13 @@ deep::core::byte_array deep::cryptography::cryptographic_system::finish(deep::co
 deep::cryptography::cryptographic_system deep::cryptography::cryptographic_system::from_algorithm(deep::cryptography::cryptographic_system::algorithm system,
                                                                                                   deep::cryptography::cryptographic_hash::algorithm hash,
                                                                                                   const deep::cryptography::evp_private_key &private_key,
-                                                                                                  deep::core::result::status &rs)
+                                                                                                  deep::core::result::stack &rs)
 {
     deep::cryptography::cryptographic_system::data data = deep::cryptography::cryptographic_system::data::initialize(system, hash, private_key, rs);
     deep::cryptography::cryptographic_system cs;
 
     if(rs.has_failed()) {
-        rs = deep::cryptography::detail::openssl::get_result_status();
+        rs = deep::cryptography::detail::openssl::get_result_stack();
         return cs;
     }
 
@@ -228,11 +248,11 @@ deep::cryptography::cryptographic_system deep::cryptography::cryptographic_syste
 void deep::cryptography::cryptographic_system::reset(deep::cryptography::cryptographic_system::algorithm system,
                                                      deep::cryptography::cryptographic_hash::algorithm hash,
                                                      const deep::cryptography::evp_private_key &private_key,
-                                                     deep::core::result::status &rs)
+                                                     deep::core::result::stack &rs)
 {
     deep::cryptography::cryptographic_system::data cs(deep::cryptography::cryptographic_system::data::initialize(system, hash, private_key, rs));
     if(rs.has_failed()) {
-        rs = deep::cryptography::detail::openssl::get_result_status();
+        rs = deep::cryptography::detail::openssl::get_result_stack();
         return;
     }
 

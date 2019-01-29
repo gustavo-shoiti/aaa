@@ -25,7 +25,7 @@ public:
     deep::cryptography::evp_private_key get_evp_private_key() const;
     std::vector<deep::cryptography::x509_certificate> get_ca() const;
 
-    static deep::cryptography::pkcs12 from_byte_array(const deep::core::byte_array &pkcs12, const std::string &password, deep::core::result::status &rs);
+    static deep::cryptography::pkcs12 from_byte_array(const deep::core::byte_array &pkcs12, const std::string &password, deep::core::result::stack &rs);
 
 private:
     pkcs12();

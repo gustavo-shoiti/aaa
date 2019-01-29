@@ -70,7 +70,6 @@ class DEEPBASE_LAUNCHERLIBXML2_VISIBILITY_CLASS functions
 {
 public:
     functions();
-    functions(functions &&) = delete;
     functions(const functions &) = delete;
     ~functions();
 
@@ -106,11 +105,16 @@ public:
         this->run_xml_free_function(mem);
     }
 
-    functions &operator=(functions &&) = delete;
     functions &operator=(const functions &) = delete;
 
 private:
     friend deep::launcher::libxml2::detail::functions_data;
+
+    /* Esse métodos estão declarados aqui mas não são implementados de propósito */
+    functions(functions &&) noexcept;
+    functions &operator=(functions &&) noexcept;
+    /* */
+
     void run_xml_free_function(void *mem) const noexcept;
     void *get_function_pointer(const std::string &name) const noexcept;
 

@@ -3,7 +3,7 @@
 
 #include "deep/archive/config.hpp"
 
-#include "deep/core/result/status.hpp"
+#include "deep/core/result/stack.hpp"
 
 namespace deep {
 namespace archive {
@@ -26,9 +26,9 @@ public:
     io_device(const io_device &) = delete;
     virtual ~io_device();
 
-    virtual void open(deep::archive::io_device::open_mode mode, deep::core::result::status &rs) = 0;
-    virtual std::size_t read(void *buffer, std::size_t buffer_size, deep::core::result::status &rs) = 0;
-    virtual std::size_t write(const void *buffer, std::size_t buffer_size, deep::core::result::status &rs) = 0;
+    virtual void open(deep::archive::io_device::open_mode mode, deep::core::result::stack &rs) = 0;
+    virtual std::size_t read(void *buffer, std::size_t buffer_size, deep::core::result::stack &rs) = 0;
+    virtual std::size_t write(const void *buffer, std::size_t buffer_size, deep::core::result::stack &rs) = 0;
     virtual void close() = 0;
 
     io_device &operator=(io_device &&other) noexcept;

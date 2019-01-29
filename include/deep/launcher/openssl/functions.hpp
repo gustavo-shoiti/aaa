@@ -16,6 +16,7 @@
 #include <type_traits>
 #include <functional>
 #include <tuple>
+#include <string>
 
 namespace deep {
 namespace launcher {
@@ -74,7 +75,6 @@ class DEEPBASE_LAUNCHEROPENSSL_VISIBILITY_CLASS functions
 {
 public:
     functions();
-    functions(functions &&) = delete;
     functions(const functions &) = delete;
     ~functions();
 
@@ -153,11 +153,16 @@ public:
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_DigestSignFinal)
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_MD_CTX_copy)
 
-    functions &operator=(functions &&) = delete;
     functions &operator=(const functions &) = delete;
 
 private:
     friend deep::launcher::openssl::detail::functions_data;
+
+    /* Esse métodos estão declarados aqui mas não são implementados de propósito */
+    functions(functions &&) noexcept;
+    functions &operator=(functions &&) noexcept;
+    /* */
+
     void *get_function_pointer(const std::string &name) const noexcept;
 
     deep::core::pimpl::container<deep::launcher::openssl::detail::functions_data> impl_;

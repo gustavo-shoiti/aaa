@@ -33,7 +33,6 @@ SGBSysCppDynamicLibrary {
             "core/utility.hpp",
             "core/variant.hpp",
             "core/integral.hpp",
-            "core/integral_conversion_error.hpp",
             "core/enumeration.hpp",
             "core/static_storage.hpp",
 
@@ -68,7 +67,7 @@ SGBSysCppDynamicLibrary {
             "optional.cpp",
             "stopwatch.cpp",
             "time.cpp",
-            "integral_conversion_error.cpp",
+            "integral.cpp",
 
             // detail
             "detail/binary_encoding_algorithms.cpp",

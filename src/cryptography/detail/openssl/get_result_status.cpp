@@ -1,7 +1,7 @@
 #include "deep/cryptography/detail/openssl/get_result_status.hpp"
 #include "deep/cryptography/detail/openssl/launcher_support.hpp"
 
-#include "deep/cryptography/result_status_code/certificado.hpp"
+#include "deep/cryptography/result_category.hpp"
 #include "deep/cryptography/detail/openssl/errors.hpp"
 #include "deep/core/adjust_integral.hpp"
 #include "deep/core/integral.hpp"
@@ -9,36 +9,51 @@
 namespace  {
 
 /* para cada library que será identificado os erros, deve ser criado */
-/* uma função na forma 'result_status_from_lib_<name>' */
-deep::core::result::status_item result_status_from_lib_pkcs12(int err_reason)
+/* uma função na forma 'push_result_item_from_lib_<name>' */
+void push_result_item_from_lib_pkcs12(deep::core::result::stack &rs_ref, int err_reason)
 {
-    if(err_reason == PKCS12_R_MAC_VERIFY_FAILURE)
-        return deep::cryptography::result_status_code::certificado::create_invalid_password();
+    switch(err_reason) {
+    case PKCS12_R_MAC_VERIFY_FAILURE:
+        rs_ref.push(deep::cryptography::certificate_result_code::invalid_password_t());
+        break;
 
-    else if(err_reason == PKCS12_R_CONTENT_TYPE_NOT_DATA)
-        return deep::cryptography::result_status_code::certificado::create_invalid();
+    case PKCS12_R_CONTENT_TYPE_NOT_DATA:
+        rs_ref.push(deep::cryptography::certificate_result_code::invalid_t());
+        break;
 
-    return deep::cryptography::detail::openssl::errors::create_generic({{"description", "invalid_err_reason"},
-                                                                        {"err_reason", deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(err_reason))},
-                                                                        {"openssl-libary", "pkcs12"}});
+    default:
+        rs_ref.push(deep::cryptography::detail::openssl::errors::generic_t(), std::unordered_map<std::string, std::string>{
+                        {"description", "invalid_err_reason"},
+                        {"err_reason", deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(err_reason))},
+                        {"openssl-libary", "pkcs12"}
+                    });
+        break;
+    }
 }
 
-deep::core::result::status_item result_status_from_lib_asn1(int err_reason)
+void push_result_item_from_lib_asn1(deep::core::result::stack &rs_ref, int err_reason)
 {
-    if(err_reason == ERR_R_NESTED_ASN1_ERROR ||
-       err_reason == ASN1_R_WRONG_TAG)
-        return deep::cryptography::result_status_code::certificado::create_invalid();
+    switch(err_reason) {
+    case ERR_R_NESTED_ASN1_ERROR:
+    case ASN1_R_WRONG_TAG:
+        rs_ref.push(deep::cryptography::certificate_result_code::invalid_t());
+        break;
 
-    return deep::cryptography::detail::openssl::errors::create_generic({{"description", "invalid_err_reason"},
-                                                                        {"err_reason", deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(err_reason))},
-                                                                        {"openssl-libary", "asn1"}});
+    default:
+        rs_ref.push(deep::cryptography::detail::openssl::errors::generic_t(), std::unordered_map<std::string, std::string>{
+                        {"description", "invalid_err_reason"},
+                        {"err_reason", deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(err_reason))},
+                        {"openssl-libary", "asn1"}
+                    });
+        break;
+    }
 }
 
 }
 
-deep::core::result::status deep::cryptography::detail::openssl::get_result_status()
+deep::core::result::stack deep::cryptography::detail::openssl::get_result_stack()
 {
-    deep::core::result::status rs;
+    deep::core::result::stack rs;
     int flags, line;
     const char *data, *file;
     unsigned long error_code = deep::cryptography::detail::openssl::get_functions()->ERR_get_error_line_data(&file, &line, &data, &flags);
@@ -58,7 +73,6 @@ deep::core::result::status deep::cryptography::detail::openssl::get_result_statu
             /* ao result_status e continuando enquanto houver erros  */
 
             char buffer[512];
-            deep::core::result::status_item item;
             deep::cryptography::detail::openssl::get_functions()->ERR_error_string_n(error_code, buffer, 512);
             const std::string str_number = deep::core::integral_to_string(number);
 
@@ -66,21 +80,21 @@ deep::core::result::status deep::cryptography::detail::openssl::get_result_statu
             int err_reason = ERR_GET_REASON(error_code);
 
             if(err_library == ERR_LIB_PKCS12) {
-                item = result_status_from_lib_pkcs12(err_reason);
+                push_result_item_from_lib_pkcs12(rs, err_reason);
             } else if(err_library == ERR_LIB_ASN1) {
-                item = result_status_from_lib_asn1(err_reason);
+                push_result_item_from_lib_asn1(rs, err_reason);
             } else {
-                item = deep::cryptography::detail::openssl::errors::create_generic({/**/});
+                rs.push(deep::cryptography::detail::openssl::errors::generic_t(), std::unordered_map<std::string, std::string>{});
             }
 
-            item.set_argument("openssl-file#"   + str_number, file);
-            item.set_argument("openssl-line#"   + str_number, deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(line)));
-            item.set_argument("openssl-string#" + str_number, buffer);
+            deep::core::result::stack::item &current_item = *rs.begin();
+
+            current_item.set_argument("openssl-file#"   + str_number, file);
+            current_item.set_argument("openssl-line#"   + str_number, deep::core::integral_to_string(deep::core::adjust_integral<unsigned int>(line)));
+            current_item.set_argument("openssl-string#" + str_number, buffer);
 
             if (data && (flags & ERR_TXT_STRING))
-                item.set_argument("openssl-error-data#" + str_number, data);
-
-            rs.append(item);
+                current_item.set_argument("openssl-error-data#" + str_number, data);
 
             error_code = deep::cryptography::detail::openssl::get_functions()->ERR_get_error_line_data(&file, &line, &data, &flags);
             number++;

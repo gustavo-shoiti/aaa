@@ -1,0 +1,39 @@
+#ifndef DEEP_CRYPTOGRAPHY_RESULTCATEGORY_HPP_INCLUDED
+#define DEEP_CRYPTOGRAPHY_RESULTCATEGORY_HPP_INCLUDED
+
+#include "deep/cryptography/config.hpp"
+
+#include "deep/core/result/stack.hpp"
+
+namespace deep {
+namespace cryptography {
+DEEPBASE_VERSIONNAMESPACE_BEGIN
+
+class certificate_result_category;
+
+namespace certificate_result_code {
+
+using invalid_t          = deep::core::result::code<deep::cryptography::certificate_result_category, 1>;
+using invalid_password_t = deep::core::result::code<deep::cryptography::certificate_result_category, 2>;
+
+} /* certificate_result_code */
+
+class DEEPBASE_CRYPTOGRAPHY_VISIBILITY_CLASS certificate_result_category : public deep::core::result::category
+{
+public:
+    ~certificate_result_category() override;
+
+    const char *get_name() const noexcept override;
+    const char *get_message(core::result::severity severity, int value) const noexcept override;
+
+    void create(deep::core::result::stack::item &i, deep::cryptography::certificate_result_code::invalid_t) const;
+    void create(deep::core::result::stack::item &i, deep::cryptography::certificate_result_code::invalid_password_t) const;
+
+    static const certificate_result_category &instance() noexcept;
+};
+
+DEEPBASE_VERSIONNAMESPACE_END
+} /* cryptography */
+} /* deep */
+
+#endif /* DEEP_CRYPTOGRAPHY_RESULTCATEGORY_HPP_INCLUDED */

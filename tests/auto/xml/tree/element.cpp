@@ -1,6 +1,6 @@
 #include "deep/xml/document.hpp"
 #include "deep/xml/element.hpp"
-#include "deep/xml/status_code.hpp"
+#include "deep/xml/result_category.hpp"
 
 #include "deep/launcher/initialization.hpp"
 
@@ -8,7 +8,7 @@
 
 TEST(XmlElementTest, NamespaceDeclarationWorks) {
     deep::xml::element e("test01");
-    deep::core::result::status rs;
+    deep::core::result::stack rs;
 
     ASSERT_EQ(0, e.get_namespace_range().size());
 
@@ -26,7 +26,7 @@ TEST(XmlElementTest, DontAllowDuplicatedNamespaceDeclaration) {
     deep::xml::namespace_id ns01("a", "http://example.com/schemas/v1");
     deep::xml::namespace_id ns02("a", "http://example.com/schemas/v1");
     deep::xml::namespace_id ns03("a", "http://example.com/schemas/v2");
-    deep::core::result::status rs;
+    deep::core::result::stack rs;
 
     ASSERT_EQ(0, e.get_namespace_range().size());
 
@@ -39,26 +39,20 @@ TEST(XmlElementTest, DontAllowDuplicatedNamespaceDeclaration) {
     e.append_namespace(ns02, rs);
 
     ASSERT_TRUE(rs.has_failed());
-    //EXPECT_EQ(deep::xml::status_code::namespace_already_exists, rs);
-    if(deep::xml::status_code::namespace_already_exists != rs)
-        ASSERT_TRUE(false);
-
+    EXPECT_EQ(deep::xml::tree_result_code::namespace_already_exists_t(), rs);
     EXPECT_EQ(1, e.get_namespace_range().size());
 
     rs.reset();
     e.append_namespace(ns03, rs);
 
     ASSERT_TRUE(rs.has_failed());
-    //EXPECT_EQ(deep::xml::status_code::namespace_mismatch, rs);
-    if(deep::xml::status_code::namespace_mismatch != rs)
-        ASSERT_TRUE(false);
-
+    EXPECT_EQ(deep::xml::tree_result_code::namespace_mismatch_t(), rs);
     EXPECT_EQ(1, e.get_namespace_range().size());
 }
 
 TEST(XmlElementTest, AttributeDeclarationWorks) {
     deep::xml::element e("el");
-    deep::core::result::status rs;
+    deep::core::result::stack rs;
 
     ASSERT_EQ(0, e.get_attribute_range().size());
 
@@ -76,7 +70,7 @@ TEST(XmlElementTest, DontAllowDuplicatedAttributeDeclaration) {
     deep::xml::namespace_id ns01("ns01", "http://example.com");
     deep::xml::attribute attr01("attr01", "attr_value");
     deep::xml::attribute attr01_with_ns("attr01", "attr_value", ns01);
-    deep::core::result::status rs;
+    deep::core::result::stack rs;
 
     e.append_namespace(ns01, rs);
 
@@ -91,10 +85,7 @@ TEST(XmlElementTest, DontAllowDuplicatedAttributeDeclaration) {
     e.append_attribute(attr01, rs);
 
     ASSERT_TRUE(rs.has_failed());
-    //EXPECT_EQ(deep::xml::status_code::attribute_already_exists, rs);
-    if(deep::xml::status_code::attribute_already_exists != rs)
-        ASSERT_TRUE(false);
-
+    EXPECT_EQ(deep::xml::tree_result_code::attribute_already_exists_t(), rs);
     EXPECT_EQ(1, e.get_attribute_range().size());
 
     rs.reset();
@@ -106,15 +97,12 @@ TEST(XmlElementTest, DontAllowDuplicatedAttributeDeclaration) {
     e.append_attribute(attr01_with_ns, rs);
 
     ASSERT_TRUE(rs.has_failed());
-    //EXPECT_EQ(deep::xml::status_code::attribute_already_exists, rs);
-    if(deep::xml::status_code::attribute_already_exists != rs)
-        ASSERT_TRUE(false);
-
+    EXPECT_EQ(deep::xml::tree_result_code::attribute_already_exists_t(), rs);
     EXPECT_EQ(2, e.get_attribute_range().size());
 }
 
 TEST(XmlElementTest, DeclaringDefaultNamespaceUpdatesAllRequiredReferences) {
-    deep::core::result::status rs;
+    deep::core::result::stack rs;
     deep::xml::element endereco("endereco");
 
     deep::xml::namespace_id * const e2_ns = endereco.append_namespace(deep::xml::namespace_id("e2", "http://example.com/schemas/v2/endereco"), rs);
@@ -155,7 +143,7 @@ TEST(XmlElementTest, DeclaringDefaultNamespaceUpdatesAllRequiredReferences) {
 }
 
 TEST(XmlElementTest, DocumentAssign) {
-    deep::core::result::status rs;
+    deep::core::result::stack rs;
 
     deep::launcher::global_initialize(rs);
     ASSERT_TRUE(rs.has_succedded());

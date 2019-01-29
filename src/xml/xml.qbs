@@ -34,7 +34,7 @@ SGBSysCppDynamicLibrary {
             "xml/node.hpp",
             "xml/node_range.hpp",
             "xml/node_type.hpp",
-            "xml/status_code.hpp",
+            "xml/result_category.hpp",
             "xml/text.hpp",
             "xml/tree_walker.hpp",
             "xml/config.hpp",
@@ -66,7 +66,7 @@ SGBSysCppDynamicLibrary {
             "namespace_range.cpp",
             "node.cpp",
             "node_range.cpp",
-            "status_code.cpp",
+            "result_category.cpp",
             "text.cpp",
             "tree_walker.cpp",
 

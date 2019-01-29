@@ -3,6 +3,7 @@
 #include "deep/core/adjust_integral.hpp"
 
 #include <stdexcept>
+#include <string>
 
 namespace {
 

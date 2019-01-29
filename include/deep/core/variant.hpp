@@ -8,6 +8,7 @@
 
 #include <algorithm>
 #include <functional>
+#include <array>
 
 namespace deep {
 namespace core {

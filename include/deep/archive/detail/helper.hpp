@@ -4,7 +4,8 @@
 #include "deep/archive/config.hpp"
 #include "deep/archive/error.hpp"
 
-#include "deep/core/result/status.hpp"
+#include "deep/core/result/stack.hpp"
+#include "deep/core/type_traits.hpp"
 
 #include <archive.h>
 
@@ -13,10 +14,12 @@ namespace archive {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace detail {
 
-inline deep::core::result::status translate_libarchive_error(struct ::archive *a, int ret)
+inline deep::core::result::stack translate_libarchive_error(struct ::archive *a, int ret)
 {
-    deep::core::result::status rs;
-    rs = deep::archive::error_code::create_generic_error(ret, ::archive_errno(a), ::archive_error_string(a));
+    deep::core::result::stack rs;
+
+    rs.assign(deep::archive::result_code::generic_error_t(), ret, ::archive_errno(a), ::archive_error_string(a));
+
     return rs;
 }
 
@@ -29,7 +32,7 @@ inline struct ::archive *get_archive_pointer_argument(struct ::archive *a, Args 
 template <typename Func, typename... Args>
 inline std::enable_if_t<deep::core::is_invocable<Func, Args...>::value &&
                         std::is_same<int, deep::core::invoke_result_t<Func, Args...>>::value>
-execute_archive_function(deep::core::result::status &rs, Func &&f, Args &&... a)
+execute_archive_function(deep::core::result::stack &rs, Func &&f, Args &&... a)
 {
     int ret;
 

@@ -36,10 +36,6 @@ public:
         return nullptr;
     }
 
-    bool is_equals(const deep::core::result::category &other) const noexcept override {
-        return this == &other;
-    }
-
     void create(deep::core::result::stack::item &/*i*/, decltype(test_code::invalid_argument) /*code*/) const {
 
     }

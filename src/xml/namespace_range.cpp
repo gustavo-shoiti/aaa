@@ -1,5 +1,5 @@
 #include "deep/xml/namespace_range.hpp"
-#include "deep/xml/status_code.hpp"
+#include "deep/xml/result_category.hpp"
 #include "deep/xml/detail/element_data.hpp"
 
 #include <algorithm>
@@ -76,34 +76,34 @@ void deep::xml::mutable_namespace_range::swap(deep::xml::mutable_namespace_range
     swap(this->impl_->element_data_, other.impl_->element_data_);
 }
 
-deep::xml::mutable_namespace_range::pointer deep::xml::mutable_namespace_range::append(const deep::xml::namespace_id &ns, deep::core::result::status &rs)
+deep::xml::mutable_namespace_range::pointer deep::xml::mutable_namespace_range::append(const deep::xml::namespace_id &ns, deep::core::result::stack &rs)
 {
     return this->impl_->element_data_->append_namespace(ns, rs);
 }
 
-deep::xml::mutable_namespace_range::pointer deep::xml::mutable_namespace_range::prepend(const deep::xml::namespace_id &ns, deep::core::result::status &rs)
+deep::xml::mutable_namespace_range::pointer deep::xml::mutable_namespace_range::prepend(const deep::xml::namespace_id &ns, deep::core::result::stack &rs)
 {
     return this->impl_->element_data_->prepend_namespace(ns, rs);
 }
 
 deep::xml::mutable_namespace_range::iterator deep::xml::mutable_namespace_range::insert(deep::xml::mutable_namespace_range::const_iterator pos,
                                                                                         const deep::xml::namespace_id &ns,
-                                                                                        deep::core::result::status &rs)
+                                                                                        deep::core::result::stack &rs)
 {
     return this->impl_->element_data_->insert_namespace(pos, ns, rs);
 }
 
-deep::xml::mutable_namespace_range::iterator deep::xml::mutable_namespace_range::erase(deep::xml::mutable_namespace_range::const_iterator pos, deep::core::result::status &rs)
+deep::xml::mutable_namespace_range::iterator deep::xml::mutable_namespace_range::erase(deep::xml::mutable_namespace_range::const_iterator pos, deep::core::result::stack &rs)
 {
     return this->impl_->element_data_->erase_namespace(pos, rs);
 }
 
-void deep::xml::mutable_namespace_range::remove(const std::string &prefix, deep::core::result::status &rs)
+void deep::xml::mutable_namespace_range::remove(const std::string &prefix, deep::core::result::stack &rs)
 {
     auto it = this->find(prefix);
 
     if(it == this->end())
-        rs = deep::xml::status_code::create_namespace_not_found(prefix);
+        rs.assign(deep::xml::tree_result_code::namespace_not_found_t(), prefix);
     else
         this->erase(it, rs);
 }
