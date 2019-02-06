@@ -61,7 +61,8 @@ public:
 
 namespace std {
 
-template <> struct hash<signature_id>
+template <>
+struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN hash<signature_id>
 {
     typedef signature_id argument_type;
     typedef unsigned int result_type;
