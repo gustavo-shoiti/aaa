@@ -15,7 +15,7 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace curl {
 namespace detail {
 
-struct DEEPBASE_LAUNCHERCURL_VISIBILITY_CLASS functions_data
+struct DEEPBASE_LAUNCHERCURL_VISIBILITY_HIDDEN functions_data
 {
     std::unordered_map<std::string, void *> map_;
 
