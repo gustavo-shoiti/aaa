@@ -60,24 +60,16 @@ public:
                       std::string
                   >::type encode(deep::core::binary_encoding enc, const unsigned char *data, T size)
     {
-        T bytes_added = 0;
-        std::string result;
+        deep::core::binary_encoder encoder(enc);
 
-        while(bytes_added < size) {
-            const std::size_t block_size = deep::core::adjust_integral<std::size_t>(size - bytes_added);
+        encoder.add_data(data, size);
 
-            result += deep::core::binary_encoder::encode(enc, data, block_size);
-
-            bytes_added += block_size;
-        }
-
-        return result;
+        return encoder.finish();
     }
 
     binary_encoder& operator=(binary_encoder &&other);
 
 private:
-
     struct data;
     deep::core::pimpl::container<data> impl_;
 };
