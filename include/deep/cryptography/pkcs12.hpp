@@ -2,11 +2,12 @@
 #define DEEP_CRYPTOGRAPHY_PKCS12_HPP_INCLUDED
 
 #include "deep/cryptography/config.hpp"
-
 #include "deep/cryptography/x509_certificate.hpp"
 #include "deep/cryptography/evp_private_key.hpp"
 
 #include "deep/core/optional.hpp"
+
+#include <vector>
 
 namespace deep {
 namespace cryptography {
