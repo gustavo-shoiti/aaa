@@ -6,6 +6,8 @@
 #include "deep/core/adjust_integral.hpp"
 #include "deep/core/integral.hpp"
 
+#include <vector>
+
 namespace {
 
 class libxml2_error_handler

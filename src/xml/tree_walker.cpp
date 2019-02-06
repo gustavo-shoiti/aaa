@@ -6,6 +6,8 @@
 #include "deep/xml/text.hpp"
 #include "deep/xml/result_category.hpp"
 
+#include <vector>
+
 namespace  {
 
 template <typename PublicWalker, bool UseConstNodes>
