@@ -161,11 +161,11 @@ DEEPBASE_VERSIONNAMESPACE_END
 
 namespace std {
 
-inline void swap(deep::xml::mutable_node_range &a, deep::xml::mutable_node_range &b) noexcept(noexcept(a.swap(b))) {
+DEEPBASE_XML_VISIBILITY_HIDDEN inline void swap(deep::xml::mutable_node_range &a, deep::xml::mutable_node_range &b) noexcept(noexcept(a.swap(b))) {
     a.swap(b);
 }
 
-inline void swap(deep::xml::const_node_range &a, deep::xml::const_node_range &b) noexcept(noexcept(a.swap(b))) {
+DEEPBASE_XML_VISIBILITY_HIDDEN inline void swap(deep::xml::const_node_range &a, deep::xml::const_node_range &b) noexcept(noexcept(a.swap(b))) {
     a.swap(b);
 }
 
