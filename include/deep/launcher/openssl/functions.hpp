@@ -61,7 +61,7 @@ struct functions_data;
 
 #define DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION_TYPE( _m_Name, _m_Type ) \
     template <typename... Args> \
-    DEEPBASE_LAUNCHEROPENSSL_VISIBILITY_TEMPLATEMETHODIMPLICITINSTANCIATION \
+    DEEPBASE_LAUNCHEROPENSSL_VISIBILITY_METHODTEMPLATE \
     std::enable_if_t< \
         deep::launcher::openssl::detail::c_function_arguments_match<_m_Type, Args&&...>::value, \
         std::function<_m_Type>::result_type \
