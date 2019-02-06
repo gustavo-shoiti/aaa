@@ -3,7 +3,6 @@
 
 #include "deep/core/config.hpp"
 #include "deep/core/detail/integral_traits.hpp"
-
 #include "deep/core/detail/compilerdetection.hpp"
 
 #include <type_traits>
@@ -22,17 +21,29 @@ namespace detail {
 * fosse um inteiro menor do que int
 */
 #if defined(DEEP_COMPILER_GCC) && DEEP_COMPILER_VERSION < DEEP_COMPILER_MAKEVERSION(7, 1, 0)
-template <typename T, bool IsSmallerThanInt = deep::core::detail::integral_traits::may_be_greater_than<int, T>::value &&
-                                              deep::core::detail::integral_traits::may_be_less_than<int, T>::value>
-struct abs_base {
+template <typename T, bool IsUnsigned = std::is_unsigned<T>::value, bool IsSmallerThanInt = deep::core::detail::integral_traits::may_be_greater_than<int, T>::value &&
+                                                                                            deep::core::detail::integral_traits::may_be_less_than<int, T>::value>
+struct abs_base;
+
+template <typename T, bool IsSmallerThanInt>
+struct abs_base<T, true, IsSmallerThanInt> {
+    static auto run(T n) {
+        return n;
+    }
+};
+
+template <typename T>
+struct abs_base<T, false, true> {
     static auto run(T n) {
         return std::abs(static_cast<int>(n));
     }
 };
 
 template <typename T>
-struct abs_base<T, false> {
-    static auto run(T n) { return std::abs(n); }
+struct abs_base<T, false, false> {
+    static auto run(T n) {
+        return std::abs(n);
+    }
 };
 
 template <typename T, bool IsIntegral = std::is_integral<T>::value>
@@ -41,16 +52,24 @@ struct abs_impl : deep::core::detail::abs_base<T>
 };
 
 template <typename T>
-struct abs_impl<T, false> : deep::core::detail::abs_base<T, false> {};
-
+struct abs_impl<T, false> : deep::core::detail::abs_base<T, false, false> {};
 #else
-template <typename T>
+template <typename T, bool IsUnsigned = std::is_unsigned<T>::value>
 struct abs_impl {
-    static auto run(T n) { return std::abs(n); }
+   static auto run(T n) {
+       return n;
+   }
+};
+
+template <typename T>
+struct abs_impl<T, false> {
+   static auto run(T n) {
+       return std::abs(n);
+   }
 };
 #endif
 
-}
+} /* detail */
 
 template <typename T>
 DEEPBASE_CORE_VISIBILITY_HIDDEN

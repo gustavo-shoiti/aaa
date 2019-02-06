@@ -8,6 +8,7 @@ SGBSysTestProject {
         "result_status/result_status.qbs",
         "type_traits/type_traits.qbs",
         "functional/functional.qbs",
-        "variant/variant.qbs"
+        "variant/variant.qbs",
+        "math/math.qbs"
     ]
 }
