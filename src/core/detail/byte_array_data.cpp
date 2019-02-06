@@ -1,18 +1,20 @@
 #include "deep/core/detail/byte_array_data.hpp"
-
 #include "deep/core/adjust_integral.hpp"
+#include "deep/core/math.hpp"
 
 #include <stdexcept>
 #include <string>
 
 namespace {
 
-deep::core::detail::byte_array_data * get_shared_empty() noexcept {
+deep::core::detail::byte_array_data *get_shared_empty() noexcept
+{
     static deep::core::detail::byte_array_data static_data{0, 0, sizeof(deep::core::detail::byte_array_data)};
     return &static_data;
 }
 
-deep::core::byte_array::size_type get_maximum_size_impl(deep::core::byte_array::size_type header_size) noexcept {
+deep::core::byte_array::size_type get_maximum_size_impl(deep::core::byte_array::size_type header_size) noexcept
+{
     return std::numeric_limits<deep::core::byte_array::size_type>::max() - header_size;
 }
 
@@ -20,7 +22,8 @@ deep::core::byte_array::size_type get_maximum_size_impl(deep::core::byte_array::
 * Até 1024 bytes, sempre dobra o tamanho até que seja suficiente para armazenar 'required_size' bytes.
 * Após 1024 bytes, sempre retorna o proxímo multiplo de 1024.
 */
-deep::core::byte_array::size_type calculate_block_size(deep::core::byte_array::size_type required_size, deep::core::byte_array::size_type *header_size) noexcept {
+deep::core::byte_array::size_type calculate_block_size(deep::core::byte_array::size_type required_size, deep::core::byte_array::size_type *header_size) noexcept
+{
     constexpr deep::core::byte_array::size_type PAGE_SIZE = 1024;  /* Precisa ser sempre o resultado de uma potencia na base 2! (sério, essa função inteira se baseia nisso) */
     constexpr deep::core::byte_array::size_type PAGE_MASK = PAGE_SIZE - 1;
     constexpr deep::core::byte_array::size_type HEADER_SIZE = sizeof(deep::core::detail::byte_array_data);
@@ -47,7 +50,8 @@ deep::core::byte_array::size_type calculate_block_size(deep::core::byte_array::s
     return block_size;
 }
 
-deep::core::detail::byte_array_data *allocate(deep::core::byte_array::size_type size) {
+deep::core::detail::byte_array_data *allocate(deep::core::byte_array::size_type size)
+{
     if(size < 1)
         return deep::core::detail::byte_array_impl::allocate_empty();
 
@@ -70,7 +74,8 @@ deep::core::detail::byte_array_data *allocate(deep::core::byte_array::size_type 
     return ptr;
 }
 
-unsigned char *copy_impl(unsigned char *dest, const unsigned char *begin, const unsigned char *end) {
+unsigned char *copy_impl(unsigned char *dest, const unsigned char *begin, const unsigned char *end)
+{
     while(begin != end) {
         *dest = *begin;
 
@@ -81,12 +86,14 @@ unsigned char *copy_impl(unsigned char *dest, const unsigned char *begin, const 
     return dest;
 }
 
-void copy_backward_impl(unsigned char *dest, const unsigned char *begin, const unsigned char *end) {
+void copy_backward_impl(unsigned char *dest, const unsigned char *begin, const unsigned char *end)
+{
     while(begin != end)
         *(--dest) = *(--end);
 }
 
-void fill_impl(unsigned char *begin, unsigned char *end, unsigned char value) {
+void fill_impl(unsigned char *begin, unsigned char *end, unsigned char value)
+{
     while(begin != end) {
         *begin = value;
         begin++;
@@ -95,19 +102,21 @@ void fill_impl(unsigned char *begin, unsigned char *end, unsigned char value) {
 
 }
 
-deep::core::detail::byte_array_data * deep::core::detail::byte_array_impl::allocate_empty() noexcept
+deep::core::detail::byte_array_data *deep::core::detail::byte_array_impl::allocate_empty() noexcept
 {
     return get_shared_empty();
 }
 
-deep::core::detail::byte_array_data * deep::core::detail::byte_array_impl::allocate_copy(const deep::core::detail::byte_array_data *other)
+deep::core::detail::byte_array_data *deep::core::detail::byte_array_impl::allocate_copy(const deep::core::detail::byte_array_data *other)
 {
+    if(other == get_shared_empty() || other->size_ < 1)
+        return get_shared_empty();
+
     deep::core::detail::byte_array_data *ptr = allocate(other->size_);
 
-    if(other->size_ > 0) {
-        ptr->size_ = other->size_;
-        copy_impl(ptr->get_data(), other->get_data(), other->get_data() + other->size_);
-    }
+    ptr->size_ = other->size_;
+
+    copy_impl(ptr->get_data(), other->get_data(), other->get_data() + other->size_);
 
     return ptr;
 }

@@ -27,7 +27,7 @@ union container_data_without_ptr {
 };
 
 template <std::size_t Size, std::size_t Alignment>
-struct container_impl
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE container_impl
 {
 private:
     template <typename T>
@@ -35,19 +35,19 @@ private:
 
 public:
     template <typename T, typename Data, typename... Args>
-    static std::enable_if_t<!must_allocate_dynamically<T>::value> construct(Data &data, Args &&... a) noexcept (std::is_nothrow_constructible<T, Args&&...>::value)
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static std::enable_if_t<!must_allocate_dynamically<T>::value> construct(Data &data, Args &&... a) noexcept (std::is_nothrow_constructible<T, Args&&...>::value)
     {
         new (static_cast<void *>(data.storage_)) T(std::forward<Args>(a)...);
     }
 
     template <typename T, typename Data, typename... Args>
-    static std::enable_if_t<must_allocate_dynamically<T>::value> construct(Data &data, Args &&... a)
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static std::enable_if_t<must_allocate_dynamically<T>::value> construct(Data &data, Args &&... a)
     {
         data.ptr_ = new T(std::forward<Args>(a)...);
     }
 
     template <typename T, typename Data>
-    static std::enable_if_t<!must_allocate_dynamically<T>::value> destruct(Data &data) noexcept(std::is_nothrow_destructible<T>::value)
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static std::enable_if_t<!must_allocate_dynamically<T>::value> destruct(Data &data) noexcept(std::is_nothrow_destructible<T>::value)
     {
         /*
         * Em todas as versões anteriores à 7.1 do GCC testadas ocorre o erro abaixo caso este código
@@ -62,29 +62,29 @@ public:
     }
 
     template <typename T, typename Data>
-    static std::enable_if_t<must_allocate_dynamically<T>::value> destruct(Data &data) noexcept(std::is_nothrow_destructible<T>::value)
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static std::enable_if_t<must_allocate_dynamically<T>::value> destruct(Data &data) noexcept(std::is_nothrow_destructible<T>::value)
     {
         delete reinterpret_cast<T *>(data.ptr_);
         data.ptr_ = nullptr;
     }
 
     template <typename T, typename Data>
-    static std::enable_if_t<!must_allocate_dynamically<T>::value, T *> get_pointer(Data &data) noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static std::enable_if_t<!must_allocate_dynamically<T>::value, T *> get_pointer(Data &data) noexcept {
         return reinterpret_cast<T *>(data.storage_);
     }
 
     template <typename T, typename Data>
-    static std::enable_if_t<!must_allocate_dynamically<T>::value, const T *> get_pointer(const Data &data) noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static std::enable_if_t<!must_allocate_dynamically<T>::value, const T *> get_pointer(const Data &data) noexcept {
         return reinterpret_cast<const T *>(data.storage_);
     }
 
     template <typename T, typename Data>
-    static std::enable_if_t<must_allocate_dynamically<T>::value, T *> get_pointer(Data &data) noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static std::enable_if_t<must_allocate_dynamically<T>::value, T *> get_pointer(Data &data) noexcept {
         return reinterpret_cast<T *>(data.ptr_);
     }
 
     template <typename T, typename Data>
-    static std::enable_if_t<must_allocate_dynamically<T>::value, const T *> get_pointer(const Data &data) noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static std::enable_if_t<must_allocate_dynamically<T>::value, const T *> get_pointer(const Data &data) noexcept {
         return reinterpret_cast<const T *>(data.ptr_);
     }
 };
@@ -92,7 +92,7 @@ public:
 } /* detail */
 
 template <typename T, std::size_t Size = sizeof(void *), std::size_t Alignment = alignof(void *), bool AllowDynamicAllocation = true>
-class container
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE container
 {
     using impl_type = deep::core::pimpl::detail::container_impl<Size, Alignment>;
     using data_type = std::conditional_t<
@@ -105,15 +105,15 @@ class container
     static_assert(!AllowDynamicAllocation || alignof(void *) <= Alignment, "The specified alignment must be at least the same alignment of void *");
 
 public:
-    container() noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>()))) {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS container() noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>()))) {
         impl_type::template construct<T>(this->data_);
     }
 
-    container(container &&other) noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>(), std::move(*other)))) {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS container(container &&other) noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>(), std::move(*other)))) {
         impl_type::template construct<T>(this->data_, std::move(*other));
     }
 
-    container(const container &other) noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>(), *other))) {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS container(const container &other) noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>(), *other))) {
         impl_type::template construct<T>(this->data_, *other);
     }
 
@@ -125,44 +125,44 @@ public:
                   >::value &&
                   std::is_constructible<T, U &&>::value
               >
-    > container(U &&u) noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>(), std::forward<U>(u))))
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE container(U &&u) noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>(), std::forward<U>(u))))
     {
         impl_type::template construct<T>(this->data_, std::forward<U>(u));
     }
 
     template <typename... Args, typename = std::enable_if_t<std::is_constructible<T, Args &&...>::value>>
-    container(deep::core::in_place_t, Args &&... a) noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>(), std::forward<Args>(a)...)))
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE container(deep::core::in_place_t, Args &&... a) noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>(), std::forward<Args>(a)...)))
     {
         impl_type::template construct<T>(this->data_, std::forward<Args>(a)...);
     }
 
-    ~container() {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~container() {
         impl_type::template destruct<T>(this->data_);
     }
 
-    container &operator=(container &&other) noexcept(std::is_nothrow_move_assignable<T>::value) {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS container &operator=(container &&other) noexcept(std::is_nothrow_move_assignable<T>::value) {
         *impl_type::template get_pointer<T>(this->data_) = std::move(*impl_type::template get_pointer<T>(other.data_));
         return *this;
     }
 
-    container &operator=(const container &other) noexcept(std::is_nothrow_copy_assignable<T>::value) {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS container &operator=(const container &other) noexcept(std::is_nothrow_copy_assignable<T>::value) {
         *impl_type::template get_pointer<T>(this->data_) = *impl_type::template get_pointer<T>(other.data_);
         return *this;
     }
 
-    T *operator->() & noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS T *operator->() & noexcept {
         return impl_type::template get_pointer<T>(this->data_);
     }
 
-    const T *operator->() const & noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS const T *operator->() const & noexcept {
         return impl_type::template get_pointer<T>(this->data_);
     }
 
-    T &operator*() & noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS T &operator*() & noexcept {
         return *impl_type::template get_pointer<T>(this->data_);
     }
 
-    const T &operator*() const & noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS const T &operator*() const & noexcept {
         return *impl_type::template get_pointer<T>(this->data_);
     }
 

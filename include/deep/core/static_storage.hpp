@@ -13,7 +13,7 @@ namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 
 template <typename T, std::size_t N>
-class DEEPBASE_CORE_VISIBILITY_TEMPLATECLASS static_storage
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE static_storage
 {
     using bitmap_element_type = unsigned char;
     static constexpr std::size_t bitmap_valid_bits    = N;
@@ -21,11 +21,14 @@ class DEEPBASE_CORE_VISIBILITY_TEMPLATECLASS static_storage
     static constexpr std::size_t bitmap_element_count = (static_storage::bitmap_valid_bits / static_storage::bitmap_element_bits) + 1; // FIXME: toda a vez que (N % CHAR_BIT) == 0 está alocando um byte a mais
 
 public:
-    static_storage() noexcept : index_bitmap_{}
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static_storage() noexcept : index_bitmap_{}
     {
     }
 
-    ~static_storage() noexcept {
+    static_storage(static_storage &&) = delete;
+    static_storage(const static_storage &) = delete;
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~static_storage() noexcept(std::is_nothrow_destructible<T>::value) {
         for(std::size_t n = 0; n < static_storage::bitmap_element_count; ++n) {
             static_storage::bitmap_element_type value = this->index_bitmap_[n].load(std::memory_order_acquire);
 
@@ -44,12 +47,8 @@ public:
         }
     }
 
-    static_storage(static_storage &&) = delete;
-    static_storage(const static_storage &) = delete;
-    static_storage &operator=(static_storage &&) = delete;
-    static_storage &operator=(const static_storage &) = delete;
-
     template <typename... Args>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
     std::enable_if_t<std::is_constructible<T, Args...>::value, T *> construct(Args &&... arguments_to_constructor) noexcept(std::is_nothrow_constructible<T, Args...>::value)
     {
         std::size_t unused_index;
@@ -72,7 +71,7 @@ public:
         return ptr;
     }
 
-    void destruct(T *pointer) noexcept
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS void destruct(T *pointer) noexcept(std::is_nothrow_destructible<T>::value)
     {
         const std::size_t idx = this->get_index_from_pointer(pointer);
 
@@ -81,14 +80,17 @@ public:
         this->set_index_used_flag(idx, false);
     }
 
-    bool contains(const T *pointer) const noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS bool contains(const T *pointer) const noexcept {
         const T * const storage_ptr = reinterpret_cast<const T *>(&this->storage_);
 
         return (pointer >= storage_ptr) && (pointer < (storage_ptr + N));
     }
 
+    static_storage &operator=(static_storage &&) = delete;
+    static_storage &operator=(const static_storage &) = delete;
+
 private:
-    bool get_unused_index(std::size_t &idx) const {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS bool get_unused_index(std::size_t &idx) const {
         std::size_t total_bits_used = 0;
 
         for(std::size_t n = 0; n < static_storage::bitmap_element_count; ++n) {
@@ -119,7 +121,7 @@ private:
         return false;
     }
 
-    bool set_index_used_flag(std::size_t idx, bool used) {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS bool set_index_used_flag(std::size_t idx, bool used) {
         const std::size_t bit_index = idx % static_storage::bitmap_element_bits;
         const std::size_t element_index = idx / static_storage::bitmap_element_bits;
         const static_storage::bitmap_element_type bit_mask = static_cast<static_storage::bitmap_element_type>(0x01) << bit_index;
@@ -151,14 +153,14 @@ private:
         return true;
     }
 
-    void *get_pointer_from_index(std::size_t idx) noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS void *get_pointer_from_index(std::size_t idx) noexcept {
         if(idx >= N)
             deep::core::show_message_and_exit("static_storage::get_pointer_from_index: Index out of range", 1);
 
         return reinterpret_cast<T *>(&this->storage_) + idx;
     }
 
-    std::size_t get_index_from_pointer(const T *ptr) const noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS std::size_t get_index_from_pointer(const T *ptr) const noexcept {
         if(!this->contains(ptr))
             deep::core::show_message_and_exit("static_storage::get_index_from_pointer: The pointer is not within the storage range", 1);
 

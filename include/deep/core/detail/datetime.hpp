@@ -15,16 +15,22 @@ namespace detail {
 static inline constexpr std::int32_t jd_for_epoch() { return 2440588; }
 static inline constexpr std::int32_t msecs_per_day() { return 24*60*60*1000; }
 
-template <typename T> typename std::enable_if<std::is_integral<T>::value && std::is_unsigned<T>::value, T>::type
-        DEEPBASE_CORE_VISIBILITY_HIDDEN
-        floordiv(T a, unsigned int b)
+template <typename T>
+DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE
+std::enable_if_t<
+    std::is_integral<T>::value && std::is_unsigned<T>::value,
+    T
+> inline floordiv(T a, unsigned int b)
 {
     return a / b;
 }
 
-template <typename T> typename std::enable_if<std::is_integral<T>::value && !std::is_unsigned<T>::value, T>::type
-        DEEPBASE_CORE_VISIBILITY_HIDDEN
-        floordiv(T a, int b)
+template <typename T>
+DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE
+std::enable_if_t<
+    std::is_integral<T>::value && !std::is_unsigned<T>::value,
+    T
+> inline floordiv(T a, int b)
 {
     return (a - (a < 0 ? b - 1 : 0)) / b;
 }

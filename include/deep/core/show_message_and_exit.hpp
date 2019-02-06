@@ -12,14 +12,14 @@ namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 
 [[noreturn]]
-inline void show_message_and_exit(const char *message, int exit_code)
+DEEPBASE_CORE_VISIBILITY_HIDDEN inline void show_message_and_exit(const char *message, int exit_code)
 {
     std::fprintf(stderr, "%s", message);
     std::exit(exit_code);
 }
 
 [[noreturn]]
-inline void show_message_and_exit(int exit_code, const char *format, ...)
+DEEPBASE_CORE_VISIBILITY_HIDDEN inline void show_message_and_exit(int exit_code, const char *format, ...)
 {
     std::va_list list;
     va_start(list, format);

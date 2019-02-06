@@ -4,17 +4,9 @@
 #include "deep/core/config.hpp"
 #include "deep/core/pimpl.hpp"
 
-#include <vector>
-
 namespace deep {
 namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
-
-namespace detail {
-namespace byte_array_impl {
-struct data;
-} /* byte_array_impl */
-} /* detail */
 
 class DEEPBASE_CORE_VISIBILITY_CLASS byte_array
 {
@@ -47,21 +39,16 @@ public:
     byte_array(size_type count);
     byte_array(size_type count, byte_type value);
     byte_array(std::initializer_list<unsigned char> ilist);
+    byte_array(const char *str);
     byte_array(byte_array &&other) noexcept;
     byte_array(const byte_array &other);
     ~byte_array();
 
     template <typename InputIterator, std::enable_if_t<is_input_iterator<InputIterator>::value, int> = 0>
-    DEEPBASE_CORE_VISIBILITY_TEMPLATEMETHODIMPLICITINSTANCIATION
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
     byte_array(InputIterator first, InputIterator last) : byte_array{}
     {
         this->assign(first, last);
-    }
-
-    template <std::size_t N>
-    DEEPBASE_CORE_VISIBILITY_TEMPLATEMETHODIMPLICITINSTANCIATION
-    byte_array(const char (&str)[N]) : byte_array{str, str + N - 1}
-    {
     }
 
     iterator begin() noexcept;
@@ -83,21 +70,14 @@ public:
     void assign(size_type count, byte_type value);
     void assign(std::initializer_list<unsigned char> ilist);
 
-    template <typename InputIterator, std::enable_if_t<is_input_iterator<InputIterator>::value, int> = 0>
-    DEEPBASE_CORE_VISIBILITY_TEMPLATEMETHODIMPLICITINSTANCIATION
-    void assign(InputIterator first, InputIterator last) {
+    template <typename InputIterator>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<is_input_iterator<InputIterator>::value> assign(InputIterator first, InputIterator last) {
         this->clear();
 
         while(first != last) {
             this->push_back(*first);
             first++;
         }
-    }
-
-    template <std::size_t N>
-    DEEPBASE_CORE_VISIBILITY_TEMPLATEMETHODIMPLICITINSTANCIATION
-    void assign(const char (&str)[N]) {
-        this->assign(str, str + N - 1);
     }
 
     reference at(size_type pos);
@@ -118,9 +98,8 @@ public:
     iterator insert(const_iterator pos, size_type count, byte_type value);
     iterator insert(const_iterator pos, std::initializer_list<unsigned char> ilist);
 
-    template <typename InputIterator, std::enable_if_t<is_input_iterator<InputIterator>::value, int> = 0>
-    DEEPBASE_CORE_VISIBILITY_TEMPLATEMETHODIMPLICITINSTANCIATION
-    iterator insert(const_iterator pos, InputIterator first, InputIterator last) {
+    template <typename InputIterator>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<is_input_iterator<InputIterator>::value, iterator> insert(const_iterator pos, InputIterator first, InputIterator last) {
         iterator ret;
 
         if(first != last) {
@@ -140,12 +119,6 @@ public:
         return ret;
     }
 
-    template <std::size_t N>
-    DEEPBASE_CORE_VISIBILITY_TEMPLATEMETHODIMPLICITINSTANCIATION
-    iterator insert(const_iterator pos, const char (&str)[N]) {
-        return this->insert(pos, str, str + N - 1);
-    }
-
     iterator erase(const_iterator pos);
     iterator erase(const_iterator first, const_iterator last);
     void push_back(byte_type value);
@@ -161,24 +134,24 @@ public:
 
     byte_array &operator=(byte_array &&other) noexcept;
     byte_array &operator=(const byte_array &other);
+    byte_array &operator=(const char *str);
     byte_array &operator=(std::initializer_list<unsigned char> ilist);
-
-    template <std::size_t N>
-    DEEPBASE_CORE_VISIBILITY_TEMPLATEMETHODIMPLICITINSTANCIATION
-    byte_array &operator=(const char (&str)[N]) {
-        this->assign(str);
-        return *this;
-    }
-
     reference operator[](size_type pos);
     const_reference operator[](size_type pos) const;
 
+    void assign(const char *str);
+    void assign(const char *str, std::size_t size);
     void assign(const char *first, const char *last);
     void assign(const_pointer first, const_pointer last);
+
+    iterator insert(const_iterator pos, const char *str);
+    iterator insert(const_iterator pos, const char *str, std::size_t size);
     iterator insert(const_iterator pos, const char *first, const char *last);
     iterator insert(const_iterator pos, const_pointer first, const_pointer last);
+
 private:
-    deep::core::pimpl::container<deep::core::detail::byte_array_impl::data> impl_;
+    struct impl_data;
+    deep::core::pimpl::container<impl_data> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

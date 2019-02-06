@@ -178,7 +178,8 @@ struct invoke_traits_impl<MemberType ClassType:: *> : deep::core::detail::invoke
     }
 };
 
-template <typename Func> struct invoke_traits : private deep::core::detail::invoke_traits_impl<std::decay_t<Func>>
+template <typename Func>
+struct invoke_traits : private deep::core::detail::invoke_traits_impl<std::decay_t<Func>>
 {
 private:
     using base_type = deep::core::detail::invoke_traits_impl<std::decay_t<Func>>;
@@ -291,90 +292,90 @@ public:
         typename Class,
         typename... Args,
         std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_1<Class &&, Args&&...>(), int> = 0
-    > static auto do_invoke(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY((std::forward<Class>(obj).*f)(std::forward<Args>(a)...))
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static auto do_invoke(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY((std::forward<Class>(obj).*f)(std::forward<Args>(a)...))
 
     template <
         typename Func,
         typename Class,
         typename... Args,
         std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_1<Class &&, Args&&...>(), int> = 0
-    > static constexpr auto do_invoke_constexpr(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY((std::forward<Class>(obj).*f)(std::forward<Args>(a)...))
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto do_invoke_constexpr(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY((std::forward<Class>(obj).*f)(std::forward<Args>(a)...))
 
     template <
         typename Func,
         typename Class,
         typename... Args,
         std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_2<Class &&, Args&&...>(), int> = 0
-    > static auto do_invoke(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY((obj.get().*f)(std::forward<Args>(a)...))
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static auto do_invoke(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY((obj.get().*f)(std::forward<Args>(a)...))
 
     template <
         typename Func,
         typename Class,
         typename... Args,
         std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_2<Class &&, Args&&...>(), int> = 0
-    > static constexpr auto do_invoke_constexpr(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY((obj.get().*f)(std::forward<Args>(a)...))
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto do_invoke_constexpr(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY((obj.get().*f)(std::forward<Args>(a)...))
 
     template <
         typename Func,
         typename Class,
         typename... Args,
         std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_3<Class &&, Args&&...>(), int> = 0
-    > static auto do_invoke(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY(((*std::forward<Class>(obj)).*f)(std::forward<Args>(a)...))
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static auto do_invoke(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY(((*std::forward<Class>(obj)).*f)(std::forward<Args>(a)...))
 
     template <
         typename Func,
         typename Class,
         typename... Args,
         std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_3<Class &&, Args&&...>(), int> = 0
-    > static constexpr auto do_invoke_constexpr(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY(((*std::forward<Class>(obj)).*f)(std::forward<Args>(a)...))
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto do_invoke_constexpr(Func &&f, Class &&obj, Args&&... a) DEEPBASE_GENERATE_INVOKE_BODY(((*std::forward<Class>(obj)).*f)(std::forward<Args>(a)...))
 
     template <
         typename Func,
         typename Arg,
         std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_4<Arg &&>(), int> = 0
-    > static auto do_invoke(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY(std::forward<Arg>(a).*f)
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static auto do_invoke(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY(std::forward<Arg>(a).*f)
 
     template <
         typename Func,
         typename Arg,
         std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_4<Arg &&>(), int> = 0
-    > static constexpr auto do_invoke_constexpr(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY(std::forward<Arg>(a).*f)
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto do_invoke_constexpr(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY(std::forward<Arg>(a).*f)
 
     template <
         typename Func,
         typename Arg,
         std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_5<Arg &&>(), int> = 0
-    > static auto do_invoke(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY(a.get().*f)
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static auto do_invoke(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY(a.get().*f)
 
     template <
         typename Func,
         typename Arg,
         std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_5<Arg &&>(), int> = 0
-    > static constexpr auto do_invoke_constexpr(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY(a.get().*f)
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto do_invoke_constexpr(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY(a.get().*f)
 
     template <
         typename Func,
         typename Arg,
         std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_6<Arg &&>(), int> = 0
-    > static auto do_invoke(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY((*std::forward<Arg>(a)).*f)
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static auto do_invoke(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY((*std::forward<Arg>(a)).*f)
 
     template <
         typename Func,
         typename Arg,
         std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_6<Arg &&>(), int> = 0
-    > static constexpr auto do_invoke_constexpr(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY((*std::forward<Arg>(a)).*f)
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto do_invoke_constexpr(Func &&f, Arg &&a) DEEPBASE_GENERATE_INVOKE_BODY((*std::forward<Arg>(a)).*f)
 
     template <
         typename Func,
         typename... Args,
         std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_7<Args&&...>(), int> = 0
-    > static auto do_invoke(Func &&f, Args &&... a) DEEPBASE_GENERATE_INVOKE_BODY(std::forward<Func>(f)(std::forward<Args>(a)...))
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static auto do_invoke(Func &&f, Args &&... a) DEEPBASE_GENERATE_INVOKE_BODY(std::forward<Func>(f)(std::forward<Args>(a)...))
 
     template <
         typename Func,
         typename... Args,
         std::enable_if_t<deep::core::detail::invoke_traits<Func>::template satisfy_the_bullet_7<Args&&...>(), int> = 0
-    > static constexpr auto do_invoke_constexpr(Func &&f, Args &&... a) DEEPBASE_GENERATE_INVOKE_BODY(std::forward<Func>(f)(std::forward<Args>(a)...))
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto do_invoke_constexpr(Func &&f, Args &&... a) DEEPBASE_GENERATE_INVOKE_BODY(std::forward<Func>(f)(std::forward<Args>(a)...))
 
 #undef DEEPBASE_GENERATE_INVOKE_BODY
 
@@ -437,34 +438,32 @@ template <typename Func, typename... Args> struct invoke_result_impl<true, Func,
 
 /* [C++17]: std::is[_nothrow]_swappable[_with] */
 template <typename T, typename U>
-struct DEEPBASE_CORE_VISIBILITY_TEMPLATECLASS is_swappable_with : std::integral_constant<bool, deep::core::detail::is_swappable_with_impl<T, U>::value> {};
+struct is_swappable_with : std::integral_constant<bool, deep::core::detail::is_swappable_with_impl<T, U>::value> {};
 
 template <typename T, typename U>
-struct DEEPBASE_CORE_VISIBILITY_TEMPLATECLASS is_nothrow_swappable_with : std::integral_constant<bool, deep::core::detail::is_nothrow_swappable_with_impl<T, U>::value> {};
+struct is_nothrow_swappable_with : std::integral_constant<bool, deep::core::detail::is_nothrow_swappable_with_impl<T, U>::value> {};
 
 template <typename T>
-struct DEEPBASE_CORE_VISIBILITY_TEMPLATECLASS is_swappable
-    : std::conditional_t<
-          deep::core::detail::is_refereceable<T>::value,
-          deep::core::is_swappable_with<
-              std::add_lvalue_reference_t<T>,
-              std::add_lvalue_reference_t<T>
-          >,
-          std::false_type
-      >
+struct is_swappable : std::conditional_t<
+                          deep::core::detail::is_refereceable<T>::value,
+                          deep::core::is_swappable_with<
+                              std::add_lvalue_reference_t<T>,
+                              std::add_lvalue_reference_t<T>
+                          >,
+                          std::false_type
+                      >
 {
 };
 
 template <typename T>
-struct DEEPBASE_CORE_VISIBILITY_TEMPLATECLASS is_nothrow_swappable
-    : std::conditional_t<
-          deep::core::detail::is_refereceable<T>::value,
-          deep::core::is_nothrow_swappable_with<
-              std::add_lvalue_reference_t<T>,
-              std::add_lvalue_reference_t<T>
-          >,
-          std::false_type
-      >
+struct is_nothrow_swappable : std::conditional_t<
+                                  deep::core::detail::is_refereceable<T>::value,
+                                  deep::core::is_nothrow_swappable_with<
+                                      std::add_lvalue_reference_t<T>,
+                                      std::add_lvalue_reference_t<T>
+                                  >,
+                                  std::false_type
+                              >
 {
 };
 

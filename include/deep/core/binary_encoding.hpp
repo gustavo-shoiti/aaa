@@ -4,6 +4,7 @@
 #include "deep/core/config.hpp"
 #include "deep/core/byte_array.hpp"
 #include "deep/core/adjust_integral.hpp"
+#include "deep/core/type_traits.hpp"
 
 #include <string>
 #include <type_traits>
@@ -32,11 +33,10 @@ public:
     binary_encoder &operator=(const binary_encoder &other);
 
     template <typename T>
-    inline typename std::enable_if<
-               std::is_integral<
-                   typename std::decay<T>::type
-               >::value
-           >::type add_data(const unsigned char *data, T size)
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
+    inline std::enable_if_t<
+               std::is_integral<deep::core::remove_cvref_t<T>>::value
+           > add_data(const unsigned char *data, T size)
     {
         T bytes_added = 0;
 
@@ -53,12 +53,11 @@ public:
     static std::string encode(deep::core::binary_encoding enc, const unsigned char *data, std::size_t size);
 
     template <typename T>
-    static inline typename std::enable_if<
-                      std::is_integral<
-                          typename std::decay<T>::type
-                      >::value,
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
+    static inline std::enable_if_t<
+                      std::is_integral<deep::core::remove_cvref_t<T>>::value,
                       std::string
-                  >::type encode(deep::core::binary_encoding enc, const unsigned char *data, T size)
+                  > encode(deep::core::binary_encoding enc, const unsigned char *data, T size)
     {
         deep::core::binary_encoder encoder(enc);
 

@@ -9,6 +9,7 @@ SGBSysTestProject {
         "type_traits/type_traits.qbs",
         "functional/functional.qbs",
         "variant/variant.qbs",
-        "math/math.qbs"
+        "math/math.qbs",
+        "byte_array/byte_array.qbs"
     ]
 }

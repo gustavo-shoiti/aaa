@@ -2,11 +2,7 @@
 #define DEEP_CORE_DETAIL_BYTE_ARRAY_DATA_HPP_INCLUDED
 
 #include "deep/core/config.hpp"
-
 #include "deep/core/byte_array.hpp"
-#include "deep/core/math.hpp"
-
-#include <limits>
 
 namespace deep {
 namespace core {
@@ -36,10 +32,6 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN byte_array_data
 };
 
 namespace byte_array_impl {
-
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN data {
-    deep::core::detail::byte_array_data * ptr_;
-};
 
 DEEPBASE_CORE_VISIBILITY_HIDDEN byte_array_data *allocate_empty() noexcept __attribute__((warn_unused_result));
 DEEPBASE_CORE_VISIBILITY_HIDDEN byte_array_data *allocate_copy(const byte_array_data *other) __attribute__((warn_unused_result));

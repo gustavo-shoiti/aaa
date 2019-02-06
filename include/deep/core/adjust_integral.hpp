@@ -23,47 +23,49 @@ private:
     };
 
     template <typename LHS, typename RHS, bool LHSIsSigned = std::is_signed<LHS>::value,
-                                          bool RHSIsSigned = std::is_signed<RHS>::value> struct safe_less_than;
+                                          bool RHSIsSigned = std::is_signed<RHS>::value>
+    struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE safe_less_than;
 
     template <typename LHS, typename RHS, bool LHSIsSigned = std::is_signed<LHS>::value,
-                                          bool RHSIsSigned = std::is_signed<RHS>::value> struct safe_greater_than;
+                                          bool RHSIsSigned = std::is_signed<RHS>::value>
+    struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE safe_greater_than;
 
 public:
     template <typename Target, typename Source> struct source_type_property_getter;
 
     template <typename Target, typename Source>
-    static Target execute(Source n, source_type_property::always_fit) noexcept;
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static Target execute(Source n, source_type_property::always_fit) noexcept;
 
     template <typename Target, typename Source>
-    static Target execute(Source n, source_type_property::can_be_less) noexcept;
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static Target execute(Source n, source_type_property::can_be_less) noexcept;
 
     template <typename Target, typename Source>
-    static Target execute(Source n, source_type_property::can_be_greater) noexcept;
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static Target execute(Source n, source_type_property::can_be_greater) noexcept;
 
     template <typename Target, typename Source>
-    static Target execute(Source n, source_type_property::can_be_less_and_greater) noexcept;
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static Target execute(Source n, source_type_property::can_be_less_and_greater) noexcept;
 };
 
 template <typename LHS, typename RHS>
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, true, true>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE deep::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, true, true>
 {
-    static inline bool execute(LHS a, RHS b) noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static inline bool execute(LHS a, RHS b) noexcept {
         return a < b;
     }
 };
 
 template <typename LHS, typename RHS>
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, false, false>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE deep::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, false, false>
 {
-    static inline bool execute(LHS a, RHS b) noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static inline bool execute(LHS a, RHS b) noexcept {
         return a < b;
     }
 };
 
 template <typename LHS, typename RHS>
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, true, false>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE deep::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, true, false>
 {
-    static inline bool execute(LHS a, RHS b) noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static inline bool execute(LHS a, RHS b) noexcept {
         if(a < 0)
             return true;
 
@@ -72,9 +74,9 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::detail::adjust_integral_impl:
 };
 
 template <typename LHS, typename RHS>
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, false, true>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE deep::core::detail::adjust_integral_impl::safe_less_than<LHS, RHS, false, true>
 {
-    static inline bool execute(LHS a, RHS b) noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static inline bool execute(LHS a, RHS b) noexcept {
         if(b < 0)
             return false;
 
@@ -83,25 +85,25 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::detail::adjust_integral_impl:
 };
 
 template <typename LHS, typename RHS>
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, true, true>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE deep::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, true, true>
 {
-    static inline bool execute(LHS a, RHS b) noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static inline bool execute(LHS a, RHS b) noexcept {
         return a > b;
     }
 };
 
 template <typename LHS, typename RHS>
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, false, false>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE deep::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, false, false>
 {
-    static inline bool execute(LHS a, RHS b) noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static inline bool execute(LHS a, RHS b) noexcept {
         return a > b;
     }
 };
 
 template <typename LHS, typename RHS>
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, true, false>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE deep::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, true, false>
 {
-    static inline bool execute(LHS a, RHS b) noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static inline bool execute(LHS a, RHS b) noexcept {
         if(a < 0)
             return false;
 
@@ -110,9 +112,9 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::detail::adjust_integral_impl:
 };
 
 template <typename LHS, typename RHS>
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, false, true>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE deep::core::detail::adjust_integral_impl::safe_greater_than<LHS, RHS, false, true>
 {
-    static inline bool execute(LHS a, RHS b) noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static inline bool execute(LHS a, RHS b) noexcept {
         if(b < 0)
             return true;
 
@@ -121,7 +123,7 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::detail::adjust_integral_impl:
 };
 
 template <typename Target, typename Source>
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::detail::adjust_integral_impl::source_type_property_getter
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE deep::core::detail::adjust_integral_impl::source_type_property_getter
 {
     typedef typename std::conditional<
                 deep::core::detail::integral_traits::may_be_less_than<Source, Target>::value && deep::core::detail::integral_traits::may_be_greater_than<Source, Target>::value,
@@ -139,14 +141,14 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::detail::adjust_integral_impl:
 };
 
 template <typename Target, typename Source>
-DEEPBASE_CORE_VISIBILITY_HIDDEN
+DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
 inline Target deep::core::detail::adjust_integral_impl::execute(Source n, deep::core::detail::adjust_integral_impl::source_type_property::always_fit) noexcept
 {
     return n;
 }
 
 template <typename Target, typename Source>
-DEEPBASE_CORE_VISIBILITY_HIDDEN
+DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
 inline Target deep::core::detail::adjust_integral_impl::execute(Source n, deep::core::detail::adjust_integral_impl::source_type_property::can_be_less) noexcept
 {
     if(deep::core::detail::adjust_integral_impl::safe_less_than<Source, Target>::execute(n, std::numeric_limits<Target>::lowest()))
@@ -156,7 +158,7 @@ inline Target deep::core::detail::adjust_integral_impl::execute(Source n, deep::
 }
 
 template <typename Target, typename Source>
-DEEPBASE_CORE_VISIBILITY_HIDDEN
+DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
 inline Target deep::core::detail::adjust_integral_impl::execute(Source n, deep::core::detail::adjust_integral_impl::source_type_property::can_be_greater) noexcept
 {
     if(deep::core::detail::adjust_integral_impl::safe_greater_than<Source, Target>::execute(n, std::numeric_limits<Target>::max()))
@@ -166,7 +168,7 @@ inline Target deep::core::detail::adjust_integral_impl::execute(Source n, deep::
 }
 
 template <typename Target, typename Source>
-DEEPBASE_CORE_VISIBILITY_HIDDEN
+DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
 inline Target deep::core::detail::adjust_integral_impl::execute(Source n, deep::core::detail::adjust_integral_impl::source_type_property::can_be_less_and_greater) noexcept
 {
     if(deep::core::detail::adjust_integral_impl::safe_less_than<Source, Target>::execute(n, std::numeric_limits<Target>::lowest()))
@@ -180,7 +182,7 @@ inline Target deep::core::detail::adjust_integral_impl::execute(Source n, deep::
 } /* detail */
 
 template <typename Target, typename Source>
-DEEPBASE_CORE_VISIBILITY_HIDDEN
+DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE
 inline typename std::enable_if<
                     std::is_integral<Target>::value &&
                     std::is_integral<Source>::value,

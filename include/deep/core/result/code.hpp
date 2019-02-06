@@ -10,14 +10,14 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace result {
 
 template <typename Category, int Value>
-class DEEPBASE_CORE_VISIBILITY_TEMPLATECLASS code
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE code
 {
 public:
-    static const Category &get_category() noexcept(noexcept(Category::instance())) {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static const Category &get_category() noexcept(noexcept(Category::instance())) {
         return Category::instance();
     }
 
-    static constexpr int get_value() noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static constexpr int get_value() noexcept {
         return Value;
     }
 };

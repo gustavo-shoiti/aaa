@@ -1,15 +1,19 @@
 #include "deep/core/byte_array.hpp"
 #include "deep/core/math.hpp"
 #include "deep/core/adjust_integral.hpp"
-
 #include "deep/core/detail/byte_array_data.hpp"
 
 #include <limits>
 #include <memory>
 #include <cstdlib>
+#include <cstring>
 
-deep::core::byte_array::byte_array() noexcept(noexcept(std::is_nothrow_constructible<deep::core::detail::byte_array_impl::data, deep::core::detail::byte_array_data*>::value))
-    : impl_(deep::core::in_place_t(), deep::core::detail::byte_array_impl::data{deep::core::detail::byte_array_impl::allocate_empty()})
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::byte_array::impl_data {
+    deep::core::detail::byte_array_data *ptr_;
+};
+
+deep::core::byte_array::byte_array() noexcept
+    : impl_(deep::core::in_place_t(), deep::core::byte_array::impl_data{deep::core::detail::byte_array_impl::allocate_empty()})
 {
 }
 
@@ -29,21 +33,25 @@ deep::core::byte_array::byte_array(std::initializer_list<unsigned char> ilist)
 {
 }
 
-deep::core::byte_array::byte_array(deep::core::byte_array &&other) noexcept(noexcept(std::is_nothrow_move_constructible<deep::core::detail::byte_array_impl::data>::value))
+deep::core::byte_array::byte_array(const char *str)
+    : byte_array()
+{
+    this->assign(str);
+}
+
+deep::core::byte_array::byte_array(deep::core::byte_array &&other) noexcept
     : byte_array()
 {
     this->swap(other);
 }
 
 deep::core::byte_array::byte_array(const deep::core::byte_array &other)
-    : impl_(deep::core::in_place_t(), deep::core::detail::byte_array_impl::data{deep::core::detail::byte_array_impl::allocate_copy(other.impl_->ptr_)})
+    : impl_(deep::core::in_place_t(), deep::core::byte_array::impl_data{deep::core::detail::byte_array_impl::allocate_copy(other.impl_->ptr_)})
 {
 }
 
 deep::core::byte_array::~byte_array()
 {
-    /* pode ser passado para byte_array_impl::data */
-    /* e aqui ficar "= default;"*/
     deep::core::detail::byte_array_impl::deallocate(this->impl_->ptr_);
 }
 
@@ -259,6 +267,12 @@ deep::core::byte_array &deep::core::byte_array::operator=(const deep::core::byte
     return *this;
 }
 
+deep::core::byte_array &deep::core::byte_array::operator=(const char *str)
+{
+    this->assign(str);
+    return *this;
+}
+
 deep::core::byte_array &deep::core::byte_array::operator=(std::initializer_list<unsigned char> ilist)
 {
     this->assign(ilist.begin(), ilist.end());
@@ -275,6 +289,16 @@ deep::core::byte_array::const_reference deep::core::byte_array::operator[](deep:
     return this->data()[pos];
 }
 
+void deep::core::byte_array::assign(const char *str)
+{
+    this->assign(str, std::strlen(str));
+}
+
+void deep::core::byte_array::assign(const char *str, std::size_t size)
+{
+    this->assign(str, str + size);
+}
+
 void deep::core::byte_array::assign(const char *first, const char *last)
 {
     this->assign(reinterpret_cast<deep::core::byte_array::const_pointer>(first),
@@ -287,6 +311,16 @@ void deep::core::byte_array::assign(deep::core::byte_array::const_pointer first,
 
     deep::core::detail::byte_array_impl::resize(this->impl_->ptr_, new_size);
     deep::core::detail::byte_array_impl::copy(this->impl_->ptr_, first, last);
+}
+
+deep::core::byte_array::iterator deep::core::byte_array::insert(deep::core::byte_array::const_iterator pos, const char *str)
+{
+    return this->insert(pos, str, std::strlen(str));
+}
+
+deep::core::byte_array::iterator deep::core::byte_array::insert(deep::core::byte_array::const_iterator pos, const char *str, std::size_t size)
+{
+    return this->insert(pos, str, str + size);
 }
 
 deep::core::byte_array::iterator deep::core::byte_array::insert(deep::core::byte_array::const_iterator pos, const char *first, const char *last)

@@ -14,17 +14,17 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace detail {
 
 template <typename T>
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN is_numeric_type_impl : std::integral_constant<bool, std::is_integral<T>::value &&
-                                                                                           !std::is_same<T, bool>::value &&
-                                                                                           !std::is_same<T, char>::value &&
-                                                                                           !std::is_same<T, char16_t>::value &&
-                                                                                           !std::is_same<T, char32_t>::value &&
-                                                                                           !std::is_same<T, wchar_t>::value>
+struct is_numeric_type_impl : std::integral_constant<bool, std::is_integral<T>::value &&
+                                                           !std::is_same<T, bool>::value &&
+                                                           !std::is_same<T, char>::value &&
+                                                           !std::is_same<T, char16_t>::value &&
+                                                           !std::is_same<T, char32_t>::value &&
+                                                           !std::is_same<T, wchar_t>::value>
 {
 };
 
 template <typename T>
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN is_numeric_type : deep::core::detail::is_numeric_type_impl<deep::core::remove_cvref_t<T>> {};
+struct is_numeric_type : deep::core::detail::is_numeric_type_impl<deep::core::remove_cvref_t<T>> {};
 
 } /* detail */
 
@@ -46,6 +46,7 @@ public:
 };
 
 template <typename T>
+DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE
 inline typename std::enable_if<
                     deep::core::detail::is_numeric_type<T>::value && std::is_unsigned<T>::value,
                     std::string
@@ -70,7 +71,7 @@ inline typename std::enable_if<
 }
 
 template <typename T>
-DEEPBASE_CORE_VISIBILITY_HIDDEN
+DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE
 inline typename std::enable_if<
                     deep::core::detail::is_numeric_type<T>::value && std::is_unsigned<T>::value,
                     T

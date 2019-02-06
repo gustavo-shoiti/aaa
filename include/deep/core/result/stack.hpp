@@ -88,25 +88,25 @@ private:
 };
 
 template <typename Category, int Value>
-inline bool operator==(const deep::core::result::stack &rs, deep::core::result::code<Category, Value> sc) noexcept
+DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline bool operator==(const deep::core::result::stack &rs, deep::core::result::code<Category, Value> sc) noexcept
 {
     return rs.get_value() == sc.get_value() && rs.get_category() == sc.get_category();
 }
 
 template <typename Category, int Value>
-inline bool operator==(deep::core::result::code<Category, Value> sc, const deep::core::result::stack &rs) noexcept
+DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline bool operator==(deep::core::result::code<Category, Value> sc, const deep::core::result::stack &rs) noexcept
 {
     return rs == sc;
 }
 
 template <typename Category, int Value>
-inline bool operator!=(const deep::core::result::stack &rs, deep::core::result::code<Category, Value> sc) noexcept
+DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline bool operator!=(const deep::core::result::stack &rs, deep::core::result::code<Category, Value> sc) noexcept
 {
     return !(rs == sc);
 }
 
 template <typename Category, int Value>
-inline bool operator!=(deep::core::result::code<Category, Value> sc, const deep::core::result::stack &rs) noexcept
+DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline bool operator!=(deep::core::result::code<Category, Value> sc, const deep::core::result::stack &rs) noexcept
 {
     return !(sc == rs);
 }
@@ -211,25 +211,25 @@ private:
 };
 
 template <typename Category, int Value>
-inline bool operator==(const deep::core::result::stack::item &i, deep::core::result::code<Category, Value> sc) noexcept
+DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline bool operator==(const deep::core::result::stack::item &i, deep::core::result::code<Category, Value> sc) noexcept
 {
     return i.get_value() == sc.get_value() && i.get_category() == sc.get_category();
 }
 
 template <typename Category, int Value>
-inline bool operator==(deep::core::result::code<Category, Value> sc, const deep::core::result::stack::item &i) noexcept
+DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline bool operator==(deep::core::result::code<Category, Value> sc, const deep::core::result::stack::item &i) noexcept
 {
     return i == sc;
 }
 
 template <typename Category, int Value>
-inline bool operator!=(const deep::core::result::stack::item &i, deep::core::result::code<Category, Value> sc) noexcept
+DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline bool operator!=(const deep::core::result::stack::item &i, deep::core::result::code<Category, Value> sc) noexcept
 {
     return !(i == sc);
 }
 
 template <typename Category, int Value>
-inline bool operator!=(deep::core::result::code<Category, Value> sc, const deep::core::result::stack::item &i) noexcept
+DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline bool operator!=(deep::core::result::code<Category, Value> sc, const deep::core::result::stack::item &i) noexcept
 {
     return !(sc == i);
 }
