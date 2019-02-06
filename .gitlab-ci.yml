@@ -1,0 +1,116 @@
+stages:
+  - build
+  - test
+
+.build-base: &build-base
+  stage: build
+  tags:
+    - linux
+  script:
+    - export DEEP_QBS_INSTALL_DIR=/tmp/qbs-install
+    - export DEEP_QBS_SETTINGS_DIR=${DEEP_WORKDIR_PATH}/qbs-settings
+    - export DEEP_TEST_REPORT_DIR=${DEEP_WORKDIR_PATH}/test-reports
+    - export PATH=${DEEP_QBS_INSTALL_DIR}/bin:${PATH}
+    - apt-get update -y
+    - apt-get upgrade -y
+    - apt-get install -y wget libgl1 libglib2.0-0 xz-utils git
+    - apt-get install -y pkg-config ${DEEP_COMPILER_PACKAGE_NAME} libgtest-dev libssl-dev libxml2-dev libcurl4-openssl-dev libarchive-dev libsystemd-dev
+    - mkdir -p /opt/sgsistemas/share/deep
+    - git clone -b master http://gitlab-ci-token:${CI_JOB_TOKEN}@192.168.1.246/deep/qbs-scripts.git /opt/sgsistemas/share/deep/qbsscripts
+    - ${DEEP_QBS_COMPILER_COMMAND} -v
+    - mkdir -p ${DEEP_QBS_INSTALL_DIR}
+    - mkdir -p ${DEEP_QBS_SETTINGS_DIR}
+    - mkdir -p ${DEEP_TEST_REPORT_DIR}
+    - wget -q -O - http://files.deep.sgsistemas.localnet/qtcreator-${DEEP_ARCHITECTURE_NAME}.tar.xz | tar -xJf - -C ${DEEP_QBS_INSTALL_DIR} --strip-components=1
+    - qbs setup-toolchains --settings-dir ${DEEP_QBS_SETTINGS_DIR} --type ${DEEP_QBS_TOOLCHAIN_TYPE} ${DEEP_QBS_COMPILER_COMMAND} ${DEEP_QBS_PROFILE_NAME}
+    - qbs config --settings-dir ${DEEP_QBS_SETTINGS_DIR} preferences.qbsSearchPaths '[ "/opt/sgsistemas/share/deep/qbsscripts", "/opt/sgsistemas/share/sgbsys/addons/qbs" ]'
+    - qbs config --settings-dir ${DEEP_QBS_SETTINGS_DIR} preferences.defaultBuildDirectory "${DEEP_WORKDIR_PATH}"
+    - qbs config --settings-dir ${DEEP_QBS_SETTINGS_DIR} profiles.${DEEP_QBS_PROFILE_NAME}.qbs.architecture ${DEEP_ARCHITECTURE_NAME_FOR_QBS}
+    - qbs config --settings-dir ${DEEP_QBS_SETTINGS_DIR} profiles.${DEEP_QBS_PROFILE_NAME}.qbs.buildVariant release
+    - qbs config --settings-dir ${DEEP_QBS_SETTINGS_DIR} profiles.${DEEP_QBS_PROFILE_NAME}.qbs.debugInformation true
+    - qbs config --settings-dir ${DEEP_QBS_SETTINGS_DIR} profiles.${DEEP_QBS_PROFILE_NAME}.sgbsys.buildconfig.enableTests true
+    - qbs config --settings-dir ${DEEP_QBS_SETTINGS_DIR} --list
+    - qbs build --settings-dir ${DEEP_QBS_SETTINGS_DIR} --command-echo-mode command-line -f deepbase.qbs modules.sgbsys.autotest.outputReportDir:${DEEP_TEST_REPORT_DIR} modules.qbs.installRoot:${DEEP_WORKDIR_PATH}/install-root config:qbs-build profile:${DEEP_QBS_PROFILE_NAME}
+    - qbs build --products deep-base-autotest-runner --keep-going --settings-dir ${DEEP_QBS_SETTINGS_DIR} --command-echo-mode command-line -f deepbase.qbs modules.sgbsys.autotest.outputReportDir:${DEEP_TEST_REPORT_DIR} modules.qbs.installRoot:${DEEP_WORKDIR_PATH}/install-root config:qbs-build profile:${DEEP_QBS_PROFILE_NAME}
+    - find ${DEEP_WORKDIR_PATH}
+  artifacts:
+    reports:
+      junit: $DEEP_WORKDIR_PATH/test-reports/*.xml
+
+build-amd64-debian_unstable-gcc:
+  <<: *build-base
+  image: 192.168.1.246:62104/deep/ci/images/debian:unstable-amd64
+  variables:
+    DEEP_ARCHITECTURE_NAME: "amd64"
+    DEEP_ARCHITECTURE_NAME_FOR_QBS: "x86_64"
+    DEEP_DISTRIBUTION_NAME: "debian-sid"
+    DEEP_QBS_TOOLCHAIN_TYPE: "gcc"
+    DEEP_QBS_COMPILER_COMMAND: "g++"
+    DEEP_QBS_PROFILE_NAME: "gcc-profile"
+    DEEP_COMPILER_PACKAGE_NAME: "g++"
+    DEEP_WORKDIR_PATH: "$CI_PROJECT_DIR/debian-unstable-amd64-gcc"
+
+build-amd64-debian_unstable-clang:
+  <<: *build-base
+  image: 192.168.1.246:62104/deep/ci/images/debian:unstable-amd64
+  variables:
+    DEEP_ARCHITECTURE_NAME: "amd64"
+    DEEP_ARCHITECTURE_NAME_FOR_QBS: "x86_64"
+    DEEP_DISTRIBUTION_NAME: "debian-sid"
+    DEEP_QBS_TOOLCHAIN_TYPE: "clang"
+    DEEP_QBS_COMPILER_COMMAND: "clang++"
+    DEEP_QBS_PROFILE_NAME: "clang-profile"
+    DEEP_COMPILER_PACKAGE_NAME: "clang"
+    DEEP_WORKDIR_PATH: "$CI_PROJECT_DIR/debian-unstable-amd64-clang"
+
+build-amd64-ubuntu_bionic-gcc:
+  <<: *build-base
+  image: 192.168.1.246:62104/deep/ci/images/ubuntu:bionic-amd64
+  variables:
+    DEEP_ARCHITECTURE_NAME: "amd64"
+    DEEP_ARCHITECTURE_NAME_FOR_QBS: "x86_64"
+    DEEP_DISTRIBUTION_NAME: "ubuntu-bionic"
+    DEEP_QBS_TOOLCHAIN_TYPE: "gcc"
+    DEEP_QBS_COMPILER_COMMAND: "g++"
+    DEEP_QBS_PROFILE_NAME: "gcc-profile"
+    DEEP_COMPILER_PACKAGE_NAME: "g++"
+    DEEP_WORKDIR_PATH: "$CI_PROJECT_DIR/ubuntu-bionic-amd64-gcc"
+
+#build-amd64-ubuntu_bionic-clang:
+#  <<: *build-base
+#  image: 192.168.1.246:62104/deep/ci/images/ubuntu:bionic-amd64
+#  variables:
+#    DEEP_ARCHITECTURE_NAME: "amd64"
+#    DEEP_ARCHITECTURE_NAME_FOR_QBS: "x86_64"
+#    DEEP_DISTRIBUTION_NAME: "ubuntu-bionic"
+#    DEEP_QBS_TOOLCHAIN_TYPE: "clang"
+#    DEEP_QBS_COMPILER_COMMAND: "clang++-7"
+#    DEEP_QBS_PROFILE_NAME: "clang-profile"
+#    DEEP_COMPILER_PACKAGE_NAME: "clang-7"
+#    DEEP_WORKDIR_PATH: "$CI_PROJECT_DIR/ubuntu-bionic-amd64-clang"
+
+build-amd64-ubuntu_xenial-gcc:
+  <<: *build-base
+  image: 192.168.1.246:62104/deep/ci/images/ubuntu:xenial-amd64
+  variables:
+    DEEP_ARCHITECTURE_NAME: "amd64"
+    DEEP_ARCHITECTURE_NAME_FOR_QBS: "x86_64"
+    DEEP_DISTRIBUTION_NAME: "ubuntu-xenial"
+    DEEP_QBS_TOOLCHAIN_TYPE: "gcc"
+    DEEP_QBS_COMPILER_COMMAND: "g++"
+    DEEP_QBS_PROFILE_NAME: "gcc-profile"
+    DEEP_COMPILER_PACKAGE_NAME: "g++"
+    DEEP_WORKDIR_PATH: "$CI_PROJECT_DIR/ubuntu-xenial-amd64-gcc"
+
+#build-amd64-ubuntu_xenial-clang:
+#  <<: *build-base
+#  image: 192.168.1.246:62104/deep/ci/images/ubuntu:xenial-amd64
+#  variables:
+#    DEEP_ARCHITECTURE_NAME: "amd64"
+#    DEEP_ARCHITECTURE_NAME_FOR_QBS: "x86_64"
+#    DEEP_DISTRIBUTION_NAME: "ubuntu-xenial"
+#    DEEP_QBS_TOOLCHAIN_TYPE: "clang"
+#    DEEP_QBS_COMPILER_COMMAND: "clang++-6.0"
+#    DEEP_QBS_PROFILE_NAME: "clang-profile"
+#    DEEP_COMPILER_PACKAGE_NAME: "clang-6"
+#    DEEP_WORKDIR_PATH: "$CI_PROJECT_DIR/ubuntu-xenial-amd64-clang"
