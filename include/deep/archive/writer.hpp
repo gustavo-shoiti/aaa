@@ -73,12 +73,12 @@ DEEPBASE_VERSIONNAMESPACE_END
 
 namespace std {
 
-inline void swap(deep::archive::writer &a, deep::archive::writer &b) noexcept(noexcept(a.swap(b)))
+DEEPBASE_ARCHIVE_VISIBILITY_HIDDEN inline void swap(deep::archive::writer &a, deep::archive::writer &b) noexcept(noexcept(a.swap(b)))
 {
     a.swap(b);
 }
 
-inline void swap(deep::archive::entry_writer &a, deep::archive::entry_writer &b) noexcept(noexcept(a.swap(b)))
+DEEPBASE_ARCHIVE_VISIBILITY_HIDDEN inline void swap(deep::archive::entry_writer &a, deep::archive::entry_writer &b) noexcept(noexcept(a.swap(b)))
 {
     a.swap(b);
 }
