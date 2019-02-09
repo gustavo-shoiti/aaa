@@ -99,7 +99,15 @@ public:
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(xmlOutputBufferClose)
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(xmlXPathFreeNodeSet)
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(xmlC14NExecute)
-    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(initGenericErrorDefaultFunc)
+
+    /*
+    * Esta função está separada para evitar um warning (tratado como erro) do
+    * GCC >= 6.0 que informa que os atributos da ::xmlGenericErrorFunc() serão ignorados
+    * no template.
+    */
+    inline void initGenericErrorDefaultFunc(::xmlGenericErrorFunc *f) const noexcept {
+        this->run_set_init_generic_error_func(f);
+    }
 
     inline void xmlFree(void *mem) const noexcept {
         this->run_xml_free_function(mem);
@@ -116,6 +124,7 @@ private:
     /* */
 
     void run_xml_free_function(void *mem) const noexcept;
+    void run_set_init_generic_error_func(::xmlGenericErrorFunc *f) const noexcept;
     void *get_function_pointer(const std::string &name) const noexcept;
 
     deep::core::pimpl::container<deep::launcher::libxml2::detail::functions_data> impl_;

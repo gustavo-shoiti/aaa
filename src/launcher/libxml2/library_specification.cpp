@@ -71,11 +71,11 @@ void deep::launcher::libxml2::library_specification::data::global_initialize(dee
     DEEPLAUNCHER_LIBXML2_ADD_FUNCTION(xmlOutputBufferClose);
     DEEPLAUNCHER_LIBXML2_ADD_FUNCTION(xmlXPathFreeNodeSet);
     DEEPLAUNCHER_LIBXML2_ADD_FUNCTION(xmlC14NExecute);
-    DEEPLAUNCHER_LIBXML2_ADD_FUNCTION(initGenericErrorDefaultFunc);
 
 #undef DEEPLAUNCHER_LIBXML2_ADD_FUNCTION
 
     deep::launcher::libxml2::detail::functions_data::set_free_func(this->functions_, &xmlFree);
+    deep::launcher::libxml2::detail::functions_data::set_init_generic_error_default_func(this->functions_, &::initGenericErrorDefaultFunc);
 
     ::xmlInitParser();
 }
