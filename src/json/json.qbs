@@ -8,6 +8,16 @@ SGBSysCppDynamicLibrary {
 
     name: "lib-deep-json"
 
+    cpp.includePaths: ["bundled/rapidjson/include"]
+    cpp.cxxFlags: {
+        if(qbs.toolchain.contains("gcc") && !qbs.toolchain.contains("clang")) {
+            if(cpp.compilerVersionMajor >= 8)
+                return base.concat("-Wno-error=class-memaccess");
+        }
+
+        return base;
+    }
+
     Export {
         Depends { name: "lib-deep-core" }
     }
@@ -56,7 +66,5 @@ SGBSysCppDynamicLibrary {
         ]
 
     }
-
-    cpp.includePaths: ["bundled/rapidjson/include"]
 }
 
