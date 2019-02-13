@@ -11,6 +11,8 @@ SGBSysTestProject {
         "variant/variant.qbs",
         "math/math.qbs",
         "byte_array/byte_array.qbs",
-        "string_view/string_view.qbs"
+        "string_view/string_view.qbs",
+        "string_converter/string_converter.qbs",
+        "text_formatter/text_formatter.qbs"
     ]
 }

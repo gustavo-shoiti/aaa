@@ -3,7 +3,7 @@
 
 #include "deep/core/variant.hpp"
 #include "deep/core/binary_encoding.hpp"
-#include "deep/core/string_form.hpp"
+#include "deep/core/text_formatter.hpp"
 
 #include "deep/xml/document.hpp"
 #include "deep/xml/element.hpp"
@@ -81,11 +81,7 @@ deep::core::byte_array execute_impl(transform_algorithm method, const deep::core
         return execute_enveloped_signature(input, rs);
     }
 
-    std::string str_method;
-    if (deep::core::to_string(str_method, static_cast<int>(method)) != deep::core::formatter_status::success)
-        str_method = "?";
-
-    rs.assign(deep::cryptography::xml::method_result_code::invalid_value_t(), "transform", str_method);
+    rs.assign(deep::cryptography::xml::method_result_code::invalid_value_t(), "transform", deep::core::format("{0}", static_cast<int>(method)));
     return {};
 }
 

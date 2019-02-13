@@ -175,30 +175,30 @@ deep::core::datetime &deep::core::datetime::operator=(deep::core::datetime &&oth
 namespace {
 
 template <typename T>
-deep::core::formatter_status get_value(deep::core::chars_formatter<T> fmt, char *ptr, std::size_t &begin, std::size_t &end, T value)
+deep::core::converter_status get_value(deep::core::chars_converter<T> fmt, char *ptr, std::size_t &begin, std::size_t &end, T value)
 {
-    deep::core::formatter_status fs;
+    deep::core::converter_status cs;
     std::size_t size = end - begin;
 
-    fs = deep::core::to_chars(fmt, &ptr[begin], size, value);
-    if (fs != deep::core::formatter_status::success) {
+    cs = deep::core::to_chars(fmt, &ptr[begin], size, value);
+    if (cs != deep::core::converter_status::success) {
         end = size + begin;
-        return fs;
+        return cs;
     }
 
     begin += size;
-    return deep::core::formatter_status::success;
+    return deep::core::converter_status::success;
 }
 
 template <typename T>
-deep::core::formatter_status get_value(char *ptr, std::size_t &begin, std::size_t &end, T value)
+deep::core::converter_status get_value(char *ptr, std::size_t &begin, std::size_t &end, T value)
 {
-    return get_value(deep::core::chars_formatter<T>{}, ptr, begin, end, value);
+    return get_value(deep::core::chars_converter<T>{}, ptr, begin, end, value);
 }
 
 }
 
-deep::core::formatter_status deep::core::chars_formatter<deep::core::datetime>::make_chars(char *buffer, std::size_t &buffer_size, deep::core::datetime datetime)
+deep::core::converter_status deep::core::chars_converter<deep::core::datetime>::make_chars(char *buffer, std::size_t &buffer_size, deep::core::datetime datetime)
 {
     /* https://tools.ietf.org/html/rfc3339 */
 
@@ -209,15 +209,15 @@ deep::core::formatter_status deep::core::chars_formatter<deep::core::datetime>::
     deep::core::time time = datetime.get_time();
     time.set_milliseconds(0);
 
-    deep::core::formatter_status fs;
-    fs = get_value(str, index, end, datetime.get_date());
-    if (fs != deep::core::formatter_status::success)
-        return fs;
+    deep::core::converter_status cs;
+    cs = get_value(str, index, end, datetime.get_date());
+    if (cs != deep::core::converter_status::success)
+        return cs;
 
     str[index++] = 'T';
-    fs = get_value(str, index, end, time);
-    if (fs != deep::core::formatter_status::success)
-        return fs;
+    cs = get_value(str, index, end, time);
+    if (cs != deep::core::converter_status::success)
+        return cs;
 
     if(datetime.get_offset() == 0) {
         str[index++] = 'Z';
@@ -233,32 +233,32 @@ deep::core::formatter_status deep::core::chars_formatter<deep::core::datetime>::
             uoff = static_cast<unsigned int>(datetime.get_offset());
         }
 
-        deep::core::chars_formatter<unsigned int> fmt;
+        deep::core::chars_converter<unsigned int> fmt;
         fmt.minimum_ = 2;
         fmt.maximum_ = 2;
 
         uoff /= 60;
-        fs = get_value(fmt, str, index, end, uoff / 60);
-        if (fs != deep::core::formatter_status::success)
-            return fs;
+        cs = get_value(fmt, str, index, end, uoff / 60);
+        if (cs != deep::core::converter_status::success)
+            return cs;
 
         str[index++] = ':';
-        fs = get_value(fmt, str, index, end, uoff % 60);
-        if (fs != deep::core::formatter_status::success)
-            return fs;
+        cs = get_value(fmt, str, index, end, uoff % 60);
+        if (cs != deep::core::converter_status::success)
+            return cs;
     }
 
     if (index > buffer_size) {
         buffer_size = index;
-        return deep::core::formatter_status::insufficient_buffer;
+        return deep::core::converter_status::insufficient_buffer;
     }
 
     std::memcpy(buffer, str, index);
     buffer_size = index;
-    return deep::core::formatter_status::success;
+    return deep::core::converter_status::success;
 }
 
-deep::core::formatter_status deep::core::value_formatter<deep::core::datetime>::make_value(const char *str, std::size_t size, deep::core::datetime &datetime)
+deep::core::converter_status deep::core::value_converter<deep::core::datetime>::make_value(deep::core::datetime &datetime, const char *str, std::size_t size)
 {
     static const deep::core::datetime invalid_dt{{0,0,0},{0,0,0},0};
 
@@ -267,19 +267,19 @@ deep::core::formatter_status deep::core::value_formatter<deep::core::datetime>::
 
     if(!std::regex_match(str, str + size, dt_match, dt_regex)) {
         datetime = invalid_dt;
-        return deep::core::formatter_status::unsupported_argument;
+        return deep::core::converter_status::unsupported_argument;
     }
 
-    deep::core::formatter_status fs;
+    deep::core::converter_status cs;
     deep::core::date d;
-    fs = deep::core::from_chars(dt_match[1].str().data(), dt_match[1].str().size(), d);
-    if (fs != deep::core::formatter_status::success)
-        return fs;
+    cs = deep::core::from_chars(d, dt_match[1].str().data(), dt_match[1].str().size());
+    if (cs != deep::core::converter_status::success)
+        return cs;
 
     deep::core::time t;
-    fs = deep::core::from_chars(dt_match[2].str().data(), dt_match[2].str().size(), t);
-    if (fs != deep::core::formatter_status::success)
-        return fs;
+    cs = deep::core::from_chars(t, dt_match[2].str().data(), dt_match[2].str().size());
+    if (cs != deep::core::converter_status::success)
+        return cs;
 
     const std::string off_str = dt_match[3];
 
@@ -299,5 +299,5 @@ deep::core::formatter_status deep::core::value_formatter<deep::core::datetime>::
     }
 
     datetime = deep::core::datetime{d, t, off_int};
-    return deep::core::formatter_status::success;
+    return deep::core::converter_status::success;
 }

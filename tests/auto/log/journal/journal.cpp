@@ -4,8 +4,6 @@
 #include "deep/log/entry.hpp"
 #include "deep/log/initialization.hpp"
 
-#include "deep/core/string_form.hpp"
-
 #include "gtest/gtest.h"
 
 TEST(JournalTest, GeralTest)
@@ -21,32 +19,7 @@ TEST(JournalTest, GeralTest)
     unsigned long long int k = 123;
 
     deep::core::result::stack rs;
-    std::vector<std::string> backend = {"journal", "syslog"};
-
-    char ew[200]{};
-    std::size_t size = 200;
-
-    /* Default */
-    int a3 = 0;
-    deep::core::to_chars(ew, size, a3);
-
-    /* Base diferente */
-    a3 = 021654;
-    auto s = deep::core::chars_formatter<int>();
-//    s.base_ = 8;
-    s.minimum_ = 12;
-    s.make_chars(ew, size, a3);
-
-    /* Default */
-    deep::core::from_chars("-3333", 5, a3);
-
-    /* Base diferente */
-    auto ss = deep::core::value_formatter<int>();
-    ss.base_ = 8;
-    ss.make_value("021654", 6, a3);
-
-    std::string a32;
-    deep::core::to_string(a32, 123);
+    std::vector<std::string> backend = {"journal"};
 
     /* Inicializa lista de logs a serem utilizados */
     deep::log::initialize(backend, rs);
@@ -64,7 +37,7 @@ TEST(JournalTest, GeralTest)
     /* Verifica se a category possui permissao para escrever logs de erro */
     EXPECT_TRUE(category.is_error_enabled());
 
-    deep::log::error(category, "AI MDS QUEBROU TUDO!") << deep::log::make_argument("A", a)
+    deep::log::error(category, "AI {2} MDS QUEBROU {1} TUDO {0} {1} {2: 16| 10|}!", false, "quase", 2020) << deep::log::make_argument("A", a)
                                                        << deep::log::make_argument("B", b)
                                                        << deep::log::make_argument("B", c)
                                                        << deep::log::make_argument("B", f)

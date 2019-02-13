@@ -1,6 +1,6 @@
 #include "deep/log/detail/syslog.hpp"
 
-#include "deep/core/string_form.hpp"
+#include "deep/core/string_converter.hpp"
 
 #include <syslog.h>
 

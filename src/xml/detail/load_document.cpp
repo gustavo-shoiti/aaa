@@ -4,7 +4,7 @@
 #include "deep/xml/element.hpp"
 
 #include "deep/core/adjust_integral.hpp"
-#include "deep/core/string_form.hpp"
+#include "deep/core/text_formatter.hpp"
 
 #include <vector>
 
@@ -46,11 +46,7 @@ private:
 
         std::string cpp_str(buffer.begin(), buffer.end());
 
-        std::string str_sequence_value;
-        if (deep::core::to_string(str_sequence_value, sequence_value++) != deep::core::formatter_status::success)
-            str_sequence_value = "?";
-
-        libxml2_error_handler::rs_.begin()->set_argument("value-"+(str_sequence_value), cpp_str);
+        libxml2_error_handler::rs_.begin()->set_argument(deep::core::format("value-{0}", sequence_value++), cpp_str);
     }
 
     thread_local static deep::core::result::stack rs_;
