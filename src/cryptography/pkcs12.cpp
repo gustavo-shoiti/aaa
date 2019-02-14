@@ -13,6 +13,47 @@ namespace {
 
 struct pkcs12_impl
 {
+    pkcs12_impl(deep::cryptography::x509_certificate &&x, deep::cryptography::evp_private_key &&p, std::vector<deep::cryptography::x509_certificate> &&c)
+        : certificate_(std::move(x)),
+          private_key_(std::move(p)),
+          ca_(std::move(c))
+    {
+    }
+
+    pkcs12_impl(pkcs12_impl &&other)/* = default;*/
+        : certificate_(std::move(other.certificate_)),
+          private_key_(std::move(other.private_key_)),
+          ca_(std::move(other.ca_))
+    {
+    }
+
+    pkcs12_impl(const pkcs12_impl &other) /*= default;*/
+        : certificate_(other.certificate_),
+          private_key_(other.private_key_),
+          ca_(other.ca_)
+    {
+    }
+
+    ~pkcs12_impl() /*= default;*/ {}
+
+    pkcs12_impl &operator=(pkcs12_impl &&other) /*= default;*/
+    {
+        this->ca_ = std::move(other.ca_);
+        this->certificate_ = std::move(other.certificate_);
+        this->private_key_ = std::move(other.private_key_);
+
+        return *this;
+    }
+
+    pkcs12_impl &operator=(const pkcs12_impl &other) /*= default;*/
+    {
+        this->ca_ = other.ca_;
+        this->certificate_ = other.certificate_;
+        this->private_key_ = other.private_key_;
+
+        return *this;
+    }
+
     deep::cryptography::x509_certificate certificate_;
     deep::cryptography::evp_private_key private_key_;
     std::vector<deep::cryptography::x509_certificate> ca_;
@@ -146,12 +187,21 @@ deep::cryptography::pkcs12 deep::cryptography::pkcs12::from_byte_array(const dee
     return pkcs12;
 }
 
-deep::cryptography::pkcs12::pkcs12() = default;
-deep::cryptography::pkcs12::~pkcs12() = default;
-deep::cryptography::pkcs12::pkcs12(deep::cryptography::pkcs12 &&) = default;
-deep::cryptography::pkcs12::pkcs12(const deep::cryptography::pkcs12 &) = default;
-deep::cryptography::pkcs12& deep::cryptography::pkcs12::operator=(deep::cryptography::pkcs12 &&) = default;
-deep::cryptography::pkcs12& deep::cryptography::pkcs12::operator=(const deep::cryptography::pkcs12 &) = default;
+deep::cryptography::pkcs12::pkcs12() /*= default;*/ {}
+deep::cryptography::pkcs12::~pkcs12() /*= default;*/ {}
+deep::cryptography::pkcs12::pkcs12(deep::cryptography::pkcs12 &&other) /*= default;*/ : impl_(std::move(*other.impl_)) {}
+deep::cryptography::pkcs12::pkcs12(const deep::cryptography::pkcs12 &other) /*= default;*/ : impl_(*other.impl_) {}
+deep::cryptography::pkcs12& deep::cryptography::pkcs12::operator=(deep::cryptography::pkcs12 &&other) /*= default*/
+{
+    *this->impl_ = std::move(*other.impl_);
+    return *this;
+}
+
+deep::cryptography::pkcs12& deep::cryptography::pkcs12::operator=(const deep::cryptography::pkcs12 &other) /*= default*/
+{
+    *this->impl_ = *other.impl_;
+    return *this;
+}
 
 deep::cryptography::x509_certificate deep::cryptography::pkcs12::get_certificate() const
 {

@@ -115,14 +115,39 @@ inline X509 * X509_from_pem(const deep::core::byte_array &byte_array, deep::core
 struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::x509_certificate::data
 {
     data() : x509_(nullptr) {}
-    ~data() = default;
+    ~data() /*= default;*/ {}
 
-    data(data &&) noexcept = default;
-    data(const data &) = default;
-    data& operator=(data &&) noexcept = default;
-    data& operator=(const data &) = default;
+    data(data &&other) noexcept /*= default;*/
+        : x509_(std::move(other.x509_)),
+          not_after_(std::move(other.not_after_)),
+          not_before_(std::move(other.not_before_))
+    {
+    }
 
-    deep::cryptography::detail::openssl::x509 x509_;
+    data(const data &other) /*= default;*/
+        : x509_(other.x509_),
+          not_after_(other.not_after_),
+          not_before_(other.not_before_)
+    {
+    }
+
+    data& operator=(data &&other) noexcept /*= default;*/ {
+        this->x509_       = std::move(other.x509_);
+        this->not_after_  = std::move(other.not_after_);
+        this->not_before_ = std::move(other.not_before_);
+
+        return *this;
+    }
+
+    data& operator=(const data &other) /*= default;*/ {
+        this->x509_       = other.x509_;
+        this->not_after_  = other.not_after_;
+        this->not_before_ = other.not_before_;
+
+        return *this;
+    }
+
+    deep::cryptography::detail::openssl::x509 x509_{nullptr};
     deep::core::datetime not_after_;
     deep::core::datetime not_before_;
 };
@@ -167,12 +192,16 @@ deep::core::byte_array deep::cryptography::x509_certificate::to_byte_array(deep:
     return {};
 }
 
-deep::cryptography::x509_certificate::x509_certificate() = default;
-deep::cryptography::x509_certificate::~x509_certificate() = default;
+deep::cryptography::x509_certificate::x509_certificate() /*= default;*/ {}
+deep::cryptography::x509_certificate::~x509_certificate() /*= default;*/ {}
 //deep::cryptography::x509_certificate::x509_certificate(deep::cryptography::x509_certificate &&) noexcept = default;
-deep::cryptography::x509_certificate::x509_certificate(const deep::cryptography::x509_certificate &) = default;
+deep::cryptography::x509_certificate::x509_certificate(const deep::cryptography::x509_certificate &other) /*= default;*/ : impl_(*other.impl_) {}
 //deep::cryptography::x509_certificate &deep::cryptography::x509_certificate::operator=(deep::cryptography::x509_certificate &&) noexcept = default;
-deep::cryptography::x509_certificate &deep::cryptography::x509_certificate::operator=(const deep::cryptography::x509_certificate &) = default;
+deep::cryptography::x509_certificate &deep::cryptography::x509_certificate::operator=(const deep::cryptography::x509_certificate &other) /*= default;*/
+{
+    *this->impl_ = *other.impl_;
+    return *this;
+}
 
 deep::core::datetime deep::cryptography::x509_certificate::get_not_after() const
 {
