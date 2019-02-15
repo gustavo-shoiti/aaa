@@ -20,17 +20,18 @@ public:
         unsigned long size_;
     };
 
+    struct string_vector {
+        const char *ptr_;
+        std::size_t length_;
+    };
+
     virtual ~binary_encoding_algorithm_base();
 
     virtual std::string finalize_encoded_string(const std::string &encoded_string, const deep::core::byte_array &remaining_bytes) = 0;
     virtual deep::core::byte_array update_encoded_string(std::string &encoded_string, const data_vector *vec, unsigned int vec_size) = 0;
 
-    /*
-    * TODO: implementar decodifição
-    *
-    * virtual deepfw::core::byte_array finalize_decoded_data(const deepfw::core::byte_array &decoded_data, const std::string &remaining_string) = 0;
-    * virtual std::string update_decoded_data(deepfw::core::byte_array &decoded_data, const std::string *strings, unsigned int strings_size) = 0;
-    */
+    virtual deep::core::byte_array finalize_decoded_data(const deep::core::byte_array &decoded_data, const std::string &remaining_string) = 0;
+    virtual std::string update_decoded_data(deep::core::byte_array &decoded_data, const string_vector *vec, unsigned int vec_size) = 0;
 };
 
 DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::detail::binary_encoding_algorithm_base &get_binary_encoding_algorithm(deep::core::binary_encoding enc);

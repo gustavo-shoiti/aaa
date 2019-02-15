@@ -23,7 +23,6 @@ class DEEPBASE_CORE_VISIBILITY_CLASS binary_encoder
 public:
     binary_encoder(deep::core::binary_encoding enc);
     binary_encoder(const binary_encoder &other);
-    binary_encoder(binary_encoder &&other);
     ~binary_encoder();
 
     void add_data(const deep::core::byte_array &bin);
@@ -66,20 +65,64 @@ public:
         return encoder.finish();
     }
 
-    binary_encoder& operator=(binary_encoder &&other);
-
 private:
     struct data;
     deep::core::pimpl::container<data> impl_;
 };
 
-/*
-* TODO: implementar decodifição
-*
-* class DEEPFW_CORELIBRARY_PUBLIC binary_decoder
-* {
-* };
-*/
+class DEEPBASE_CORE_VISIBILITY_CLASS binary_decoder
+{
+public:
+    binary_decoder(deep::core::binary_encoding enc);
+    binary_decoder(const binary_decoder &other);
+    ~binary_decoder();
+
+    void add_string(const std::string &str);
+    void add_string(const char *str);
+    void add_string(const char *str, std::size_t length);
+    deep::core::byte_array finish();
+
+    binary_decoder &operator=(const binary_decoder &other);
+
+    template <typename T>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
+    inline std::enable_if_t<
+               std::is_integral<deep::core::remove_cvref_t<T>>::value
+           > add_string(const char *str, T length)
+    {
+        T chars_added = 0;
+
+        while(chars_added < length) {
+            const std::size_t block_length = deep::core::adjust_integral<std::size_t>(length - chars_added);
+
+            this->add_string(str + chars_added, block_length);
+
+            chars_added += block_length;
+        }
+    }
+
+    static deep::core::byte_array decode(deep::core::binary_encoding enc, const std::string &str);
+    static deep::core::byte_array decode(deep::core::binary_encoding enc, const char *str);
+    static deep::core::byte_array decode(deep::core::binary_encoding enc, const char *str, std::size_t length);
+
+    template <typename T>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
+    static inline std::enable_if_t<
+                      std::is_integral<deep::core::remove_cvref_t<T>>::value,
+                      deep::core::byte_array
+                  > decode(deep::core::binary_encoding enc, const char *str, T length)
+    {
+        deep::core::binary_decoder decoder(enc);
+
+        decoder.add_string(str, length);
+
+        return decoder.finish();
+    }
+
+private:
+    struct data;
+    deep::core::pimpl::container<data> impl_;
+};
 
 DEEPBASE_VERSIONNAMESPACE_END
 } /* core */
