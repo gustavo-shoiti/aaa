@@ -11,7 +11,7 @@ Project {
         "xml/xml.qbs"
     ]
 
-    AutotestRunner {
-        name: "autotest-deep-base"
+    SGBSysAutotestRunner {
+        name: "deep-base-autotest-runner"
     }
 }
