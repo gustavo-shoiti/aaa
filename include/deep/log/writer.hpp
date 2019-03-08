@@ -278,15 +278,9 @@ public:
 } /* detail */
 
 template <typename T>
-DEEPBASE_LOG_VISIBILITY_FUNCTIONTEMPLATE deep::log::detail::argument<T> make_argument(const char *name, T &&value)
+DEEPBASE_LOG_VISIBILITY_FUNCTIONTEMPLATE auto make_argument(const char *name, T &&value)
 {
-    return deep::log::detail::argument<T>(name, value);
-}
-
-template <typename T>
-DEEPBASE_LOG_VISIBILITY_FUNCTIONTEMPLATE deep::log::detail::argument<T> make_argument(const char *name, const T &value)
-{
-    return deep::log::detail::argument<T>(name, value);
+    return deep::log::detail::argument<std::decay_t<T>>(name, std::forward<T>(value));
 }
 
 struct DEEPBASE_LOG_VISIBILITY_CLASS flush {};
@@ -346,48 +340,42 @@ private:
 
 DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger critical(const deep::log::category &cat, const std::string &message);
 DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger critical(const deep::log::category &cat, const char *message);
-DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger critical(const deep::log::category &cat, const char *message, std::size_t size);
 template <typename... Args>
-DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger critical(const deep::log::category &cat, const char *message, Args... args)
+DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger critical(const deep::log::category &cat, const char *message, Args&&... args)
 {
-    return deep::log::critical(cat, deep::core::format(message, args...));
+    return deep::log::critical(cat, deep::core::format(message, std::forward<Args>(args)...));
 }
-
 
 DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger error(const deep::log::category &cat, const std::string &message);
 DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger error(const deep::log::category &cat, const char *message);
-DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger error(const deep::log::category &cat, const char *message, std::size_t size);
 template <typename... Args>
-DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger error(const deep::log::category &cat, const char *message, Args... args)
+DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger error(const deep::log::category &cat, const char *message, Args&&... args)
 {
-    return deep::log::error(cat, deep::core::format(message, args...));
+    return deep::log::error(cat, deep::core::format(message, std::forward<Args>(args)...));
 }
 
 DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger warning(const deep::log::category &cat, const std::string &message);
 DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger warning(const deep::log::category &cat, const char *message);
-DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger warning(const deep::log::category &cat, const char *message, std::size_t size);
 template <typename... Args>
-DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger warning(const deep::log::category &cat, const char *message, Args... args)
+DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger warning(const deep::log::category &cat, const char *message, Args&&... args)
 {
-    return deep::log::warning(cat, deep::core::format(message, args...));
+    return deep::log::warning(cat, deep::core::format(message, std::forward<Args>(args)...));
 }
 
 DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger information(const deep::log::category &cat, const std::string &message);
 DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger information(const deep::log::category &cat, const char *message);
-DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger information(const deep::log::category &cat, const char *message, std::size_t size);
 template <typename... Args>
-DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger information(const deep::log::category &cat, const char *message, Args... args)
+DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger information(const deep::log::category &cat, const char *message, Args&&... args)
 {
-    return deep::log::information(cat, deep::core::format(message, args...));
+    return deep::log::information(cat, deep::core::format(message, std::forward<Args>(args)...));
 }
 
 DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger debug(const deep::log::category &cat, const std::string &message);
 DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger debug(const deep::log::category &cat, const char *message);
-DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger debug(const deep::log::category &cat, const char *message, std::size_t size);
 template <typename... Args>
-DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger debug(const deep::log::category &cat, const char *message, Args... args)
+DEEPBASE_LOG_VISIBILITY_FUNCTION deep::log::logger debug(const deep::log::category &cat, const char *message, Args&&... args)
 {
-    return deep::log::debug(cat, deep::core::format(message, args...));
+    return deep::log::debug(cat, deep::core::format(message, std::forward<Args>(args)...));
 }
 
 DEEPBASE_VERSIONNAMESPACE_END

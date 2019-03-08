@@ -61,75 +61,50 @@ void deep::log::logger::add_argument(const char *name, const char *value)
 
 deep::log::logger deep::log::critical(const deep::log::category &cat, const std::string &message)
 {
-    return deep::log::critical(cat, message.data(), message.size());
+    return deep::log::logger(cat, deep::log::level::critical, message.data(), message.size());
 }
 
 deep::log::logger deep::log::critical(const deep::log::category &cat, const char *message)
 {
-    return deep::log::critical(cat, message, strlen(message));
-}
-
-deep::log::logger deep::log::critical(const deep::log::category &cat, const char *message, std::size_t size)
-{
-    return deep::log::logger(cat, deep::log::level::critical, message, size);
+    return deep::log::logger(cat, deep::log::level::critical, message, std::strlen(message));
 }
 
 deep::log::logger deep::log::error(const deep::log::category &cat, const std::string &message)
 {
-    return deep::log::error(cat, message.data(), message.size());
+    return deep::log::logger(cat, deep::log::level::error, message.data(), message.size());
 }
 
 deep::log::logger deep::log::error(const deep::log::category &cat, const char *message)
 {
-    return deep::log::error(cat, message, strlen(message));
-}
-
-deep::log::logger deep::log::error(const deep::log::category &cat, const char *message, std::size_t size)
-{
-    return deep::log::logger(cat, deep::log::level::error, message, size);
+    return deep::log::logger(cat, deep::log::level::error, message, std::strlen(message));
 }
 
 deep::log::logger deep::log::warning(const deep::log::category &cat, const std::string &message)
 {
-    return deep::log::warning(cat, message.data(), message.size());
+    return deep::log::logger(cat, deep::log::level::warning, message.data(), message.size());
 }
 
 deep::log::logger deep::log::warning(const deep::log::category &cat, const char *message)
 {
-    return deep::log::warning(cat, message, strlen(message));
-}
-
-deep::log::logger deep::log::warning(const deep::log::category &cat, const char *message, std::size_t size)
-{
-    return deep::log::logger(cat, deep::log::level::warning, message, size);
+    return deep::log::logger(cat, deep::log::level::warning, message, std::strlen(message));
 }
 
 deep::log::logger deep::log::information(const deep::log::category &cat, const std::string &message)
 {
-    return deep::log::information(cat, message.data(), message.size());
+    return deep::log::logger(cat, deep::log::level::information, message.data(), message.size());
 }
 
 deep::log::logger deep::log::information(const deep::log::category &cat, const char *message)
 {
-    return deep::log::information(cat, message, strlen(message));
-}
-
-deep::log::logger deep::log::information(const deep::log::category &cat, const char *message, std::size_t size)
-{
-    return deep::log::logger(cat, deep::log::level::information, message, size);
+    return deep::log::logger(cat, deep::log::level::information, message, std::strlen(message));
 }
 
 deep::log::logger deep::log::debug(const deep::log::category &cat, const std::string &message)
 {
-    return deep::log::debug(cat, message.data(), message.size());
+    return deep::log::logger(cat, deep::log::level::debug, message.data(), message.size());
 }
 
 deep::log::logger deep::log::debug(const deep::log::category &cat, const char *message)
 {
-    return deep::log::debug(cat, message, strlen(message));
-}
-
-deep::log::logger deep::log::debug(const deep::log::category &cat, const char *message, std::size_t size)
-{
-    return deep::log::logger(cat, deep::log::level::debug, message, size);
+    return deep::log::logger(cat, deep::log::level::debug, message, std::strlen(message));
 }
