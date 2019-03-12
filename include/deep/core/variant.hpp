@@ -253,6 +253,26 @@ private:
         return variant_base_visitor::make_dispatcher<Func, VariantBases...>(is);
     }
 
+#if defined(DEEP_COMPILER_MSVC)
+    template <typename, std::size_t> struct workaround_msvc_expansion_pack_bug;
+
+    template <std::size_t N, std::size_t... I>
+    struct workaround_msvc_expansion_pack_bug<std::index_sequence<I...>, N> : std::index_sequence<I..., N>
+    {
+    };
+
+    template <typename Func, typename... VariantBases, std::size_t... CurrentRankIndexes, std::size_t... NewRankIndexes, typename... RemainingRanks>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto make_functor_matrix_impl(std::index_sequence<CurrentRankIndexes...>, std::index_sequence<NewRankIndexes...>, RemainingRanks... rr) {
+        using current_rank_index_sequence = std::index_sequence<CurrentRankIndexes...>;
+
+        return variant_base_visitor::make_functor_array(
+            variant_base_visitor::make_functor_matrix_impl<Func, VariantBases...>(
+                workaround_msvc_expansion_pack_bug<current_rank_index_sequence, NewRankIndexes>{},
+                rr...
+            )...
+        );
+    }
+#else
     template <typename Func, typename... VariantBases, std::size_t... CurrentRankIndexes, std::size_t... NewRankIndexes, typename... RemainingRanks>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto make_functor_matrix_impl(std::index_sequence<CurrentRankIndexes...>, std::index_sequence<NewRankIndexes...>, RemainingRanks... rr) {
         return variant_base_visitor::make_functor_array(
@@ -262,6 +282,7 @@ private:
             )...
         );
     }
+#endif
 
     template <typename Func, typename... VariantBases>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto make_functor_matrix() {
@@ -1264,12 +1285,12 @@ public:
         typename Dummy = void,
         typename deep::core::detail::variant_impl::delay_evaluation<
             std::enable_if<
-                std::is_default_constructible<variant::first_type>::value,
+                std::is_default_constructible<typename variant::first_type>::value,
                 int
             >,
             Dummy
         >::type = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr variant() noexcept(std::is_nothrow_default_constructible<variant::first_type>::value)
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr variant() noexcept(std::is_nothrow_default_constructible<typename variant::first_type>::value)
         : base_type(deep::core::in_place_index_t<0>())
     {
     }
