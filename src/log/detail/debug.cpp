@@ -20,22 +20,22 @@ const char *level_to_char(deep::log::level level)
 class debug_log : public deep::log::detail::backend_logger
 {
 public:
-    debug_log(const deep::log::category &cat, const deep::log::level &level, const char *message)
+    debug_log(const deep::log::category &cat, const deep::log::level &level, deep::core::string_view message)
     {
         this->message_ = level_to_char(level);
         this->message_ += "|";
         this->message_ += cat.name();
         this->message_ += ", msg=\"";
-        this->message_ += message;
+        this->message_.append(message.data(), message.size());
         this->message_ += "\"";
     }
 
-    void add_argument(const char *name, const char *value) override
+    void add_argument(deep::core::string_view name, deep::core::string_view value) override
     {
         this->message_ += ", ";
-        this->message_ += name;
+        this->message_.append(name.data(), name.size());
         this->message_ += "=\"";
-        this->message_ += value;
+        this->message_.append(value.data(), value.size());
         this->message_ += "\"";
     }
 
@@ -54,7 +54,7 @@ void deep::log::detail::debug::initialize(deep::core::result::stack &)
 {
 }
 
-std::unique_ptr<deep::log::detail::backend_logger> deep::log::detail::debug::create_log(const deep::log::category &cat, const deep::log::level &level, const char *message, std::size_t)
+std::unique_ptr<deep::log::detail::backend_logger> deep::log::detail::debug::create_log(const deep::log::category &cat, const deep::log::level &level, deep::core::string_view message)
 {
     return std::make_unique<debug_log>(cat, level, message);
 }
