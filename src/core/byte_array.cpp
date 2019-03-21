@@ -121,9 +121,32 @@ void deep::core::byte_array::assign(deep::core::byte_array::size_type count, dee
     deep::core::detail::byte_array_impl::fill(this->impl_->ptr_, value);
 }
 
+void deep::core::byte_array::assign(const deep::core::byte_array &ba)
+{
+    this->assign(ba.begin(), ba.end());
+}
+
 void deep::core::byte_array::assign(std::initializer_list<unsigned char> ilist)
 {
     this->assign(ilist.begin(), ilist.end());
+}
+
+deep::core::byte_array &deep::core::byte_array::append(deep::core::byte_array::size_type count, deep::core::byte_array::byte_type value)
+{
+    this->insert(this->end(), count, value);
+    return *this;
+}
+
+deep::core::byte_array &deep::core::byte_array::append(const deep::core::byte_array &ba)
+{
+    this->insert(this->end(), ba);
+    return *this;
+}
+
+deep::core::byte_array &deep::core::byte_array::append(std::initializer_list<unsigned char> ilist)
+{
+    this->insert(this->end(), ilist);
+    return *this;
 }
 
 deep::core::byte_array::reference deep::core::byte_array::at(deep::core::byte_array::size_type pos)
@@ -188,6 +211,11 @@ deep::core::byte_array::iterator deep::core::byte_array::insert(deep::core::byte
                                                                 deep::core::byte_array::byte_type value)
 {
     return deep::core::byte_array::iterator{deep::core::detail::byte_array_impl::insert(this->impl_->ptr_, std::addressof(*pos), count, value)};
+}
+
+deep::core::byte_array::iterator deep::core::byte_array::insert(deep::core::byte_array::const_iterator pos, const deep::core::byte_array &ba)
+{
+    return this->insert(pos, ba.begin(), ba.end());
 }
 
 deep::core::byte_array::iterator deep::core::byte_array::insert(deep::core::byte_array::const_iterator pos, std::initializer_list<unsigned char> ilist)
@@ -311,6 +339,30 @@ void deep::core::byte_array::assign(deep::core::byte_array::const_pointer first,
 
     deep::core::detail::byte_array_impl::resize(this->impl_->ptr_, new_size);
     deep::core::detail::byte_array_impl::copy(this->impl_->ptr_, first, last);
+}
+
+deep::core::byte_array &deep::core::byte_array::append(const char *str)
+{
+    this->insert(this->end(), str);
+    return *this;
+}
+
+deep::core::byte_array &deep::core::byte_array::append(const char *str, std::size_t size)
+{
+    this->insert(this->end(), str, size);
+    return *this;
+}
+
+deep::core::byte_array &deep::core::byte_array::append(const char *first, const char *last)
+{
+    this->insert(this->end(), first, last);
+    return *this;
+}
+
+deep::core::byte_array &deep::core::byte_array::append(deep::core::byte_array::const_pointer first, deep::core::byte_array::const_pointer last)
+{
+    this->insert(this->end(), first, last);
+    return *this;
 }
 
 deep::core::byte_array::iterator deep::core::byte_array::insert(deep::core::byte_array::const_iterator pos, const char *str)

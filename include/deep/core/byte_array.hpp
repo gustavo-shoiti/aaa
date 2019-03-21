@@ -68,6 +68,7 @@ public:
     const_reverse_iterator crend() const noexcept;
 
     void assign(size_type count, byte_type value);
+    void assign(const byte_array &ba);
     void assign(std::initializer_list<unsigned char> ilist);
 
     template <typename InputIterator>
@@ -78,6 +79,16 @@ public:
             this->push_back(*first);
             first++;
         }
+    }
+
+    byte_array &append(size_type count, byte_type value);
+    byte_array &append(const byte_array &ba);
+    byte_array &append(std::initializer_list<unsigned char> ilist);
+
+    template <typename InputIterator>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<is_input_iterator<InputIterator>::value, byte_array &> append(InputIterator first, InputIterator last) {
+        this->insert(this->end(), first, last);
+        return *this;
     }
 
     reference at(size_type pos);
@@ -96,6 +107,7 @@ public:
     void reserve(size_type new_capacity);
     iterator insert(const_iterator pos, byte_type value);
     iterator insert(const_iterator pos, size_type count, byte_type value);
+    iterator insert(const_iterator pos, const byte_array &ba);
     iterator insert(const_iterator pos, std::initializer_list<unsigned char> ilist);
 
     template <typename InputIterator>
@@ -143,6 +155,11 @@ public:
     void assign(const char *str, std::size_t size);
     void assign(const char *first, const char *last);
     void assign(const_pointer first, const_pointer last);
+
+    byte_array &append(const char *str);
+    byte_array &append(const char *str, std::size_t size);
+    byte_array &append(const char *first, const char *last);
+    byte_array &append(const_pointer first, const_pointer last);
 
     iterator insert(const_iterator pos, const char *str);
     iterator insert(const_iterator pos, const char *str, std::size_t size);
