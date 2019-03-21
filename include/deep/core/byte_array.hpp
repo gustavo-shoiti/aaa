@@ -7,6 +7,18 @@
 namespace deep {
 namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
+namespace detail {
+
+template <typename T, typename = void>
+struct is_input_iterator : std::false_type {};
+
+template <typename T>
+struct is_input_iterator<T, deep::core::void_t<typename std::iterator_traits<T>::iterator_category>>
+{
+    static constexpr bool value = std::is_base_of<std::input_iterator_tag, typename std::iterator_traits<T>::iterator_category>::value;
+};
+
+} /* detail */
 
 class DEEPBASE_CORE_VISIBILITY_CLASS byte_array
 {
@@ -18,9 +30,6 @@ class DEEPBASE_CORE_VISIBILITY_CLASS byte_array
     * char, unsigned char e signed char serão sempre 1 byte.
     */
     typedef unsigned char byte_type;
-
-    // testar  SFINAE-friendly
-    template <typename T> struct is_input_iterator : std::integral_constant<bool, std::is_base_of<std::input_iterator_tag, typename std::iterator_traits<T>::iterator_category>::value> {};
 
 public:
     using size_type              = std::size_t;
@@ -44,7 +53,7 @@ public:
     byte_array(const byte_array &other);
     ~byte_array();
 
-    template <typename InputIterator, std::enable_if_t<is_input_iterator<InputIterator>::value, int> = 0>
+    template <typename InputIterator, std::enable_if_t<deep::core::detail::is_input_iterator<InputIterator>::value, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
     byte_array(InputIterator first, InputIterator last) : byte_array{}
     {
@@ -72,7 +81,7 @@ public:
     void assign(std::initializer_list<unsigned char> ilist);
 
     template <typename InputIterator>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<is_input_iterator<InputIterator>::value> assign(InputIterator first, InputIterator last) {
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<deep::core::detail::is_input_iterator<InputIterator>::value> assign(InputIterator first, InputIterator last) {
         this->clear();
 
         while(first != last) {
@@ -86,7 +95,7 @@ public:
     byte_array &append(std::initializer_list<unsigned char> ilist);
 
     template <typename InputIterator>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<is_input_iterator<InputIterator>::value, byte_array &> append(InputIterator first, InputIterator last) {
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<deep::core::detail::is_input_iterator<InputIterator>::value, byte_array &> append(InputIterator first, InputIterator last) {
         this->insert(this->end(), first, last);
         return *this;
     }
@@ -111,7 +120,7 @@ public:
     iterator insert(const_iterator pos, std::initializer_list<unsigned char> ilist);
 
     template <typename InputIterator>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<is_input_iterator<InputIterator>::value, iterator> insert(const_iterator pos, InputIterator first, InputIterator last) {
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<deep::core::detail::is_input_iterator<InputIterator>::value, iterator> insert(const_iterator pos, InputIterator first, InputIterator last) {
         iterator ret;
 
         if(first != last) {
