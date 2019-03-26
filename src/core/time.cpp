@@ -142,33 +142,33 @@ deep::core::converter_status deep::core::chars_converter<deep::core::time>::make
     std::size_t index = 0;
     std::size_t end = 13;
 
-    deep::core::chars_converter<int> formatter;
-    formatter.minimum_ = 2;
-    formatter.maximum_ = 3;
+    deep::core::chars_converter<int> converter;
+    converter.minimum_ = 2;
+    converter.maximum_ = 3;
 
-    deep::core::chars_converter<unsigned int> uformatter;
-    uformatter.minimum_ = 2;
-    uformatter.maximum_ = 2;
+    deep::core::chars_converter<unsigned int> uconverter;
+    uconverter.minimum_ = 2;
+    uconverter.maximum_ = 2;
 
     deep::core::converter_status cs;
 
-    cs = get_value(formatter, str, index, end, time.get_hour());
+    cs = get_value(converter, str, index, end, time.get_hour());
     if (cs != deep::core::converter_status::success)
         return cs;
 
-    cs = get_value(uformatter, str, index, end, time.get_minute());
+    cs = get_value(uconverter, str, index, end, time.get_minute());
     if (cs != deep::core::converter_status::success)
         return cs;
 
-    cs = get_value(uformatter, str, index, end, time.get_second());
+    cs = get_value(uconverter, str, index, end, time.get_second());
     if (cs != deep::core::converter_status::success)
         return cs;
 
     if (time.get_milliseconds() > 0) {
-        uformatter.minimum_ = 3;
-        uformatter.maximum_ = 3;
+        uconverter.minimum_ = 3;
+        uconverter.maximum_ = 3;
 
-        cs = get_value(uformatter, str, index, end, time.get_milliseconds());
+        cs = get_value(uconverter, str, index, end, time.get_milliseconds());
         if (cs != deep::core::converter_status::success)
             return cs;
     }

@@ -18,7 +18,7 @@ struct DEEPBASE_LOG_VISIBILITY_HIDDEN backend
 {
     const char *name_;
     void (*initialize)(deep::core::result::stack &);
-    std::unique_ptr<deep::log::detail::backend_logger> (*create_log)(const deep::log::category &cat, const deep::log::level &, const char *, std::size_t);
+    std::unique_ptr<deep::log::detail::backend_logger> (*create_log)(const deep::log::category &cat, const deep::log::level &, deep::core::string_view);
     void (*finalize)();
 };
 

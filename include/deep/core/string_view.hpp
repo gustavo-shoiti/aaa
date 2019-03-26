@@ -200,7 +200,7 @@ public:
         return this->substr(pos1, count1).compare(other.substr(pos2, count2));
     }
 
-    constexpr int compare(const char *s) const noexcept
+    CONSTEXPR_AFTER_CXX14 int compare(const char *s) const noexcept
     {
         return this->compare(string_view(s));
     }

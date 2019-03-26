@@ -67,10 +67,10 @@ public:
     dynamic_buffer &operator=(const dynamic_buffer &) = delete;
     dynamic_buffer &operator=(dynamic_buffer &&) = delete;
 
-    iovec append(const char *name, std::size_t name_size, const char *value, std::size_t value_size)
+    iovec append(deep::core::string_view name, deep::core::string_view value)
     {
-        char tmp_name[name_size];
-        for (std::size_t i = 0; i < name_size; i++) {
+        char tmp_name[name.size()];
+        for (std::size_t i = 0; i < name.size(); i++) {
             if (name[i] >= 'a' && name[i] <= 'z')
                 tmp_name[i] = name[i] - 32;
             else
@@ -79,17 +79,17 @@ public:
 
         std::size_t index = 0;
 
-        std::size_t required_size = name_size + value_size + 1;
+        std::size_t required_size = name.size() + value.size() + 1;
 
         char *ptr = this->get_pointer(required_size);
 
-        std::memcpy(ptr, tmp_name, name_size);
-        index += name_size;
+        std::memcpy(ptr, tmp_name, name.size());
+        index += name.size();
 
         std::memcpy(&ptr[index], "=", 1);
         index++;
 
-        std::memcpy(&ptr[index], value, value_size);
+        std::memcpy(&ptr[index], value.data(), value.size());
 
         iovec iov;
         iov.iov_base = ptr;
@@ -98,10 +98,10 @@ public:
         return iov;
     }
 
-    iovec append(const char *cat, std::size_t cat_size, const char *name, std::size_t name_size, const char *value, std::size_t value_size)
+    iovec append(deep::core::string_view cat, deep::core::string_view name, deep::core::string_view value)
     {
-        char tmp_name[name_size];
-        for (std::size_t i = 0; i < name_size; i++) {
+        char tmp_name[name.size()];
+        for (std::size_t i = 0; i < name.size(); i++) {
             if (name[i] >= 'a' && name[i] <= 'z')
                 tmp_name[i] = name[i] - 32;
             else
@@ -110,39 +110,29 @@ public:
 
         std::size_t index = 0;
 
-        std::size_t required_size = cat_size + name_size + value_size + 3;
+        std::size_t required_size = cat.size() + name.size() + value.size() + 3;
 
         char *ptr = this->get_pointer(required_size);
 
-        std::memcpy(ptr, tmp_name, name_size);
-        index += name_size;
+        std::memcpy(ptr, tmp_name, name.size());
+        index += name.size();
 
         std::memcpy(&ptr[index], "=", 1);
         index++;
 
-        std::memcpy(&ptr[index], cat, cat_size);
-        index += cat_size;
+        std::memcpy(&ptr[index], cat.data(), cat.size());
+        index += cat.size();
 
         std::memcpy(&ptr[index], ": ", 2);
         index += 2;
 
-        std::memcpy(&ptr[index], value, value_size);
+        std::memcpy(&ptr[index], value.data(), value.size());
 
         iovec iov;
         iov.iov_base = ptr;
         iov.iov_len = required_size;
 
         return iov;
-    }
-
-    iovec append(const char *name, const char *value)
-    {
-        return this->append(name, strlen(name), value, strlen(value));
-    }
-
-    iovec append(const deep::log::category &cat, const char *name, const char *value)
-    {
-        return this->append(cat.name(), strlen(cat.name()), name, strlen(name), value, strlen(value));
     }
 
 private:
@@ -225,14 +215,14 @@ private:
 class journal_log : public deep::log::detail::backend_logger
 {
 public:
-    journal_log(const deep::log::category &cat, const deep::log::level &level, const char *message, std::size_t message_size)
+    journal_log(const deep::log::category &cat, const deep::log::level &level, deep::core::string_view message)
     {
-        this->array_.push_back(this->buffer_.append(cat.name(), strlen(cat.name()), "MESSAGE", 7, message, message_size));
+        this->array_.push_back(this->buffer_.append(cat.name(), "MESSAGE", message));
         this->array_.push_back(this->buffer_.append("PRIORITY", level_to_char(level)));
         this->array_.push_back(this->buffer_.append("CATEGORY", cat.name()));
     }
 
-    void add_argument(const char *name, const char *value) override
+    void add_argument(deep::core::string_view name, deep::core::string_view value) override
     {
         this->array_.push_back(this->buffer_.append(name, value));
     }
@@ -255,9 +245,9 @@ void deep::log::detail::journal::initialize(deep::core::result::stack &)
 {
 }
 
-std::unique_ptr<deep::log::detail::backend_logger> deep::log::detail::journal::create_log(const deep::log::category &cat, const deep::log::level &level, const char *message, std::size_t message_size)
+std::unique_ptr<deep::log::detail::backend_logger> deep::log::detail::journal::create_log(const deep::log::category &cat, const deep::log::level &level, deep::core::string_view message)
 {
-    return std::make_unique<journal_log>(cat, level, message, message_size);
+    return std::make_unique<journal_log>(cat, level, message);
 }
 
 void deep::log::detail::journal::finalize()

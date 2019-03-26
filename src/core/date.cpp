@@ -96,12 +96,12 @@ deep::core::date &deep::core::date::operator=(deep::core::date &&) noexcept = de
 namespace {
 
 template <typename T>
-deep::core::converter_status get_value(deep::core::chars_converter<T> formatter, char *ptr, std::size_t &begin, std::size_t &end, T value)
+deep::core::converter_status get_value(deep::core::chars_converter<T> converter, char *ptr, std::size_t &begin, std::size_t &end, T value)
 {
     deep::core::converter_status cs;
     std::size_t size = end - begin;
 
-    cs = deep::core::to_chars(formatter, &ptr[begin], size, value);
+    cs = deep::core::to_chars(converter, &ptr[begin], size, value);
     if (cs != deep::core::converter_status::success) {
         end = size + begin;
         return cs;
@@ -126,27 +126,27 @@ deep::core::converter_status deep::core::chars_converter<deep::core::date>::make
 
     deep::core::converter_status cs;
 
-    deep::core::chars_converter<int> formatter;
-    formatter.minimum_ = 4;
-    formatter.maximum_ = 5;
+    deep::core::chars_converter<int> converter;
+    converter.minimum_ = 4;
+    converter.maximum_ = 5;
 
-    cs = get_value(formatter, str, index, end, date.get_year());
+    cs = get_value(converter, str, index, end, date.get_year());
     if (cs != deep::core::converter_status::success)
         return cs;
 
-    deep::core::chars_converter<unsigned int> uformatter;
-    uformatter.minimum_ = 2;
-    uformatter.maximum_ = 2;
+    deep::core::chars_converter<unsigned int> uconverter;
+    uconverter.minimum_ = 2;
+    uconverter.maximum_ = 2;
 
     str[index++] = '-';
 
-    cs = get_value(uformatter, str, index, end, date.get_month());
+    cs = get_value(uconverter, str, index, end, date.get_month());
     if (cs != deep::core::converter_status::success)
         return cs;
 
     str[index++] = '-';
 
-    cs = get_value(uformatter, str, index, end, date.get_day());
+    cs = get_value(uconverter, str, index, end, date.get_day());
     if (cs != deep::core::converter_status::success)
         return cs;
 
