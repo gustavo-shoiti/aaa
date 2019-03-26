@@ -6,7 +6,7 @@
 
 #include "deep/core/adjust_integral.hpp"
 #include "deep/core/binary_encoding.hpp"
-#include "deep/core/string_form.hpp"
+#include "deep/core/string_converter.hpp"
 
 namespace  {
 
@@ -31,7 +31,7 @@ inline deep::core::datetime asn1_to_datetime(const ASN1_TIME * asn1_time, deep::
             return {};
         }
 
-        if (deep::core::from_chars(str.data(), 12, dh) != deep::core::formatter_status::success) {
+        if (deep::core::from_chars(dh, str.data(), 12) != deep::core::converter_status::success) {
             rs.assign(deep::cryptography::certificate_result_code::invalid_datetime_t(),  str);
             return {};
         }
@@ -52,7 +52,7 @@ inline deep::core::datetime asn1_to_datetime(const ASN1_TIME * asn1_time, deep::
             return {};
         }
 
-        if (deep::core::from_chars(str.data(), 14, dh) != deep::core::formatter_status::success) {
+        if (deep::core::from_chars(dh, str.data(), 14) != deep::core::converter_status::success) {
             rs.assign(deep::cryptography::certificate_result_code::invalid_datetime_t(),  str);
             return {};
         }

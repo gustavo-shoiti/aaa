@@ -6,7 +6,7 @@ Project {
         "core/core.qbs",
         "cryptography/cryptography.qbs",
         "cryptography/xml/xml.qbs",
-	"json/json.qbs",
+        "json/json.qbs",
         "launcher/launcher.qbs",
         "launcher/curl/curl.qbs",
         "launcher/libxml2/libxml2.qbs",

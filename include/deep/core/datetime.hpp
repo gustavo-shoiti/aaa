@@ -4,7 +4,7 @@
 #include "deep/core/config.hpp"
 #include "deep/core/date.hpp"
 #include "deep/core/time.hpp"
-#include "deep/core/string_form.hpp"
+#include "deep/core/string_converter.hpp"
 
 #include <regex>
 
@@ -67,14 +67,14 @@ private:
     deep::core::pimpl::container<data> impl_;
 };
 
-template <> struct DEEPBASE_CORE_VISIBILITY_CLASS chars_formatter<deep::core::datetime>
+template <> struct DEEPBASE_CORE_VISIBILITY_CLASS chars_converter<deep::core::datetime>
 {
-    deep::core::formatter_status make_chars(char *buffer, std::size_t &buffer_size, deep::core::datetime datetime);
+    deep::core::converter_status make_chars(char *buffer, std::size_t &buffer_size, deep::core::datetime datetime);
 };
 
-template <> struct DEEPBASE_CORE_VISIBILITY_CLASS value_formatter<deep::core::datetime>
+template <> struct DEEPBASE_CORE_VISIBILITY_CLASS value_converter<deep::core::datetime>
 {
-    deep::core::formatter_status make_value(const char *str, std::size_t size, deep::core::datetime &datetime);
+    deep::core::converter_status make_value(deep::core::datetime &datetime, const char *str, std::size_t size);
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

@@ -96,97 +96,97 @@ deep::core::date &deep::core::date::operator=(deep::core::date &&) noexcept = de
 namespace {
 
 template <typename T>
-deep::core::formatter_status get_value(deep::core::chars_formatter<T> formatter, char *ptr, std::size_t &begin, std::size_t &end, T value)
+deep::core::converter_status get_value(deep::core::chars_converter<T> converter, char *ptr, std::size_t &begin, std::size_t &end, T value)
 {
-    deep::core::formatter_status fs;
+    deep::core::converter_status cs;
     std::size_t size = end - begin;
 
-    fs = deep::core::to_chars(formatter, &ptr[begin], size, value);
-    if (fs != deep::core::formatter_status::success) {
+    cs = deep::core::to_chars(converter, &ptr[begin], size, value);
+    if (cs != deep::core::converter_status::success) {
         end = size + begin;
-        return fs;
+        return cs;
     }
 
     begin += size;
-    return deep::core::formatter_status::success;
+    return deep::core::converter_status::success;
 }
 
 }
 
-deep::core::formatter_status deep::core::chars_formatter<deep::core::date>::make_chars(char *buffer, std::size_t &buffer_size, deep::core::date date)
+deep::core::converter_status deep::core::chars_converter<deep::core::date>::make_chars(char *buffer, std::size_t &buffer_size, deep::core::date date)
 {
     if (buffer_size < 11) {
         buffer_size = 11;
-        return deep::core::formatter_status::insufficient_buffer;
+        return deep::core::converter_status::insufficient_buffer;
     }
 
     char str[11];
     std::size_t index = 0;
     std::size_t end = 11;
 
-    deep::core::formatter_status fs;
+    deep::core::converter_status cs;
 
-    deep::core::chars_formatter<int> formatter;
-    formatter.minimum_ = 4;
-    formatter.maximum_ = 5;
+    deep::core::chars_converter<int> converter;
+    converter.minimum_ = 4;
+    converter.maximum_ = 5;
 
-    fs = get_value(formatter, str, index, end, date.get_year());
-    if (fs != deep::core::formatter_status::success)
-        return fs;
+    cs = get_value(converter, str, index, end, date.get_year());
+    if (cs != deep::core::converter_status::success)
+        return cs;
 
-    deep::core::chars_formatter<unsigned int> uformatter;
-    uformatter.minimum_ = 2;
-    uformatter.maximum_ = 2;
-
-    str[index++] = '-';
-
-    fs = get_value(uformatter, str, index, end, date.get_month());
-    if (fs != deep::core::formatter_status::success)
-        return fs;
+    deep::core::chars_converter<unsigned int> uconverter;
+    uconverter.minimum_ = 2;
+    uconverter.maximum_ = 2;
 
     str[index++] = '-';
 
-    fs = get_value(uformatter, str, index, end, date.get_day());
-    if (fs != deep::core::formatter_status::success)
-        return fs;
+    cs = get_value(uconverter, str, index, end, date.get_month());
+    if (cs != deep::core::converter_status::success)
+        return cs;
+
+    str[index++] = '-';
+
+    cs = get_value(uconverter, str, index, end, date.get_day());
+    if (cs != deep::core::converter_status::success)
+        return cs;
 
     std::memcpy(buffer, str, index);
     buffer_size = index;
 
-    return deep::core::formatter_status::success;
+    return deep::core::converter_status::success;
 }
 
-deep::core::formatter_status deep::core::value_formatter<deep::core::date>::make_value(const char *str, std::size_t size, deep::core::date &date)
+deep::core::converter_status deep::core::value_converter<deep::core::date>::make_value(deep::core::date &date, const char *str, std::size_t size)
 {
     static const deep::core::date invalid_date{0, 0, 0};
 
     if(size != 10 || str[4] != '-' || str[7] != '-') {
         date = invalid_date;
-        return deep::core::formatter_status::unsupported_argument;
+        return deep::core::converter_status::unsupported_argument;
     }
 
     int y;
-    deep::core::formatter_status fs;
-    fs = deep::core::from_chars<int>(str, 4, y);
-    if (fs != deep::core::formatter_status::success) {
+    deep::core::converter_status cs;
+    cs = deep::core::from_chars(y, str, 4);
+    if (cs != deep::core::converter_status::success) {
         date = invalid_date;
-        return fs;
+        return cs;
     }
 
     unsigned int m;
-    fs = deep::core::from_chars<unsigned int>(&str[5], 2, m);
-    if (fs != deep::core::formatter_status::success) {
+    cs = deep::core::from_chars(m, &str[5], 2);
+    if (cs != deep::core::converter_status::success) {
         date = invalid_date;
-        return fs;
+        return cs;
     }
 
     unsigned int d;
-    fs = deep::core::from_chars<unsigned int>(&str[8], 2, d);
-    if (fs != deep::core::formatter_status::success) {
+    cs = deep::core::from_chars(d, &str[8], 2);
+    if (cs != deep::core::converter_status::success) {
         date = invalid_date;
-        return fs;
+        return cs;
     }
 
     date = deep::core::date{d, m, y};
-    return deep::core::formatter_status::success;
+    return deep::core::converter_status::success;
 }

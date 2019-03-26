@@ -8,7 +8,7 @@
 #include "deep/cryptography/detail/openssl/get_result_status.hpp"
 #include "deep/cryptography/detail/openssl/errors.hpp"
 
-#include "deep/core/string_form.hpp"
+#include "deep/core/text_formatter.hpp"
 
 #include <openssl/evp.h>
 
@@ -121,38 +121,26 @@ struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::cryptographic
                     if((res = deep::cryptography::detail::openssl::get_functions()->EVP_DigestSignInit(c.evp_md_ctx_.get(), nullptr, md, nullptr, c.evp_pkey_.get())) == 1) {
                         return c;
                     } else {
-                        std::string str_res;
-                        if (deep::core::to_string(str_res, res) != deep::core::formatter_status::success)
-                            str_res = "?";
-
                         rs.assign(deep::cryptography::detail::openssl::errors::generic_t(), std::unordered_map<std::string, std::string>{
                                       {"function-name", "EVP_DigestSignInit"},
-                                      {"returned-value", str_res}
+                                      {"returned-value", deep::core::format("{0}", res)}
                                   });
 
                         return {};
                     }
                 } else {
-                    std::string str_res;
-                    if (deep::core::to_string(str_res, res) != deep::core::formatter_status::success)
-                        str_res = "?";
-
                     rs.assign(deep::cryptography::detail::openssl::errors::generic_t(), std::unordered_map<std::string, std::string>{
                                   {"function-name", "EVP_DigestInit_ex"},
-                                  {"returned-value", str_res}
+                                  {"returned-value", deep::core::format("{0}", res)}
                               });
 
                     return {};
                 }
 
             } else {
-                std::string str_hash;
-                if (deep::core::to_string(str_hash, static_cast<int>(hash)) != deep::core::formatter_status::success)
-                    str_hash = "?";
-
                 rs.assign(deep::cryptography::detail::openssl::errors::generic_t(), std::unordered_map<std::string, std::string>{
                               {"function-name", "evp_md_from_algorithm"},
-                              {"hash-parameter", str_hash},
+                              {"hash-parameter", deep::core::format("{0}", static_cast<int>(hash))},
                               {"returned-value", "nullptr"}
                           });
 

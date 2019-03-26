@@ -106,7 +106,7 @@ deep::core::time &deep::core::time::operator=(deep::core::time &&) noexcept = de
 namespace  {
 
 template <typename T>
-deep::core::formatter_status get_value(deep::core::chars_formatter<T> form, char *str, std::size_t &begin, std::size_t &end, T value)
+deep::core::converter_status get_value(deep::core::chars_converter<T> form, char *str, std::size_t &begin, std::size_t &end, T value)
 {
     if (begin == 8 || begin == 9) {
         str[begin++] = '.';
@@ -116,110 +116,110 @@ deep::core::formatter_status get_value(deep::core::chars_formatter<T> form, char
     }
 
     std::size_t size = end - begin;
-    deep::core::formatter_status fs;
+    deep::core::converter_status cs;
 
-    fs = deep::core::to_chars(form, &str[begin], size, value);
-    if (fs != deep::core::formatter_status::success) {
+    cs = deep::core::to_chars(form, &str[begin], size, value);
+    if (cs != deep::core::converter_status::success) {
         end = size + begin;
-        return fs;
+        return cs;
     }
 
     begin += size;
-    return deep::core::formatter_status::success;
+    return deep::core::converter_status::success;
 }
 
 }
 
-deep::core::formatter_status deep::core::chars_formatter<deep::core::time>::make_chars(char *buffer, std::size_t &buffer_size, deep::core::time time)
+deep::core::converter_status deep::core::chars_converter<deep::core::time>::make_chars(char *buffer, std::size_t &buffer_size, deep::core::time time)
 {
     /* -00:00:00.000 */
     if (buffer_size < 13) {
         buffer_size = 13;
-        return deep::core::formatter_status::insufficient_buffer;
+        return deep::core::converter_status::insufficient_buffer;
     }
 
     char str[13];
     std::size_t index = 0;
     std::size_t end = 13;
 
-    deep::core::chars_formatter<int> formatter;
-    formatter.minimum_ = 2;
-    formatter.maximum_ = 3;
+    deep::core::chars_converter<int> converter;
+    converter.minimum_ = 2;
+    converter.maximum_ = 3;
 
-    deep::core::chars_formatter<unsigned int> uformatter;
-    uformatter.minimum_ = 2;
-    uformatter.maximum_ = 2;
+    deep::core::chars_converter<unsigned int> uconverter;
+    uconverter.minimum_ = 2;
+    uconverter.maximum_ = 2;
 
-    deep::core::formatter_status fs;
+    deep::core::converter_status cs;
 
-    fs = get_value(formatter, str, index, end, time.get_hour());
-    if (fs != deep::core::formatter_status::success)
-        return fs;
+    cs = get_value(converter, str, index, end, time.get_hour());
+    if (cs != deep::core::converter_status::success)
+        return cs;
 
-    fs = get_value(uformatter, str, index, end, time.get_minute());
-    if (fs != deep::core::formatter_status::success)
-        return fs;
+    cs = get_value(uconverter, str, index, end, time.get_minute());
+    if (cs != deep::core::converter_status::success)
+        return cs;
 
-    fs = get_value(uformatter, str, index, end, time.get_second());
-    if (fs != deep::core::formatter_status::success)
-        return fs;
+    cs = get_value(uconverter, str, index, end, time.get_second());
+    if (cs != deep::core::converter_status::success)
+        return cs;
 
     if (time.get_milliseconds() > 0) {
-        uformatter.minimum_ = 3;
-        uformatter.maximum_ = 3;
+        uconverter.minimum_ = 3;
+        uconverter.maximum_ = 3;
 
-        fs = get_value(uformatter, str, index, end, time.get_milliseconds());
-        if (fs != deep::core::formatter_status::success)
-            return fs;
+        cs = get_value(uconverter, str, index, end, time.get_milliseconds());
+        if (cs != deep::core::converter_status::success)
+            return cs;
     }
 
     std::memcpy(buffer, str, index);
     buffer_size = index;
 
-    return deep::core::formatter_status::success;
+    return deep::core::converter_status::success;
 }
 
-deep::core::formatter_status deep::core::value_formatter<deep::core::time>::make_value(const char *str, std::size_t size, deep::core::time &time)
+deep::core::converter_status deep::core::value_converter<deep::core::time>::make_value(deep::core::time &time, const char *str, std::size_t size)
 {
     /* 00:00:00.00000000 */
     static const deep::core::time invalid_time{0, 0, 0};
 
     if(size < 8 || size == 9 || str[2] != ':' || str[5] != ':' || (size > 8 && str[8] != '.')) {
         time = invalid_time;
-        return deep::core::formatter_status::unsupported_argument;
+        return deep::core::converter_status::unsupported_argument;
     }
 
     int h;
-    deep::core::formatter_status fs;
-    fs = deep::core::from_chars(str, 2, h);
-    if (fs != deep::core::formatter_status::success) {
+    deep::core::converter_status cs;
+    cs = deep::core::from_chars(h, str, 2);
+    if (cs != deep::core::converter_status::success) {
         time = invalid_time;
-        return fs;
+        return cs;
     }
 
     unsigned m;
-    fs = deep::core::from_chars(&str[3], 2, m);
-    if (fs != deep::core::formatter_status::success) {
+    cs = deep::core::from_chars(m, &str[3], 2);
+    if (cs != deep::core::converter_status::success) {
         time = invalid_time;
-        return fs;
+        return cs;
     }
 
     unsigned int s;
-    fs = deep::core::from_chars<unsigned int>(&str[6], 2, s);
-    if (fs != deep::core::formatter_status::success) {
+    cs = deep::core::from_chars(s, &str[6], 2);
+    if (cs != deep::core::converter_status::success) {
         time = invalid_time;
-        return fs;
+        return cs;
     }
 
     unsigned int ms = 0;
     if(size > 8) {
-        fs = deep::core::from_chars<unsigned int>(&str[9], size - 9, ms);
-        if (fs != deep::core::formatter_status::success) {
+        cs = deep::core::from_chars(ms, &str[9], size - 9);
+        if (cs != deep::core::converter_status::success) {
             time = invalid_time;
-            return fs;
+            return cs;
         }
     }
 
     time = deep::core::time{h, m, s, ms};
-    return deep::core::formatter_status::success;
+    return deep::core::converter_status::success;
 }

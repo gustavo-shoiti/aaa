@@ -4,7 +4,7 @@
 #include "deep/core/config.hpp"
 #include "deep/core/pimpl.hpp"
 #include "deep/core/result/stack.hpp"
-#include "deep/core/string_form.hpp"
+#include "deep/core/string_converter.hpp"
 
 #include <string>
 
@@ -52,14 +52,14 @@ private:
     deep::core::pimpl::container<data> impl_;
 };
 
-template <> struct DEEPBASE_CORE_VISIBILITY_CLASS chars_formatter<deep::core::time>
+template <> struct DEEPBASE_CORE_VISIBILITY_CLASS chars_converter<deep::core::time>
 {
-    deep::core::formatter_status make_chars(char *buffer, std::size_t &buffer_size, deep::core::time time);
+    deep::core::converter_status make_chars(char *buffer, std::size_t &buffer_size, deep::core::time time);
 };
 
-template <> struct DEEPBASE_CORE_VISIBILITY_CLASS value_formatter<deep::core::time>
+template <> struct DEEPBASE_CORE_VISIBILITY_CLASS value_converter<deep::core::time>
 {
-    deep::core::formatter_status make_value(const char *str, std::size_t size, deep::core::time &time);
+    deep::core::converter_status make_value(deep::core::time &time, const char *str, std::size_t size);
 };
 
 DEEPBASE_VERSIONNAMESPACE_END
