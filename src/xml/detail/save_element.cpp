@@ -5,6 +5,16 @@
 
 #include <map>
 
+/* FIXME: implementar a detecção da stdlib utilizada nos headers da lib core */
+#if defined(__GLIBCPP__) || defined(__GLIBCXX__)
+#if defined(_GLIBCXX_USE_CXX11_ABI)
+#if !_GLIBCXX_USE_CXX11_ABI
+#define DEEP_GLIBCXX_WITHOUT_CXX11_ABI
+#endif
+#endif
+#endif
+/* */
+
 namespace {
 
 static const std::map<char, std::string> xml_escape =
@@ -51,6 +61,20 @@ std::string deep_xml_save_cdata_section(const deep::xml::cdata_section &cdata)
 
 std::string deep_xml_save_text(const deep::xml::text &t)
 {
+#if defined(DEEP_GLIBCXX_WITHOUT_CXX11_ABI)
+    std::string tmp;
+
+    for(auto c : t.get_contents()) {
+        auto escape_it = xml_escape.find(c);
+
+        if(escape_it != xml_escape.end())
+            tmp += escape_it->second;
+        else
+            tmp += c;
+    }
+
+    return tmp;
+#else
     std::string tmp = t.get_contents();
 
     /* FIXME: melhorar este codigo */
@@ -63,6 +87,7 @@ std::string deep_xml_save_text(const deep::xml::text &t)
     }
 
     return tmp;
+#endif
 }
 
 std::string deep_xml_save_node(const deep::xml::node &n)

@@ -18,7 +18,6 @@ public:
     date();
     date(unsigned int d, unsigned int m, int y);
     date(const date &other);
-    date(date &&other) noexcept;
     ~date();
 
     void set_day(unsigned int d);
@@ -42,7 +41,6 @@ public:
     bool operator!=(const deep::core::date &other) const;
 
     date &operator=(const date &other);
-    date &operator=(date &&other) noexcept;
 
 private:
     struct data;

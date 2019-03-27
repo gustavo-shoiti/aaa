@@ -34,7 +34,6 @@ public:
     datetime();
     datetime(const deep::core::date &d, const deep::core::time &t, int offset);
     datetime(const datetime &other);
-    datetime(datetime &&other) noexcept;
     ~datetime();
 
     void set_date(const deep::core::date &date);
@@ -60,7 +59,6 @@ public:
     bool operator!=(const datetime &other) const;
 
     datetime &operator=(const datetime &other);
-    datetime &operator=(datetime &&other) noexcept;
 
 private:
     struct data;
