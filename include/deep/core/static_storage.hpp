@@ -2,6 +2,7 @@
 #define DEEP_CORE_STATICSTORAGE_HPP_INCLUDED
 
 #include "deep/core/config.hpp"
+#include "deep/core/bit.hpp"
 #include "deep/core/show_message_and_exit.hpp"
 
 #include <climits>
@@ -33,21 +34,10 @@ public:
             static_storage::bitmap_element_type value = this->index_bitmap_[n].load(std::memory_order_acquire);
 
             while(value != 0) {
-#if defined(DEEP_COMPILER_MSVC)
-                unsigned long least_bit_pos_set = 0;
+                std::size_t bit_index = 0;
 
-                if(!_BitScanForward(&least_bit_pos_set, value))
+                if(!deep::core::bit::find_first_set(bit_index, value))
                     break;
-
-                value++;
-#else
-                auto least_bit_pos_set = __builtin_ffsll(value);
-#endif
-
-                if(least_bit_pos_set < 1)
-                    break;
-
-                const static_storage::bitmap_element_type bit_index = least_bit_pos_set - 1;
 
                 reinterpret_cast<T *>(&this->storage_)[(n * static_storage::bitmap_element_bits) + bit_index].~T();
 
@@ -112,29 +102,17 @@ private:
 
             value = ~value;
 
-#if defined(DEEP_COMPILER_MSVC)
-                unsigned long least_bit_pos_set = 0;
+            std::size_t least_bit_pos_set = 0;
 
-                if(!_BitScanForward(&least_bit_pos_set, value)) {
-                    total_bits_used += static_storage::bitmap_element_bits;
-                    continue;
-                }
-
-                value++;
-#else
-            /* FIXME: criar função genérica */
-            auto least_bit_pos_set = __builtin_ffsll(value);
-
-            if(least_bit_pos_set < 1) {
+            if(!deep::core::bit::find_first_set(least_bit_pos_set, value)) {
                 total_bits_used += static_storage::bitmap_element_bits;
                 continue;
             }
-#endif
 
-            if(static_storage::bitmap_valid_bits < (least_bit_pos_set + total_bits_used))
+            if(static_storage::bitmap_valid_bits < (least_bit_pos_set + total_bits_used + 1))
                 return false;
 
-            idx = total_bits_used + least_bit_pos_set - 1;
+            idx = total_bits_used + least_bit_pos_set;
             return true;
         }
 
