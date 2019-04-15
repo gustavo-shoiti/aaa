@@ -126,13 +126,13 @@ template <typename Target, typename Source>
 struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE deep::core::detail::adjust_integral_impl::source_type_property_getter
 {
     typedef typename std::conditional<
-                deep::core::detail::integral_traits::may_be_less_than<Source, Target>::value && deep::core::detail::integral_traits::may_be_greater_than<Source, Target>::value,
+                deep::core::detail::integral_traits<Source>::template may_be_less_than<Target>() && deep::core::detail::integral_traits<Source>::template may_be_greater_than<Target>(),
                 deep::core::detail::adjust_integral_impl::source_type_property::can_be_less_and_greater,
                 typename std::conditional<
-                    deep::core::detail::integral_traits::may_be_greater_than<Source, Target>::value,
+                    deep::core::detail::integral_traits<Source>::template may_be_greater_than<Source>(),
                     deep::core::detail::adjust_integral_impl::source_type_property::can_be_greater,
                     typename std::conditional<
-                        deep::core::detail::integral_traits::may_be_less_than<Source, Target>::value,
+                        deep::core::detail::integral_traits<Source>::template may_be_less_than<Target>(),
                         deep::core::detail::adjust_integral_impl::source_type_property::can_be_less,
                         deep::core::detail::adjust_integral_impl::source_type_property::always_fit
                     >::type
