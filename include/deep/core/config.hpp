@@ -4,6 +4,7 @@
 #include "deep/core/version.h"
 #include "deep/core/detail/system_detection.hpp"
 #include "deep/core/detail/compilerdetection.hpp"
+#include "deep/core/detail/processor_detection.hpp"
 
 #if defined(__ELF__)
     #define DEEP_OBJECTFORMAT_ELF
