@@ -37,6 +37,7 @@ SGBSysCppDynamicLibrary {
             "core/string_view.hpp",
             "core/string_converter.hpp",
             "core/text_formatter.hpp",
+            "core/bit.hpp",
 
             // core/detail
             "core/detail/system_detection.hpp",
