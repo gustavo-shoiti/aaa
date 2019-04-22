@@ -43,7 +43,7 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN argument_list_data
     explicit argument_list_data() noexcept
         : size_(0), argument_array_(nullptr)
     {
-        static_assert(std::is_trivial<argument_data>::value, "O tipo argument_data tem que ser trivial");
+        //static_assert(std::is_trivial<argument_data>::value, "O tipo argument_data tem que ser trivial");
     }
 
     argument_list_data(argument_list_data &&other) noexcept

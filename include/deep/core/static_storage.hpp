@@ -33,7 +33,16 @@ public:
             static_storage::bitmap_element_type value = this->index_bitmap_[n].load(std::memory_order_acquire);
 
             while(value != 0) {
+#if defined(DEEP_COMPILER_MSVC)
+                unsigned long least_bit_pos_set = 0;
+
+                if(!_BitScanForward(&least_bit_pos_set, value))
+                    break;
+
+                value++;
+#else
                 auto least_bit_pos_set = __builtin_ffsll(value);
+#endif
 
                 if(least_bit_pos_set < 1)
                     break;
@@ -103,6 +112,16 @@ private:
 
             value = ~value;
 
+#if defined(DEEP_COMPILER_MSVC)
+                unsigned long least_bit_pos_set = 0;
+
+                if(!_BitScanForward(&least_bit_pos_set, value)) {
+                    total_bits_used += static_storage::bitmap_element_bits;
+                    continue;
+                }
+
+                value++;
+#else
             /* FIXME: criar função genérica */
             auto least_bit_pos_set = __builtin_ffsll(value);
 
@@ -110,6 +129,7 @@ private:
                 total_bits_used += static_storage::bitmap_element_bits;
                 continue;
             }
+#endif
 
             if(static_storage::bitmap_valid_bits < (least_bit_pos_set + total_bits_used))
                 return false;

@@ -33,8 +33,8 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN byte_array_data
 
 namespace byte_array_impl {
 
-DEEPBASE_CORE_VISIBILITY_HIDDEN byte_array_data *allocate_empty() noexcept __attribute__((warn_unused_result));
-DEEPBASE_CORE_VISIBILITY_HIDDEN byte_array_data *allocate_copy(const byte_array_data *other) __attribute__((warn_unused_result));
+DEEPBASE_CORE_VISIBILITY_HIDDEN byte_array_data *allocate_empty() noexcept /*__attribute__((warn_unused_result))*/;
+DEEPBASE_CORE_VISIBILITY_HIDDEN byte_array_data *allocate_copy(const byte_array_data *other) /*__attribute__((warn_unused_result))*/;
 DEEPBASE_CORE_VISIBILITY_HIDDEN void deallocate(byte_array_data *ptr) noexcept;
 DEEPBASE_CORE_VISIBILITY_HIDDEN void reallocate(byte_array_data *&ptr, deep::core::byte_array::size_type size);
 DEEPBASE_CORE_VISIBILITY_HIDDEN void resize(byte_array_data *&ptr, deep::core::byte_array::size_type size);

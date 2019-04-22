@@ -15,7 +15,7 @@ deep::core::date::date(unsigned int d, unsigned int m, int y)
 
 deep::core::date::date(const deep::core::date &) = default;
 
-deep::core::date::date(deep::core::date &&) noexcept = default;
+deep::core::date::date(deep::core::date &&) /*noexcept*/ = default;
 deep::core::date::~date() = default;
 
 void deep::core::date::set_day(unsigned int day)

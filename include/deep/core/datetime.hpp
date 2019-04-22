@@ -34,7 +34,7 @@ public:
     datetime();
     datetime(const deep::core::date &d, const deep::core::time &t, int offset);
     datetime(const datetime &other);
-    datetime(datetime &&other) noexcept;
+    datetime(datetime &&other) /*noexcept*/;
     ~datetime();
 
     void set_date(const deep::core::date &date);

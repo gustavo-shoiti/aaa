@@ -18,7 +18,7 @@ public:
     date();
     date(unsigned int d, unsigned int m, int y);
     date(const date &other);
-    date(date &&other) noexcept;
+    date(date &&other) /*noexcept*/;
     ~date();
 
     void set_day(unsigned int d);
