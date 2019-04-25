@@ -323,6 +323,10 @@ public:
 
     constexpr string_view &operator=(const string_view &other) noexcept = default;
 
+    operator std::string () const {
+        return std::string(this->data_, this->size_);
+    }
+
 private:
     string_view::const_pointer data_;
     string_view::size_type size_;
