@@ -8,6 +8,6 @@ SGBSysModuleProject {
 
     references: [
         "src/src.qbs",
-        //"tests/tests.qbs"
+        "tests/tests.qbs"
     ]
 }
