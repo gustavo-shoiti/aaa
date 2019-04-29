@@ -110,7 +110,7 @@ deep::xml::load_result_category::~load_result_category()
 
 const char *deep::xml::load_result_category::get_name() const noexcept
 {
-    return "deepbase-xml-tree";
+    return "deepbase-xml-load";
 }
 
 const char *deep::xml::load_result_category::get_message(deep::core::result::severity, int value) const noexcept
