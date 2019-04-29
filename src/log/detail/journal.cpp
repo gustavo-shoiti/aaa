@@ -241,15 +241,7 @@ private:
 
 }
 
-void deep::log::detail::journal::initialize(deep::core::result::stack &)
-{
-}
-
 std::unique_ptr<deep::log::detail::backend_logger> deep::log::detail::journal::create_log(const deep::log::category &cat, const deep::log::level &level, deep::core::string_view message)
 {
     return std::make_unique<journal_log>(cat, level, message);
-}
-
-void deep::log::detail::journal::finalize()
-{
 }
