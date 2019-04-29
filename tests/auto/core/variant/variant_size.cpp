@@ -7,13 +7,10 @@ namespace deep_test {
 template <typename V, std::size_t S>
 struct variant_size_test_helper {
     using type = V;
-    static const std::size_t size;
+    static constexpr std::size_t size = S;
 };
 
 }
-
-template <typename V, std::size_t S>
-const std::size_t deep_test::variant_size_test_helper<V, S>::size = S;
 
 template <typename T>
 class VariantSizeTest : public ::testing::Test {};

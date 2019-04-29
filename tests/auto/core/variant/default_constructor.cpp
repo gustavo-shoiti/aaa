@@ -44,9 +44,9 @@ TEST(VariantTest, DefaultConstructorHasTheCorrectExceptionSpecification) {
 }
 
 TEST(VariantTest, DefaultConstructorThrowsTheCorrectException) {
-    EXPECT_THROW(({
-        deep::core::variant<throwing_default_constructible_t, int> v;
-    }), test_exception_t);
+    using local_variant_t = deep::core::variant<throwing_default_constructible_t, int>;
+
+    EXPECT_THROW(local_variant_t v, test_exception_t);
 }
 
 TEST(VariantTest, DefaultConstructorWorks) {
