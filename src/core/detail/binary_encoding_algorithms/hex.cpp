@@ -85,7 +85,7 @@ std::string deep::core::detail::binary_encoding_algorithms::hex::update_decoded_
                     /* FIXME: set error */
                 }
 
-                decoded_data.push_back(first_half | second_half);
+                decoded_data.push_back(static_cast<unsigned char>(first_half << 4) | second_half);
                 has_a_remaining_char = false;
             } else {
                 remaining_char = str_ptr[i];
