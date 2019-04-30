@@ -302,47 +302,38 @@ class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE optional : private deep::core::deta
 
     template <typename U, typename Q>
     struct converting_constructor_properties_impl {
-        static constexpr bool is_enabled() noexcept {
-            return !std::is_same<deep::core::remove_cvref_t<U>, deep::core::in_place_t>::value &&
-                   !std::is_same<deep::core::remove_cvref_t<U>, optional>::value &&
-                   std::is_constructible<T, Q>::value &&
-                   !std::is_constructible<T, deep::core::optional<U> &>::value &&
-                   !std::is_constructible<T, const deep::core::optional<U> &>::value &&
-                   !std::is_constructible<T, deep::core::optional<U> &&>::value &&
-                   !std::is_constructible<T, const deep::core::optional<U> &&>::value &&
-                   !std::is_convertible<deep::core::optional<U> &, T>::value &&
-                   !std::is_convertible<const deep::core::optional<U> &, T>::value &&
-                   !std::is_convertible<deep::core::optional<U> &&, T>::value &&
-                   !std::is_convertible<const deep::core::optional<U> &&, T>::value;
-        }
+        static constexpr bool is_enabled = !std::is_same<deep::core::remove_cvref_t<U>, deep::core::in_place_t>::value &&
+                                           !std::is_same<deep::core::remove_cvref_t<U>, optional>::value &&
+                                           std::is_constructible<T, Q>::value &&
+                                           !std::is_constructible<T, deep::core::optional<U> &>::value &&
+                                           !std::is_constructible<T, const deep::core::optional<U> &>::value &&
+                                           !std::is_constructible<T, deep::core::optional<U> &&>::value &&
+                                           !std::is_constructible<T, const deep::core::optional<U> &&>::value &&
+                                           !std::is_convertible<deep::core::optional<U> &, T>::value &&
+                                           !std::is_convertible<const deep::core::optional<U> &, T>::value &&
+                                           !std::is_convertible<deep::core::optional<U> &&, T>::value &&
+                                           !std::is_convertible<const deep::core::optional<U> &&, T>::value;
 
-        static constexpr bool must_be_explicit() noexcept {
-            return converting_constructor_properties_impl::is_enabled() && !std::is_convertible<Q, T>::value;
-        }
-
-        static constexpr bool must_be_implicit() noexcept {
-            return converting_constructor_properties_impl::is_enabled() && std::is_convertible<Q, T>::value;
-        }
+        static constexpr bool must_be_explicit = converting_constructor_properties_impl::is_enabled && !std::is_convertible<Q, T>::value;
+        static constexpr bool must_be_implicit = converting_constructor_properties_impl::is_enabled && std::is_convertible<Q, T>::value;
     };
 
     template <typename U, typename Q>
     struct converting_assignment_properties_impl {
-        static constexpr bool is_enabled() noexcept {
-            return std::is_constructible<T, Q>::value &&
-                   std::is_assignable<T &, Q>::value &&
-                   !std::is_constructible<T, deep::core::optional<U> &>::value &&
-                   !std::is_constructible<T, const deep::core::optional<U> &>::value &&
-                   !std::is_constructible<T, deep::core::optional<U> &&>::value &&
-                   !std::is_constructible<T, const deep::core::optional<U> &&>::value &&
-                   !std::is_convertible<deep::core::optional<U> &, T>::value &&
-                   !std::is_convertible<const deep::core::optional<U> &, T>::value &&
-                   !std::is_convertible<deep::core::optional<U> &&, T>::value &&
-                   !std::is_convertible<const deep::core::optional<U> &&, T>::value &&
-                   !std::is_assignable<T &, deep::core::optional<U> &>::value &&
-                   !std::is_assignable<T &, const deep::core::optional<U> &>::value &&
-                   !std::is_assignable<T &, deep::core::optional<U> &&>::value &&
-                   !std::is_assignable<T &, const deep::core::optional<U> &&>::value;
-        }
+        static constexpr bool is_enabled = std::is_constructible<T, Q>::value &&
+                                           std::is_assignable<T &, Q>::value &&
+                                           !std::is_constructible<T, deep::core::optional<U> &>::value &&
+                                           !std::is_constructible<T, const deep::core::optional<U> &>::value &&
+                                           !std::is_constructible<T, deep::core::optional<U> &&>::value &&
+                                           !std::is_constructible<T, const deep::core::optional<U> &&>::value &&
+                                           !std::is_convertible<deep::core::optional<U> &, T>::value &&
+                                           !std::is_convertible<const deep::core::optional<U> &, T>::value &&
+                                           !std::is_convertible<deep::core::optional<U> &&, T>::value &&
+                                           !std::is_convertible<const deep::core::optional<U> &&, T>::value &&
+                                           !std::is_assignable<T &, deep::core::optional<U> &>::value &&
+                                           !std::is_assignable<T &, const deep::core::optional<U> &>::value &&
+                                           !std::is_assignable<T &, deep::core::optional<U> &&>::value &&
+                                           !std::is_assignable<T &, const deep::core::optional<U> &&>::value;
     };
 
     template <typename U>
@@ -353,29 +344,20 @@ class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE optional : private deep::core::deta
 
     template <typename U>
     struct value_constructor_properties {
-        static constexpr bool is_enabled() noexcept {
-            return !std::is_same<deep::core::remove_cvref_t<U>, deep::core::in_place_t>::value &&
-                   !std::is_same<deep::core::remove_cvref_t<U>, optional>::value &&
-                   std::is_constructible<T, U &&>::value;
-        }
+        static constexpr bool is_enabled = !std::is_same<deep::core::remove_cvref_t<U>, deep::core::in_place_t>::value &&
+                                           !std::is_same<deep::core::remove_cvref_t<U>, optional>::value &&
+                                           std::is_constructible<T, U &&>::value;
 
-        static constexpr bool must_be_explicit() noexcept {
-            return value_constructor_properties::is_enabled() && !std::is_convertible<U &&, T>::value;
-        }
-
-        static constexpr bool must_be_implicit() noexcept {
-            return value_constructor_properties::is_enabled() && std::is_convertible<U &&, T>::value;
-        }
+        static constexpr bool must_be_explicit = value_constructor_properties::is_enabled && !std::is_convertible<U &&, T>::value;
+        static constexpr bool must_be_implicit = value_constructor_properties::is_enabled && std::is_convertible<U &&, T>::value;
     };
 
     template <typename U>
     struct perfect_forwarded_assignment_properties {
-        static constexpr bool is_enabled() noexcept {
-            return !std::is_same<deep::core::remove_cvref_t<U>, optional>::value &&
-                   std::is_constructible<T, U>::value &&
-                   std::is_assignable<T &, U>::value &&
-                   (!std::is_scalar<T>::value || !std::is_same<std::decay_t<U>, T>::value);
-        }
+        static constexpr bool is_enabled = !std::is_same<deep::core::remove_cvref_t<U>, optional>::value &&
+                                           std::is_constructible<T, U>::value &&
+                                           std::is_assignable<T &, U>::value &&
+                                           (!std::is_scalar<T>::value || !std::is_same<std::decay_t<U>, T>::value);
     };
 
     template <typename U>
@@ -397,22 +379,22 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr optional(optional &&) noexcept(std::is_nothrow_move_constructible<T>::value) = default;
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr optional(const optional &) = default;
 
-    template <typename U, std::enable_if_t<converting_move_constructor_properties<U>::must_be_implicit(), int> = 0>
+    template <typename U, std::enable_if_t<converting_move_constructor_properties<U>::must_be_implicit, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE optional(optional<U> &&other) {
         this->construct_from_other(std::move(other));
     }
 
-    template <typename U, std::enable_if_t<converting_move_constructor_properties<U>::must_be_explicit(), int> = 0>
+    template <typename U, std::enable_if_t<converting_move_constructor_properties<U>::must_be_explicit, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE explicit optional(optional<U> &&other) {
         this->construct_from_other(std::move(other));
     }
 
-    template <typename U, std::enable_if_t<converting_copy_constructor_properties<U>::must_be_implicit(), int> = 0>
+    template <typename U, std::enable_if_t<converting_copy_constructor_properties<U>::must_be_implicit, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE optional(const optional<U> &other) {
         this->construct_from_other(other);
     }
 
-    template <typename U, std::enable_if_t<converting_copy_constructor_properties<U>::must_be_explicit(), int> = 0>
+    template <typename U, std::enable_if_t<converting_copy_constructor_properties<U>::must_be_explicit, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE explicit optional(const optional<U> &other) {
         this->construct_from_other(other);
     }
@@ -429,7 +411,7 @@ public:
     {
     }
 
-    template <typename U = T, std::enable_if_t<value_constructor_properties<U>::must_be_implicit(), int> = 0>
+    template <typename U = T, std::enable_if_t<value_constructor_properties<U>::must_be_implicit, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr optional(U &&value) : base_type(deep::core::in_place_t(), std::forward<U>(value))
     {
     }
@@ -554,7 +536,7 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS optional &operator=(optional &&) noexcept(std::is_nothrow_move_assignable<T>::value && std::is_nothrow_move_constructible<T>::value) = default;
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS optional &operator=(const optional &) = default;
 
-    template <typename U = T, std::enable_if_t<perfect_forwarded_assignment_properties<U>::is_enabled(), int> = 0>
+    template <typename U = T, std::enable_if_t<perfect_forwarded_assignment_properties<U>::is_enabled, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE optional &operator=(U &&value) {
         if(this->has_value())
             this->get_value() = std::forward<U>(value);
@@ -564,13 +546,13 @@ public:
         return *this;
     }
 
-    template <typename U, std::enable_if_t<converting_move_assignment_properties<U>::is_enabled(), int> = 0>
+    template <typename U, std::enable_if_t<converting_move_assignment_properties<U>::is_enabled, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE optional &operator=(optional<U> &&other) {
         this->assign_from_other(std::move(other));
         return *this;
     }
 
-    template <typename U, std::enable_if_t<converting_copy_assignment_properties<U>::is_enabled(), int> = 0>
+    template <typename U, std::enable_if_t<converting_copy_assignment_properties<U>::is_enabled, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE optional &operator=(const optional<U> &other) {
         this->assign_from_other(other);
         return *this;
