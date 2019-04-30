@@ -6,6 +6,8 @@
 #include "deep/core/adjust_integral.hpp"
 #include "deep/core/text_formatter.hpp"
 
+#include <algorithm>
+
 namespace  {
 
 /* para cada library que será identificado os erros, deve ser criado */

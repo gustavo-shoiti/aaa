@@ -12,6 +12,8 @@
 
 #include <openssl/evp.h>
 
+#include <algorithm>
+
 namespace {
 
 const EVP_MD * evp_md_from_algorithm(deep::cryptography::cryptographic_hash::algorithm algorithm)

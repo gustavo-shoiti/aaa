@@ -12,6 +12,7 @@
 #include <type_traits>
 #include <functional>
 #include <tuple>
+#include <string>
 
 namespace deep {
 namespace launcher {

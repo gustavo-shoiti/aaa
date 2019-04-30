@@ -7,6 +7,7 @@
 #include "deep/core/text_formatter.hpp"
 
 #include <vector>
+#include <algorithm>
 
 namespace {
 

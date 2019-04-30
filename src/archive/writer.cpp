@@ -30,6 +30,36 @@ void deep_archive_set_entry_type(::archive_entry *entry, deep::archive::entry_ty
 
 void deep_archive_set_entry_permissions(::archive_entry *entry, const deep::core::flags<deep::archive::entry_permission> &permissions)
 {
+#if defined(DEEP_OS_WINDOWS)
+    unsigned short int m = 0;
+
+    if(permissions & deep::archive::entry_permission::owner_execute)
+        m |= 0100;
+
+    if(permissions & deep::archive::entry_permission::owner_write)
+        m |= 0200;
+
+    if(permissions & deep::archive::entry_permission::owner_read)
+        m |= 0400;
+
+    if(permissions & deep::archive::entry_permission::group_execute)
+        m |= 0010;
+
+    if(permissions & deep::archive::entry_permission::group_write)
+        m |= 0020;
+
+    if(permissions & deep::archive::entry_permission::group_read)
+        m |= 0040;
+
+    if(permissions & deep::archive::entry_permission::others_execute)
+        m |= 0001;
+
+    if(permissions & deep::archive::entry_permission::others_write)
+        m |= 0002;
+
+    if(permissions & deep::archive::entry_permission::others_read)
+        m |= 0004;
+#else
     mode_t m = 0;
 
     if(permissions & deep::archive::entry_permission::owner_execute)
@@ -58,6 +88,7 @@ void deep_archive_set_entry_permissions(::archive_entry *entry, const deep::core
 
     if(permissions & deep::archive::entry_permission::others_read)
         m |= S_IROTH;
+#endif
 
     ::archive_entry_set_perm(entry, m);
 }
@@ -145,18 +176,23 @@ int deep_open_callback(struct ::archive *a, void *data)
     return ARCHIVE_OK;
 }
 
-ssize_t deep_write_callback(struct ::archive *a, void *data, const void *buffer, std::size_t buffer_size)
+auto deep_write_callback(struct ::archive *a, void *data, const void *buffer, std::size_t buffer_size)
 {
+    using result_type = deep::core::invoke_result_t<
+                            ::archive_write_callback *,
+                            struct ::archive *, void *, const void *, std::size_t
+                        >;
+
     deep::core::result::stack rs;
 
     const std::size_t bytes_written = reinterpret_cast<deep::archive::io_device *>(data)->write(buffer, buffer_size, rs);
 
     if(rs.has_failed()) {
         deep_set_archive_error(rs, a);
-        return -1;
+        return result_type{-1};
     }
 
-    return deep::core::adjust_integral<ssize_t>(bytes_written);
+    return deep::core::adjust_integral<result_type>(bytes_written);
 }
 
 int deep_close_callback(struct ::archive *, void *data)
@@ -414,7 +450,7 @@ void deep::archive::entry_writer::swap(deep::archive::entry_writer &other) noexc
 std::size_t deep::archive::entry_writer::write_data(const void *buffer, std::size_t buffer_size, deep::core::result::stack &rs)
 {
     if(this->impl_->current_writer_ != nullptr && this->impl_->current_writer_->impl_->current_entry_ == this) {
-        const ssize_t bytes_written = ::archive_write_data(this->impl_->current_writer_->impl_->ptr_, buffer, buffer_size);
+        const auto bytes_written = ::archive_write_data(this->impl_->current_writer_->impl_->ptr_, buffer, buffer_size);
 
         if(bytes_written < 0) {
             rs = deep::archive::detail::translate_libarchive_error(this->impl_->current_writer_->impl_->ptr_, -1);

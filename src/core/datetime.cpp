@@ -4,7 +4,7 @@
 #include "deep/core/detail/datetime.hpp"
 #include "deep/core/adjust_integral.hpp"
 
-#if defined(WIN32) || defined(_WIN32) || defined(__WIN32__)
+#if defined(DEEP_OS_WINDOWS)
 #include <windows.h>
 #else
 #include <sys/time.h>
@@ -118,14 +118,17 @@ deep::core::datetime deep::core::datetime::now()
 {
     deep::core::detail::timestamp ts;
 
-#if defined(WIN32) || defined(_WIN32) || defined(__WIN32__)
+#if defined(DEEP_OS_WINDOWS)
     SYSTEMTIME st;
+
     std::memset(&st, 0, sizeof(SYSTEMTIME));
+    GetSystemTime(&st);
 
     deep::core::detail::julian_day_number jd;
-    this->impl_->ts_.set_dmy(st.wDay, st.wMonth, st.wYear);
 
-    ts.set_julian_day(jthis->impl_->ts_.get_value_in_julian_day_number());
+    jd.set_dmy(st.wDay, st.wMonth, st.wYear);
+
+    ts.set_julian_day(jd.get_value_in_julian_day_number());
     ts.set_time_in_msecs(((st.wHour * 60 * 60) + (st.wMinute * 60) + st.wSecond) * 1000 + st.wMilliseconds);
 #else
     timeval tv;
