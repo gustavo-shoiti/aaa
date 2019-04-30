@@ -190,13 +190,13 @@ public:
     template <typename... Args>
     struct satisfy_the_bullet_1 {
         static constexpr bool value = std::is_member_function_pointer<invoke_traits::functor_type>::value &&
-                                      base_type::template first_argument_can_be_used_as_an_object<Args...>::value;
+                                      base_type::template first_argument_can_be_used_as_an_object<Args...>();
     };
 
     template <typename... Args>
     struct satisfy_the_bullet_2 {
         static constexpr bool value = std::is_member_function_pointer<invoke_traits::functor_type>::value &&
-                                      base_type::template first_argument_is_a_reference_wrapper<Args...>::value;
+                                      base_type::template first_argument_is_a_reference_wrapper<Args...>();
     };
 
     template <typename... Args>
@@ -210,14 +210,14 @@ public:
     struct satisfy_the_bullet_4 {
         static constexpr bool value = sizeof...(Args) == 1 &&
                                       std::is_member_object_pointer<invoke_traits::functor_type>::value &&
-                                      base_type::template first_argument_can_be_used_as_an_object<Args...>::value;
+                                      base_type::template first_argument_can_be_used_as_an_object<Args...>();
     };
 
     template <typename... Args>
     struct satisfy_the_bullet_5 {
         static constexpr bool value = sizeof...(Args) == 0 &&
                                       std::is_member_object_pointer<invoke_traits::functor_type>::value &&
-                                      base_type::template first_argument_is_a_reference_wrapper<Args...>::value;
+                                      base_type::template first_argument_is_a_reference_wrapper<Args...>();
     };
 
     template <typename... Args>
