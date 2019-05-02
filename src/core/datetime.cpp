@@ -58,7 +58,9 @@ deep::core::datetime::datetime(const deep::core::date &d, const deep::core::time
 }
 
 deep::core::datetime::datetime(const deep::core::datetime &) = default;
-deep::core::datetime::datetime(deep::core::datetime &&) noexcept (noexcept (std::is_nothrow_move_constructible<deep::core::detail::timestamp>::value)) = default;
+#if defined(DEEP_PROCESSOR_AMD64)
+deep::core::datetime::datetime(deep::core::datetime &&) noexcept = default;
+#endif
 deep::core::datetime::~datetime() = default;
 
 void deep::core::datetime::set_date(const deep::core::date &date)
@@ -173,7 +175,9 @@ bool deep::core::datetime::operator!=(const deep::core::datetime &other) const
 }
 
 deep::core::datetime &deep::core::datetime::operator=(const deep::core::datetime &) = default;
-deep::core::datetime &deep::core::datetime::operator=(deep::core::datetime &&other) noexcept  (noexcept (std::is_nothrow_move_assignable<deep::core::detail::timestamp>::value)) = default;
+#if defined(DEEP_PROCESSOR_AMD64)
+deep::core::datetime &deep::core::datetime::operator=(deep::core::datetime &&other) noexcept = default;
+#endif
 
 namespace {
 
