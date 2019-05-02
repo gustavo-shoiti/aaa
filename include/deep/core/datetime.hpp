@@ -34,7 +34,9 @@ public:
     datetime();
     datetime(const deep::core::date &d, const deep::core::time &t, int offset);
     datetime(const datetime &other);
+#if defined(DEEP_PROCESSOR_AMD64)
     datetime(datetime &&other) noexcept;
+#endif
     ~datetime();
 
     void set_date(const deep::core::date &date);
@@ -60,7 +62,9 @@ public:
     bool operator!=(const datetime &other) const;
 
     datetime &operator=(const datetime &other);
+#if defined(DEEP_PROCESSOR_AMD64)
     datetime &operator=(datetime &&other) noexcept;
+#endif
 
 private:
     struct data;

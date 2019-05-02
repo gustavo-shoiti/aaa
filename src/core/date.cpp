@@ -14,8 +14,9 @@ deep::core::date::date(unsigned int d, unsigned int m, int y)
 }
 
 deep::core::date::date(const deep::core::date &) = default;
-
+#if defined(DEEP_PROCESSOR_AMD64)
 deep::core::date::date(deep::core::date &&) noexcept = default;
+#endif
 deep::core::date::~date() = default;
 
 void deep::core::date::set_day(unsigned int day)
@@ -91,7 +92,9 @@ bool deep::core::date::operator!=(const deep::core::date &other) const
 }
 
 deep::core::date &deep::core::date::operator=(const deep::core::date &) = default;
+#if defined(DEEP_PROCESSOR_AMD64)
 deep::core::date &deep::core::date::operator=(deep::core::date &&) noexcept = default;
+#endif
 
 namespace {
 
