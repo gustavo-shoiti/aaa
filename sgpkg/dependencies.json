@@ -1,0 +1,7 @@
+{
+    "version": 1,
+    "local_packages": [
+        {"name": "deep-qbsscripts", "version": "1.1.1"},
+        {"name": "deep3rd-imported-qtcreator", "version": "4.9.0"}
+    ]
+}
