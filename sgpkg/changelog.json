@@ -1,0 +1,12 @@
+{
+    "source-package-name": "deep-base-src",
+    "releases": [
+        {
+            "version": "0.3.1",
+            "date": 1556823131,
+            "changes": [
+                "New upstream version"
+            ]
+        }
+    ]
+}

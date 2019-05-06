@@ -1,0 +1,43 @@
+include:
+  - project: 'desenvolvimento/tools/gitlab-ci-templates'
+    ref: 'fbc232803d4b32450ee8d30b379b5b23cb6a9798'
+    file: 'packaging.yml'
+
+variables:
+  DEEP_CITEMPLATES_PACKAGINGREF: '8bfa5edfdb30eace0aa2dafa0d1facdce921a645'
+
+stages:
+  - build
+  - upload
+
+.package-linux-base: &package-linux-base
+  extends: .linux-package-generation-before-script
+  stage: build
+  script:
+    - ${DEEP_PACKAGEHELPER_SCRIPT} build --jobs 4 --dont-sign
+  artifacts:
+    expire_in: 1 day
+    paths:
+      - result/*
+  tags:
+    - linux
+
+package-ubuntu-16.04-amd64:
+  <<: *package-linux-base
+  image: 192.168.1.246:62104/deep/ci/images/ubuntu:xenial-amd64
+
+package-ubuntu-18.04-amd64:
+  <<: *package-linux-base
+  image: 192.168.1.246:62104/deep/ci/images/ubuntu:bionic-amd64
+
+upload-packages:
+  extends: .linux-package-generation-before-script
+  image: 192.168.1.246:62104/deep/ci/images/ubuntu:bionic-amd64
+  stage: upload
+  script:
+    - ${DEEP_PACKAGEHELPER_SCRIPT} upload
+  tags:
+    - linux
+  only:
+    - tags
+    - ^release/.*$

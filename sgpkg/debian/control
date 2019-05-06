@@ -1,0 +1,192 @@
+Source: deep-base-src
+Maintainer: Raphael Gozzo <raphael@sgsistemas.com.br>
+Section: non-free/libs
+Priority: optional
+Standards-Version: 3.9.7
+Homepage: https://sgsistemas.com.br/
+Build-depends:
+ debhelper (>= 9),
+ pkg-kde-tools (>= 0.15.20~),
+ pkg-config,
+ deep-qbsscripts,
+ deep3rd-imported-qtcreator,
+ libcurl4-openssl-dev,
+ libssl-dev,
+ libxml2-dev,
+ libarchive-dev,
+ libsystemd-dev,
+ libgtest-dev
+XS-Autobuild: yes
+
+Package: libdeep-core0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: deep core library
+ O framework deep é desenvolvido pela SG Sistemas e utilizado
+ no desenvolvimento de vários produtos.
+ .
+ Esta lib faz parte do modulo 'base' e disponibiliza as funcionalidades
+ mais básicas para qualquer software.
+
+Package: libdeep-json0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: deep json library
+ O framework deep é desenvolvido pela SG Sistemas e utilizado
+ no desenvolvimento de vários produtos.
+ .
+ Esta lib faz parte do modulo 'base' e disponibiliza uma API
+ para serialização/deserialização no formato JSON.
+
+Package: libdeep-archive0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: deep archive library
+ O framework deep é desenvolvido pela SG Sistemas e utilizado
+ no desenvolvimento de vários produtos.
+ .
+ Esta lib faz parte do modulo 'base' e disponibiliza uma API
+ para compactação/descompactação de arquivos em vários formatos.
+
+Package: libdeep-network0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: deep network library
+ O framework deep é desenvolvido pela SG Sistemas e utilizado
+ no desenvolvimento de vários produtos.
+ .
+ Esta lib faz parte do modulo 'base' e disponibiliza funcionalidades
+ relacionadas à rede (socket, HTTP, SOAP, proxy, ...).
+
+Package: libdeep-cryptography0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: deep cryptography library
+ O framework deep é desenvolvido pela SG Sistemas e utilizado
+ no desenvolvimento de vários produtos.
+ .
+ Esta lib faz parte do modulo 'base' e disponibiliza funcionalidades
+ relacionadas à criptografia de dados (como certificados X509, por exemplo).
+
+Package: libdeep-xml0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: deep xml library
+ O framework deep é desenvolvido pela SG Sistemas e utilizado
+ no desenvolvimento de vários produtos.
+ .
+ Esta lib faz parte do modulo 'base' e disponibiliza funções para
+ manipulação/validação de arquivos XML.
+
+Package: libdeep-cryptography-xml0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: deep cryptography-xml library
+ O framework deep é desenvolvido pela SG Sistemas e utilizado
+ no desenvolvimento de vários produtos.
+ .
+ Esta lib faz parte do modulo 'base' e disponibiliza funcionalidades
+ para assinatura de arquivos XML.
+
+Package: libdeep-log0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: deep log library
+ O framework deep é desenvolvido pela SG Sistemas e utilizado
+ no desenvolvimento de vários produtos.
+ .
+ Esta lib faz parte do modulo 'base' e disbonibiliza uma API
+ para geração de logs nativos do sistema operacional.
+
+Package: libdeep-launcher0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: deep launcher library
+ O framework deep é desenvolvido pela SG Sistemas e utilizado
+ no desenvolvimento de vários produtos.
+ .
+ Esta lib faz parte do modulo 'base' e é responsável pelo processo
+ de inicialização de outras libs de terceiro.
+
+Package: libdeep-launcher-curl0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: deep launcher-curl library
+ O framework deep é desenvolvido pela SG Sistemas e utilizado
+ no desenvolvimento de vários produtos.
+ .
+ Esta lib faz parte do modulo 'base' e contém os procedimentos
+ para a inicialização correta da libcurl.
+
+Package: libdeep-launcher-libxml2-0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: deep launcher-libxml2 library
+ O framework deep é desenvolvido pela SG Sistemas e utilizado
+ no desenvolvimento de vários produtos.
+ .
+ Esta lib faz parte do modulo 'base' e contém os procedimentos
+ para a inicialização correta da libxml2.
+
+Package: libdeep-launcher-openssl0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: deep launcher-openssl library
+ O framework deep é desenvolvido pela SG Sistemas e utilizado
+ no desenvolvimento de vários produtos.
+ .
+ Esta lib faz parte do modulo 'base' e contém os procedimentos
+ para a inicialização correta da lib openssl.
+
+Package: deep-base-dev
+Architecture: any
+Multi-Arch: same
+Section: non-free/libdevel
+Depends:
+ libdeep-core0 (= ${binary:Version}),
+ libdeep-json0 (= ${binary:Version}),
+ libdeep-archive0 (= ${binary:Version}),
+ libdeep-network0 (= ${binary:Version}),
+ libdeep-cryptography0 (= ${binary:Version}),
+ libdeep-xml0 (= ${binary:Version}),
+ libdeep-cryptography-xml0 (= ${binary:Version}),
+ libdeep-log0 (= ${binary:Version}),
+ libdeep-launcher0 (= ${binary:Version}),
+ libdeep-launcher-curl0 (= ${binary:Version}),
+ libdeep-launcher-libxml2-0 (= ${binary:Version}),
+ libdeep-launcher-openssl0 (= ${binary:Version}),
+ libcurl4-openssl-dev,
+ libssl-dev,
+ libxml2-dev,
+ ${misc:Depends}
+Description: deep base development files
+ O framework deep é desenvolvido pela SG Sistemas e utilizado
+ no desenvolvimento de vários produtos.
+ .
+ Este pacote contém headers e outros arquivos necessários
+ para o desenvolvimento de software que utilizam o módulo
+ base do framework deep
+
+Package: deep-base-dbg
+Architecture: any
+Multi-Arch: same
+Section: non-free/debug
+Depends: libdeep-core0 (= ${binary:Version}), ${misc:Depends}
+Description: deep base (debug information)
+ O framework deep é desenvolvido pela SG Sistemas e utilizado
+ no desenvolvimento de vários produtos.
+ .
+ Este pacote contém as informações de debug de todas as libs
+ do módulo 'base'.
