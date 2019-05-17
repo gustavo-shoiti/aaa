@@ -3,7 +3,7 @@ import qbs
 Project {
     references: [
         //"archive/archive.qbs",
-        //"core/core.qbs",
+        "core/core.qbs",
         //"cryptography/cryptography.qbs",
         //"cryptography/xml/xml.qbs",
         //"json/json.qbs",
