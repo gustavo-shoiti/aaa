@@ -1,13 +1,13 @@
 # SymbolsHelper-Confirmed: 0.3.1 amd64
 libdeep-log.so.0 libdeep-log0 #MINVER#
 * Build-Depends-Package: deep-base-dev
- _ZN4deep3log2v010initializeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EERNS_4core2v06result5stackE@Base 0.3.1
  _ZN4deep3log2v011informationERKNS1_8categoryENS_4core11string_viewE@Base 0.3.1
+ _ZN4deep3log2v011set_backendENS1_7backendEbRNS_4core2v06result5stackE@Base 0.3.1
+ _ZN4deep3log2v011set_backendERKSt6vectorINS1_7backendESaIS3_EEbRNS_4core2v06result5stackE@Base 0.3.1
  _ZN4deep3log2v015result_category8instanceEv@Base 0.3.1
  _ZN4deep3log2v015result_categoryD0Ev@Base 0.3.1
  _ZN4deep3log2v015result_categoryD1Ev@Base 0.3.1
  _ZN4deep3log2v015result_categoryD2Ev@Base 0.3.1
- _ZN4deep3log2v020is_backend_availableERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
  _ZN4deep3log2v05debugERKNS1_8categoryENS_4core11string_viewE@Base 0.3.1
  _ZN4deep3log2v05errorERKNS1_8categoryENS_4core11string_viewE@Base 0.3.1
  _ZN4deep3log2v05rules9set_levelENS1_5levelE@Base 0.3.1
@@ -46,10 +46,13 @@ libdeep-log.so.0 libdeep-log0 #MINVER#
  _ZN4deep3log2v08categoryaSEOS2_@Base 0.3.1
  _ZN4deep3log2v08categoryaSERKS2_@Base 0.3.1
  _ZN4deep3log2v08criticalERKNS1_8categoryENS_4core11string_viewE@Base 0.3.1
- _ZN4deep3log2v08finalizeEv@Base 0.3.1
  _ZN4deep3log2v09set_rulesERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS1_5rulesE@Base 0.3.1
+ (optional=templinst)_ZN4deep4core2v015chars_converterINS_3log2v07backendEE10make_charsEPcRmS5_@Base 0.3.1
+ (optional=templinst)_ZN4deep4core2v015value_converterINS_3log2v07backendEE10make_valueERS5_PKcm@Base 0.3.1
+ (optional=templinst)_ZN9__gnu_cxx12__to_xstringINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEET_PFiPT0_mPKS8_P13__va_list_tagEmSB_z@Base 0.3.1
  _ZNK4deep3log2v015result_category11get_messageENS_4core2v06result8severityEi@Base 0.3.1
- _ZNK4deep3log2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li1EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
+ _ZNK4deep3log2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li1EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb@Base 0.3.1
+ _ZNK4deep3log2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li2EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
  _ZNK4deep3log2v015result_category8get_nameEv@Base 0.3.1
  _ZNK4deep3log2v05rules13level_enabledENS1_5levelE@Base 0.3.1
  _ZNK4deep3log2v05rules9get_levelEv@Base 0.3.1
