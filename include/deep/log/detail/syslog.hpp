@@ -12,12 +12,7 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace detail {
 namespace syslog {
 
-//bool DEEPBASE_LOG_VISIBILITY_HIDDEN write(const char *message, deep::log::level level, deep::log::detail::arg_ctx *args, std::size_t size);
-//bool DEEPBASE_LOG_VISIBILITY_HIDDEN write(const char *message, deep::log::level level, const std::vector<deep::log::detail::arg_ctx> &args, std::size_t size);
-
-DEEPBASE_LOG_VISIBILITY_HIDDEN void initialize(deep::core::result::stack &rs);
 DEEPBASE_LOG_VISIBILITY_HIDDEN std::unique_ptr<deep::log::detail::backend_logger> create_log(const deep::log::category &cat, const deep::log::level &level, deep::core::string_view message);
-DEEPBASE_LOG_VISIBILITY_HIDDEN void finalize();
 
 } /* syslog */
 } /* detail */

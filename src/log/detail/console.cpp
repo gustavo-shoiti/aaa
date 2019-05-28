@@ -1,4 +1,4 @@
-#include "deep/log/detail/debug.hpp"
+#include "deep/log/detail/console.hpp"
 
 #include <iostream>
 
@@ -17,10 +17,10 @@ const char *level_to_char(deep::log::level level)
     return "?";
 }
 
-class debug_log : public deep::log::detail::backend_logger
+class console_log : public deep::log::detail::backend_logger
 {
 public:
-    debug_log(const deep::log::category &cat, const deep::log::level &level, deep::core::string_view message)
+    console_log(const deep::log::category &cat, const deep::log::level &level, deep::core::string_view message)
     {
         this->message_ = level_to_char(level);
         this->message_ += "|";
@@ -50,15 +50,7 @@ private:
 
 }
 
-void deep::log::detail::debug::initialize(deep::core::result::stack &)
+std::unique_ptr<deep::log::detail::backend_logger> deep::log::detail::console::create_log(const deep::log::category &cat, const deep::log::level &level, deep::core::string_view message)
 {
-}
-
-std::unique_ptr<deep::log::detail::backend_logger> deep::log::detail::debug::create_log(const deep::log::category &cat, const deep::log::level &level, deep::core::string_view message)
-{
-    return std::make_unique<debug_log>(cat, level, message);
-}
-
-void deep::log::detail::debug::finalize()
-{
+    return std::make_unique<console_log>(cat, level, message);
 }

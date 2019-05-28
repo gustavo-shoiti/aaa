@@ -1,5 +1,5 @@
 #include "deep/log/writer.hpp"
-#include "deep/log/initialization.hpp"
+#include "deep/log/detail/backend.hpp"
 
 namespace {
 
@@ -36,8 +36,9 @@ deep::log::logger::logger(const deep::log::category &cat, const deep::log::level
     if (!test_is_enabled(level, cat))
         return;
 
-    for (auto i : deep::log::detail::get_active_backend()) {
-        this->impl_->backends_.emplace_back(i->create_log(cat, level, message));
+    for (std::size_t i = 0; i < deep::log::detail::get_backend_array_range(); i++) {
+        if (deep::log::detail::get_backend_array_pointer()[i].active_)
+            this->impl_->backends_.emplace_back(deep::log::detail::get_backend_array_pointer()[i].create_log(cat, level, message));
     }
 }
 

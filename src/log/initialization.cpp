@@ -1,60 +1,79 @@
 #include "deep/log/initialization.hpp"
 
+#include "deep/log/status_code.hpp"
 #include "deep/log/detail/configuration.hpp"
-#include "deep/log/detail/debug.hpp"
-#include "deep/log/detail/journal.hpp"
-#include "deep/log/detail/syslog.hpp"
+#include "deep/log/detail/backend.hpp"
 
-namespace {
-
-deep::log::detail::backend available[] = {
-    {"journal", deep::log::detail::journal::initialize, deep::log::detail::journal::create_log, deep::log::detail::journal::finalize},
-    {"syslog", deep::log::detail::syslog::initialize, deep::log::detail::syslog::create_log, deep::log::detail::syslog::finalize},
-    {"debug", deep::log::detail::debug::initialize, deep::log::detail::debug::create_log, deep::log::detail::debug::finalize}
-};
-
-std::vector<deep::log::detail::backend *> active_backend;
-
-}
-
-std::vector<deep::log::detail::backend *> &deep::log::detail::get_active_backend()
+bool deep::log::set_backend(deep::log::backend bke, bool active, deep::core::result::stack &rs)
 {
-    return active_backend;
-}
+    for (std::size_t i = 0; i < deep::log::detail::get_backend_array_range(); i++) {
+        if (deep::log::detail::get_backend_array_pointer()[i].backend_ == bke) {
+            if (deep::log::detail::get_backend_array_pointer()[i].active_ == active) {
+                rs.assign(deep::log::result_code::set_backend_error_t(), std::to_string(static_cast<int>(bke)), active);
+                return false;
+            }
 
-bool deep::log::is_backend_available(const std::string &name)
-{
-    for (auto i: available) {
-        if (i.name_ == name)
+            deep::log::detail::get_backend_array_pointer()[i].active_ = active;
             return true;
+        }
     }
 
+    rs.assign(deep::log::result_code::backend_type_error_t(), std::to_string(static_cast<int>(bke)));
     return false;
 }
 
-void deep::log::initialize(const std::vector<std::string> &backend_list, deep::core::result::stack &rs)
+bool deep::log::set_backend(const std::vector<deep::log::backend> &bke, bool active, deep::core::result::stack &rs)
 {
-    for (auto &i : available) {
-        for (const auto &j : backend_list) {
-            if (i.name_ != j)
-                continue;
-
-            i.initialize(rs);
-            if (rs.has_failed())
-                return;
-
-            active_backend.push_back(&i);
-        }
+    for (auto i : bke) {
+        if (!deep::log::set_backend(i, active, rs))
+            return false;
     }
-}
 
-void deep::log::finalize()
-{
-    for (auto &i : active_backend)
-        i->finalize();
+    return true;
 }
 
 void deep::log::set_rules(const std::string &name, const deep::log::rules &r)
 {
     deep::log::detail::configuration::get_instance().set(name, r);
+}
+
+deep::core::converter_status deep::core::chars_converter<deep::log::backend>::make_chars(char *buffer, std::size_t &buffer_size, deep::log::backend b)
+{
+    if (buffer_size < 8) {
+        buffer_size = 8;
+        return deep::core::converter_status::insufficient_buffer;
+    }
+
+    switch(b) {
+    case deep::log::backend::console:
+        buffer_size = 5;
+        std::memcpy(buffer, "console", buffer_size);
+        break;
+    case deep::log::backend::journald:
+        buffer_size = 8;
+        std::memcpy(buffer, "journald", buffer_size);
+        break;
+    case deep::log::backend::syslog:
+        buffer_size = 6;
+        std::memcpy(buffer, "syslog", buffer_size);
+        break;
+    default:
+        return deep::core::converter_status::unsupported_argument;
+    }
+
+    return deep::core::converter_status::success;
+}
+
+deep::core::converter_status deep::core::value_converter<deep::log::backend>::make_value(deep::log::backend &b, const char *str, std::size_t size)
+{
+    if (((size == 7) && !std::strncmp(str, "console", size)) || ((size == 1) && !std::strncmp(str, "0", size)))
+        b = deep::log::backend::console;
+    else if (((size == 8) && !std::strncmp(str, "journald", size)) || ((size == 1) && !std::strncmp(str, "1", size)))
+        b = deep::log::backend::journald;
+    else if (((size == 6) && !std::strncmp(str, "syslog", size)) || ((size == 1) && !std::strncmp(str, "2", size)))
+        b = deep::log::backend::syslog;
+    else
+        return deep::core::converter_status::unsupported_argument;
+
+    return deep::core::converter_status::success;
 }

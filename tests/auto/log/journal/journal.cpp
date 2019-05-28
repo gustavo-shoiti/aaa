@@ -19,10 +19,9 @@ TEST(JournalTest, GeralTest)
     unsigned long long int k = 123;
 
     deep::core::result::stack rs;
-    std::vector<std::string> backend = {"journal"};
 
     /* Inicializa lista de logs a serem utilizados */
-    deep::log::initialize(backend, rs);
+    deep::log::set_backend(deep::log::backend::journald, true, rs);
     EXPECT_TRUE(rs.has_succedded());
 
     deep::log::rules r;

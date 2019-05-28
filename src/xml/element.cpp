@@ -124,7 +124,11 @@ std::string deep::xml::element::get_contents() const
         } else if(node.get_type() == deep::xml::node_type::cdata_section) {
             contents += node.as_cdata_section()->get_contents();
         } else if(node.get_type() == deep::xml::node_type::element) {
-            contents += deep::xml::detail::deep_xml_save_element(*node.as_element());
+            deep::core::result::stack ignored_rs;
+            contents += deep::xml::detail::deep_xml_save_element(*node.as_element(), ignored_rs);
+            if (ignored_rs.has_failed())
+                return {};
+
         } else {
             deep::core::show_message_and_exit("BUG FOUND! Valor nao identificado para o enum 'deep::xml::node_type'", 1);
         }

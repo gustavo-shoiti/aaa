@@ -171,6 +171,28 @@ TEST(XmlElementTest, DocumentAssign) {
     ASSERT_TRUE(str_1 == str_2);
 }
 
+TEST(XmlElementTest, SpecialCharacters) {
+    deep::core::result::stack rs;
+    deep::launcher::global_initialize(rs);
+    ASSERT_TRUE(rs.has_succedded());
+
+    deep::core::byte_array xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><env><test>&amp; &lt; &#x10001;</test><texi>a</texi></env>";
+
+    deep::xml::document doc = deep::xml::document::load(xml, rs);
+    ASSERT_TRUE(rs.has_succedded());
+
+    deep::core::byte_array xml_saved = deep::xml::document::save(doc, rs);
+    ASSERT_TRUE(rs.has_succedded());
+
+    std::string str1(xml_saved.data(), xml_saved.data() + xml_saved.size());
+    std::string str2(xml.data(), xml.data() + xml.size());
+
+    std::cout << "Padrão: " << str2 << std::endl;
+    std::cout << "Montado: " << str1 << std::endl;
+
+    ASSERT_TRUE(str1 == str2);
+}
+
 int main(int argc, char **argv)
 {
     ::testing::InitGoogleTest(&argc, argv);

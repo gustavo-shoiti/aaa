@@ -43,7 +43,8 @@ SGBSysCppDynamicLibrary {
             "log/detail/configuration.hpp",
             "log/detail/journal.hpp",
             "log/detail/syslog.hpp",
-            "log/detail/debug.hpp"
+            "log/detail/console.hpp",
+            "log/detail/backend.hpp"
         ]
     }
 
@@ -60,7 +61,8 @@ SGBSysCppDynamicLibrary {
             "detail/configuration.cpp",
             "detail/journal.cpp",
             "detail/syslog.cpp",
-            "detail/debug.cpp"
+            "detail/console.cpp",
+            "detail/backend.cpp"
         ]
     }
 }

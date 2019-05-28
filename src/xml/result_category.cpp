@@ -103,6 +103,61 @@ const deep::xml::tree_result_category &deep::xml::tree_result_category::instance
     return cat;
 }
 
+/*** save_result_category ***/
+deep::xml::save_result_category::~save_result_category()
+{
+}
+
+const char *deep::xml::save_result_category::get_name() const noexcept
+{
+    return "deepbase-xml-save";
+}
+
+const char *deep::xml::save_result_category::get_message(core::result::severity, int value) const noexcept
+{
+    switch (value) {
+    case deep::xml::save_result_code::invalid_codepoint_t::get_value():
+        return "Invalid codepoint value";
+
+    case deep::xml::save_result_code::invalid_utf8_character_t::get_value():
+        return "Invalid UTF-8 character value";
+
+    case deep::xml::save_result_code::invalid_utf8_sequence_t::get_value():
+        return "Invalid UTF-8 sequence";
+
+    case deep::xml::save_result_code::bad_alloc_t::get_value():
+        return "Bad buffer allocation";
+    }
+
+    this->show_invalid_value_message_and_exit(value);
+}
+
+void deep::xml::save_result_category::create(deep::core::result::stack::item &i, deep::xml::save_result_code::invalid_codepoint_t, const std::string &value) const
+{
+    i.set_argument("codepoint_value", value);
+}
+
+void deep::xml::save_result_category::create(deep::core::result::stack::item &i, deep::xml::save_result_code::invalid_utf8_character_t, const std::string &value) const
+{
+    i.set_argument("char_value", value);
+}
+
+void deep::xml::save_result_category::create(deep::core::result::stack::item &i, deep::xml::save_result_code::invalid_utf8_sequence_t, const std::string &remaining_size, const std::string &continuation_size) const
+{
+    i.set_argument("remaining_size", remaining_size);
+    i.set_argument("continuation_size", continuation_size);
+}
+
+void deep::xml::save_result_category::create(deep::core::result::stack::item &, deep::xml::save_result_code::bad_alloc_t) const
+{
+}
+
+const deep::xml::save_result_category &deep::xml::save_result_category::instance()
+{
+    static deep::xml::save_result_category cat;
+    return cat;
+}
+
 /*** load_result_category ***/
 deep::xml::load_result_category::~load_result_category()
 {
@@ -110,7 +165,7 @@ deep::xml::load_result_category::~load_result_category()
 
 const char *deep::xml::load_result_category::get_name() const noexcept
 {
-    return "deepbase-xml-tree";
+    return "deepbase-xml-load";
 }
 
 const char *deep::xml::load_result_category::get_message(deep::core::result::severity, int value) const noexcept

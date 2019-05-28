@@ -154,17 +154,7 @@ private:
 
 }
 
-void deep::log::detail::syslog::initialize(deep::core::result::stack &)
-{
-    openlog(nullptr, LOG_NDELAY, LOG_USER);
-}
-
 std::unique_ptr<deep::log::detail::backend_logger> deep::log::detail::syslog::create_log(const deep::log::category &cat, const deep::log::level &level, deep::core::string_view message)
 {
     return std::make_unique<logger_json>(cat, level, message);
-}
-
-void deep::log::detail::syslog::finalize()
-{
-    closelog();
 }
