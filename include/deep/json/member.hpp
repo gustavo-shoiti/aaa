@@ -24,7 +24,9 @@ public:
     member(const std::string &name, const deep::json::value &val);
 
     std::string get_name() const;
+    void set_name(const std::string &name);
     deep::json::value get_value() const;
+    void set_value(const value &value);
 
     member& operator=(const member &other);
     member& operator=(member &&other);

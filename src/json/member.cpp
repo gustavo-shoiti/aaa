@@ -28,9 +28,19 @@ std::string deep::json::member::get_name() const
     return this->impl_->name_;
 }
 
+void deep::json::member::set_name(const std::string &name)
+{
+    this->impl_->name_ = name;
+}
+
 deep::json::value deep::json::member::get_value() const
 {
     return this->impl_->value_;
+}
+
+void deep::json::member::set_value(const deep::json::value &value)
+{
+    this->impl_->value_ = value;
 }
 
 deep::json::member& deep::json::member::operator=(const deep::json::member &other) = default;
