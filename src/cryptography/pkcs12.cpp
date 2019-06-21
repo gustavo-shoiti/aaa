@@ -105,19 +105,19 @@ deep::cryptography::pkcs12 deep::cryptography::pkcs12::from_byte_array(const dee
 
     deep::cryptography::x509_certificate internal_x509 = deep::cryptography::x509_certificate::from_byte_array(deep::cryptography::encoding::der, x509_byte_array, rs);
 
-    if(!rs.has_succedded())
+    if (rs.has_failed())
         return {};
 
     deep::cryptography::evp_private_key::type type = deep::cryptography::detail::openssl::to_type(deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_base_id(pkey));
 
     deep::core::byte_array bytes_evp_pkey = deep::cryptography::detail::openssl::evp_pkey(std::move(pkey)).to_der(rs);
 
-    if(!rs.has_succedded())
+    if (rs.has_failed())
         return {};
 
     deep::cryptography::evp_private_key internal_pkey = deep::cryptography::evp_private_key::from_byte_array(deep::cryptography::encoding::der, bytes_evp_pkey, type, rs);
 
-    if(!rs.has_succedded())
+    if (rs.has_failed())
         return {};
 
     std::vector<deep::cryptography::x509_certificate> internal_ca;
@@ -130,7 +130,7 @@ deep::cryptography::pkcs12 deep::cryptography::pkcs12::from_byte_array(const dee
                 return{};
 
             deep::cryptography::x509_certificate x509_certificate = deep::cryptography::x509_certificate::from_byte_array(deep::cryptography::encoding::der, x509_byte_array, rs);
-            if(!rs.has_succedded())
+            if (rs.has_failed())
                 return {};
 
             internal_ca.push_back(x509_certificate);

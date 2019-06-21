@@ -319,16 +319,6 @@ bool deep::core::result::stack::has_failed() const noexcept
     return s_default_success_item.has_failed();
 }
 
-bool deep::core::result::stack::has_succedded() const noexcept
-{
-    auto it = this->begin();
-
-    if(it != this->end())
-        return it->has_succedded();
-
-    return s_default_success_item.has_succedded();
-}
-
 deep::core::result::severity deep::core::result::stack::get_severity() const noexcept
 {
     auto it = this->begin();
@@ -425,11 +415,6 @@ deep::core::result::stack::item &deep::core::result::stack::push_item(const deep
 int deep::core::result::stack::item::get_value() const noexcept
 {
     return concrete_stack_item::downcast(this)->value_;
-}
-
-bool deep::core::result::stack::item::has_succedded() const noexcept
-{
-    return !this->has_failed();
 }
 
 bool deep::core::result::stack::item::has_failed() const noexcept

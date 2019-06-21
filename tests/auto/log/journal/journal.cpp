@@ -22,7 +22,7 @@ TEST(JournalTest, GeralTest)
 
     /* Inicializa lista de logs a serem utilizados */
     deep::log::set_backend(deep::log::backend::journald, true, rs);
-    EXPECT_TRUE(rs.has_succedded());
+    EXPECT_FALSE(rs.has_failed());
 
     deep::log::rules r;
     r.set_level(deep::log::level::critical);
