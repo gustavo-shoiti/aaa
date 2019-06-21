@@ -22,8 +22,8 @@ TEST(JournalTest, GeralTest)
     std::vector<std::string> backend = {"journal"};
 
     /* Inicializa lista de logs a serem utilizados */
-    deep::log::initialize(backend, rs);
-    EXPECT_TRUE(rs.has_succedded());
+    deep::log::set_backend(deep::log::backend::journald, true, rs);
+    EXPECT_FALSE(rs.has_failed());
 
     deep::log::rules r;
     r.set_level(deep::log::level::critical);

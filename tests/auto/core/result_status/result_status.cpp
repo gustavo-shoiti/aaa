@@ -63,7 +63,6 @@ TEST(ResultStatusTest, DefaultConstructedIsSuccess)
     deep::core::result::stack rs;
 
     EXPECT_EQ(deep::core::result::severity::success, rs.get_severity());
-    EXPECT_TRUE(rs.has_succedded());
     EXPECT_FALSE(rs.has_failed());
     EXPECT_EQ(rs.begin(), rs.end());
 }
@@ -77,7 +76,6 @@ TEST(ResultStatusTest, CanBeConstructedFromCode)
     EXPECT_EQ(test_code::invalid_argument.get_category(), rs.get_category());
     EXPECT_EQ(test_code::invalid_argument, rs);
     EXPECT_TRUE(rs.has_failed());
-    EXPECT_FALSE(rs.has_succedded());
     ASSERT_NE(rs.begin(), rs.end());
     EXPECT_EQ(++rs.begin(), rs.end());
 }
@@ -98,7 +96,6 @@ TEST(ResultStatusTest, MoveOperationResetsTheMovedFromObject)
         EXPECT_EQ(test_code::invalid_argument, rs2);
 
         EXPECT_EQ(deep::core::result::severity::success, rs1.get_severity());
-        EXPECT_TRUE(rs1.has_succedded());
         EXPECT_FALSE(rs1.has_failed());
         EXPECT_EQ(rs1.begin(), rs1.end());
     }
@@ -110,12 +107,10 @@ TEST(ResultStatusTest, MoveOperationResetsTheMovedFromObject)
         rs1 = std::move(rs2);
 
         EXPECT_EQ(deep::core::result::severity::success, rs2.get_severity());
-        EXPECT_TRUE(rs2.has_succedded());
         EXPECT_FALSE(rs2.has_failed());
         EXPECT_EQ(rs2.begin(), rs2.end());
 
         EXPECT_EQ(deep::core::result::severity::success, rs1.get_severity());
-        EXPECT_TRUE(rs1.has_succedded());
         EXPECT_FALSE(rs1.has_failed());
         EXPECT_EQ(rs1.begin(), rs1.end());
     }

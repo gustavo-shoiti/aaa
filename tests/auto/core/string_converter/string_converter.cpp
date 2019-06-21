@@ -13,11 +13,11 @@ TEST(StringConverterTest, datetime)
 
     std::string datetime = deep::core::to_string(c, rs);
 
-    EXPECT_TRUE(rs.has_succedded());
+    EXPECT_FALSE(rs.has_failed());
 
     auto d = deep::core::from_string<deep::core::datetime>(datetime, rs);
 
-    EXPECT_TRUE(rs.has_succedded());
+    EXPECT_FALSE(rs.has_failed());
 }
 
 TEST(StringConverterTest, time)
@@ -28,11 +28,11 @@ TEST(StringConverterTest, time)
 
     std::string time = deep::core::to_string(a, rs);
 
-    EXPECT_TRUE(rs.has_succedded());
+    EXPECT_FALSE(rs.has_failed());
 
     auto b = deep::core::from_string<deep::core::time>(time, rs);
 
-    EXPECT_TRUE(rs.has_succedded());
+    EXPECT_FALSE(rs.has_failed());
 }
 
 TEST(StringConverterTest, date)
@@ -43,11 +43,11 @@ TEST(StringConverterTest, date)
 
     std::string date = deep::core::to_string(a, rs);
 
-    EXPECT_TRUE(rs.has_succedded());
+    EXPECT_FALSE(rs.has_failed());
 
     auto b = deep::core::from_string<deep::core::date>(date, rs);
 
-    EXPECT_TRUE(rs.has_succedded());
+    EXPECT_FALSE(rs.has_failed());
 }
 
 TEST(StringConverterTest, integer) {
@@ -58,7 +58,7 @@ TEST(StringConverterTest, integer) {
     int number = 0;
     deep::core::to_string(str, rs);
 
-    EXPECT_TRUE(rs.has_succedded());
+    EXPECT_FALSE(rs.has_failed());
 
     /* to_chars */
     auto s = deep::core::chars_converter<int>();
@@ -68,7 +68,7 @@ TEST(StringConverterTest, integer) {
     number = 21654;
     str = deep::core::to_string(s, number, rs);
 
-    EXPECT_TRUE(rs.has_succedded());
+    EXPECT_FALSE(rs.has_failed());
 
     /* to_value */
     auto ss = deep::core::value_converter<int>();
@@ -76,7 +76,7 @@ TEST(StringConverterTest, integer) {
 
     auto number2 = deep::core::from_string<int>(ss, str, rs);
 
-    EXPECT_TRUE(rs.has_succedded());
+    EXPECT_FALSE(rs.has_failed());
 
     EXPECT_EQ(number, number2);
 }

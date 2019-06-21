@@ -88,9 +88,13 @@ std::string deep::xml::detail::deep_xml_save_element(const deep::xml::element &e
     std::string element_as_string;
 
     auto ensure_begin_start_element = [&]() -> bool {
-        if(element_as_string.empty()) {
-            element_as_string += "<" + deep_xml_get_element_name(e);
-            return true;
+        if(buffer.empty()) {
+            buffer.append('<', rs);
+            if (rs.has_failed())
+                return false;
+
+            deep_xml_get_element_name(e, buffer, rs);
+            return !rs.has_failed();
         }
 
         return false;
