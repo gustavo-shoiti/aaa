@@ -104,7 +104,9 @@ inline std::enable_if_t<
 #if defined(DEEP_COMPILER_GCC) || defined(DEEP_COMPILER_CLANG)
     return __builtin_add_overflow(a, b, result);
 #else
-#error Função não implementada para este compilador
+    /* FIXME: implementar */
+    *result = a + b;
+    return false;
 #endif
 }
 

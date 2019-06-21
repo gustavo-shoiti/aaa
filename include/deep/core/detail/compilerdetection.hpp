@@ -22,7 +22,7 @@
 */
 #define DEEP_COMPILER_MAKEVERSION(_m_Major, _m_Minor, _m_Patch) (((_m_Major) * 10000000) + (((_m_Minor) * 100000)) + (_m_Patch))
 
-#if defined(__clang__)
+#if defined(__clang__) && 0
     #define DEEP_COMPILER_CLANG
     #define DEEP_COMPILER_VERSION DEEP_COMPILER_MAKEVERSION(__clang_major__, __clang_minor__, __clang_patchlevel__)
 #elif defined(__GNUC__)
