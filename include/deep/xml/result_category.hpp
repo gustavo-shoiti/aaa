@@ -59,7 +59,7 @@ public:
     ~tree_result_category() override;
 
     const char *get_name() const noexcept override;
-    const char *get_message(core::result::severity severity, int value) const noexcept override;
+    const char *get_message(int value) const noexcept override;
 
     void create(deep::core::result::stack::item &i, deep::xml::tree_result_code::namespace_not_found_t, const std::string &ns_prefix) const;
     void create(deep::core::result::stack::item &i, deep::xml::tree_result_code::namespace_not_found_t, const deep::xml::namespace_id &ns) const;
@@ -80,7 +80,7 @@ public:
     ~save_result_category() override;
 
     const char *get_name() const noexcept override;
-    const char *get_message(core::result::severity severity, int value) const noexcept override;
+    const char *get_message(int value) const noexcept override;
 
     void create(deep::core::result::stack::item &i, deep::xml::save_result_code::invalid_codepoint_t, const std::string &value) const;
     void create(deep::core::result::stack::item &i, deep::xml::save_result_code::invalid_utf8_character_t, const std::string &value) const;
@@ -96,7 +96,7 @@ public:
     ~load_result_category() override;
 
     const char *get_name() const noexcept override;
-    const char *get_message(core::result::severity severity, int value) const noexcept override;
+    const char *get_message(int value) const noexcept override;
 
     void create(deep::core::result::stack::item &i, deep::xml::load_result_code::read_error_t) const;
     void create(deep::core::result::stack::item &i, deep::xml::load_result_code::unknown_node_type_t, const std::string &type) const;
@@ -111,7 +111,7 @@ public:
     ~c14n_result_category() override;
 
     const char *get_name() const noexcept override;
-    const char *get_message(core::result::severity severity, int value) const noexcept override;
+    const char *get_message(int value) const noexcept override;
 
     void create(deep::core::result::stack::item &i, deep::xml::c14n_result_code::read_error_t) const;
     void create(deep::core::result::stack::item &i, deep::xml::c14n_result_code::root_not_found_t) const;

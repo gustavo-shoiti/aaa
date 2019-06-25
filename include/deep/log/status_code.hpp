@@ -24,7 +24,7 @@ public:
     ~result_category() override;
 
     const char *get_name() const noexcept override;
-    const char *get_message(deep::core::result::severity severity, int value) const noexcept override;
+    const char *get_message(int value) const noexcept override;
 
     void create(deep::core::result::stack::item &i, deep::log::result_code::set_backend_error_t, const std::string &backend, bool state) const;
     void create(deep::core::result::stack::item &i, deep::log::result_code::backend_type_error_t, const std::string &backend) const;

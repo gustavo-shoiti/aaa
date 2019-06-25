@@ -9,8 +9,7 @@ class test_category;
 namespace test_code {
 
 static deep::core::result::code<test_category, 1> invalid_argument;
-static deep::core::result::code<test_category, 2> warning_by_default;
-static deep::core::result::code<test_category, 3> another_error_code;
+static deep::core::result::code<test_category, 2> another_error_code;
 
 }
 
@@ -21,16 +20,13 @@ public:
         return "auto-test-category";
     }
 
-    const char *get_message(deep::core::result::severity, int value) const noexcept override {
+    const char *get_message(int value) const noexcept override {
         switch(value) {
         case test_code::invalid_argument.get_value():
             return "Invalid argument";
 
         case test_code::another_error_code.get_value():
             return "Another error";
-
-        case test_code::warning_by_default.get_value():
-            return "Warning!";
         }
 
         return nullptr;
@@ -45,11 +41,6 @@ public:
         i.set_argument("other_arg", arg2);
     }
 
-    void create(deep::core::result::stack::item &i, decltype(test_code::warning_by_default) /*code*/, const std::string &operation) const {
-        i.set_severity(deep::core::result::severity::warning);
-        i.set_argument("op", operation);
-    }
-
     static test_category &instance() {
         static test_category cat;
         return cat;
@@ -62,7 +53,6 @@ TEST(ResultStatusTest, DefaultConstructedIsSuccess)
 {
     deep::core::result::stack rs;
 
-    EXPECT_EQ(deep::core::result::severity::success, rs.get_severity());
     EXPECT_FALSE(rs.has_failed());
     EXPECT_EQ(rs.begin(), rs.end());
 }
@@ -71,7 +61,6 @@ TEST(ResultStatusTest, CanBeConstructedFromCode)
 {
     deep::core::result::stack rs = test_code::invalid_argument;
 
-    EXPECT_EQ(deep::core::result::severity::error, rs.get_severity());
     EXPECT_EQ(test_code::invalid_argument.get_value(), rs.get_value());
     EXPECT_EQ(test_code::invalid_argument.get_category(), rs.get_category());
     EXPECT_EQ(test_code::invalid_argument, rs);
@@ -95,7 +84,6 @@ TEST(ResultStatusTest, MoveOperationResetsTheMovedFromObject)
         EXPECT_EQ(test_code::invalid_argument.get_category(), rs2.get_category());
         EXPECT_EQ(test_code::invalid_argument, rs2);
 
-        EXPECT_EQ(deep::core::result::severity::success, rs1.get_severity());
         EXPECT_FALSE(rs1.has_failed());
         EXPECT_EQ(rs1.begin(), rs1.end());
     }
@@ -106,11 +94,9 @@ TEST(ResultStatusTest, MoveOperationResetsTheMovedFromObject)
 
         rs1 = std::move(rs2);
 
-        EXPECT_EQ(deep::core::result::severity::success, rs2.get_severity());
         EXPECT_FALSE(rs2.has_failed());
         EXPECT_EQ(rs2.begin(), rs2.end());
 
-        EXPECT_EQ(deep::core::result::severity::success, rs1.get_severity());
         EXPECT_FALSE(rs1.has_failed());
         EXPECT_EQ(rs1.begin(), rs1.end());
     }
@@ -123,31 +109,10 @@ TEST(ResultStatusTest, PushOperationPreprendsTheNewItem)
     ASSERT_EQ(1, std::distance(rs1.begin(), rs1.end()));
     EXPECT_EQ(test_code::invalid_argument, rs1);
 
-    rs1.push(test_code::warning_by_default, "test");
-
-    EXPECT_EQ(2, std::distance(rs1.begin(), rs1.end()));
-
     auto it = rs1.begin();
-
-    EXPECT_EQ(test_code::warning_by_default.get_value(), it->get_value());
-    EXPECT_EQ(test_code::warning_by_default.get_category(), it->get_category());
-    EXPECT_EQ(deep::core::result::severity::warning, it->get_severity());
-    EXPECT_EQ(test_code::warning_by_default, *it);
-
-    {
-        auto &args = it->get_argument_range();
-        auto args_it = args.begin();
-
-        EXPECT_EQ(1, std::distance(args_it, args.end()));
-        EXPECT_STREQ("op", args_it->get_name());
-        EXPECT_STREQ("test", args_it->get_value());
-    }
-
-    it++;
 
     EXPECT_EQ(test_code::invalid_argument.get_value(), it->get_value());
     EXPECT_EQ(test_code::invalid_argument.get_category(), it->get_category());
-    EXPECT_EQ(deep::core::result::severity::error, it->get_severity());
     EXPECT_EQ(test_code::invalid_argument, *it);
 
     {
@@ -172,7 +137,6 @@ TEST(ResultStatusTest, CopyOperationGenerateTheCorrectItemOrder)
 {
     deep::core::result::stack rs1;
 
-    rs1.push(test_code::warning_by_default, "test test");
     rs1.push(test_code::another_error_code, "aaaaaaa", "00");
     rs1.push(test_code::invalid_argument);
 
@@ -184,10 +148,9 @@ TEST(ResultStatusTest, CopyOperationGenerateTheCorrectItemOrder)
     for(const deep::core::result::stack *s : {&rs1, &copy_assigned, &copy_constructed}) {
         auto item_it = s->begin();
 
-        ASSERT_EQ(3, std::distance(item_it, s->end()));
+        ASSERT_EQ(2, std::distance(item_it, s->end()));
 
         EXPECT_EQ(test_code::invalid_argument, *item_it);
-        EXPECT_EQ(deep::core::result::severity::error, item_it->get_severity());
 
         {
             auto &args = item_it->get_argument_range();
@@ -198,7 +161,6 @@ TEST(ResultStatusTest, CopyOperationGenerateTheCorrectItemOrder)
         item_it++;
 
         EXPECT_EQ(test_code::another_error_code, *item_it);
-        EXPECT_EQ(deep::core::result::severity::error, item_it->get_severity());
 
         {
             auto &args = item_it->get_argument_range();
@@ -212,20 +174,6 @@ TEST(ResultStatusTest, CopyOperationGenerateTheCorrectItemOrder)
 
             EXPECT_STREQ("other_arg", args_it->get_name());
             EXPECT_STREQ("00", args_it->get_value());
-        }
-
-        item_it++;
-
-        EXPECT_EQ(test_code::warning_by_default, *item_it);
-        EXPECT_EQ(deep::core::result::severity::warning, item_it->get_severity());
-
-        {
-            auto &args = item_it->get_argument_range();
-            auto args_it = args.begin();
-
-            ASSERT_EQ(1, std::distance(args_it, args.end()));
-            EXPECT_STREQ("op", args_it->get_name());
-            EXPECT_STREQ("test test", args_it->get_value());
         }
     }
 }

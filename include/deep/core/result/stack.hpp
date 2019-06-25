@@ -54,7 +54,6 @@ public:
 
     int get_value() const noexcept;
     bool has_failed() const noexcept;
-    deep::core::result::severity get_severity() const noexcept;
     const char *get_message() const noexcept;
     const deep::core::result::category &get_category() const noexcept;
 
@@ -120,9 +119,6 @@ public:
     bool has_failed() const noexcept;
     const char *get_message() const noexcept;
     const deep::core::result::category &get_category() const noexcept;
-
-    void set_severity(deep::core::result::severity severity) noexcept;
-    deep::core::result::severity get_severity() const noexcept;
 
     void set_argument(const std::string &name, const std::string &value);
     const char *get_argument_value(const std::string &name) const;

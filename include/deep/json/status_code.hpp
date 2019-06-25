@@ -29,7 +29,7 @@ public:
     ~result_category() override;
 
     const char * get_name() const noexcept override;
-    const char * get_message(deep::core::result::severity severity, int value) const noexcept override;
+    const char * get_message(int value) const noexcept override;
 
     void create(deep::core::result::stack::item &i, deep::json::result_code::valor_invalido_t, const std::string &path = nullptr) const;
     void create(deep::core::result::stack::item &i, deep::json::result_code::parser_error_t, const std::string &message, const std::string &offset) const;

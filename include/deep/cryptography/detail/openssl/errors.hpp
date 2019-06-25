@@ -21,7 +21,7 @@ public:
     ~errors() override;
 
     const char *get_name() const noexcept override;
-    const char *get_message(deep::core::result::severity severity, int value) const noexcept override;
+    const char *get_message(int value) const noexcept override;
 
     void create(deep::core::result::stack::item &i, errors::generic_t, const std::unordered_map<std::string, std::string> &arguments) const;
 

@@ -21,7 +21,7 @@ public:
     ~error_datetime();
 
     const char *get_name() const noexcept override;
-    const char *get_message(deep::core::result::severity severity, int value) const noexcept override;
+    const char *get_message(int value) const noexcept override;
 
     void create(deep::core::result::stack::item &i, error_datetime::invalid_format_t, const std::string &received_value) const;
 

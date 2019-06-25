@@ -20,7 +20,7 @@ public:
         return "primeiros-erros";
     }
 
-    const char * get_message(deep::core::result::severity, int value) const noexcept override {
+    const char * get_message(int value) const noexcept override {
         if(value == primeiros_erros::sem_ponto_e_virgula_t::get_value()) {
             return "erro de ponto e virgula";
         } else if(value == primeiros_erros::valor_truncado_t::get_value()) {

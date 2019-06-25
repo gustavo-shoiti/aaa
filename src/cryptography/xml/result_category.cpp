@@ -10,7 +10,7 @@ const char *deep::cryptography::xml::method_result_category::get_name() const no
     return "deepbase-cryptography-xml-method";
 }
 
-const char *deep::cryptography::xml::method_result_category::get_message(deep::core::result::severity, int value) const noexcept
+const char *deep::cryptography::xml::method_result_category::get_message(int value) const noexcept
 {
     switch(value) {
     case deep::cryptography::xml::method_result_code::identifier_not_found_t::get_value():
@@ -58,7 +58,7 @@ const char *deep::cryptography::xml::signer_result_category::get_name() const no
     return "deepbase-cryptography-xml-signer";
 }
 
-const char *deep::cryptography::xml::signer_result_category::get_message(deep::core::result::severity, int value) const noexcept
+const char *deep::cryptography::xml::signer_result_category::get_message(int value) const noexcept
 {
     switch(value) {
     case deep::cryptography::xml::signer_result_code::element_not_found_t::get_value():
