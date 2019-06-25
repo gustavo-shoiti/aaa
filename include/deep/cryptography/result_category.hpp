@@ -25,7 +25,7 @@ public:
     ~certificate_result_category() override;
 
     const char *get_name() const noexcept override;
-    const char *get_message(core::result::severity severity, int value) const noexcept override;
+    const char *get_message(int value) const noexcept override;
 
     void create(deep::core::result::stack::item &i, deep::cryptography::certificate_result_code::invalid_t) const;
     void create(deep::core::result::stack::item &i, deep::cryptography::certificate_result_code::invalid_password_t) const;

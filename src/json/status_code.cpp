@@ -15,7 +15,7 @@ const char *deep::json::result_category::get_name() const noexcept
     return "deep-json-status_code";
 }
 
-const char *deep::json::result_category::get_message(deep::core::result::severity, int value) const noexcept
+const char *deep::json::result_category::get_message(int value) const noexcept
 {
     switch(value) {
     case deep::json::result_code::valor_invalido_t::get_value():

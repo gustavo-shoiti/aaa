@@ -8,19 +8,13 @@ namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace result {
 
-enum class DEEPBASE_CORE_VISIBILITY_ENUM severity : int {
-    success,
-    warning,
-    error
-};
-
 class DEEPBASE_CORE_VISIBILITY_CLASS category
 {
 public:
     virtual ~category();
 
     virtual const char * get_name() const noexcept = 0;
-    virtual const char * get_message(deep::core::result::severity severity, int value) const noexcept = 0;
+    virtual const char * get_message(int value) const noexcept = 0;
 
     bool operator==(const category &other) const noexcept;
     bool operator!=(const category &other) const noexcept;

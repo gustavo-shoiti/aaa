@@ -9,7 +9,7 @@ const char *deep::cryptography::certificate_result_category::get_name() const no
     return "deepbase-cryptography-certificate";
 }
 
-const char *deep::cryptography::certificate_result_category::get_message(deep::core::result::severity, int value) const noexcept
+const char *deep::cryptography::certificate_result_category::get_message(int value) const noexcept
 {
     switch(value) {
     case deep::cryptography::certificate_result_code::invalid_t::get_value():

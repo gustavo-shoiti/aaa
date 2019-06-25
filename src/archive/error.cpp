@@ -9,7 +9,7 @@ const char *deep::archive::result_category::get_name() const noexcept
     return "deep-archive";
 }
 
-const char *deep::archive::result_category::get_message(deep::core::result::severity, int value) const noexcept
+const char *deep::archive::result_category::get_message(int value) const noexcept
 {
     switch(value) {
     case deep::archive::result_code::inactive_entry_t::get_value():

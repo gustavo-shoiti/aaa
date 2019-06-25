@@ -9,7 +9,7 @@ const char *deep::cryptography::detail::openssl::errors::get_name() const noexce
     return "deepbase-cryptography-openssl";
 }
 
-const char *deep::cryptography::detail::openssl::errors::get_message(deep::core::result::severity, int value) const noexcept
+const char *deep::cryptography::detail::openssl::errors::get_message(int value) const noexcept
 {
     switch(value) {
     case deep::cryptography::detail::openssl::errors::generic_t::get_value():

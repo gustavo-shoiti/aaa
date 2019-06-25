@@ -21,7 +21,7 @@ public:
         return "test-writer-vector-device";
     }
 
-    const char *get_message(deep::core::result::severity, int value) const noexcept override {
+    const char *get_message(int value) const noexcept override {
         switch(value) {
         case device_error::unsupported_read_operation_t::get_value():
             return "Unsupported read operarion (download xml)";

@@ -18,7 +18,7 @@ const char *deep::log::result_category::get_name() const noexcept
     return "deepbase-log";
 }
 
-const char *deep::log::result_category::get_message(deep::core::result::severity, int value) const noexcept
+const char *deep::log::result_category::get_message(int value) const noexcept
 {
     switch(value) {
     case deep::log::result_code::initialization_error_t::get_value():

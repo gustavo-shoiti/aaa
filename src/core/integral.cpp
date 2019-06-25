@@ -12,7 +12,7 @@ const char *deep::core::integral_conversion_error::get_name() const noexcept
     return "deep-core-integralconversionerror";
 }
 
-const char *deep::core::integral_conversion_error::get_message(deep::core::result::severity, int value) const noexcept
+const char *deep::core::integral_conversion_error::get_message(int value) const noexcept
 {
     switch(value) {
     case deep::core::integral_conversion_error::overflow.get_value():
