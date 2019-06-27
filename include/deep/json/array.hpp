@@ -5,8 +5,6 @@
 
 #include "deep/core/pimpl.hpp"
 
-#include <vector>
-
 namespace deep {
 namespace json {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
@@ -34,6 +32,11 @@ public:
     array_iterator operator++(int);
     array_iterator operator--(int);
 
+    array_iterator operator+(std::size_t n);
+    array_iterator operator-(std::size_t n);
+    array_iterator &operator+=(std::size_t n);
+    array_iterator &operator-=(std::size_t n);
+
     bool operator==(const array_iterator &other);
     bool operator!=(const array_iterator &other);
 
@@ -42,8 +45,8 @@ public:
     const_pointer operator->() const;
     pointer operator->();
 
-    array_iterator& operator=(const array_iterator &other);
-    array_iterator& operator=(array_iterator &&other);
+    array_iterator &operator=(const array_iterator &other) noexcept;
+    array_iterator &operator=(array_iterator &&other) noexcept;
 
 private:
     struct data;
@@ -75,14 +78,19 @@ public:
     array_const_iterator operator++(int);
     array_const_iterator operator--(int);
 
+    array_const_iterator operator+(std::size_t n);
+    array_const_iterator operator-(std::size_t n);
+    array_const_iterator &operator+=(std::size_t n);
+    array_const_iterator &operator-=(std::size_t n);
+
     bool operator==(const array_const_iterator &other);
     bool operator!=(const array_const_iterator &other);
 
     reference operator*() const;
     pointer operator->() const;
 
-    array_const_iterator& operator=(const array_const_iterator &other);
-    array_const_iterator& operator=(array_const_iterator &&other);
+    array_const_iterator &operator=(const array_const_iterator &other) noexcept;
+    array_const_iterator &operator=(array_const_iterator &&other) noexcept;
 
 private:
     struct data;
@@ -136,17 +144,20 @@ public:
     void push_back(const deep::json::value &val);
 
     iterator erase(iterator pos);
+    const_iterator erase(const_iterator pos);
+
     iterator erase(iterator begin_pos, iterator end_pos);
+    const_iterator erase(const_iterator begin_pos, const_iterator end_pos);
 
     const deep::json::value& operator[](std::size_t value) const;
     deep::json::value& operator[](std::size_t value);
 
-    array& operator=(const array &other);
-    array& operator=(array &&other);
+    array &operator=(const array &other);
+    array &operator=(array &&other) noexcept;
 
 private:
     struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::container<data, sizeof(void *) * 3> impl_;
     friend iterator;
     friend const_iterator;
 };
