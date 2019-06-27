@@ -17,34 +17,34 @@ public:
     number();
     number(number &&other);
     number(const number &other);
-    ~number();
+    ~number() noexcept;
 
     template <typename T, number::enable_numeric_convertion<T, int> = 0>
-    number(T &&value) : number()
+    number(T &&value) noexcept : number()
     {
         this->set_number(value);
     }
 
-    bool is_int() const;
+    bool is_int() const noexcept;
     int get_int() const;
 
-    bool is_uint() const;
+    bool is_uint() const noexcept;
     unsigned int get_uint() const;
 
-    bool is_lint() const;
+    bool is_lint() const noexcept;
     long int get_lint() const;
 
-    bool is_ulint() const;
+    bool is_ulint() const noexcept;
     unsigned long int get_ulint() const;
 
-    bool is_llint() const;
+    bool is_llint() const noexcept;
     long long int get_llint() const;
 
-    bool is_ullint() const;
+    bool is_ullint() const noexcept;
     unsigned long long int get_ullint() const;
 
-    number& operator=(const number &other) noexcept;
-    number& operator=(number &&other) noexcept;
+    number &operator=(const number &other) noexcept;
+    number &operator=(number &&other) noexcept;
 
     template <typename T> number::enable_numeric_convertion<T, number>&
     operator=(T &&value) noexcept
@@ -53,12 +53,12 @@ public:
     }
 
 private:    
-    void set_number(int value);
-    void set_number(unsigned int value);
-    void set_number(long int value);
-    void set_number(unsigned long int value);
-    void set_number(long long int value);
-    void set_number(unsigned long long int value);
+    void set_number(int value) noexcept;
+    void set_number(unsigned int value) noexcept;
+    void set_number(long int value) noexcept;
+    void set_number(unsigned long int value) noexcept;
+    void set_number(long long int value) noexcept;
+    void set_number(unsigned long long int value) noexcept;
 
     struct data;
     deep::core::pimpl::container<data> impl_;

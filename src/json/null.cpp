@@ -9,5 +9,5 @@ deep::json::null::null(deep::json::null &&) noexcept = default;
 deep::json::null::null(const deep::json::null &) noexcept = default;
 deep::json::null::~null() noexcept = default;
 
-deep::json::null& deep::json::null::operator=(const deep::json::null &other) noexcept = default;
-deep::json::null& deep::json::null::operator=(deep::json::null &&other) noexcept = default;
+deep::json::null &deep::json::null::operator=(const deep::json::null &) noexcept = default;
+deep::json::null &deep::json::null::operator=(deep::json::null &&) noexcept = default;

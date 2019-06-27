@@ -18,9 +18,8 @@ deep::json::array converter_array(const std::string &path, const rapidjson::Gene
 
     for (rapidjson::SizeType it = 0; it < array.Size(); it++) {
         deep::json::value valor = converter_value((path + ".[" + std::to_string(it) + "]"), array[it], rs);
-        if (rs.has_failed()) {
+        if (rs.has_failed())
             return {};
-        }
 
         a_rei.push_back(valor);
     }
@@ -35,9 +34,8 @@ deep::json::object converter_object(const std::string &path, const rapidjson::Ge
 
     for (auto& it : object) {
         deep::json::value valor(converter_value((path + "." + it.name.GetString()), it.value, rs));
-        if (rs.has_failed()) {
+        if (rs.has_failed())
             return {};
-        }
 
         obj.add(deep::json::member(it.name.GetString(), valor));
     }
@@ -88,7 +86,7 @@ deep::json::value converter_value(const std::string &path, const rapidjson::Gene
         return deep::json::string(value.GetString());
     }
 
-    rs.assign(deep::json::result_code::erro_interno_t(), path);
+    rs.assign(deep::json::result_code::unsupported_value_type_t(), path);
     return {};
 }
 
@@ -106,10 +104,5 @@ deep::json::document deep::json::detail::load_document(const deep::core::byte_ar
         return {};
     }
 
-    deep::json::document doc(converter_value("doc", document, rs));
-    if (rs.has_failed()) {
-        return {};
-    }
-
-    return doc;
+    return converter_value("doc", document, rs);
 }

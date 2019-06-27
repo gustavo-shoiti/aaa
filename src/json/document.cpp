@@ -11,10 +11,7 @@ struct DEEPBASE_JSON_VISIBILITY_HIDDEN deep::json::document::data
     deep::json::value value_;
 };
 
-deep::json::document::document()
-{
-}
-
+deep::json::document::document() = default;
 deep::json::document::document(deep::json::document &&) = default;
 deep::json::document::document(const deep::json::document &) = default;
 deep::json::document::~document() = default;
@@ -44,5 +41,5 @@ void deep::json::document::set_value(const deep::json::value &value)
     return deep::json::detail::save_document(doc, rs);
 }
 
-deep::json::document& deep::json::document::operator=(const deep::json::document &other) = default;
-deep::json::document& deep::json::document::operator=(deep::json::document &&other) = default;
+deep::json::document &deep::json::document::operator=(const deep::json::document &) = default;
+deep::json::document &deep::json::document::operator=(deep::json::document &&) = default;

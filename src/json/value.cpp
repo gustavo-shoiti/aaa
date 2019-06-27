@@ -261,5 +261,5 @@ deep::json::string deep::json::value::get_string(deep::core::result::stack &rs) 
     return {};
 }
 
-deep::json::value& deep::json::value::operator=(const deep::json::value &other) = default;
-deep::json::value& deep::json::value::operator=(deep::json::value &&other) = default;
+deep::json::value &deep::json::value::operator=(const deep::json::value &) = default;
+deep::json::value &deep::json::value::operator=(deep::json::value &&) = default;

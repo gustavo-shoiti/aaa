@@ -7,18 +7,12 @@ deep::core::byte_array converter_value(const deep::json::value &value, deep::cor
 
 deep::core::byte_array converter_array(const deep::json::array &array, deep::core::result::stack &rs)
 {
-    if (array.empty()) {
-        rs.assign(deep::json::result_code::valor_invalido_t(), "Array não possui valor.");
-        return {};
-    }
-
     deep::core::byte_array a_rei;
     a_rei.push_back('[');
 
     for(std::size_t index = 0; index < array.size(); index++) {
-        if (index > 0) {
+        if (index > 0)
             a_rei.push_back(',');
-        }
 
         deep::core::byte_array data = converter_value(array[index], rs);
         if (rs.has_failed())
@@ -36,6 +30,7 @@ deep::core::byte_array converter_number(const deep::json::number &number, deep::
     if (number.is_llint()) {
         std::string s = std::to_string(number.get_llint());
         return deep::core::byte_array(s.begin(), s.end());
+
     } else if (number.is_ullint()) {
         std::string s = std::to_string(number.get_ullint());
         return deep::core::byte_array(s.begin(), s.end());
@@ -51,9 +46,8 @@ deep::core::byte_array converter_object(const deep::json::object &object, deep::
     data.push_back('{');
 
     for (auto it = object.begin(); it != object.end(); it++) {
-        if (it != object.begin()) {
+        if (it != object.begin())
             data.push_back(',');
-        }
 
         data.push_back('\"');
 
@@ -106,11 +100,5 @@ deep::core::byte_array converter_value(const deep::json::value &value, deep::cor
 
 deep::core::byte_array deep::json::detail::save_document(const deep::json::document &document, deep::core::result::stack &rs)
 {
-    deep::core::byte_array data;
-    data = converter_value(document.get_value(), rs);
-    if (rs.has_failed())
-        return {};
-
-
-    return data;
+    return converter_value(document.get_value(), rs);
 }

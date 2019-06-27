@@ -28,8 +28,8 @@ public:
     static document load(const deep::core::byte_array &data, deep::core::result::stack &rs);
     static deep::core::byte_array save(const document &doc, deep::core::result::stack &rs);
 
-    document& operator=(const document &other);
-    document& operator=(document &&other);
+    document &operator=(const document &other);
+    document &operator=(document &&other);
 
 private:
     struct data;

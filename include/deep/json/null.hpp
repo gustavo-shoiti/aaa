@@ -16,8 +16,8 @@ public:
     null(const null &other) noexcept;
     ~null() noexcept;
 
-    null& operator=(const null &other) noexcept;
-    null& operator=(null &&other) noexcept;
+    null &operator=(const null &other) noexcept;
+    null &operator=(null &&other) noexcept;
 
 private:
     struct data;

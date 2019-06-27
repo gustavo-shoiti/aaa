@@ -45,8 +45,8 @@ public:
     bool operator==(const string &other);
     bool operator!=(const string &other);
 
-    string& operator=(const string &other);
-    string& operator=(string &&other);
+    string &operator=(const string &other);
+    string &operator=(string &&other);
 
 private:
     struct data_t;

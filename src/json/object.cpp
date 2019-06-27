@@ -21,8 +21,7 @@ struct deep::json::object::const_iterator::data
 };
 
 deep::json::object::object() = default;
-deep::json::object::object(deep::json::object &&) = default;
-deep::json::object::object(const deep::json::object &other)
+deep::json::object::object(const deep::json::object &other) noexcept
 {
     for (const auto& member : other) {
         this->add(member);
@@ -177,8 +176,7 @@ deep::json::object::reference deep::json::object::operator[](const std::string &
     return *this->impl_->member_list_[value];
 }
 
-deep::json::object& deep::json::object::operator=(const deep::json::object &other) = default;
-deep::json::object& deep::json::object::operator=(deep::json::object &&other) = default;
+deep::json::object &deep::json::object::operator=(const deep::json::object &) = default;
 
 /*====================== ITERATOR ========================*/
 
@@ -252,8 +250,8 @@ deep::json::object_iterator::pointer deep::json::object_iterator::operator->()
     return this->impl_->it_.operator->();
 }
 
-deep::json::object_iterator& deep::json::object_iterator::operator=(const deep::json::object_iterator &other) = default;
-deep::json::object_iterator& deep::json::object_iterator::operator=(deep::json::object_iterator &&other) = default;
+deep::json::object_iterator &deep::json::object_iterator::operator=(const deep::json::object_iterator &) noexcept = default;
+deep::json::object_iterator &deep::json::object_iterator::operator=(deep::json::object_iterator &&) noexcept = default;
 
 /*====================== CONST_ITERATOR ========================*/
 
@@ -317,5 +315,5 @@ deep::json::object_const_iterator::pointer deep::json::object_const_iterator::op
     return this->impl_->it_.operator->();
 }
 
-deep::json::object_const_iterator& deep::json::object_const_iterator::operator=(const deep::json::object_const_iterator &other) = default;
-deep::json::object_const_iterator& deep::json::object_const_iterator::operator=(deep::json::object_const_iterator &&other) = default;
+deep::json::object_const_iterator &deep::json::object_const_iterator::operator=(const deep::json::object_const_iterator &) noexcept = default;
+deep::json::object_const_iterator &deep::json::object_const_iterator::operator=(deep::json::object_const_iterator &&) noexcept = default;

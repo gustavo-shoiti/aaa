@@ -43,8 +43,8 @@ public:
     const_pointer operator->() const;
     pointer operator->();
 
-    object_iterator& operator=(const object_iterator &other);
-    object_iterator& operator=(object_iterator &&other);
+    object_iterator &operator=(const object_iterator &other) noexcept;
+    object_iterator &operator=(object_iterator &&other) noexcept;
 
 private:
     struct data;
@@ -82,8 +82,8 @@ public:
     reference operator*() const;
     pointer operator->() const;
 
-    object_const_iterator& operator=(const object_const_iterator &other);
-    object_const_iterator& operator=(object_const_iterator &&other);
+    object_const_iterator &operator=(const object_const_iterator &other) noexcept;
+    object_const_iterator &operator=(object_const_iterator &&other) noexcept;
 
 private:
     struct data;
@@ -107,8 +107,7 @@ public:
     using reference = deep::json::member &;
 
     object();
-    object(object &&other);
-    object(const object &other);
+    object(const object &other) noexcept;
     ~object();
 
     void swap(object &other) noexcept;
@@ -150,8 +149,7 @@ public:
 
     reference operator[](const std::string &value);
 
-    object& operator=(const object &other);
-    object& operator=(object &&other);
+    object &operator=(const object &other);
 
 private:
     struct data;

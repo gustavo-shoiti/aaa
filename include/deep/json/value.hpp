@@ -73,8 +73,8 @@ public:
     const deep::json::string && as_string() const &&;
     deep::json::string get_string(deep::core::result::stack &rs) const;
 
-    value& operator=(const value &other);
-    value& operator=(value &&other);
+    value &operator=(const value &other);
+    value &operator=(value &&other);
 
 private:
     struct data;

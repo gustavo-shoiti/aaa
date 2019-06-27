@@ -36,5 +36,5 @@ bool deep::json::boolean::operator!=(const deep::json::boolean &other)
     return !(*this == other);
 }
 
-deep::json::boolean& deep::json::boolean::operator=(const deep::json::boolean &other) = default;
-deep::json::boolean& deep::json::boolean::operator=(deep::json::boolean &&other) = default;
+deep::json::boolean &deep::json::boolean::operator=(const deep::json::boolean &) = default;
+deep::json::boolean &deep::json::boolean::operator=(deep::json::boolean &&) = default;

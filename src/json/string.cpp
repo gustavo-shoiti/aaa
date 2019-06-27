@@ -65,5 +65,5 @@ bool deep::json::string::operator!=(const deep::json::string &other)
     return !(*this == other);
 }
 
-deep::json::string& deep::json::string::operator=(const deep::json::string &other) = default;
-deep::json::string& deep::json::string::operator=(deep::json::string &&other) = default;
+deep::json::string &deep::json::string::operator=(const deep::json::string &) = default;
+deep::json::string &deep::json::string::operator=(deep::json::string &&) = default;

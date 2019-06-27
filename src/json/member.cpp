@@ -43,5 +43,5 @@ void deep::json::member::set_value(const deep::json::value &value)
     this->impl_->value_ = value;
 }
 
-deep::json::member& deep::json::member::operator=(const deep::json::member &other) = default;
-deep::json::member& deep::json::member::operator=(deep::json::member &&other) = default;
+deep::json::member &deep::json::member::operator=(const deep::json::member &) = default;
+deep::json::member &deep::json::member::operator=(deep::json::member &&) = default;
