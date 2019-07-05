@@ -46,32 +46,31 @@ template <typename T> class expected_base;
 
 template <typename T, typename CurrentType, bool IsSmallType = ((sizeof(CurrentType) <= sizeof(deep::core::detail::expected_buffer_type)) &&
                                                                 (alignof(deep::core::detail::expected_buffer_type) % alignof(CurrentType)) == 0)>
-class expected_data_handler_impl;
+class expected_data_handler;
 
 template <typename T, typename CurrentType>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected_data_handler_impl<T, CurrentType, true>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected_data_handler<T, CurrentType, true>
 {
 public:
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static void *entry_point(deep::core::detail::expected_data_handler_action act, const deep::core::detail::expected_base<T> *eb, deep::core::detail::expected_base<T> *other_eb, void *check_id) {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static void *entry_point(deep::core::detail::expected_data_handler_action act, const void *this_eb, void *other_eb, void *check_id) {
         switch(act) {
         case deep::core::detail::expected_data_handler_action::destroy:
-            expected_data_handler_impl::destroy(*const_cast<deep::core::detail::expected_base<T> *>(eb));
+            expected_data_handler::destroy(*const_cast<deep::core::detail::expected_base<T> *>(static_cast<const deep::core::detail::expected_base<T> *>(this_eb)));
             break;
 
         case deep::core::detail::expected_data_handler_action::get_id:
             return deep::core::detail::get_expected_type_id<CurrentType>();
 
         case deep::core::detail::expected_data_handler_action::copy_construct:
-            return expected_data_handler_impl::copy_construct(*eb, *other_eb);
+            return expected_data_handler::copy_construct(*static_cast<const deep::core::detail::expected_base<T> *>(this_eb),
+                                                         *static_cast<deep::core::detail::expected_base<T> *>(other_eb));
 
         case deep::core::detail::expected_data_handler_action::move_construct:
-            return expected_data_handler_impl::move_construct(*const_cast<deep::core::detail::expected_base<T> *>(eb), *other_eb);
+            return expected_data_handler::move_construct(*const_cast<deep::core::detail::expected_base<T> *>(static_cast<const deep::core::detail::expected_base<T> *>(this_eb)),
+                                                         *static_cast<deep::core::detail::expected_base<T> *>(other_eb));
 
         case deep::core::detail::expected_data_handler_action::get_pointer:
-            if(check_id == deep::core::detail::get_expected_type_id<CurrentType>())
-                return const_cast<void *>(static_cast<const void *>(&eb->storage_.buffer_));
-
-            return nullptr;
+            return expected_data_handler::get_pointer(*const_cast<deep::core::detail::expected_base<T> *>(static_cast<const deep::core::detail::expected_base<T> *>(this_eb)), check_id);
         }
 
         return nullptr;
@@ -80,7 +79,7 @@ public:
     template <typename... Args>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static CurrentType *create(deep::core::detail::expected_base<T> &eb, Args &&... a) noexcept(std::is_nothrow_constructible<T, Args &&...>::value) {
         CurrentType *p = new (static_cast<void *>(&eb.storage_.buffer_)) CurrentType(std::forward<Args>(a)...);
-        eb.handler_ = &expected_data_handler_impl::entry_point;
+        eb.handler_ = &expected_data_handler::entry_point;
         return p;
     }
 
@@ -91,42 +90,48 @@ private:
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static CurrentType *copy_construct(const deep::core::detail::expected_base<T> &eb, deep::core::detail::expected_base<T> &other_eb) {
-        return expected_data_handler_impl::create(other_eb, *static_cast<const CurrentType *>(static_cast<const void *>(&eb.storage_.buffer_)));
+        return expected_data_handler::create(other_eb, *static_cast<const CurrentType *>(static_cast<const void *>(&eb.storage_.buffer_)));
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static CurrentType *move_construct(deep::core::detail::expected_base<T> &eb, deep::core::detail::expected_base<T> &other_eb) {
-        CurrentType *p = expected_data_handler_impl::create(other_eb, std::move(*static_cast<CurrentType *>(static_cast<void *>(&eb.storage_.buffer_))));
+        CurrentType *p = expected_data_handler::create(other_eb, std::move(*static_cast<CurrentType *>(static_cast<void *>(&eb.storage_.buffer_))));
 
-        expected_data_handler_impl::destroy(eb);
+        expected_data_handler::destroy(eb);
 
         return p;
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static void *get_pointer(deep::core::detail::expected_base<T> &eb, void *expected_id) noexcept {
+        if(expected_id == deep::core::detail::get_expected_type_id<CurrentType>())
+            return &eb.storage_.buffer_;
+
+        return nullptr;
     }
 };
 
 template <typename T, typename CurrentType>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected_data_handler_impl<T, CurrentType, false>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected_data_handler<T, CurrentType, false>
 {
 public:
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static void *entry_point(deep::core::detail::expected_data_handler_action act, const deep::core::detail::expected_base<T> *eb, deep::core::detail::expected_base<T> *other_eb, void *check_id) {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static void *entry_point(deep::core::detail::expected_data_handler_action act, const void *this_eb, void *other_eb, void *check_id) {
         switch(act) {
         case deep::core::detail::expected_data_handler_action::destroy:
-            expected_data_handler_impl::destroy(*const_cast<deep::core::detail::expected_base<T> *>(eb));
+            expected_data_handler::destroy(*const_cast<deep::core::detail::expected_base<T> *>(static_cast<const deep::core::detail::expected_base<T> *>(this_eb)));
             break;
 
         case deep::core::detail::expected_data_handler_action::get_id:
             return deep::core::detail::get_expected_type_id<CurrentType>();
 
         case deep::core::detail::expected_data_handler_action::copy_construct:
-            return expected_data_handler_impl::copy_construct(*eb, *other_eb);
+            return expected_data_handler::copy_construct(*static_cast<const deep::core::detail::expected_base<T> *>(this_eb),
+                                                         *static_cast<deep::core::detail::expected_base<T> *>(other_eb));
 
         case deep::core::detail::expected_data_handler_action::move_construct:
-            return expected_data_handler_impl::move_construct(*const_cast<deep::core::detail::expected_base<T> *>(eb), *other_eb);
+            return expected_data_handler::move_construct(*const_cast<deep::core::detail::expected_base<T> *>(static_cast<const deep::core::detail::expected_base<T> *>(this_eb)),
+                                                         *static_cast<deep::core::detail::expected_base<T> *>(other_eb));
 
         case deep::core::detail::expected_data_handler_action::get_pointer:
-            if(check_id == deep::core::detail::get_expected_type_id<CurrentType>())
-                return eb->storage_.ptr_;
-
-            return nullptr;
+            return expected_data_handler::get_pointer(*const_cast<deep::core::detail::expected_base<T> *>(static_cast<const deep::core::detail::expected_base<T> *>(this_eb)), check_id);
         }
 
         return nullptr;
@@ -136,7 +141,7 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static CurrentType *create(deep::core::detail::expected_base<T> &eb, Args &&... a) {
         CurrentType *p = new CurrentType(std::forward<Args>(a)...);
 
-        eb.handler_ = &expected_data_handler_impl::entry_point;
+        eb.handler_ = &expected_data_handler::entry_point;
         eb.storage_.ptr_ = p;
 
         return p;
@@ -148,7 +153,7 @@ private:
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static CurrentType *copy_construct(const deep::core::detail::expected_base<T> &eb, deep::core::detail::expected_base<T> &other_eb) {
-        return expected_data_handler_impl::create(other_eb, *static_cast<const CurrentType *>(eb.storage_.ptr_));
+        return expected_data_handler::create(other_eb, *static_cast<const CurrentType *>(eb.storage_.ptr_));
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static CurrentType *move_construct(deep::core::detail::expected_base<T> &eb, deep::core::detail::expected_base<T> &other_eb) {
@@ -159,67 +164,20 @@ private:
 
         return static_cast<CurrentType *>(other_eb.storage_.ptr_);
     }
-};
 
-
-template <typename T, typename CurrentType>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected_data_handler : public deep::core::detail::expected_data_handler_impl<T, CurrentType>
-{
-};
-
-template <typename T>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected_data_handler<T, T>
-{
-public:
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static void *entry_point(deep::core::detail::expected_data_handler_action act, const deep::core::detail::expected_base<T> *eb, deep::core::detail::expected_base<T> *, void *check_id) {
-        switch(act) {
-        case deep::core::detail::expected_data_handler_action::destroy:
-            eb->storage_.value_.~T();
-            break;
-
-        case deep::core::detail::expected_data_handler_action::get_id:
-            return nullptr;
-
-        case deep::core::detail::expected_data_handler_action::get_pointer:
-            if(check_id == nullptr)
-                return const_cast<T *>(&eb->storage_.value_);
-
-            return nullptr;
-
-        case deep::core::detail::expected_data_handler_action::copy_construct:
-        case deep::core::detail::expected_data_handler_action::move_construct:
-            deep::core::show_message_and_exit(1, "Invalid handler action for the deep::core::expected value data handler: %d", act);
-            break;
-        }
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static void *get_pointer(deep::core::detail::expected_base<T> &eb, void *expected_id) noexcept {
+        if(expected_id == deep::core::detail::get_expected_type_id<CurrentType>())
+            return eb.storage_.ptr_;
 
         return nullptr;
     }
-
-    template <typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static T *create(deep::core::detail::expected_base<T> &eb, Args &&... a) noexcept(std::is_nothrow_constructible<T, Args &&...>::value) {
-        T *p = new (static_cast<void *>(&eb.storage_.value_)) T(std::forward<Args>(a)...);
-        eb.handler_ = &expected_data_handler::entry_point;
-        return p;
-    }
 };
+
+DEEPBASE_CORE_VISIBILITY_FUNCTION void *expected_dummy_value_handler(deep::core::detail::expected_data_handler_action, const void *, void *, void *);
 
 template <typename T>
 class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected_base
 {
-    template <typename U>
-    struct type_id_getter {
-        static void *run() noexcept {
-            return deep::core::detail::get_expected_type_id<U>();
-        }
-    };
-
-    template <>
-    struct type_id_getter<T> {
-        static void *run() noexcept {
-            return nullptr;
-        }
-    };
-
 public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr expected_base() noexcept : handler_(nullptr)
     {
@@ -230,44 +188,68 @@ public:
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS void reset() {
-        if(this->handler_ != nullptr)
+        if(this->has_value()) {
+            this->storage_.value_.~T();
+            this->handler_ = nullptr;
+        } else if(this->has_error()) {
             this->call_handler(deep::core::detail::expected_data_handler_action::destroy);
+        }
+    }
+
+    template <typename... Args>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr T *construct_value(Args &&... a) noexcept(std::is_nothrow_constructible<T, Args &&...>::value) {
+        T *p = new (static_cast<void *>(&this->storage_.value_)) T(std::forward<Args>(a)...);
+
+        this->handler_ = &deep::core::detail::expected_dummy_value_handler;
+
+        return p;
     }
 
     template <typename U, typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE U *construct(Args &&... a) /* FIXME: noexcpet? */ {
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE U *construct_error(Args &&... a) /* FIXME: noexcept */ {
         return deep::core::detail::expected_data_handler<T, U>::create(*this, std::forward<Args>(a)...);
     }
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS std::uintptr_t get_current_id() const {
-        if(this->handler_ != nullptr)
-            return reinterpret_cast<std::uintptr_t>(this->call_handler(deep::core::detail::expected_data_handler_action::get_id));
-
-        return 0;
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS bool has_value() const {
-        return this->handler_ != nullptr && this->get_current_id() == 0;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr bool has_value() const noexcept {
+        return this->handler_ == &deep::core::detail::expected_dummy_value_handler;
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS bool has_error() const {
-        return this->handler_ != nullptr && this->get_current_id() != 0;
+        return this->handler_ != nullptr && !this->has_value();
     }
 
-    template <typename U>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE U *get_pointer() {
-        if(this->handler_ != nullptr)
-            return static_cast<U *>(this->call_handler(deep::core::detail::expected_data_handler_action::get_pointer, nullptr, expected_base::type_id_getter<U>::run()));
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr T *get_value_pointer() noexcept {
+        if(this->has_value())
+            return &this->storage_.value_;
 
         return nullptr;
     }
 
-    template <typename U>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE const U *get_pointer() const {
-        if(this->handler_ != nullptr)
-            return static_cast<const U *>(this->call_handler(deep::core::detail::expected_data_handler_action::get_pointer, nullptr, expected_base::type_id_getter<U>::run()));
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const T *get_value_pointer() const noexcept {
+        if(this->has_value())
+            return &this->storage_.value_;
 
         return nullptr;
+    }
+
+    template <typename E>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE E *get_error_pointer() {
+        void *p = nullptr;
+
+        if(this->has_error())
+            p = this->call_handler(deep::core::detail::expected_data_handler_action::get_pointer, nullptr, deep::core::detail::get_expected_type_id<E>());
+
+        return static_cast<E *>(p);
+    }
+
+    template <typename E>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE const E *get_error_pointer() const {
+        void *p = nullptr;
+
+        if(this->has_error())
+            p = this->call_handler(deep::core::detail::expected_data_handler_action::get_pointer, nullptr, deep::core::detail::get_expected_type_id<E>());
+
+        return static_cast<E *>(p);
     }
 
 protected:
@@ -280,20 +262,101 @@ protected:
     }
 
 private:
-    template <typename, typename, bool> friend class expected_data_handler_impl;
-    template <typename, typename> friend class expected_data_handler;
+    template <typename, typename, bool>
+    friend class deep::core::detail::expected_data_handler;
 
     union storage_type {
         constexpr storage_type() noexcept : ptr_(nullptr) {}
         ~storage_type() {}
 
         void *ptr_;
-        std::conditional_t<std::is_void<T>::value, unsigned char, T> value_; /* FIXME: remover o std::conditional_t */
+        T value_;
         deep::core::detail::expected_buffer_type buffer_;
     };
 
-    void *(*handler_)(deep::core::detail::expected_data_handler_action, const deep::core::detail::expected_base<T> *, deep::core::detail::expected_base<T> *, void *);
+    void *(*handler_)(deep::core::detail::expected_data_handler_action, const void *, void *, void *);
     expected_base::storage_type storage_;
+};
+
+template <>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected_base<void>
+{
+public:
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr expected_base() noexcept : handler_(nullptr)
+    {
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~expected_base() {
+        this->reset();
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS void reset() {
+        if(this->has_error())
+            this->call_handler(deep::core::detail::expected_data_handler_action::destroy);
+    }
+
+    template <typename U, typename... Args>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE U *construct_error(Args &&... a) /* FIXME: noexcept */ {
+        return deep::core::detail::expected_data_handler<void, U>::create(*this, std::forward<Args>(a)...);
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS bool has_error() const {
+        return this->handler_ != nullptr;
+    }
+
+    template <typename E>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE E *get_error_pointer() {
+        void *p = nullptr;
+
+        if(this->has_error())
+            p = this->call_handler(deep::core::detail::expected_data_handler_action::get_pointer, nullptr, deep::core::detail::get_expected_type_id<E>());
+
+        return static_cast<E *>(p);
+    }
+
+    template <typename E>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE const E *get_error_pointer() const {
+        void *p = nullptr;
+
+        if(this->has_error())
+            p = this->call_handler(deep::core::detail::expected_data_handler_action::get_pointer, nullptr, deep::core::detail::get_expected_type_id<E>());
+
+        return static_cast<E *>(p);
+    }
+
+protected:
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS void *call_handler(deep::core::detail::expected_data_handler_action act, deep::core::detail::expected_base<void> *other = nullptr, void *check_id = nullptr) {
+        return this->handler_(act, this, other, check_id);
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS void *call_handler(deep::core::detail::expected_data_handler_action act, deep::core::detail::expected_base<void> *other = nullptr, void *check_id = nullptr) const {
+        return this->handler_(act, this, other, check_id);
+    }
+
+private:
+    template <typename, typename, bool>
+    friend class deep::core::detail::expected_data_handler;
+
+    void *(*handler_)(deep::core::detail::expected_data_handler_action, const deep::core::detail::expected_base<void> *, deep::core::detail::expected_base<void> *, void *);
+    union {
+        void *ptr_ = nullptr;
+        deep::core::detail::expected_buffer_type buffer_;
+    } storage_;
+};
+
+template <>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected_base<const void> : public deep::core::detail::expected_base<void>
+{
+};
+
+template <>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected_base<volatile void> : public deep::core::detail::expected_base<void>
+{
+};
+
+template <>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected_base<const volatile void> : public deep::core::detail::expected_base<void>
+{
 };
 
 template <typename T, bool IsVoid = std::is_void<T>::value, bool IsCopyConstructible = std::is_copy_constructible<T>::value>
@@ -308,7 +371,7 @@ public:
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS expected_copy_constructible_base(const expected_copy_constructible_base &other) {
         if(other.has_value())
-            this->template construct<T>(*other.template get_pointer<T>());
+            this->construct_value(*other.get_value_pointer());
         else if(other.has_error())
             other.call_handler(deep::core::detail::expected_data_handler_action::copy_construct, this);
     }
@@ -361,7 +424,7 @@ public:
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS expected_move_constructible_base(expected_move_constructible_base &&other) {
         if(other.has_value())
-            this->template construct<T>(std::move(*other.template get_pointer<T>()));
+            this->construct_value(std::move(*other.get_value_pointer()));
         else if(other.has_error())
             other.call_handler(deep::core::detail::expected_data_handler_action::move_construct, this);
     }
@@ -419,12 +482,16 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS expected_copy_assignable_base &operator=(expected_copy_assignable_base &&) = default;
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS expected_copy_assignable_base &operator=(const expected_copy_assignable_base &other) {
-        this->reset();
+        if(this->has_value() && other.has_value()) {
+            *this->get_value_pointer() = *other.get_value_pointer();
+        } else {
+            this->reset();
 
-        if(other.has_value())
-            this->template construct<T>(*other.template get_pointer<T>());
-        else if(other.has_error())
-            other.call_handler(deep::core::detail::expected_data_handler_action::copy_construct, this);
+            if(other.has_value())
+                this->construct_value(*other.get_value_pointer());
+            else if(other.has_error())
+                other.call_handler(deep::core::detail::expected_data_handler_action::copy_construct, this);
+        }
 
         return *this;
     }
@@ -477,12 +544,16 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~expected_move_assignable_base() = default;
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS expected_move_assignable_base &operator=(expected_move_assignable_base &&other) {
-        this->reset();
+        if(this->has_value() && other.has_value()) {
+            *this->get_value_pointer() = std::move(*other.get_value_pointer());
+        } else {
+            this->reset();
 
-        if(other.has_value())
-            this->template construct<T>(std::move(*other.template get_pointer<T>()));
-        else if(other.has_error())
-            other.call_handler(deep::core::detail::expected_data_handler_action::move_construct, this);
+            if(other.has_value())
+                this->construct_value(std::move(*other.get_value_pointer()));
+            else if(other.has_error())
+                other.call_handler(deep::core::detail::expected_data_handler_action::move_construct, this);
+        }
 
         return *this;
     }
@@ -617,53 +688,53 @@ public:
     template <typename U = T, std::enable_if_t<expected::value_constructor_properties<U>::must_be_explicit, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE explicit expected(U &&value)
     {
-        this->template construct<T>(std::forward<U>(value));
+        this->construct_value(std::forward<U>(value));
     }
 
     template <typename U = T, std::enable_if_t<expected::value_constructor_properties<U>::must_be_implicit, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE expected(U &&value)
     {
-        this->template construct<T>(std::forward<U>(value));
+        this->construct_value(std::forward<U>(value));
     }
 
     template <typename... Args, std::enable_if_t<std::is_constructible<T, Args &&...>::value, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE explicit expected(deep::core::in_place_t, Args &&... a)
     {
-        this->template construct<T>(std::forward<Args>(a)...);
+        this->construct_value(std::forward<Args>(a)...);
     }
 
     template <typename U, typename... Args, std::enable_if_t<std::is_constructible<T, std::initializer_list<U> &, Args &&...>::value, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE explicit expected(deep::core::in_place_t, std::initializer_list<U> ilist, Args &&... a)
     {
-        this->template construct<T>(ilist, std::forward<Args>(a)...);
+        this->construct_value(ilist, std::forward<Args>(a)...);
     }
 
-    template <typename E, std::enable_if_t<!std::is_same<E, T>::value, int> = 0>
+    template <typename E>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE expected(deep::core::unexpected<E> &&u) {
-        this->template construct<E>(std::move(u.get_value()));
+        this->template construct_error<E>(std::move(u.get_value()));
     }
 
-    template <typename E, std::enable_if_t<!std::is_same<E, T>::value, int> = 0>
+    template <typename E>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE expected(const deep::core::unexpected<E> &u) {
-        this->template construct<E>(u.get_value());
+        this->template construct_error<E>(u.get_value());
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS T *get_value() {
-        return this->template get_pointer<T>();
+        return this->get_value_pointer();
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS const T *get_value() const {
-        return this->template get_pointer<T>();
+        return this->get_value_pointer();
     }
 
     template <typename E>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<!std::is_same<E, T>::value, E *> get_error() {
-        return this->template get_pointer<E>();
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE E *get_error() {
+        return this->template get_error_pointer<E>();
     }
 
     template <typename E>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<!std::is_same<E, T>::value, const E *> get_error() const {
-        return this->template get_pointer<E>();
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE const E *get_error() const {
+        return this->template get_error_pointer<E>();
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS expected &operator=(expected &&) = default;
