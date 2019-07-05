@@ -670,13 +670,7 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS expected &operator=(const expected &) = default;
 };
 
-//template <>
-//class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected<void>
-//{
-//public:
-//    constexpr expected() noexcept = default;
-//    expected(expected &&) = default;
-//};
+/* FIXME: implementar especialização para deep::core::expected<void> */
 
 template <typename T, typename... Args>
 DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline constexpr deep::core::unexpected<T> make_unexpected(Args &&... a) noexcept(std::is_nothrow_constructible<deep::core::unexpected<T>, Args &&...>::value)
