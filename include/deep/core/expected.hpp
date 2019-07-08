@@ -12,7 +12,23 @@
 namespace deep {
 namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
+
+template <typename T> class expected;
+template <typename T> class unexpected;
+
 namespace detail {
+
+template <typename T>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE is_expected_impl : std::false_type {};
+
+template <typename T>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE is_expected_impl<deep::core::expected<T>> : std::true_type {};
+
+template <typename T>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE is_unexpected_impl : std::false_type {};
+
+template <typename T>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE is_unexpected_impl<deep::core::unexpected<T>> : std::true_type {};
 
 template <typename T>
 struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected_type_id {
@@ -599,13 +615,19 @@ public:
 } /* detail */
 
 template <typename T>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE is_expected : deep::core::detail::is_expected_impl<std::remove_cv_t<T>> {};
+
+template <typename T>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE is_unexpected : deep::core::detail::is_unexpected_impl<std::remove_cv_t<T>> {};
+
+template <typename T>
 class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE unexpected
 {
     template <typename U>
     struct value_constructor_properties {
         static constexpr bool is_enabled = std::is_constructible<T, U &&>::value &&
-                                           !std::is_same<deep::core::remove_cvref_t<U>, deep::core::in_place_t>::value;
-                                           /* FIXME: disable if U is deep::core::unexpected<?> */
+                                           !std::is_same<deep::core::remove_cvref_t<U>, deep::core::in_place_t>::value &&
+                                           !deep::core::is_unexpected<deep::core::remove_cvref_t<U>>::value;
 
         static constexpr bool must_be_explicit = value_constructor_properties::is_enabled && !std::is_convertible<U &&, T>::value;
         static constexpr bool must_be_implicit = value_constructor_properties::is_enabled && std::is_convertible<U &&, T>::value;
@@ -672,9 +694,9 @@ class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected : private deep::core::deta
     template <typename U>
     struct value_constructor_properties {
         static constexpr bool is_enabled = std::is_constructible<T, U &&>::value &&
-                                           !std::is_same<deep::core::remove_cvref_t<U>, deep::core::in_place_t>::value;
-                                           /* FIXME: disable if U is deep::core::expected<?> */
-                                           /* FIXME: disable if U is deep::core::unexpected<?> */
+                                           !std::is_same<deep::core::remove_cvref_t<U>, deep::core::in_place_t>::value &&
+                                           !deep::core::is_expected<deep::core::remove_cvref_t<U>>::value &&
+                                           !deep::core::is_unexpected<deep::core::remove_cvref_t<U>>::value;
 
         static constexpr bool must_be_explicit = value_constructor_properties::is_enabled && !std::is_convertible<U &&, T>::value;
         static constexpr bool must_be_implicit = value_constructor_properties::is_enabled && std::is_convertible<U &&, T>::value;
@@ -744,6 +766,34 @@ public:
     template <typename E>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE const E *get_error() const {
         return this->template get_error_pointer<E>();
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS T *operator->() {
+        if(!this->has_value())
+            deep::core::show_message_and_exit(1, "'deep::core::expected<T>::operator->()' called without a value");
+
+        return this->get_value();
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS const T *operator->() const {
+        if(!this->has_value())
+            deep::core::show_message_and_exit(1, "'deep::core::expected<T>::operator->() const' called without a value");
+
+        return this->get_value();
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS T &operator*() {
+        if(!this->has_value())
+            deep::core::show_message_and_exit(1, "'deep::core::expected<T>::operator*()' called without a value");
+
+        return *(this->get_value());
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS const T &operator*() const {
+        if(!this->has_value())
+            deep::core::show_message_and_exit(1, "'deep::core::expected<T>::operator*() const' called without a value");
+
+        return *(this->get_value());
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS expected &operator=(expected &&) = default;
