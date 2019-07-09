@@ -360,7 +360,6 @@ private:
     } storage_;
 };
 
-
 template <>
 class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected_base<const void> : public deep::core::detail::expected_base<void>
 {
@@ -671,11 +670,11 @@ public:
         return this->value_;
     }
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr T get_value() && noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr T &&get_value() && noexcept {
         return std::move(this->value_);
     }
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const T get_value() const && noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const T &&get_value() const && noexcept {
         return std::move(this->value_);
     }
 
