@@ -14,6 +14,7 @@ SGBSysTestProject {
         "string_view/string_view.qbs",
         "string_converter/string_converter.qbs",
         "text_formatter/text_formatter.qbs",
-        "binary_encoding/binary_encoding.qbs"
+        "binary_encoding/binary_encoding.qbs",
+        "expected/expected.qbs"
     ]
 }
