@@ -9,6 +9,7 @@ SGBSysCppDynamicLibrary {
     Depends { name: "lib-deep-core" }
 
     name: "lib-deep-network"
+    condition: !qbs.targetOS.contains("windows")
 
     Export {
         Depends { name: "lib-deep-core" }

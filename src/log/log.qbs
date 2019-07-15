@@ -13,7 +13,7 @@ SGBSysCppDynamicLibrary {
         name: "libsystemd"
     }
 
-    condition: libSystemdProbe.found
+    condition: !qbs.targetOS.contains("windows") && libSystemdProbe.found
 
     cpp.defines: base.concat(libSystemdProbe.defines)
     cpp.includePaths: base.concat(libSystemdProbe.includePaths)

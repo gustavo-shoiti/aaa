@@ -9,6 +9,7 @@ SGBSysCppDynamicLibrary {
     Depends { name: "lib-deep-xml" }
 
     name: "lib-deep-cryptography-xml"
+    condition: !qbs.targetOS.contains("windows")
 
     Export {
         Depends { name: "lib-deep-core" }

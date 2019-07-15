@@ -14,7 +14,7 @@ SGBSysCppDynamicLibrary {
         name: "libxml-2.0"
     }
 
-    condition: libxmlProbe.found
+    condition: !qbs.targetOS.contains("windows") && libxmlProbe.found
 
     cpp.defines: base.concat(libxmlProbe.defines)
     cpp.includePaths: base.concat(libxmlProbe.includePaths)

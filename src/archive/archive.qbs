@@ -13,7 +13,7 @@ SGBSysCppDynamicLibrary {
         name: "libarchive"
     }
 
-    condition: libarchiveProbe.found
+    condition: !qbs.targetOS.contains("windows") && libarchiveProbe.found
 
     cpp.defines: base.concat(libarchiveProbe.defines)
     cpp.includePaths: base.concat(libarchiveProbe.includePaths)

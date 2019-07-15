@@ -9,6 +9,7 @@ SGBSysCppDynamicLibrary {
     Depends { name: "lib-deep-launcher-libxml2" }
 
     name: "lib-deep-xml"
+    condition: !qbs.targetOS.contains("windows")
 
     Export {
         Depends { name: "lib-deep-core" }

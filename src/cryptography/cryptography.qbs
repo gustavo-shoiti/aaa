@@ -9,6 +9,7 @@ SGBSysCppDynamicLibrary {
     Depends { name: "lib-deep-launcher-openssl" }
 
     name: "lib-deep-cryptography"
+    condition: !qbs.targetOS.contains("windows")
 
     Export {
         Depends { name: "lib-deep-core" }

@@ -7,6 +7,7 @@ SGBSysCppDynamicLibrary {
     Depends { name: "lib-deep-core" }
 
     name: "lib-deep-json"
+    condition: !qbs.targetOS.contains("windows")
 
     cpp.includePaths: ["bundled/rapidjson/include"]
     cpp.cxxFlags: {

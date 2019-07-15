@@ -15,7 +15,7 @@ SGBSysCppDynamicLibrary {
         name: "libcurl"
     }
 
-    condition: libcurlProbe.found
+    condition: !qbs.targetOS.contains("windows") && libcurlProbe.found
 
     cpp.defines: base.concat(libcurlProbe.defines)
     cpp.includePaths: base.concat(libcurlProbe.includePaths)

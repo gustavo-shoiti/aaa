@@ -14,7 +14,7 @@ SGBSysCppDynamicLibrary {
         name: "openssl"
     }
 
-    condition: opensslProbe.found
+    condition: !qbs.targetOS.contains("windows") && opensslProbe.found
 
     cpp.defines: base.concat(opensslProbe.defines)
     cpp.includePaths: base.concat(opensslProbe.includePaths)

@@ -2,6 +2,7 @@ import qbs
 
 SGBSysTestProject {
     deepTestGroupName: "core"
+    condition: !qbs.targetOS.contains("windows")
 
     references: [
         "optional/optional.qbs",
