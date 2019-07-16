@@ -92,6 +92,7 @@ constexpr inline T next_power_of_2(T n) noexcept
     return n;
 }
 
+#if defined(DEEP_COMPILER_GCC) || defined(DEEP_COMPILER_CLANG)
 template <typename A, typename B, typename Result>
 DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE
 inline std::enable_if_t<
@@ -101,12 +102,9 @@ inline std::enable_if_t<
            bool
        > add_overflow(Result *result, A a, B b) noexcept
 {
-#if defined(DEEP_COMPILER_GCC) || defined(DEEP_COMPILER_CLANG)
     return __builtin_add_overflow(a, b, result);
-#else
-#error Função não implementada para este compilador
-#endif
 }
+#endif
 
 DEEPBASE_VERSIONNAMESPACE_END
 } /* core */
