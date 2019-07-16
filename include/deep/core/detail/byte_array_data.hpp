@@ -33,8 +33,14 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN byte_array_data
 
 namespace byte_array_impl {
 
-DEEPBASE_CORE_VISIBILITY_HIDDEN byte_array_data *allocate_empty() noexcept __attribute__((warn_unused_result));
-DEEPBASE_CORE_VISIBILITY_HIDDEN byte_array_data *allocate_copy(const byte_array_data *other) __attribute__((warn_unused_result));
+#if defined(DEEP_COMPILER_MSVC)
+    #define DEEP_BYTEARRAY_WARNUNUSEDRESULT _Check_return_
+#else
+    #define DEEP_BYTEARRAY_WARNUNUSEDRESULT __attribute__((warn_unused_result))
+#endif
+
+DEEPBASE_CORE_VISIBILITY_HIDDEN byte_array_data *allocate_empty() noexcept DEEP_BYTEARRAY_WARNUNUSEDRESULT;
+DEEPBASE_CORE_VISIBILITY_HIDDEN byte_array_data *allocate_copy(const byte_array_data *other) DEEP_BYTEARRAY_WARNUNUSEDRESULT;
 DEEPBASE_CORE_VISIBILITY_HIDDEN void deallocate(byte_array_data *ptr) noexcept;
 DEEPBASE_CORE_VISIBILITY_HIDDEN void reallocate(byte_array_data *&ptr, deep::core::byte_array::size_type size);
 DEEPBASE_CORE_VISIBILITY_HIDDEN void resize(byte_array_data *&ptr, deep::core::byte_array::size_type size);
@@ -46,6 +52,8 @@ DEEPBASE_CORE_VISIBILITY_HIDDEN unsigned char *erase(byte_array_data *ptr, const
 DEEPBASE_CORE_VISIBILITY_HIDDEN unsigned char *copy(byte_array_data *ptr, const unsigned char *first, const unsigned char *last);
 DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::byte_array::size_type get_maximum_size(const byte_array_data *ptr) noexcept;
 DEEPBASE_CORE_VISIBILITY_HIDDEN void check_range(const byte_array_data *ptr, deep::core::byte_array::size_type index);
+
+#undef DEEP_BYTEARRAY_WARNUNUSEDRESULT
 
 } /* byte_array_impl */
 } /* detail */
