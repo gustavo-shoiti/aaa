@@ -7,6 +7,20 @@
 
 namespace {
 
+/* FIXME: implementar a função deep::core::add_overflow para o MSVC */
+#if defined(DEEP_COMPILER_MSVC)
+bool workaround_msvc_add_overflow(deep::core::byte_array::size_type *result, deep::core::byte_array::size_type a, deep::core::byte_array::size_type b)
+{
+    const deep::core::byte_array::size_type max_value = std::numeric_limits<deep::core::byte_array::size_type>::max();
+
+    if((max_value - a) < b)
+        return true;
+
+    *result = a + b;
+    return false;
+}
+#endif
+
 deep::core::detail::byte_array_data *get_shared_empty() noexcept
 {
     static deep::core::detail::byte_array_data static_data{0, 0, sizeof(deep::core::detail::byte_array_data)};
@@ -33,7 +47,11 @@ deep::core::byte_array::size_type calculate_block_size(deep::core::byte_array::s
 
     deep::core::byte_array::size_type block_size = 0;
 
+#if defined(DEEP_COMPILER_MSVC)
+    if(workaround_msvc_add_overflow(&block_size, required_size, HEADER_SIZE))
+#else
     if(deep::core::add_overflow(&block_size, required_size, HEADER_SIZE))
+#endif
         return 0;
 
     if(block_size < PAGE_SIZE) {
@@ -41,7 +59,11 @@ deep::core::byte_array::size_type calculate_block_size(deep::core::byte_array::s
     } else if(block_size & PAGE_MASK) {
         deep::core::byte_array::size_type new_block_size = 0;
 
+#if defined(DEEP_COMPILER_MSVC)
+        if(workaround_msvc_add_overflow(&new_block_size, block_size, (PAGE_MASK - (block_size & PAGE_MASK)) + 1))
+#else
         if(!deep::core::add_overflow(&new_block_size, block_size, (PAGE_MASK - (block_size & PAGE_MASK)) + 1))
+#endif
             block_size = new_block_size;
     }
 
@@ -173,7 +195,11 @@ void deep::core::detail::byte_array_impl::grow(deep::core::detail::byte_array_da
 {
     deep::core::byte_array::size_type new_size = 0;
 
+#if defined(DEEP_COMPILER_MSVC)
+    if(workaround_msvc_add_overflow(&new_size, ptr->size_, increment))
+#else
     if(deep::core::add_overflow(&new_size, ptr->size_, increment))
+#endif
         throw std::length_error{"deep::core::detail::byte_array_impl::grow"};
 
     deep::core::detail::byte_array_impl::resize(ptr, new_size);
