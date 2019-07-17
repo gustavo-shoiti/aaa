@@ -5,7 +5,6 @@ SGBSysCppDynamicLibrary {
     Depends { name: "sgbsys.buildversion" }
 
     name: "lib-deep-core"
-    condition: !qbs.targetOS.contains("windows")
     sgbsys.cpp.generateVersionFiles: true
 
     Group {
