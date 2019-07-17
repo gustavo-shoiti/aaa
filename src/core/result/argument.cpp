@@ -43,7 +43,15 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN argument_list_data
     explicit argument_list_data() noexcept
         : size_(0), argument_array_(nullptr)
     {
+        /*
+        * Aqui, quem está errado é o Clang e o GCC. A classe 'argument_data' não é
+        * trivial porque todos os construtores/operadores de copia/move são 'deleted'.
+        *
+        * FIXME: Alterar a implementação da deep::core::result::stack (ou substibui-la pela deep::core::expected<T>)
+        */
+#if !defined(DEEP_COMPILER_MSVC)
         static_assert(std::is_trivial<argument_data>::value, "O tipo argument_data tem que ser trivial");
+#endif
     }
 
     argument_list_data(argument_list_data &&other) noexcept
