@@ -30,6 +30,7 @@ SGBSysCppDynamicLibrary {
             "core/math.hpp",
             "core/optional.hpp",
             "core/pimpl.hpp",
+            "core/pimpl_ptr.hpp",
             "core/stopwatch.hpp",
             "core/time.hpp",
             "core/utility.hpp",
