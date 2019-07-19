@@ -9,7 +9,7 @@ namespace json {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace detail {
 
-deep::core::byte_array DEEPBASE_JSON_VISIBILITY_HIDDEN save_document(const deep::json::document &document, deep::core::result::stack &rs);
+DEEPBASE_JSON_VISIBILITY_HIDDEN deep::core::byte_array save_document(const deep::json::document &document, deep::core::result::stack &rs);
 
 } /* detail */
 DEEPBASE_VERSIONNAMESPACE_END

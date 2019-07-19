@@ -1,265 +1,189 @@
 #include "deep/json/value.hpp"
 #include "deep/json/status_code.hpp"
+#include "deep/json/null.hpp"
+#include "deep/json/string.hpp"
+#include "deep/json/boolean.hpp"
+#include "deep/json/number.hpp"
+#include "deep/json/array.hpp"
+#include "deep/json/object.hpp"
+#include "deep/json/detail/value_impl.hpp"
+#include "deep/json/detail/string_impl.hpp"
+#include "deep/json/detail/boolean_impl.hpp"
+#include "deep/json/detail/number_impl.hpp"
+#include "deep/json/detail/array_impl.hpp"
+#include "deep/json/detail/object_impl.hpp"
 
-#include "deep/core/variant.hpp"
+deep::json::value::value() noexcept = default;
+deep::json::value::value(deep::json::value &&) noexcept = default;
 
-namespace {
-
-struct is_value
+deep::json::value::value(const deep::json::value &other)
+    : value()
 {
-    std::string operator()(const deep::json::array &) const
-    {
-        return "array";
-    }
+    if(other.impl_ == nullptr)
+        return;
 
-    std::string operator()(const deep::json::boolean &) const
-    {
-        return "bool";
-    }
-
-    std::string operator()(const deep::json::null &) const
-    {
-        return "null";
-    }
-
-    std::string operator()(const deep::json::number &) const
-    {
-        return "number";
-    }
-
-    std::string operator()(const deep::json::object &) const
-    {
-        return "object";
-    }
-
-    std::string operator()(const deep::json::string &) const
-    {
-        return "string";
-    }
-};
-
+    this->impl_ = other.impl_->copy_to_pimpl_of_base();
 }
 
-struct DEEPBASE_JSON_VISIBILITY_HIDDEN deep::json::value::data {
-    deep::core::variant<deep::json::null, deep::json::array, deep::json::number, deep::json::string, deep::json::object, deep::json::boolean> tipo_;
-};
+deep::json::value::value(deep::json::null &&) noexcept
+    : value()
+{
+}
 
-deep::json::value::value() = default;
-deep::json::value::value(deep::json::value &&) = default;
-deep::json::value::value(const deep::json::value &) = default;
+deep::json::value::value(const deep::json::null &)
+    : value()
+{
+}
+
+deep::json::value::value(deep::json::string &&str) noexcept
+    : impl_(std::move(str.impl_))
+{
+}
+
+deep::json::value::value(const deep::json::string &str)
+    : impl_(str.impl_->copy_to_pimpl_of_base())
+{
+}
+
+deep::json::value::value(deep::json::boolean &&b) noexcept
+    : impl_(std::move(b.impl_))
+{
+}
+
+deep::json::value::value(const deep::json::boolean &b)
+    : impl_(b.impl_->copy_to_pimpl_of_base())
+{
+}
+
+deep::json::value::value(deep::json::number &&n) noexcept
+    : impl_(std::move(n.impl_))
+{
+}
+
+deep::json::value::value(const deep::json::number &n)
+    : impl_(n.impl_->copy_to_pimpl_of_base())
+{
+}
+
+deep::json::value::value(deep::json::array &&a) noexcept
+    : impl_(std::move(a.impl_))
+{
+}
+
+deep::json::value::value(const deep::json::array &a)
+    : impl_(a.impl_->copy_to_pimpl_of_base())
+{
+}
+
+deep::json::value::value(deep::json::object &&obj) noexcept
+    : impl_(std::move(obj.impl_))
+{
+}
+
+deep::json::value::value(const deep::json::object &obj)
+    : impl_(obj.impl_->copy_to_pimpl_of_base())
+{
+}
+
+void deep::json::value::swap(deep::json::value &other) noexcept
+{
+    using std::swap;
+
+    swap(this->impl_, other.impl_);
+}
+
 deep::json::value::~value() = default;
 
-deep::json::value::value(const deep::json::null &null)      { this->impl_->tipo_ = null; }
-deep::json::value::value(const deep::json::boolean &bool_t) { this->impl_->tipo_ = bool_t; }
-deep::json::value::value(const deep::json::string &string)  { this->impl_->tipo_ = string; }
-deep::json::value::value(const deep::json::array &array)    { this->impl_->tipo_ = array; }
-deep::json::value::value(const deep::json::object &object)  { this->impl_->tipo_ = object; }
-deep::json::value::value(const deep::json::number &number)  { this->impl_->tipo_ = number; }
-
-bool deep::json::value::is_array() const
+bool deep::json::value::is_null() const noexcept
 {
-    return deep::core::holds_alternative<deep::json::array>(this->impl_->tipo_);
+    return this->impl_ == nullptr;
 }
 
-deep::json::array & deep::json::value::as_array() &
+deep::json::null deep::json::value::to_null() const
 {
-    return deep::core::get<deep::json::array>(this->impl_->tipo_);
-}
-
-const deep::json::array & deep::json::value::as_array() const &
-{
-    return deep::core::get<deep::json::array>(this->impl_->tipo_);
-}
-
-deep::json::array && deep::json::value::as_array() &&
-{
-    return std::move(deep::core::get<deep::json::array>(this->impl_->tipo_));
-}
-
-const deep::json::array && deep::json::value::as_array() const &&
-{
-    return std::move(deep::core::get<deep::json::array>(this->impl_->tipo_));
-}
-
-deep::json::array deep::json::value::get_array(deep::core::result::stack &rs) const
-{
-    if (this->is_array())
-        return deep::core::get<deep::json::array>(this->impl_->tipo_);
-
-    rs.assign(deep::json::result_code::required_value_type_t(), "value_array", deep::core::visit(is_value(), this->impl_->tipo_));
     return {};
 }
 
-bool deep::json::value::is_bool() const
+bool deep::json::value::is_string() const noexcept
 {
-    return deep::core::holds_alternative<deep::json::boolean>(this->impl_->tipo_);
+    return this->impl_ != nullptr && this->impl_->get_type() == deep::json::detail::value_type::string;
 }
 
-deep::json::boolean & deep::json::value::as_bool() &
+deep::json::string deep::json::value::to_string() const
 {
-    return deep::core::get<deep::json::boolean>(this->impl_->tipo_);
+    deep::json::string str;
+
+    if(this->is_string())
+        str.impl_.emplace(static_cast<const deep::json::detail::string_impl &>(*this->impl_.get()));
+
+    return str;
 }
 
-const deep::json::boolean & deep::json::value::as_bool() const &
+bool deep::json::value::is_boolean() const noexcept
 {
-    return deep::core::get<deep::json::boolean>(this->impl_->tipo_);
+    return this->impl_ != nullptr && this->impl_->get_type() == deep::json::detail::value_type::boolean;
 }
 
-deep::json::boolean && deep::json::value::as_bool() &&
+deep::json::boolean deep::json::value::to_boolean() const
 {
-    return std::move(deep::core::get<deep::json::boolean>(this->impl_->tipo_));
+    deep::json::boolean b;
+
+    if(this->is_boolean())
+        b.impl_.emplace(static_cast<const deep::json::detail::boolean_impl &>(*this->impl_.get()));
+
+    return b;
 }
 
-const deep::json::boolean && deep::json::value::as_bool() const &&
+bool deep::json::value::is_number() const noexcept
 {
-    return std::move(deep::core::get<deep::json::boolean>(this->impl_->tipo_));
+    return this->impl_ != nullptr && this->impl_->get_type() == deep::json::detail::value_type::number;
 }
 
-deep::json::boolean deep::json::value::get_bool(deep::core::result::stack &rs) const
+deep::json::number deep::json::value::to_number() const
 {
-    if (this->is_bool())
-        return deep::core::get<deep::json::boolean>(this->impl_->tipo_);
+    deep::json::number n;
 
-    rs.assign(deep::json::result_code::required_value_type_t(), "value_bool", deep::core::visit(is_value(), this->impl_->tipo_));
-    return {};
+    if(this->is_number())
+        n.impl_.emplace(static_cast<const deep::json::detail::number_impl &>(*this->impl_.get()));
+
+    return n;
 }
 
-bool deep::json::value::is_null() const
+bool deep::json::value::is_array() const noexcept
 {
-    return deep::core::holds_alternative<deep::json::null>(this->impl_->tipo_);
+    return this->impl_ != nullptr && this->impl_->get_type() == deep::json::detail::value_type::array;
 }
 
-deep::json::null & deep::json::value::as_null() &
+deep::json::array deep::json::value::to_array() const
 {
-    return deep::core::get<deep::json::null>(this->impl_->tipo_);
+    deep::json::array a;
+
+    if(this->is_array())
+        a.impl_.emplace(static_cast<const deep::json::detail::array_impl &>(*this->impl_.get()));
+
+    return a;
 }
 
-const deep::json::null & deep::json::value::as_null() const &
+bool deep::json::value::is_object() const noexcept
 {
-    return deep::core::get<deep::json::null>(this->impl_->tipo_);
+    return this->impl_ != nullptr && this->impl_->get_type() == deep::json::detail::value_type::object;
 }
 
-deep::json::null && deep::json::value::as_null() &&
+deep::json::object deep::json::value::to_object() const
 {
-    return std::move(deep::core::get<deep::json::null>(this->impl_->tipo_));
+    deep::json::object obj;
+
+    if(this->is_object())
+        obj.impl_.emplace(static_cast<const deep::json::detail::object_impl &>(*this->impl_.get()));
+
+    return obj;
 }
 
-const deep::json::null && deep::json::value::as_null() const &&
+deep::json::value &deep::json::value::operator=(deep::json::value &&) noexcept = default;
+
+deep::json::value &deep::json::value::operator=(const deep::json::value &other)
 {
-    return std::move(deep::core::get<deep::json::null>(this->impl_->tipo_));
+    deep::json::value tmp(other);
+    this->swap(tmp);
+    return *this;
 }
-
-deep::json::null deep::json::value::get_null(deep::core::result::stack &rs) const
-{
-    if (this->is_null())
-        return deep::core::get<deep::json::null>(this->impl_->tipo_);
-
-    rs.assign(deep::json::result_code::required_value_type_t(), "value_null", deep::core::visit(is_value(), this->impl_->tipo_));
-    return {};
-}
-
-bool deep::json::value::is_number() const
-{
-    return deep::core::holds_alternative<deep::json::number>(this->impl_->tipo_);
-}
-
-deep::json::number & deep::json::value::as_number() &
-{
-    return deep::core::get<deep::json::number>(this->impl_->tipo_);
-}
-
-const deep::json::number & deep::json::value::as_number() const &
-{
-    return deep::core::get<deep::json::number>(this->impl_->tipo_);
-}
-
-deep::json::number && deep::json::value::as_number() &&
-{
-    return std::move(deep::core::get<deep::json::number>(this->impl_->tipo_));
-}
-
-const deep::json::number && deep::json::value::as_number() const &&
-{
-    return std::move(deep::core::get<deep::json::number>(this->impl_->tipo_));
-}
-
-deep::json::number deep::json::value::get_number(deep::core::result::stack &rs) const
-{
-    if (this->is_number())
-        return deep::core::get<deep::json::number>(this->impl_->tipo_);
-
-    rs.assign(deep::json::result_code::required_value_type_t(), "value_number", deep::core::visit(is_value(), this->impl_->tipo_));
-    return {};
-}
-
-
-bool deep::json::value::is_object() const
-{
-    return deep::core::holds_alternative<deep::json::object>(this->impl_->tipo_);
-}
-
-deep::json::object & deep::json::value::as_object() &
-{
-    return deep::core::get<deep::json::object>(this->impl_->tipo_);
-}
-
-const deep::json::object & deep::json::value::as_object() const &
-{
-    return deep::core::get<deep::json::object>(this->impl_->tipo_);
-}
-
-deep::json::object && deep::json::value::as_object() &&
-{
-    return std::move(deep::core::get<deep::json::object>(this->impl_->tipo_));
-}
-
-const deep::json::object && deep::json::value::as_object() const &&
-{
-    return std::move(deep::core::get<deep::json::object>(this->impl_->tipo_));
-}
-
-deep::json::object deep::json::value::get_object(deep::core::result::stack &rs) const
-{
-    if (this->is_object())
-        return deep::core::get<deep::json::object>(this->impl_->tipo_);
-
-    rs.assign(deep::json::result_code::required_value_type_t(), "value_object", deep::core::visit(is_value(), this->impl_->tipo_));
-    return {};
-}
-
-bool deep::json::value::is_string() const
-{
-    return deep::core::holds_alternative<deep::json::string>(this->impl_->tipo_);
-}
-
-deep::json::string & deep::json::value::as_string() &
-{
-    return deep::core::get<deep::json::string>(this->impl_->tipo_);
-}
-
-const deep::json::string & deep::json::value::as_string() const &
-{
-    return deep::core::get<deep::json::string>(this->impl_->tipo_);
-}
-
-deep::json::string && deep::json::value::as_string() &&
-{
-    return std::move(deep::core::get<deep::json::string>(this->impl_->tipo_));
-}
-
-const deep::json::string && deep::json::value::as_string() const &&
-{
-    return std::move(deep::core::get<deep::json::string>(this->impl_->tipo_));
-}
-
-deep::json::string deep::json::value::get_string(deep::core::result::stack &rs) const
-{
-    if (this->is_string())
-        return deep::core::get<deep::json::string>(this->impl_->tipo_);
-
-    rs.assign(deep::json::result_code::required_value_type_t(), "value_string", deep::core::visit(is_value(), this->impl_->tipo_));
-    return {};
-}
-
-deep::json::value& deep::json::value::operator=(const deep::json::value &other) = default;
-deep::json::value& deep::json::value::operator=(deep::json::value &&other) = default;

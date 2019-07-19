@@ -17,9 +17,8 @@ using valor_invalido_t = deep::core::result::code<deep::json::result_category, 1
 using parser_error_t = deep::core::result::code<deep::json::result_category, 2>;
 using json_invalido_t = deep::core::result::code<deep::json::result_category, 3>;
 using erro_interno_t = deep::core::result::code<deep::json::result_category, 4>;
-using required_value_type_t = deep::core::result::code<deep::json::result_category, 5>;
-using unsupported_number_value_t = deep::core::result::code<deep::json::result_category, 6>;
-using unsupported_value_type_t = deep::core::result::code<deep::json::result_category, 7>;
+using unsupported_number_value_t = deep::core::result::code<deep::json::result_category, 5>;
+using unsupported_value_type_t = deep::core::result::code<deep::json::result_category, 6>;
 
 }
 
@@ -35,7 +34,6 @@ public:
     void create(deep::core::result::stack::item &i, deep::json::result_code::parser_error_t, const std::string &message, const std::string &offset) const;
     void create(deep::core::result::stack::item &i, deep::json::result_code::json_invalido_t, const std::string &path = nullptr) const;
     void create(deep::core::result::stack::item &i, deep::json::result_code::erro_interno_t, const std::string &path = nullptr) const;
-    void create(deep::core::result::stack::item &i, deep::json::result_code::required_value_type_t, const std::string &tipo_requisitado, const std::string &tipo_atual) const;
     void create(deep::core::result::stack::item &i, deep::json::result_code::unsupported_number_value_t, const std::string &path = nullptr) const;
     void create(deep::core::result::stack::item &i, deep::json::result_code::unsupported_value_type_t, const std::string &path = nullptr) const;
 

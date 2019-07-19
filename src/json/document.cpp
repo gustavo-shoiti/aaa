@@ -1,27 +1,43 @@
 #include "deep/json/document.hpp"
 #include "deep/json/status_code.hpp"
-
 #include "deep/json/detail/load.hpp"
 #include "deep/json/detail/save.hpp"
 
-#include "deep/core/variant.hpp"
-
 struct DEEPBASE_JSON_VISIBILITY_HIDDEN deep::json::document::data
 {
+    data(deep::json::value &&v) noexcept : value_(std::move(v)) {}
+    data(const deep::json::value &v) : value_(v) {}
+
     deep::json::value value_;
 };
 
-deep::json::document::document()
+deep::json::document::document() noexcept = default;
+deep::json::document::document(deep::json::document &&) noexcept = default;
+
+deep::json::document::document(const deep::json::document &other)
+    : document()
+{
+    if(other.impl_ != nullptr)
+        this->impl_.emplace(*other.impl_);
+}
+
+deep::json::document::document(deep::json::value &&v)
+    : impl_(deep::core::in_place_t{}, std::move(v))
 {
 }
 
-deep::json::document::document(deep::json::document &&) = default;
-deep::json::document::document(const deep::json::document &) = default;
+deep::json::document::document(const deep::json::value &v)
+    : impl_(deep::core::in_place_t{}, v)
+{
+}
+
 deep::json::document::~document() = default;
 
-deep::json::document::document(const deep::json::value &value)
+void deep::json::document::swap(deep::json::document &other) noexcept
 {
-    this->impl_->value_ = value;
+    using std::swap;
+
+    swap(this->impl_, other.impl_);
 }
 
 deep::json::value deep::json::document::get_value() const
@@ -44,5 +60,25 @@ void deep::json::document::set_value(const deep::json::value &value)
     return deep::json::detail::save_document(doc, rs);
 }
 
-deep::json::document& deep::json::document::operator=(const deep::json::document &other) = default;
-deep::json::document& deep::json::document::operator=(deep::json::document &&other) = default;
+deep::json::document &deep::json::document::operator=(deep::json::document &&) noexcept = default;
+
+deep::json::document &deep::json::document::operator=(const deep::json::document &other)
+{
+    deep::json::document tmp(other);
+    this->swap(tmp);
+    return *this;
+}
+
+deep::json::document &deep::json::document::operator=(deep::json::value &&v)
+{
+    deep::json::document tmp(std::move(v));
+    this->swap(tmp);
+    return *this;
+}
+
+deep::json::document &deep::json::document::operator=(const deep::json::value &v)
+{
+    deep::json::document tmp(v);
+    this->swap(tmp);
+    return *this;
+}

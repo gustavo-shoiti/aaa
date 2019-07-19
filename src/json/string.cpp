@@ -1,69 +1,91 @@
 #include "deep/json/string.hpp"
+#include "deep/json/detail/string_impl.hpp"
 
-#include "rapidjson/document.h"
+#include <cstring>
+#include <algorithm>
 
-struct DEEPBASE_JSON_VISIBILITY_HIDDEN deep::json::string::data_t
+namespace {
+
+int deepjson_compare_strings(const char *str1, std::size_t len1, const char *str2, std::size_t len2) noexcept
 {
-    std::string string_;
-};
+    const int r = std::strncmp(str1, str2, std::min(len1, len2));
 
-deep::json::string::string() = default;
-deep::json::string::string(deep::json::string &&) = default;
-deep::json::string::string(const deep::json::string &) = default;
+    if(r != 0)
+        return r;
 
-deep::json::string::string(const char* str)
-{
-    this->impl_->string_ = std::string(str);
+    if(len1 < len2)
+        return -1;
+    else if(len1 > len2)
+        return 1;
+
+    return 0;
 }
 
-deep::json::string::string(const std::string &str)
+}
+
+deep::json::string::string() noexcept = default;
+deep::json::string::string(deep::json::string &&) noexcept = default;
+
+deep::json::string::string(const deep::json::string &other)
+    : string()
 {
-    this->impl_->string_ = str;
+    if(other.impl_ != nullptr)
+        this->impl_.emplace(*other.impl_);
+}
+
+deep::json::string::string(deep::core::string_view sv)
+    : impl_(deep::core::in_place_t{}, sv)
+{
 }
 
 deep::json::string::~string() = default;
 
-const char* deep::json::string::data() const
+void deep::json::string::swap(deep::json::string &other) noexcept
 {
-    return this->impl_->string_.c_str();
+    using std::swap;
+
+    swap(this->impl_, other.impl_);
 }
 
-unsigned long int deep::json::string::length() const
+const char *deep::json::string::data() const noexcept
 {
-    return this->impl_->string_.length();
+    if(this->impl_ == nullptr)
+        return "";
+
+    return this->impl_->get_string_ref().data();
 }
 
-//template <std::size_t N>
-//bool deep::json::string::operator==(const char (&other)[N])
-//{
-//    return !(std::strncmp(this->data(), other, N));
-//}
-
-//template <std::size_t N>
-//bool deep::json::string::operator!=(const char (&other)[N])
-//{
-//    return (std::strncmp(this->data(), other, N));
-//}
-
-bool deep::json::string::operator==(const std::string &other)
+std::size_t deep::json::string::length() const noexcept
 {
-    return (this->impl_->string_ == other);
+    if(this->impl_ == nullptr)
+        return 0;
+
+    return this->impl_->get_string_ref().length();
 }
 
-bool deep::json::string::operator!=(const std::string &other)
+std::string deep::json::string::to_std_string() const
 {
-    return !(*this == other);
+    if(this->impl_ == nullptr)
+        return {};
+
+    return this->impl_->get_string_ref();
 }
 
-bool deep::json::string::operator==(const deep::json::string &other)
+int deep::json::string::compare(const deep::json::string &other) const noexcept
 {
-    return (*this == other.impl_->string_);
+    return deepjson_compare_strings(this->data(), this->length(), other.data(), other.length());
 }
 
-bool deep::json::string::operator!=(const deep::json::string &other)
+int deep::json::string::compare(deep::core::string_view sv) const noexcept
 {
-    return !(*this == other);
+    return deepjson_compare_strings(this->data(), this->length(), sv.data(), sv.length());
 }
 
-deep::json::string& deep::json::string::operator=(const deep::json::string &other) = default;
-deep::json::string& deep::json::string::operator=(deep::json::string &&other) = default;
+deep::json::string &deep::json::string::operator=(deep::json::string &&) noexcept = default;
+
+deep::json::string &deep::json::string::operator=(const deep::json::string &other)
+{
+    deep::json::string tmp(other);
+    this->swap(tmp);
+    return *this;
+}

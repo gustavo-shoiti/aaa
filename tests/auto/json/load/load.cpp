@@ -1,296 +1,106 @@
 #include "deep/json/document.hpp"
+#include "deep/json/object.hpp"
+#include "deep/json/number.hpp"
+#include "deep/json/string.hpp"
+#include "deep/json/array.hpp"
+#include "deep/json/boolean.hpp"
 
 #include "gtest/gtest.h"
 
-TEST(JsonLoadTest, RetornoEsperado) {
+TEST(JsonLoadTest, CanParseAnExampleDocumentFromIETF)
+{
+    /* https://tools.ietf.org/html/rfc8259#section-13 */
+
+    const char json_text[] = R"EOF({
+                                     "Image": {
+                                         "Width":  800,
+                                         "Height": 600,
+                                         "Title":  "View from 15th Floor",
+                                         "Thumbnail": {
+                                             "Url":    "http://www.example.com/image/481989943",
+                                             "Height": 125,
+                                             "Width":  100
+                                         },
+                                         "Animated" : false,
+                                         "IDs": [116, 943, 234, 38793]
+                                       }
+                                   }
+                             )EOF";
+
     deep::core::result::stack rs;
-//        deep::json::document doc = deep::json::document::load("{\"abc\":45,\"ere\":[{\"re\":\"olar\",\"de\":\"blz\",\"tr\":false}]}", rs);
-    std::string a = R"TE({
-                    "version": "v1",
-                    "kind": "WebServicesReceita",
-                    "web_servers": [
-                        {
-                            "nome": "SVC-RS",
-                            "servicos": [
-                                {
-                                    "tipo": "Consulta",
-                                    "modelo": 55,
-                                    "versao": "3.10",
-                                    "homologacao": {
-                                        "endpoint": "https://nfe-homologacao.svrs.rs.gov.br/ws/NfeConsulta/NfeConsulta2.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeConsulta2/nfeConsultaNF2",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeConsulta2",
-                                        "workarounds": {
-                                            "prefixo_namespace": "",
-                                            "envia_namespace_no_cabecalho": "sem_namespace"
-                                        }
-                                    },
-                                    "producao": {
-                                        "endpoint": "https://nfe.svrs.rs.gov.br/ws/NfeConsulta/NfeConsulta2.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeConsulta2/nfeConsultaNF2",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeConsulta2",
-                                        "workarounds": {
-                                            "prefixo_namespace": "rec",
-                                            "envia_namespace_no_cabecalho": "com_namespace"
-                                        }
-                                    }
-                                },
-                                {
-                                    "tipo": "Evento",
-                                    "modelo": 55,
-                                    "versao": "3.10",
-                                    "homologacao": {
-                                        "endpoint": "https://nfe-homologacao.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/RecepcaoEvento/nfeRecepcaoEvento",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/RecepcaoEvento",
-                                        "workarounds": {
-                                            "prefixo_namespace": "",
-                                            "envia_namespace_no_cabecalho": "sem_namespace"
-                                        }
-                                    },
-                                    "producao": {
-                                        "endpoint": "https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/RecepcaoEvento/nfeRecepcaoEvento",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/RecepcaoEvento",
-                                        "workarounds": {
-                                            "prefixo_namespace": "rec",
-                                            "envia_namespace_no_cabecalho": "com_namespace"
-                                        }
-                                    }
-                                },
-                                {
-                                    "tipo": "Inutilização",
-                                    "modelo": 55,
-                                    "versao": "3.10",
-                                    "homologacao": {
-                                        "endpoint": "https://nfe-homologacao.svrs.rs.gov.br/ws/nfeinutilizacao/nfeinutilizacao2.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeInutilizacao2/nfeInutilizacaoNF2",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeInutilizacao2",
-                                        "workarounds": {
-                                            "prefixo_namespace": "",
-                                            "envia_namespace_no_cabecalho": "sem_namespace"
-                                        }
-                                    },
-                                    "producao": {
-                                        "endpoint": "https://nfe.svrs.rs.gov.br/ws/nfeinutilizacao/nfeinutilizacao2.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeInutilizacao2/nfeInutilizacaoNF2",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeInutilizacao2",
-                                        "workarounds": {
-                                            "prefixo_namespace": "rec",
-                                            "envia_namespace_no_cabecalho": "com_namespace"
-                                        }
-                                    }
-                                },
-                                {
-                                    "tipo": "Status",
-                                    "modelo": 55,
-                                    "versao": "3.10",
-                                    "homologacao": {
-                                        "endpoint": "https://nfe-homologacao.svrs.rs.gov.br/ws/NfeStatusServico/NfeStatusServico2.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeStatusServico2/nfeStatusServicoNF2",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeStatusServico2",
-                                        "workarounds": {
-                                            "prefixo_namespace": "",
-                                            "envia_namespace_no_cabecalho": "sem_namespace"
-                                        }
-                                    },
-                                    "producao": {
-                                        "endpoint": "https://nfe.svrs.rs.gov.br/ws/NfeStatusServico/NfeStatusServico2.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeStatusServico2/nfeStatusServicoNF2",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeStatusServico2",
-                                        "workarounds": {
-                                            "prefixo_namespace": "rec",
-                                            "envia_namespace_no_cabecalho": "com_namespace"
-                                        }
-                                    }
-                                },
-                                {
-                                    "tipo": "Autorização",
-                                    "modelo": 55,
-                                    "versao": "3.10",
-                                    "homologacao": {
-                                        "endpoint": "https://nfe-homologacao.svrs.rs.gov.br/ws/NfeAutorizacao/NFeAutorizacao.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeAutorizacao/nfeAutorizacaoLote",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeAutorizacao",
-                                        "workarounds": {
-                                            "prefixo_namespace": "",
-                                            "envia_namespace_no_cabecalho": "sem_namespace"
-                                        }
-                                    },
-                                    "producao": {
-                                        "endpoint": "https://nfe.svrs.rs.gov.br/ws/NfeAutorizacao/NFeAutorizacao.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeAutorizacao/nfeAutorizacaoLote",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeAutorizacao",
-                                        "workarounds": {
-                                            "prefixo_namespace": "rec",
-                                            "envia_namespace_no_cabecalho": "com_namespace"
-                                        }
-                                    }
-                                },
-                                {
-                                    "tipo": "RetAutorização",
-                                    "modelo": 55,
-                                    "versao": "3.10",
-                                    "homologacao": {
-                                        "endpoint": "https://nfe-homologacao.svrs.rs.gov.br/ws/NfeRetAutorizacao/NFeRetAutorizacao.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeRetAutorizacao/nfeRetAutorizacaoLote",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeRetAutorizacao",
-                                        "workarounds": {
-                                            "prefixo_namespace": "",
-                                            "envia_namespace_no_cabecalho": "sem_namespace"
-                                        }
-                                    },
-                                    "producao": {
-                                        "endpoint": "https://nfe.svrs.rs.gov.br/ws/NfeRetAutorizacao/NFeRetAutorizacao.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeRetAutorizacao/nfeRetAutorizacaoLote",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NfeRetAutorizacao",
-                                        "workarounds": {
-                                            "prefixo_namespace": "rec",
-                                            "envia_namespace_no_cabecalho": "com_namespace"
-                                        }
-                                    }
-                                },
-                                {
-                                    "tipo": "Consulta",
-                                    "modelo": 55,
-                                    "versao": "4.00",
-                                    "homologacao": {
-                                        "endpoint": "https://nfe-homologacao.svrs.rs.gov.br/ws/NfeConsulta/NfeConsulta4.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeConsultaProtocolo4/nfeConsultaNF",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeConsultaProtocolo4"
-                                    },
-                                    "producao": {
-                                        "endpoint": "https://nfe.svrs.rs.gov.br/ws/NfeConsulta/NfeConsulta4.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeConsultaProtocolo4/nfeConsultaNF",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeConsultaProtocolo4"
-                                    }
-                                },
-                                {
-                                    "tipo": "Evento",
-                                    "modelo": 55,
-                                    "versao": "4.00",
-                                    "homologacao": {
-                                        "endpoint": "https://nfe-homologacao.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeRecepcaoEvento4/nfeRecepcaoEvento",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeRecepcaoEvento4"
-                                    },
-                                    "producao": {
-                                        "endpoint": "https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx",
-                                        "action": "https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeRecepcaoEvento4"
-                                    }
-                                },
-                                {
-                                    "tipo": "Inutilização",
-                                    "modelo": 55,
-                                    "versao": "4.00",
-                                    "homologacao": {
-                                        "endpoint": "https://nfe-homologacao.svrs.rs.gov.br/ws/nfeinutilizacao/nfeinutilizacao4.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeInutilizacao4/nfeInutilizacaoNF",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeInutilizacao4"
-                                    },
-                                    "producao": {
-                                        "endpoint": "https://nfe.svrs.rs.gov.br/ws/nfeinutilizacao/nfeinutilizacao4.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeInutilizacao4/nfeInutilizacaoNF",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeInutilizacao4"
-                                    }
-                                },
-                                {
-                                    "tipo": "Status",
-                                    "modelo": 55,
-                                    "versao": "4.00",
-                                    "homologacao": {
-                                        "endpoint": "https://nfe-homologacao.svrs.rs.gov.br/ws/NfeStatusServico/NfeStatusServico4.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeStatusServico4/nfeStatusServicoNF",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeStatusServico4"
-                                    },
-                                    "producao": {
-                                        "endpoint": "https://nfe.svrs.rs.gov.br/ws/NfeStatusServico/NfeStatusServico4.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeStatusServico4/nfeStatusServicoNF",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeStatusServico4"
-                                    }
-                                },
-                                {
-                                    "tipo": "Autorização",
-                                    "modelo": 55,
-                                    "versao": "4.00",
-                                    "homologacao": {
-                                        "endpoint": "https://nfe-homologacao.svrs.rs.gov.br/ws/NfeAutorizacao/NFeAutorizacao4.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeAutorizacao4/nfeAutorizacaoLote",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeAutorizacao4"
-                                    },
-                                    "producao": {
-                                        "endpoint": "https://nfe.svrs.rs.gov.br/ws/NfeAutorizacao/NFeAutorizacao4.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeAutorizacao4/nfeAutorizacaoLote",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeAutorizacao4"
-                                    }
-                                },
-                                {
-                                    "tipo": "RetAutorização",
-                                    "modelo": 55,
-                                    "versao": "4.00",
-                                    "homologacao": {
-                                        "endpoint": "https://nfe-homologacao.svrs.rs.gov.br/ws/NfeRetAutorizacao/NFeRetAutorizacao4.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeRetAutorizacao4/nfeRetAutorizacaoLote",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeRetAutorizacao4"
-                                    },
-                                    "producao": {
-                                        "endpoint": "https://nfe.svrs.rs.gov.br/ws/NfeRetAutorizacao/NFeRetAutorizacao4.asmx",
-                                        "action": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeRetAutorizacao4/nfeRetAutorizacaoLote",
-                                        "namespace": "http://www.portalfiscal.inf.br/nfe/wsdl/NFeAutorizacao4"
-                                    }
-                                }
-                            ]
-                        }
-                    ]
-                }
-)TE";
-    deep::core::byte_array rrx(a.begin(), a.end());
-    deep::json::document doc = deep::json::document::load(rrx, rs);
+    deep::json::document doc = deep::json::document::load(json_text, rs);
 
-//    deep::json::value value = doc.get_value();
-//    if (!value.is_object()) {
-//    }
+    ASSERT_FALSE(rs.has_failed());
 
-//    deep::json::object obj = value.as_object();
-//    deep::json::object::iterator obj_iterator = obj.find("a");
-//    if (obj_iterator == obj.end()) {
-//    }
+    deep::json::value document_value = doc.get_value();
 
-//    deep::json::value value_T = obj_iterator->get_value();
-//    if (!value_T.is_number()) {
-//    }
+    ASSERT_TRUE(document_value.is_object());
 
-//    if (!value.is_array()) {
-//    }
+    deep::json::object document_object = document_value.to_object();
 
-//    deep::json::array array = value.as_array();
-//    deep::json::array::iterator array_it = array.begin();
-//    if (array_it == array.end()) {
-//    }
+    EXPECT_EQ(document_object.size(), 1);
+    ASSERT_TRUE(document_object.contains("Image"));
 
-//    deep::json::value value_T = array_it.operator*();
+    deep::json::value &image_value = document_object.at("Image");
 
-//    unsigned int integer = 0;
-//    if (value_T.as_number().is_ullint())
-//        integer = value_T.as_number().get_uint();
+    ASSERT_TRUE(image_value.is_object());
 
-//    EXPECT_EQ(5, integer);
+    deep::json::object image_object = image_value.to_object();
 
-    deep::core::byte_array rre = deep::json::document::save(doc, rs);
+    EXPECT_EQ(image_object.size(), 6);
 
-//    deep::core::byte_array qwe;
-//    qwe.insert(qwe.end(), R"TE({"a":5})TE");
-//    std::string w(qwe.begin(), qwe.end());
-//    deep::core::byte_array rre = deep::json::document::save(doc, rs);
+    EXPECT_TRUE(image_object.contains("Width"));
+    EXPECT_TRUE(image_object["Width"].is_number());
+    EXPECT_EQ(image_object["Width"].to_number().get_int(), 800);
 
-//    EXPECT_FALSE(rs.has_failed());
-//    //    EXPECT_EQ("A", rs.get_message());
+    EXPECT_TRUE(image_object.contains("Height"));
+    EXPECT_TRUE(image_object["Height"].is_number());
+    EXPECT_EQ(image_object["Height"].to_number().get_int(), 600);
 
-    std::string x(R"!({"version":"v1","kind":"WebServicesReceita","web_servers":[{"nome":"SVC-RS","servicos":[{"tipo":"Consulta","modelo":55,"versao":"3.10","homologacao":{"endpoint":"https://nfe-homologacao.svrs.rs.gov.br/ws/NfeConsulta/NfeConsulta2.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeConsulta2/nfeConsultaNF2","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeConsulta2","workarounds":{"prefixo_namespace":"","envia_namespace_no_cabecalho":"sem_namespace"}},"producao":{"endpoint":"https://nfe.svrs.rs.gov.br/ws/NfeConsulta/NfeConsulta2.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeConsulta2/nfeConsultaNF2","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeConsulta2","workarounds":{"prefixo_namespace":"rec","envia_namespace_no_cabecalho":"com_namespace"}}},{"tipo":"Evento","modelo":55,"versao":"3.10","homologacao":{"endpoint":"https://nfe-homologacao.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/RecepcaoEvento/nfeRecepcaoEvento","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/RecepcaoEvento","workarounds":{"prefixo_namespace":"","envia_namespace_no_cabecalho":"sem_namespace"}},"producao":{"endpoint":"https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/RecepcaoEvento/nfeRecepcaoEvento","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/RecepcaoEvento","workarounds":{"prefixo_namespace":"rec","envia_namespace_no_cabecalho":"com_namespace"}}},{"tipo":"Inutilização","modelo":55,"versao":"3.10","homologacao":{"endpoint":"https://nfe-homologacao.svrs.rs.gov.br/ws/nfeinutilizacao/nfeinutilizacao2.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeInutilizacao2/nfeInutilizacaoNF2","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeInutilizacao2","workarounds":{"prefixo_namespace":"","envia_namespace_no_cabecalho":"sem_namespace"}},"producao":{"endpoint":"https://nfe.svrs.rs.gov.br/ws/nfeinutilizacao/nfeinutilizacao2.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeInutilizacao2/nfeInutilizacaoNF2","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeInutilizacao2","workarounds":{"prefixo_namespace":"rec","envia_namespace_no_cabecalho":"com_namespace"}}},{"tipo":"Status","modelo":55,"versao":"3.10","homologacao":{"endpoint":"https://nfe-homologacao.svrs.rs.gov.br/ws/NfeStatusServico/NfeStatusServico2.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeStatusServico2/nfeStatusServicoNF2","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeStatusServico2","workarounds":{"prefixo_namespace":"","envia_namespace_no_cabecalho":"sem_namespace"}},"producao":{"endpoint":"https://nfe.svrs.rs.gov.br/ws/NfeStatusServico/NfeStatusServico2.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeStatusServico2/nfeStatusServicoNF2","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeStatusServico2","workarounds":{"prefixo_namespace":"rec","envia_namespace_no_cabecalho":"com_namespace"}}},{"tipo":"Autorização","modelo":55,"versao":"3.10","homologacao":{"endpoint":"https://nfe-homologacao.svrs.rs.gov.br/ws/NfeAutorizacao/NFeAutorizacao.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeAutorizacao/nfeAutorizacaoLote","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeAutorizacao","workarounds":{"prefixo_namespace":"","envia_namespace_no_cabecalho":"sem_namespace"}},"producao":{"endpoint":"https://nfe.svrs.rs.gov.br/ws/NfeAutorizacao/NFeAutorizacao.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeAutorizacao/nfeAutorizacaoLote","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeAutorizacao","workarounds":{"prefixo_namespace":"rec","envia_namespace_no_cabecalho":"com_namespace"}}},{"tipo":"RetAutorização","modelo":55,"versao":"3.10","homologacao":{"endpoint":"https://nfe-homologacao.svrs.rs.gov.br/ws/NfeRetAutorizacao/NFeRetAutorizacao.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeRetAutorizacao/nfeRetAutorizacaoLote","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeRetAutorizacao","workarounds":{"prefixo_namespace":"","envia_namespace_no_cabecalho":"sem_namespace"}},"producao":{"endpoint":"https://nfe.svrs.rs.gov.br/ws/NfeRetAutorizacao/NFeRetAutorizacao.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeRetAutorizacao/nfeRetAutorizacaoLote","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NfeRetAutorizacao","workarounds":{"prefixo_namespace":"rec","envia_namespace_no_cabecalho":"com_namespace"}}},{"tipo":"Consulta","modelo":55,"versao":"4.00","homologacao":{"endpoint":"https://nfe-homologacao.svrs.rs.gov.br/ws/NfeConsulta/NfeConsulta4.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeConsultaProtocolo4/nfeConsultaNF","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeConsultaProtocolo4"},"producao":{"endpoint":"https://nfe.svrs.rs.gov.br/ws/NfeConsulta/NfeConsulta4.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeConsultaProtocolo4/nfeConsultaNF","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeConsultaProtocolo4"}},{"tipo":"Evento","modelo":55,"versao":"4.00","homologacao":{"endpoint":"https://nfe-homologacao.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeRecepcaoEvento4/nfeRecepcaoEvento","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeRecepcaoEvento4"},"producao":{"endpoint":"https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx","action":"https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeRecepcaoEvento4"}},{"tipo":"Inutilização","modelo":55,"versao":"4.00","homologacao":{"endpoint":"https://nfe-homologacao.svrs.rs.gov.br/ws/nfeinutilizacao/nfeinutilizacao4.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeInutilizacao4/nfeInutilizacaoNF","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeInutilizacao4"},"producao":{"endpoint":"https://nfe.svrs.rs.gov.br/ws/nfeinutilizacao/nfeinutilizacao4.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeInutilizacao4/nfeInutilizacaoNF","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeInutilizacao4"}},{"tipo":"Status","modelo":55,"versao":"4.00","homologacao":{"endpoint":"https://nfe-homologacao.svrs.rs.gov.br/ws/NfeStatusServico/NfeStatusServico4.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeStatusServico4/nfeStatusServicoNF","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeStatusServico4"},"producao":{"endpoint":"https://nfe.svrs.rs.gov.br/ws/NfeStatusServico/NfeStatusServico4.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeStatusServico4/nfeStatusServicoNF","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeStatusServico4"}},{"tipo":"Autorização","modelo":55,"versao":"4.00","homologacao":{"endpoint":"https://nfe-homologacao.svrs.rs.gov.br/ws/NfeAutorizacao/NFeAutorizacao4.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeAutorizacao4/nfeAutorizacaoLote","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeAutorizacao4"},"producao":{"endpoint":"https://nfe.svrs.rs.gov.br/ws/NfeAutorizacao/NFeAutorizacao4.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeAutorizacao4/nfeAutorizacaoLote","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeAutorizacao4"}},{"tipo":"RetAutorização","modelo":55,"versao":"4.00","homologacao":{"endpoint":"https://nfe-homologacao.svrs.rs.gov.br/ws/NfeRetAutorizacao/NFeRetAutorizacao4.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeRetAutorizacao4/nfeRetAutorizacaoLote","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeRetAutorizacao4"},"producao":{"endpoint":"https://nfe.svrs.rs.gov.br/ws/NfeRetAutorizacao/NFeRetAutorizacao4.asmx","action":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeRetAutorizacao4/nfeRetAutorizacaoLote","namespace":"http://www.portalfiscal.inf.br/nfe/wsdl/NFeAutorizacao4"}}]}]})!");
-    std::string w(rre.begin(), rre.end());
+    EXPECT_TRUE(image_object.contains("Title"));
+    EXPECT_TRUE(image_object["Title"].is_string());
+    EXPECT_EQ(image_object["Title"].to_string(), "View from 15th Floor");
 
-    EXPECT_EQ(w, x);
+    EXPECT_TRUE(image_object.contains("Animated"));
+    EXPECT_TRUE(image_object["Animated"].is_boolean());
+    EXPECT_EQ(image_object["Animated"].to_boolean(), false);
+
+    EXPECT_TRUE(image_object.contains("IDs"));
+    EXPECT_TRUE(image_object["IDs"].is_array());
+
+    deep::json::array ids_array = image_object["IDs"].to_array();
+
+    ASSERT_EQ(ids_array.size(), 4);
+    EXPECT_TRUE(ids_array[0].is_number());
+    EXPECT_EQ(ids_array[0].to_number().get_int(), 116);
+    EXPECT_TRUE(ids_array[1].is_number());
+    EXPECT_EQ(ids_array[1].to_number().get_int(), 943);
+    EXPECT_TRUE(ids_array[2].is_number());
+    EXPECT_EQ(ids_array[2].to_number().get_int(), 234);
+    EXPECT_TRUE(ids_array[3].is_number());
+    EXPECT_EQ(ids_array[3].to_number().get_int(), 38793);
+
+    ASSERT_TRUE(image_object.contains("Thumbnail"));
+
+    deep::json::value &thumbnail_value = image_object.at("Thumbnail");
+
+    ASSERT_TRUE(thumbnail_value.is_object());
+
+    deep::json::object thumbnail_object = thumbnail_value.to_object();
+
+    EXPECT_EQ(thumbnail_object.size(), 3);
+
+    EXPECT_TRUE(thumbnail_object.contains("Url"));
+    EXPECT_TRUE(thumbnail_object["Url"].is_string());
+    EXPECT_EQ(thumbnail_object["Url"].to_string(), "http://www.example.com/image/481989943");
+
+    EXPECT_TRUE(thumbnail_object.contains("Height"));
+    EXPECT_TRUE(thumbnail_object["Height"].is_number());
+    EXPECT_EQ(thumbnail_object["Height"].to_number().get_int(), 125);
+
+    EXPECT_TRUE(thumbnail_object.contains("Width"));
+    EXPECT_TRUE(thumbnail_object["Width"].is_number());
+    EXPECT_EQ(thumbnail_object["Width"].to_number().get_int(), 100);
 }
 
 int main(int argc, char **argv)

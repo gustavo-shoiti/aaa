@@ -26,8 +26,6 @@ const char *deep::json::result_category::get_message(deep::core::result::severit
         return "Formato de Json inválido.";
     case deep::json::result_code::erro_interno_t::get_value():
         return "Ocorreu um erro interno.";
-    case deep::json::result_code::required_value_type_t::get_value():
-        return "Tipo de valor requisitado é inválido.";
     case deep::json::result_code::unsupported_number_value_t::get_value():
         return "Tipo do valor numérico não suportado.";
     case deep::json::result_code::unsupported_value_type_t::get_value():
@@ -59,12 +57,6 @@ void deep::json::result_category::create(deep::core::result::stack::item &i, dee
 {
     if (!path.empty())
         i.set_argument("element", path);
-}
-
-void deep::json::result_category::create(deep::core::result::stack::item &i, deep::json::result_code::required_value_type_t, const std::string &tipo_requisitado, const std::string &tipo_atual) const
-{
-    i.set_argument("tipo_requisitado", tipo_requisitado);
-    i.set_argument("tipo_atual", tipo_atual);
 }
 
 void deep::json::result_category::create(deep::core::result::stack::item &i, deep::json::result_code::unsupported_number_value_t, const std::string &path) const
