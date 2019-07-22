@@ -30,9 +30,6 @@ namespace variant_impl {
 template <typename T, typename>
 struct delay_evaluation : T {};
 
-template <typename T>
-struct identity { using type = T; };
-
 template <typename T> struct is_in_place_type_impl : std::false_type {};
 template <typename T> struct is_in_place_type_impl<deep::core::in_place_type_t<T>> : std::true_type {};
 
@@ -83,13 +80,13 @@ template <typename... T> struct best_conversion_match_impl;
 
 template <> struct best_conversion_match_impl<> {};
 template <typename T> struct best_conversion_match_impl<T> {
-    deep::core::detail::variant_impl::identity<T> operator()(T) const noexcept;
+    deep::core::type_identity_t<T> operator()(T) const noexcept;
 };
 
 template <typename T, typename... Remaining> struct best_conversion_match_impl<T, Remaining...> : deep::core::detail::variant_impl::best_conversion_match_impl<Remaining...> {
     using deep::core::detail::variant_impl::best_conversion_match_impl<Remaining...>::operator();
 
-    deep::core::detail::variant_impl::identity<T> operator()(T) const noexcept;
+    deep::core::type_identity_t<T> operator()(T) const noexcept;
 };
 
 template <typename T, typename U> struct best_conversion_match {};
@@ -101,7 +98,7 @@ struct best_conversion_match<T, deep::core::variant<Alternatives...>>
 };
 
 template <typename T, typename U>
-using best_conversion_match_t = typename deep::core::detail::variant_impl::best_conversion_match<T, U>::type::type;
+using best_conversion_match_t = typename deep::core::detail::variant_impl::best_conversion_match<T, U>::type;
 
 template <typename... Alternatives>
 struct find_unambiguous_index_impl {
@@ -294,8 +291,8 @@ private:
 
     template<std::size_t I, typename Func, typename... VariantBases>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto make_functor_diagonal_impl() {
-        /* O deep::core::detail::variant_impl::identity na linha abaixo é só para poder gerar uma sequencia de I */
-        return variant_base_visitor::make_dispatcher<Func, VariantBases...>(std::index_sequence<(deep::core::detail::variant_impl::identity<VariantBases>{}, I)...>{});
+        /* O deep::core::type_identity na linha abaixo é só para poder gerar uma sequencia de I */
+        return variant_base_visitor::make_dispatcher<Func, VariantBases...>(std::index_sequence<(deep::core::type_identity<VariantBases>{}, I)...>{});
     }
 
     template <typename Func, typename... VariantBases, std::size_t... VariantIndexes>

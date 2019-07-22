@@ -45,6 +45,15 @@ template <typename T> struct remove_cvref {
 template <typename T>
 using remove_cvref_t = typename deep::core::remove_cvref<T>::type;
 
+/* [C++20]: std::type_identity */
+template <typename T> struct type_identity {
+    using type = T;
+};
+
+/* [C++20]: std::type_identity_t */
+template <typename T>
+using type_identity_t = typename deep::core::type_identity<T>::type;
+
 /* [C++17]: std::conjunction */
 template <typename...> struct conjunction;
 template <> struct conjunction<> : std::true_type {};
