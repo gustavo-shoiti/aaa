@@ -2,7 +2,6 @@ import qbs
 
 SGBSysTestProject {
     deepTestGroupName: "json"
-    condition: !qbs.targetOS.contains("windows")
 
     references: [
         "string/string.qbs",
