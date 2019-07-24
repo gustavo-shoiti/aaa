@@ -21,5 +21,6 @@
 #include "deep/core/type_traits.hpp"
 #include "deep/core/utility.hpp"
 #include "deep/core/variant.hpp"
+#include "deep/core/expected.hpp"
 
 #endif /* DEEP_CORE_HPP_INCLUDED */
