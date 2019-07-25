@@ -61,6 +61,13 @@ struct is_bounded_array : std::false_type {};
 template <typename T, std::size_t N>
 struct is_bounded_array<T[N]> : std::true_type {};
 
+/* [C++20]: std::is_unbounded_array */
+template <typename T>
+struct is_unbounded_array : std::false_type {};
+
+template <typename T>
+struct is_unbounded_array<T[]> : std::true_type {};
+
 /* [C++17]: std::conjunction */
 template <typename...> struct conjunction;
 template <> struct conjunction<> : std::true_type {};
