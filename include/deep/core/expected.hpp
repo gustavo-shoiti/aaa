@@ -692,13 +692,13 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr unexpected(const unexpected &) = default;
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~unexpected() = default;
 
-    template <typename U = T, std::enable_if_t<unexpected::value_constructor_properties<U>::must_be_explicit, int> = 0>
+    template <typename U = T, std::enable_if_t<value_constructor_properties<U>::must_be_explicit, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit unexpected(U &&value) noexcept(std::is_nothrow_constructible<T, U &&>::value)
         : value_(std::forward<U>(value))
     {
     }
 
-    template <typename U = T, std::enable_if_t<unexpected::value_constructor_properties<U>::must_be_implicit, int> = 0>
+    template <typename U = T, std::enable_if_t<value_constructor_properties<U>::must_be_implicit, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr unexpected(U &&value) noexcept(std::is_nothrow_constructible<T, U &&>::value)
         : value_(std::forward<U>(value))
     {
@@ -776,10 +776,10 @@ class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected
     };
 
     template <typename U>
-    struct converting_move_constructor_properties : expected::converting_constructor_properties_impl<U, U &&> {};
+    struct converting_move_constructor_properties : converting_constructor_properties_impl<U, U &&> {};
 
     template <typename U>
-    struct converting_copy_constructor_properties : expected::converting_constructor_properties_impl<U, const U &> {};
+    struct converting_copy_constructor_properties : converting_constructor_properties_impl<U, const U &> {};
 
     template <typename U>
     struct perfect_forwarded_assignment_properties {
@@ -815,10 +815,10 @@ class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected
     };
 
     template <typename U>
-    struct converting_move_assignment_properties : expected::converting_assignment_properties_impl<U, U &&> {};
+    struct converting_move_assignment_properties : converting_assignment_properties_impl<U, U &&> {};
 
     template <typename U>
-    struct converting_copy_assignment_properties : expected::converting_assignment_properties_impl<U, const U &> {};
+    struct converting_copy_assignment_properties : converting_assignment_properties_impl<U, const U &> {};
 
     /* Manter esta lista sincronizada com a lista do deep::core::unexpected */
     static_assert(!std::is_array<T>::value, "T cannot be an array");
@@ -836,13 +836,13 @@ public:
         this->emplace_error(std::move(h.error_));
     }
 
-    template <typename U = T, std::enable_if_t<expected::value_constructor_properties<U>::must_be_explicit, int> = 0>
+    template <typename U = T, std::enable_if_t<value_constructor_properties<U>::must_be_explicit, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE explicit expected(U &&value)
     {
         this->emplace_value(std::forward<U>(value));
     }
 
-    template <typename U = T, std::enable_if_t<expected::value_constructor_properties<U>::must_be_implicit, int> = 0>
+    template <typename U = T, std::enable_if_t<value_constructor_properties<U>::must_be_implicit, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE expected(U &&value)
     {
         this->emplace_value(std::forward<U>(value));
@@ -860,7 +860,7 @@ public:
         this->emplace_value(ilist, std::forward<Args>(a)...);
     }
 
-    template <typename U, std::enable_if_t<expected::converting_move_constructor_properties<U>::must_be_explicit, int> = 0>
+    template <typename U, std::enable_if_t<converting_move_constructor_properties<U>::must_be_explicit, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE explicit expected(deep::core::expected<U> &&other)
     {
         if(other.has_error())
@@ -869,7 +869,7 @@ public:
             this->emplace_value(std::move(*other.get_value()));
     }
 
-    template <typename U, std::enable_if_t<expected::converting_move_constructor_properties<U>::must_be_implicit, int> = 0>
+    template <typename U, std::enable_if_t<converting_move_constructor_properties<U>::must_be_implicit, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE expected(deep::core::expected<U> &&other)
     {
         if(other.has_error())
@@ -878,7 +878,7 @@ public:
             this->emplace_value(std::move(*other.get_value()));
     }
 
-    template <typename U, std::enable_if_t<expected::converting_copy_constructor_properties<U>::must_be_explicit, int> = 0>
+    template <typename U, std::enable_if_t<converting_copy_constructor_properties<U>::must_be_explicit, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE explicit expected(const deep::core::expected<U> &other)
     {
         if(other.has_error())
@@ -887,7 +887,7 @@ public:
             this->emplace_value(*other.get_value());
     }
 
-    template <typename U, std::enable_if_t<expected::converting_copy_constructor_properties<U>::must_be_implicit, int> = 0>
+    template <typename U, std::enable_if_t<converting_copy_constructor_properties<U>::must_be_implicit, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE expected(const deep::core::expected<U> &other)
     {
         if(other.has_error())
@@ -896,7 +896,7 @@ public:
             this->emplace_value(*other.get_value());
     }
 
-    template <typename U, std::enable_if_t<expected::converting_void_constructor_properties<U>::is_enabled, int> = 0>
+    template <typename U, std::enable_if_t<converting_void_constructor_properties<U>::is_enabled, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE expected(deep::core::expected<U> &&other)
     {
         if(other.has_error())
@@ -905,7 +905,7 @@ public:
             this->emplace_value(U{});
     }
 
-    template <typename U, std::enable_if_t<expected::converting_void_constructor_properties<U>::is_enabled, int> = 0>
+    template <typename U, std::enable_if_t<converting_void_constructor_properties<U>::is_enabled, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE expected(const deep::core::expected<U> &other)
     {
         if(other.has_error())
@@ -997,14 +997,14 @@ public:
     }
 
     template <typename U>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<expected::perfect_forwarded_assignment_properties<U>::is_enabled, expected &> operator=(U &&v)
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<perfect_forwarded_assignment_properties<U>::is_enabled, expected &> operator=(U &&v)
     {
         this->assign_value(std::forward<U>(v));
         return *this;
     }
 
     template <typename U>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<expected::converting_move_assignment_properties<U>::is_enabled, expected &> operator=(deep::core::expected<U> &&other)
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<converting_move_assignment_properties<U>::is_enabled, expected &> operator=(deep::core::expected<U> &&other)
     {
         if(other.has_error())
             this->assign_error(std::move(*other.get_any_error()));
@@ -1015,7 +1015,7 @@ public:
     }
 
     template <typename U>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<expected::converting_copy_assignment_properties<U>::is_enabled, expected &> operator=(const deep::core::expected<U> &other)
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<converting_copy_assignment_properties<U>::is_enabled, expected &> operator=(const deep::core::expected<U> &other)
     {
         if(other.has_error())
             this->assign_error(*other.get_any_error());
@@ -1026,7 +1026,7 @@ public:
     }
 
     template <typename U>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<expected::converting_void_assignment_properties<U>::is_enabled, expected &> operator=(deep::core::expected<U> &&other)
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<converting_void_assignment_properties<U>::is_enabled, expected &> operator=(deep::core::expected<U> &&other)
     {
         if(other.has_error())
             this->assign_error(std::move(*other.get_any_error()));
@@ -1037,7 +1037,7 @@ public:
     }
 
     template <typename U>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<expected::converting_void_assignment_properties<U>::is_enabled, expected &> operator=(const deep::core::expected<U> &other)
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<converting_void_assignment_properties<U>::is_enabled, expected &> operator=(const deep::core::expected<U> &other)
     {
         if(other.has_error())
             this->assign_error(*other.get_any_error());
