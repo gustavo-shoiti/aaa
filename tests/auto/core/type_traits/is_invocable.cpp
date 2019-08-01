@@ -35,15 +35,305 @@ TEST(IsInvocableTest, WorksForFunctionMember) {
     struct O {};
 
     using f_ptr = int(S::*)(double, const char *);
+    using lf_ptr = int(S::*)(double, const char *) &;
+    using rf_ptr = int(S::*)(double, const char *) &&;
+    using cf_ptr = int(S::*)(double, const char *) const;
+    using clf_ptr = int(S::*)(double, const char *) const &;
+    using crf_ptr = int(S::*)(double, const char *) const &&;
 
     EXPECT_TRUE((deep::core::is_invocable<f_ptr, S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<f_ptr, S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<f_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<f_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<f_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<f_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<lf_ptr, S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_TRUE((deep::core::is_invocable<rf_ptr, S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<rf_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, S &&, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, const S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, const S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<clf_ptr, S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, const S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<clf_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_TRUE((deep::core::is_invocable<crf_ptr, S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<crf_ptr, S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<crf_ptr, S &&, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<crf_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<crf_ptr, const S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<crf_ptr, const S &&, double, const char *>::value));
+
     EXPECT_TRUE((deep::core::is_invocable_r<int, f_ptr, S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<int, f_ptr, S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<int, f_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<int, f_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<int, f_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<int, f_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable_r<int, lf_ptr, S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<int, lf_ptr, S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<int, lf_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<int, lf_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<int, lf_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<int, lf_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_TRUE((deep::core::is_invocable_r<int, rf_ptr, S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<int, rf_ptr, S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<int, rf_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<int, rf_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<int, rf_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<int, rf_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_TRUE((deep::core::is_invocable_r<int, cf_ptr, S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<int, cf_ptr, S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<int, cf_ptr, S &&, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<int, cf_ptr, const S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<int, cf_ptr, const S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<int, cf_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable_r<int, clf_ptr, S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<int, clf_ptr, S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<int, clf_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<int, clf_ptr, const S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<int, clf_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<int, clf_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_TRUE((deep::core::is_invocable_r<int, crf_ptr, S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<int, crf_ptr, S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<int, crf_ptr, S &&, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<int, crf_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<int, crf_ptr, const S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<int, crf_ptr, const S &&, double, const char *>::value));
+
     EXPECT_TRUE((deep::core::is_invocable_r<long long int, f_ptr, S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, f_ptr, S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, f_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, f_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, f_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, f_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, lf_ptr, S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, lf_ptr, S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, lf_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, lf_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, lf_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, lf_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, rf_ptr, S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, rf_ptr, S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, rf_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, rf_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, rf_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, rf_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, cf_ptr, S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, cf_ptr, S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, cf_ptr, S &&, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, cf_ptr, const S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, cf_ptr, const S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, cf_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, clf_ptr, S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, clf_ptr, S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, clf_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, clf_ptr, const S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, clf_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, clf_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, crf_ptr, S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, crf_ptr, S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, crf_ptr, S &&, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, crf_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<long long int, crf_ptr, const S &, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, crf_ptr, const S &&, double, const char *>::value));
+
     EXPECT_FALSE((deep::core::is_invocable_r<O, f_ptr, S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, f_ptr, S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, f_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, f_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, f_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, f_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable_r<O, lf_ptr, S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, lf_ptr, S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, lf_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, lf_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, lf_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, lf_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable_r<O, rf_ptr, S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, rf_ptr, S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, rf_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, rf_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, rf_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, rf_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable_r<O, cf_ptr, S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, cf_ptr, S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, cf_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, cf_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, cf_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, cf_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable_r<O, clf_ptr, S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, clf_ptr, S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, clf_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, clf_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, clf_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, clf_ptr, const S &&, double, const char *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable_r<O, crf_ptr, S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, crf_ptr, S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, crf_ptr, S &&, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, crf_ptr, const S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, crf_ptr, const S &, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, crf_ptr, const S &&, double, const char *>::value));
 
     EXPECT_TRUE((deep::core::is_invocable<f_ptr, S, float, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<f_ptr, S &, float, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<f_ptr, S &&, float, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<f_ptr, const S, float, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<f_ptr, const S &, float, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<f_ptr, const S &&, float, const char *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, S, float, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<lf_ptr, S &, float, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, S &&, float, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, const S, float, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, const S &, float, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, const S &&, float, const char *>::value));
+
+    EXPECT_TRUE((deep::core::is_invocable<rf_ptr, S, float, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, S &, float, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<rf_ptr, S &&, float, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, const S, float, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, const S &, float, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, const S &&, float, const char *>::value));
+
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, S, float, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, S &, float, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, S &&, float, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, const S, float, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, const S &, float, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, const S &&, float, const char *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, S, float, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<clf_ptr, S &, float, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, S &&, float, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, const S, float, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<clf_ptr, const S &, float, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, const S &&, float, const char *>::value));
+
+    EXPECT_TRUE((deep::core::is_invocable<crf_ptr, S, float, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<crf_ptr, S &, float, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<crf_ptr, S &&, float, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<crf_ptr, const S, float, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<crf_ptr, const S &, float, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<crf_ptr, const S &&, float, const char *>::value));
+
     EXPECT_TRUE((deep::core::is_invocable<f_ptr, S, float, char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<f_ptr, S &, float, char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<f_ptr, S &&, float, char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<f_ptr, const S, float, char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<f_ptr, const S &, float, char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<f_ptr, const S &&, float, char *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, S, float, char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<lf_ptr, S &, float, char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, S &&, float, char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, const S, float, char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, const S &, float, char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, const S &&, float, char *>::value));
+
+    EXPECT_TRUE((deep::core::is_invocable<rf_ptr, S, float, char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, S &, float, char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<rf_ptr, S &&, float, char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, const S, float, char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, const S &, float, char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, const S &&, float, char *>::value));
+
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, S, float, char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, S &, float, char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, S &&, float, char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, const S, float, char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, const S &, float, char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, const S &&, float, char *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, S, float, char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<clf_ptr, S &, float, char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, S &&, float, char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, const S, float, char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<clf_ptr, const S &, float, char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, const S &&, float, char *>::value));
+
+    EXPECT_TRUE((deep::core::is_invocable<crf_ptr, S, float, char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<crf_ptr, S &, float, char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<crf_ptr, S &&, float, char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<crf_ptr, const S, float, char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<crf_ptr, const S &, float, char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<crf_ptr, const S &&, float, char *>::value));
+
     EXPECT_FALSE((deep::core::is_invocable<f_ptr, S, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<f_ptr, S &, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<f_ptr, S &&, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<f_ptr, const S, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<f_ptr, const S &, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<f_ptr, const S &&, double, int *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, S, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, S &, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, S &&, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, const S, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, const S &, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<lf_ptr, const S &&, double, int *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, S, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, S &, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, S &&, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, const S, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, const S &, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<rf_ptr, const S &&, double, int *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable<cf_ptr, S, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<cf_ptr, S &, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<cf_ptr, S &&, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<cf_ptr, const S, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<cf_ptr, const S &, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<cf_ptr, const S &&, double, int *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, S, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, S &, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, S &&, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, const S, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, const S &, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<clf_ptr, const S &&, double, int *>::value));
+
+    EXPECT_FALSE((deep::core::is_invocable<crf_ptr, S, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<crf_ptr, S &, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<crf_ptr, S &&, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<crf_ptr, const S, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<crf_ptr, const S &, double, int *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<crf_ptr, const S &&, double, int *>::value));
 }
 
 TEST(IsInvocableTest, WorksForDataMember) {
@@ -84,15 +374,6 @@ TEST(IsInvocableTest, AllowOnlyValidTypeConversion) {
     EXPECT_TRUE((deep::core::is_invocable_r<S3 *, f3_ptr>::value));
 }
 
-TEST(IsInvocableTest, ReturnsValidValueForIncompleteTypes) {
-    struct S;
-
-    EXPECT_FALSE((deep::core::is_invocable<int(*)(S), S>::value));
-    EXPECT_FALSE((deep::core::is_invocable<S(*)(void)>::value));
-    EXPECT_FALSE((deep::core::is_invocable<double S::*>::value));
-    EXPECT_FALSE((deep::core::is_invocable<void (S::*)(const char *)>::value));
-};
-
 TEST(IsInvocableTest, DetectsTheResultTypeCorrectly) {
     struct S {};
 
@@ -108,4 +389,3 @@ int main(int argc, char **argv)
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
 }
-
