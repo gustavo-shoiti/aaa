@@ -40,6 +40,7 @@ SGBSysCppDynamicLibrary {
             "core/string_converter.hpp",
             "core/text_formatter.hpp",
             "core/bit.hpp",
+            "core/any.hpp",
             "core/expected.hpp",
 
             // core/detail
