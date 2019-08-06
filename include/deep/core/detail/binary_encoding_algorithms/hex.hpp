@@ -1,8 +1,9 @@
-#ifndef DEEP_CORE_DETAIL_BINARY_ENCODING_ALGORITHMS_HEX_HPP_INCLUDED
-#define DEEP_CORE_DETAIL_BINARY_ENCODING_ALGORITHMS_HEX_HPP_INCLUDED
+#ifndef DEEP_CORE_DETAIL_BINARYENCODINGALGORITHMS_HEX_HPP_INCLUDED
+#define DEEP_CORE_DETAIL_BINARYENCODINGALGORITHMS_HEX_HPP_INCLUDED
 
 #include "deep/core/config.hpp"
-#include "deep/core/detail/binary_encoding_algorithms.hpp"
+#include "deep/core/detail/binary_decoder_impl.hpp"
+#include "deep/core/detail/binary_encoder_impl.hpp"
 
 namespace deep {
 namespace core {
@@ -10,20 +11,31 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace detail {
 namespace binary_encoding_algorithms {
 
-class DEEPBASE_CORE_VISIBILITY_HIDDEN hex final : public deep::core::detail::binary_encoding_algorithm_base
+class DEEPBASE_CORE_VISIBILITY_HIDDEN hex_encoder final : public deep::core::detail::binary_encoder_impl
 {
 public:
-    ~hex() override;
+    ~hex_encoder() override;
 
-    std::string finalize_encoded_string(const std::string &encoded_string, const deep::core::byte_array &) override;
-    deep::core::byte_array update_encoded_string(std::string &encoded_string,
-                                                 const deep::core::detail::binary_encoding_algorithm_base::data_vector *vec,
-                                                 unsigned int vec_size) override;
+    std::string finalize_encoded_string() override;
+    void update_encoded_string(const deep::core::byte_array &decoded_data) override;
+    deep::core::pimpl_ptr<deep::core::detail::binary_encoder_impl> clone() const override;
 
-    deep::core::byte_array finalize_decoded_data(const byte_array &decoded_data, const std::string &remaining_string) override;
-    std::string update_decoded_data(deep::core::byte_array &decoded_data,
-                                    const deep::core::detail::binary_encoding_algorithm_base::string_vector *vec,
-                                    unsigned int vec_size) override;
+private:
+    std::string result_;
+};
+
+class DEEPBASE_CORE_VISIBILITY_HIDDEN hex_decoder final : public deep::core::detail::binary_decoder_impl
+{
+public:
+    ~hex_decoder() override;
+
+    deep::core::byte_array finalize_decoded_data() override;
+    void update_decoded_data(deep::core::string_view encoded_data) override;
+    deep::core::pimpl_ptr<binary_decoder_impl> clone() const  override;
+
+private:
+    std::string remaining_;
+    deep::core::byte_array result_;
 };
 
 } /* binary_encoding_algorithms */
@@ -32,4 +44,4 @@ DEEPBASE_VERSIONNAMESPACE_END
 } /* core */
 } /* deep */
 
-#endif /* DEEP_CORE_DETAIL_BINARY_ENCODING_ALGORITHMS_HEX_HPP_INCLUDED */
+#endif /* DEEP_CORE_DETAIL_BINARYENCODINGALGORITHMS_HEX_HPP_INCLUDED */

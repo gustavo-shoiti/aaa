@@ -50,6 +50,8 @@ SGBSysCppDynamicLibrary {
             "core/detail/integral_traits.hpp",
             "core/detail/datetime.hpp",
             "core/detail/processor_detection.hpp",
+            "core/detail/binary_decoder_impl.hpp",
+            "core/detail/binary_encoder_impl.hpp",
 
             // core/detail/binary_encoding_algorithms
             "core/detail/binary_encoding_algorithms/base64.hpp",
@@ -81,6 +83,8 @@ SGBSysCppDynamicLibrary {
             // detail
             "detail/binary_encoding_algorithms.cpp",
             "detail/byte_array_data.cpp",
+            "detail/binary_decoder_impl.cpp",
+            "detail/binary_encoder_impl.cpp",
 
             // detail/binary_encoding_algorithms
             "detail/binary_encoding_algorithms/base64.cpp",

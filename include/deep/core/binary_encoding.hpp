@@ -5,13 +5,21 @@
 #include "deep/core/byte_array.hpp"
 #include "deep/core/adjust_integral.hpp"
 #include "deep/core/type_traits.hpp"
+#include "deep/core/pimpl_ptr.hpp"
+#include "deep/core/string_view.hpp"
+#include "deep/core/utility.hpp"
 
 #include <string>
-#include <type_traits>
 
 namespace deep {
 namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
+namespace detail {
+
+class binary_decoder_impl;
+class binary_encoder_impl;
+
+} /* detail */
 
 enum class DEEPBASE_CORE_VISIBILITY_ENUM binary_encoding : int {
     hex,
@@ -24,6 +32,8 @@ public:
     binary_encoder(deep::core::binary_encoding enc);
     binary_encoder(const binary_encoder &other);
     ~binary_encoder();
+
+    void swap(binary_encoder &other) noexcept;
 
     void add_data(const deep::core::byte_array &bin);
     void add_data(const unsigned char *data, std::size_t size);
@@ -66,8 +76,7 @@ public:
     }
 
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl_ptr<deep::core::detail::binary_encoder_impl> impl_;
 };
 
 class DEEPBASE_CORE_VISIBILITY_CLASS binary_decoder
@@ -77,8 +86,9 @@ public:
     binary_decoder(const binary_decoder &other);
     ~binary_decoder();
 
-    void add_string(const std::string &str);
-    void add_string(const char *str);
+    void swap(binary_decoder &other) noexcept;
+
+    void add_string(deep::core::string_view str);
     void add_string(const char *str, std::size_t length);
     deep::core::byte_array finish();
 
@@ -101,8 +111,7 @@ public:
         }
     }
 
-    static deep::core::byte_array decode(deep::core::binary_encoding enc, const std::string &str);
-    static deep::core::byte_array decode(deep::core::binary_encoding enc, const char *str);
+    static deep::core::byte_array decode(deep::core::binary_encoding enc, deep::core::string_view str);
     static deep::core::byte_array decode(deep::core::binary_encoding enc, const char *str, std::size_t length);
 
     template <typename T>
@@ -120,12 +129,25 @@ public:
     }
 
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl_ptr<deep::core::detail::binary_decoder_impl> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END
 } /* core */
 } /* deep */
+
+namespace std {
+
+inline void swap(deep::core::binary_encoder &a, deep::core::binary_encoder &b) noexcept
+{
+    a.swap(b);
+}
+
+inline void swap(deep::core::binary_decoder &a, deep::core::binary_decoder &b) noexcept
+{
+    a.swap(b);
+}
+
+} /* std */
 
 #endif /* DEEP_CORE_BINARY_ENCODING_HPP_INCLUDED */

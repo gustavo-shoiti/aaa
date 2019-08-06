@@ -33,7 +33,7 @@ inline unsigned char deep_base64enc_get_letter_value(char letter)
     return base64_reverse_map[static_cast<std::size_t>(letter)];
 }
 
-inline bool deep_base64enc_decode_group(deep::core::byte_array &decoded_data, const std::array<char, 4> &group)
+inline bool deep_base64enc_encode_group(deep::core::byte_array &decoded_data, const std::array<char, 4> &group)
 {
     std::array<unsigned char, 4> letter_values{0, 0, 0, 0};
     std::size_t value_size = 0;
@@ -69,134 +69,141 @@ inline bool deep_base64enc_decode_group(deep::core::byte_array &decoded_data, co
 
 }
 
-deep::core::detail::binary_encoding_algorithms::base64::~base64()
+deep::core::detail::binary_encoding_algorithms::base64_encoder::~base64_encoder() = default;
+
+std::string deep::core::detail::binary_encoding_algorithms::base64_encoder::finalize_encoded_string()
 {
+        if (this->remaining_.empty())
+            return this->result_;
+
+        switch (this->remaining_.size()) {
+        case 0:
+            return this->result_;
+
+        case 1: {
+            std::string final_string = this->result_;
+                                                                                /* remaining_data == { 11111111 } */
+            final_string += base64_alphabet[(this->remaining_[0] & 0xFC) >> 2]; /* 111111 */
+            final_string += base64_alphabet[(this->remaining_[0] & 0x03) << 4]; /* 110000 */
+            final_string += "==";
+
+            return final_string;
+        }
+
+        case 2: {
+            std::string final_string = this->result_;
+                                                                                                                        /* remaining_data == { 11111111 22222222 } */
+            final_string += base64_alphabet[(this->remaining_[0] & 0xFC) >> 2];                                         /* 111111 */
+            final_string += base64_alphabet[((this->remaining_[0] & 0x03) << 4) | ((this->remaining_[1] & 0xF0) >> 4)]; /* 112222 */
+            final_string += base64_alphabet[(this->remaining_[1] & 0x0F) << 2];                                         /* 222200 */
+            final_string += '=';
+
+            return final_string;
+        }
+
+        default:
+            break;
+        }
+
+        deep::core::show_message_and_exit("O método update_encoded_string() nunca pode retornar mais do que 2 bytes restantes", 1);
 }
 
-std::string deep::core::detail::binary_encoding_algorithms::base64::finalize_encoded_string(const std::string &encoded_string, const deep::core::byte_array &remaining_data)
-{
-    if(remaining_data.empty())
-        return encoded_string;
-
-    switch(remaining_data.size()) {
-    case 0:
-        return encoded_string;
-
-    case 1: {
-        std::string final_string = encoded_string;
-                                                                          /* remaining_data == { 11111111 } */
-        final_string += base64_alphabet[(remaining_data[0] & 0xFC) >> 2]; /* 111111 */
-        final_string += base64_alphabet[(remaining_data[0] & 0x03) << 4]; /* 110000 */
-        final_string += "==";
-
-        return final_string;
-    }
-
-    case 2: {
-        std::string final_string = encoded_string;
-                                                                                                                /* remaining_data == { 11111111 22222222 } */
-        final_string += base64_alphabet[(remaining_data[0] & 0xFC) >> 2];                                       /* 111111 */
-        final_string += base64_alphabet[((remaining_data[0] & 0x03) << 4) | ((remaining_data[1] & 0xF0) >> 4)]; /* 112222 */
-        final_string += base64_alphabet[(remaining_data[1] & 0x0F) << 2];                                       /* 222200 */
-        final_string += '=';
-
-        return final_string;
-    }
-
-    default:
-        break;
-    }
-
-    deep::core::show_message_and_exit("O método update_encoded_string() nunca pode retornar mais do que 2 bytes restantes", 1);
-}
-
-/* https://tools.ietf.org/html/rfc4648#section-4 */
-deep::core::byte_array deep::core::detail::binary_encoding_algorithms::base64::update_encoded_string(std::string &encoded_string,
-                                                                                                     const deep::core::detail::binary_encoding_algorithm_base::data_vector *vec,
-                                                                                                     unsigned int vec_size)
+void deep::core::detail::binary_encoding_algorithms::base64_encoder::update_encoded_string(const deep::core::byte_array &decoded_data)
 {
     static const unsigned int required_input_group_length = 3;
 
     unsigned char input_group[required_input_group_length];
     unsigned int input_group_length = 0;
 
-    for(unsigned int n = 0; n < vec_size; ++n) {
-        const unsigned char *data_ptr = vec[n].ptr_;
-        const unsigned long data_size = vec[n].size_;
+    deep::core::byte_array vec[] = {this->remaining_, decoded_data};
+
+    for (auto ba : vec) {
         unsigned long bytes_encoded = 0;
 
-        while(bytes_encoded < data_size) {
-            const unsigned long remaining_size = data_size - bytes_encoded;
+        while (bytes_encoded < ba.size()) {
+            const unsigned long remaining_size = ba.size() - bytes_encoded;
             const unsigned int input_bytes_needed = std::min(required_input_group_length - input_group_length, deep::core::adjust_integral<unsigned int>(remaining_size));
 
-            std::memcpy(input_group + input_group_length, data_ptr + bytes_encoded, input_bytes_needed);
+            std::memcpy(input_group + input_group_length, ba.data() + bytes_encoded, input_bytes_needed);
 
             bytes_encoded += input_bytes_needed;
             input_group_length += input_bytes_needed;
 
-            if(input_group_length == required_input_group_length) {                                                 /* input_group == { 11111111 22222222 33333333 } */
-                encoded_string += base64_alphabet[(input_group[0] & 0xFC) >> 2];                                    /* 111111 */
-                encoded_string += base64_alphabet[((input_group[0] & 0x03) << 4) | ((input_group[1] & 0xF0) >> 4)]; /* 112222 */
-                encoded_string += base64_alphabet[((input_group[1] & 0x0F) << 2) | ((input_group[2] & 0xC0) >> 6)]; /* 222233 */
-                encoded_string += base64_alphabet[input_group[2] & 0x3F];                                           /* 333333 */
+            if (input_group_length == required_input_group_length) {                                               /* input_group == { 11111111 22222222 33333333 } */
+                this->result_ += base64_alphabet[(input_group[0] & 0xFC) >> 2];                                    /* 111111 */
+                this->result_ += base64_alphabet[((input_group[0] & 0x03) << 4) | ((input_group[1] & 0xF0) >> 4)]; /* 112222 */
+                this->result_ += base64_alphabet[((input_group[1] & 0x0F) << 2) | ((input_group[2] & 0xC0) >> 6)]; /* 222233 */
+                this->result_ += base64_alphabet[input_group[2] & 0x3F];                                           /* 333333 */
 
                 input_group_length = 0;
             }
         }
     }
 
-    return deep::core::byte_array(input_group, input_group + input_group_length);
+    this->remaining_ = deep::core::byte_array(input_group, input_group + input_group_length);
 }
 
-deep::core::byte_array deep::core::detail::binary_encoding_algorithms::base64::finalize_decoded_data(const deep::core::byte_array &decoded_data, const std::string &remaining_string)
+deep::core::pimpl_ptr<deep::core::detail::binary_encoder_impl> deep::core::detail::binary_encoding_algorithms::base64_encoder::clone() const
 {
-    if(remaining_string.empty())
-        return decoded_data;
+    return deep::core::pimpl_ptr<deep::core::detail::binary_encoding_algorithms::base64_encoder>(deep::core::in_place_t(), *this);
+}
 
-    if(remaining_string.length() == 4) {
+deep::core::detail::binary_encoding_algorithms::base64_decoder::~base64_decoder() = default;
+
+deep::core::byte_array deep::core::detail::binary_encoding_algorithms::base64_decoder::finalize_decoded_data()
+{
+    deep::core::byte_array result;
+
+    if (this->remaining_.length() == 4) {
         const std::array<char, 4> remaining_group{
-            remaining_string[0],
-            remaining_string[1],
-            remaining_string[2],
-            remaining_string[3]
+            this->remaining_[0],
+                    this->remaining_[1],
+                    this->remaining_[2],
+                    this->remaining_[3]
         };
 
-        deep::core::byte_array final_data = decoded_data;
+        deep::core::byte_array remaining_result;
 
-        if(!deep_base64enc_decode_group(final_data, remaining_group)) {
+        if (!deep_base64enc_encode_group(remaining_result, remaining_group)) {
             /* FIXME: set error */
             return {};
         }
+        result = std::move(this->result_);
+        result.append(remaining_result);
 
-        return final_data;
+        this->result_.clear();
+        this->remaining_.clear();
+
+    } else if (this->remaining_.empty()) {
+        result = std::move(this->result_);
+        this->result_.clear();
+    } else {
+        /* FIXME: set error */
     }
 
-    /* FIXME: set error */
-    return {};
+    return result;
 }
 
-std::string deep::core::detail::binary_encoding_algorithms::base64::update_decoded_data(deep::core::byte_array &decoded_data,
-                                                                                        const deep::core::detail::binary_encoding_algorithm_base::string_vector *vec,
-                                                                                        unsigned int vec_size)
+void deep::core::detail::binary_encoding_algorithms::base64_decoder::update_decoded_data(deep::core::string_view encoded_data)
 {
     std::array<char, 4> input_string;
     std::size_t input_string_length = 0;
     bool padding_found = false;
 
-    for(unsigned int n = 0; n < vec_size; ++n) {
-        const char *str_ptr = vec[n].ptr_;
-        const std::size_t str_length = vec[n].length_;
+    deep::core::string_view vec[] = {this->remaining_, encoded_data};
+
+    for(auto str : vec) {
         std::size_t chars_decoded = 0;
 
-        while(chars_decoded < str_length) {
+        while(chars_decoded < str.length()) {
             if(padding_found) {
                 /* FIXME: set error, the padding was found but there are more data to decode (the padding will be decoded in finalize_decoded_data()) */
             }
 
-            const std::size_t remaining_length = str_length - chars_decoded;
+            const std::size_t remaining_length = str.length() - chars_decoded;
             const std::size_t input_chars_needed = std::min(input_string.size() - input_string_length, remaining_length);
 
-            std::memcpy(input_string.data() + input_string_length, str_ptr + chars_decoded, input_chars_needed);
+            std::memcpy(input_string.data() + input_string_length, str.data() + chars_decoded, input_chars_needed);
 
             chars_decoded += input_chars_needed;
             input_string_length += input_chars_needed;
@@ -205,7 +212,7 @@ std::string deep::core::detail::binary_encoding_algorithms::base64::update_decod
                 if(input_string.back() == '=') {
                     padding_found = true;
                 } else {
-                    if(!deep_base64enc_decode_group(decoded_data, input_string)) {
+                    if(!deep_base64enc_encode_group(this->result_, input_string)) {
                         /* FIXME: set error */
                     }
 
@@ -215,5 +222,10 @@ std::string deep::core::detail::binary_encoding_algorithms::base64::update_decod
         }
     }
 
-    return std::string(input_string.data(), input_string.data() + input_string_length);
+    this->remaining_ = std::string(input_string.data(), input_string.data() + input_string_length);
+}
+
+deep::core::pimpl_ptr<deep::core::detail::binary_decoder_impl> deep::core::detail::binary_encoding_algorithms::base64_decoder::clone() const
+{
+    return deep::core::pimpl_ptr<deep::core::detail::binary_encoding_algorithms::base64_decoder>(deep::core::in_place_t(), *this);
 }

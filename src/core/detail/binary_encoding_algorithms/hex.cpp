@@ -27,75 +27,72 @@ inline unsigned char get_hex_digit_value(char digit) noexcept
 
 }
 
-deep::core::detail::binary_encoding_algorithms::hex::~hex()
+deep::core::detail::binary_encoding_algorithms::hex_encoder::~hex_encoder() = default;
+
+deep::core::pimpl_ptr<deep::core::detail::binary_encoder_impl> deep::core::detail::binary_encoding_algorithms::hex_encoder::clone() const
 {
+    return deep::core::pimpl_ptr<deep::core::detail::binary_encoding_algorithms::hex_encoder>(deep::core::in_place_t(), *this);
 }
 
-std::string deep::core::detail::binary_encoding_algorithms::hex::finalize_encoded_string(const std::string &encoded_string, const deep::core::byte_array &)
+std::string deep::core::detail::binary_encoding_algorithms::hex_encoder::finalize_encoded_string()
 {
-    return encoded_string;
+    return this->result_;
 }
 
-deep::core::byte_array deep::core::detail::binary_encoding_algorithms::hex::update_encoded_string(std::string &encoded_string,
-                                                                                                  const deep::core::detail::binary_encoding_algorithm_base::data_vector *vec,
-                                                                                                  unsigned int vec_size)
+void deep::core::detail::binary_encoding_algorithms::hex_encoder::update_encoded_string(const deep::core::byte_array &decoded_data)
 {
     static const char hex_bytes[] = "0123456789abcdef";
 
-    for(unsigned int n = 0; n < vec_size; ++n) {
-        const unsigned char *data_ptr = vec[n].ptr_;
-        const unsigned long data_size = vec[n].size_;
-
-        for(unsigned long i = 0; i < data_size; ++i) {
-            encoded_string += hex_bytes[(data_ptr[i] & 0xF0) >> 4];
-            encoded_string += hex_bytes[data_ptr[i] & 0x0F];
-        }
+    for (unsigned long i = 0; i < decoded_data.size(); ++i) {
+        this->result_ += hex_bytes[(decoded_data.data()[i] & 0xF0) >> 4];
+        this->result_ += hex_bytes[decoded_data.data()[i] & 0x0F];
     }
-
-    return deep::core::byte_array();
 }
 
-deep::core::byte_array deep::core::detail::binary_encoding_algorithms::hex::finalize_decoded_data(const deep::core::byte_array &decoded_data, const std::string &remaining_string)
+deep::core::detail::binary_encoding_algorithms::hex_decoder::~hex_decoder() = default;
+
+deep::core::byte_array deep::core::detail::binary_encoding_algorithms::hex_decoder::finalize_decoded_data()
 {
-    if(remaining_string.length() > 0) {
+    if(this->remaining_.length() > 0) {
         /* FIXME: set error */
     }
 
-    return decoded_data;
+    return this->result_;
 }
 
-std::string deep::core::detail::binary_encoding_algorithms::hex::update_decoded_data(deep::core::byte_array &decoded_data,
-                                                                                     const deep::core::detail::binary_encoding_algorithm_base::string_vector *vec,
-                                                                                     unsigned int vec_size)
+void deep::core::detail::binary_encoding_algorithms::hex_decoder::update_decoded_data(deep::core::string_view encoded_data)
 {
-
     char remaining_char;
     bool has_a_remaining_char = false;
 
-    for(unsigned int n = 0; n < vec_size; ++n) {
-        const char *str_ptr = vec[n].ptr_;
-        const std::size_t str_length = vec[n].length_;
+    deep::core::string_view vec[] = {this->remaining_, encoded_data};
 
-        for(std::size_t i = 0; i < str_length; ++i) {
-            if(has_a_remaining_char) {
+    for (auto str : vec) {
+        for (std::size_t i = 0; i < str.length(); ++i) {
+            if (has_a_remaining_char) {
                 unsigned char first_half = get_hex_digit_value(remaining_char);
-                unsigned char second_half = get_hex_digit_value(str_ptr[i]);
+                unsigned char second_half = get_hex_digit_value(str[i]);
 
-                if(first_half == 0xFF || second_half == 0xFF) {
+                if (first_half == 0xFF || second_half == 0xFF) {
                     /* FIXME: set error */
                 }
 
-                decoded_data.push_back(static_cast<unsigned char>(first_half << 4) | second_half);
+                this->result_.push_back(static_cast<unsigned char>(first_half << 4) | second_half);
                 has_a_remaining_char = false;
             } else {
-                remaining_char = str_ptr[i];
+                remaining_char = str[i];
                 has_a_remaining_char = true;
             }
         }
     }
 
-    if(has_a_remaining_char)
-        return std::string(1, remaining_char);
+    if (has_a_remaining_char)
+        this->remaining_ = std::string(1, remaining_char);
+    else
+        this->remaining_.clear();
+}
 
-    return {};
+deep::core::pimpl_ptr<deep::core::detail::binary_decoder_impl> deep::core::detail::binary_encoding_algorithms::hex_decoder::clone() const
+{
+    return deep::core::pimpl_ptr<deep::core::detail::binary_encoding_algorithms::hex_decoder>(deep::core::in_place_t(), *this);
 }
