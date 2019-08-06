@@ -5,6 +5,8 @@
 #include "deep/core/type_traits.hpp"
 #include "deep/core/utility.hpp"
 
+#include <new>
+
 namespace deep {
 namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
