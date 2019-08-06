@@ -5,6 +5,7 @@
 #include "deep/core/show_message_and_exit.hpp"
 #include "deep/core/type_traits.hpp"
 #include "deep/core/utility.hpp"
+#include "deep/core/detail/visitable_union.hpp"
 
 #include <algorithm>
 #include <functional>
@@ -43,38 +44,6 @@ template <typename T>
 struct is_in_place_index : deep::core::detail::variant_impl::is_in_place_index_impl<deep::core::remove_cvref_t<T>> {};
 
 struct valueless_t {};
-
-template <std::size_t AlternativeCount, typename... PossibleIndexTypes>
-struct variant_index_impl;
-
-template <std::size_t AlternativeCount> struct variant_index_impl<AlternativeCount> {
-    using type = std::size_t;
-};
-
-template <std::size_t AlternativeCount, typename T, typename... RemainingTypes>
-struct variant_index_impl<AlternativeCount, T, RemainingTypes...> {
-    using type = std::conditional_t<
-                     (AlternativeCount < std::numeric_limits<T>::max()),
-                     T,
-                     typename deep::core::detail::variant_impl::variant_index_impl<
-                         AlternativeCount,
-                         RemainingTypes...
-                     >::type
-                 >;
-};
-
-template <typename... T>
-struct variant_index : deep::core::detail::variant_impl::variant_index_impl<
-                           sizeof...(T),
-                           unsigned char,
-                           unsigned short int,
-                           unsigned int,
-                           unsigned long int,
-                           unsigned long long int
-                       >
-{
-    static constexpr auto npos_value = typename variant_index::type(-1);
-};
 
 template <typename... T> struct best_conversion_match_impl;
 
@@ -154,180 +123,43 @@ struct find_unambiguous_index<T, deep::core::variant<Alternatives...>>
 {
 };
 
-template <std::size_t I, std::size_t N, typename T, typename... RemainingTypes> struct alternative_impl {
-    using type = typename deep::core::detail::variant_impl::alternative_impl<I, N + 1, RemainingTypes...>::type;
+template <std::size_t I, std::size_t N, typename T, typename... RemainingTypes>
+struct variant_alternative_impl
+{
+    using type = typename deep::core::detail::variant_impl::variant_alternative_impl<I, N + 1, RemainingTypes...>::type;
 };
 
-template <std::size_t I, typename T, typename... RemainingTypes> struct alternative_impl<I, I, T, RemainingTypes...> {
+template <std::size_t I, typename T, typename... RemainingTypes>
+struct variant_alternative_impl<I, I, T, RemainingTypes...>
+{
     using type = T;
-};
-
-template <std::size_t N, typename T>
-struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE alternative
-{
-    using value_type = T;
-
-    template <typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit alternative(deep::core::in_place_t, Args&&... a)
-        : value_(std::forward<Args>(a)...)
-    {
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static constexpr std::size_t get_index() noexcept {
-        return N;
-    }
-
-    value_type value_;
-};
-
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN storage_acessor
-{
-    template <typename VariantStorage>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto &&get_alternative(deep::core::in_place_index_t<0>, VariantStorage &&storage) noexcept {
-        return std::forward<VariantStorage>(storage).head_;
-    }
-
-    template <std::size_t I, typename VariantStorage>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto &&get_alternative(deep::core::in_place_index_t<I>, VariantStorage &&storage) noexcept {
-        return storage_acessor::get_alternative(deep::core::in_place_index_t<I - 1>(), std::forward<VariantStorage>(storage).tail_);
-    }
-};
-
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN base_acessor
-{
-    template <std::size_t I, typename VariantBase>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto &&get_alternative(VariantBase &&v) noexcept {
-        return deep::core::detail::variant_impl::storage_acessor::get_alternative(deep::core::in_place_index_t<I>(), std::forward<VariantBase>(v).storage_);
-    }
 };
 
 struct DEEPBASE_CORE_VISIBILITY_HIDDEN variant_acessor
 {
+private:
+    template <typename T> struct detected_base {};
+
+    template <typename... T>
+    struct detected_base<deep::core::variant<T...>> {
+        using type = deep::core::detail::visitable_union<T...>;
+    };
+
+public:
+    template <typename Variant>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto &&as_union(Variant &&var) noexcept {
+        using union_type = deep::core::copy_cv_ref_t<typename variant_acessor::detected_base<deep::core::remove_cvref_t<Variant>>::type, Variant &&>;
+        return static_cast<union_type>(std::forward<Variant>(var));
+    }
+
     template <std::size_t I, typename Variant>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto &&get_alternative(Variant &&var) noexcept {
-        return deep::core::detail::variant_impl::base_acessor::get_alternative<I>(std::forward<Variant>(var).as_base());
+        return variant_acessor::as_union(std::forward<Variant>(var)).template get_alternative<I>();
     }
 
     template <std::size_t I, typename Variant>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto &&get_value(Variant &&var) noexcept {
         return variant_acessor::get_alternative<I>(std::forward<Variant>(var)).value_;
-    }
-};
-
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN variant_base_visitor
-{
-private:
-    template <typename F, typename... Funcs>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr void check_visitor_return_type() noexcept {
-        static_assert(deep::core::conjunction<std::is_same<F, Funcs>...>::value, "The visitor must have a single return type");
-    }
-
-    template <std::size_t... VariantIndexes>
-    struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE dispatcher
-    {
-        template <typename Func, typename... VariantBases>
-        DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr decltype(auto) do_dispatch(Func &&f, VariantBases &&... vars) {
-            return deep::core::detail::invoke_impl::do_invoke_constexpr(std::forward<Func>(f), deep::core::detail::variant_impl::base_acessor::get_alternative<VariantIndexes>(std::forward<VariantBases>(vars))...);
-        }
-    };
-
-    template <typename Func, typename... VariantBases, std::size_t... VariantIndexes>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto make_dispatcher(std::index_sequence<VariantIndexes...>) {
-        return variant_base_visitor::dispatcher<VariantIndexes...>::template do_dispatch<Func, VariantBases...>;
-    }
-
-    template <typename... Funcs>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto make_functor_array(Funcs &&... f) {
-        variant_base_visitor::check_visitor_return_type<deep::core::remove_cvref_t<Funcs>...>();
-
-        using array_type = std::array<std::common_type_t<deep::core::remove_cvref_t<Funcs>...>, sizeof...(Funcs)>;
-
-        return array_type{{std::forward<Funcs>(f)...}};
-    }
-
-    template <typename Func, typename... VariantBases, std::size_t... VariantIndexes>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto make_functor_matrix_impl(std::index_sequence<VariantIndexes...> is) {
-        return variant_base_visitor::make_dispatcher<Func, VariantBases...>(is);
-    }
-
-#if defined(DEEP_COMPILER_MSVC)
-    template <typename, std::size_t> struct workaround_msvc_expansion_pack_bug;
-
-    template <std::size_t N, std::size_t... I>
-    struct workaround_msvc_expansion_pack_bug<std::index_sequence<I...>, N> : std::index_sequence<I..., N>
-    {
-    };
-
-    template <typename Func, typename... VariantBases, std::size_t... CurrentRankIndexes, std::size_t... NewRankIndexes, typename... RemainingRanks>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto make_functor_matrix_impl(std::index_sequence<CurrentRankIndexes...>, std::index_sequence<NewRankIndexes...>, RemainingRanks... rr) {
-        using current_rank_index_sequence = std::index_sequence<CurrentRankIndexes...>;
-
-        return variant_base_visitor::make_functor_array(
-            variant_base_visitor::make_functor_matrix_impl<Func, VariantBases...>(
-                workaround_msvc_expansion_pack_bug<current_rank_index_sequence, NewRankIndexes>{},
-                rr...
-            )...
-        );
-    }
-#else
-    template <typename Func, typename... VariantBases, std::size_t... CurrentRankIndexes, std::size_t... NewRankIndexes, typename... RemainingRanks>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto make_functor_matrix_impl(std::index_sequence<CurrentRankIndexes...>, std::index_sequence<NewRankIndexes...>, RemainingRanks... rr) {
-        return variant_base_visitor::make_functor_array(
-            variant_base_visitor::make_functor_matrix_impl<Func, VariantBases...>(
-                std::index_sequence<CurrentRankIndexes..., NewRankIndexes>{},
-                rr...
-            )...
-        );
-    }
-#endif
-
-    template <typename Func, typename... VariantBases>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto make_functor_matrix() {
-        return variant_base_visitor::make_functor_matrix_impl<Func, VariantBases...>(
-            std::index_sequence<>{},
-            std::make_index_sequence<deep::core::remove_cvref_t<VariantBases>::get_size()>{}...
-        );
-    }
-
-    template<std::size_t I, typename Func, typename... VariantBases>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto make_functor_diagonal_impl() {
-        /* O deep::core::type_identity na linha abaixo é só para poder gerar uma sequencia de I */
-        return variant_base_visitor::make_dispatcher<Func, VariantBases...>(std::index_sequence<(deep::core::type_identity<VariantBases>{}, I)...>{});
-    }
-
-    template <typename Func, typename... VariantBases, std::size_t... VariantIndexes>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto make_functor_diagonal_impl(std::index_sequence<VariantIndexes...>) {
-        return variant_base_visitor::make_functor_array(variant_base_visitor::make_functor_diagonal_impl<VariantIndexes, Func, VariantBases...>()...);
-    }
-
-    template <typename Func, typename VariantBase, typename... RemainingVariantBases>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto make_functor_diagonal() {
-        constexpr std::size_t alternative_count = deep::core::remove_cvref_t<VariantBase>::get_size();
-        static_assert(deep::core::conjunction<std::integral_constant<bool, alternative_count == deep::core::remove_cvref_t<RemainingVariantBases>::get_size()>...>::value, "");
-        return variant_base_visitor::make_functor_diagonal_impl<Func, VariantBase, RemainingVariantBases...>(std::make_index_sequence<alternative_count>{});
-    }
-
-    template <typename Func>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr const Func &select_functor_from_matrix(const Func &f) {
-        return f;
-    }
-
-    template <typename T, std::size_t S, typename... RemainingIndexes>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr decltype(auto) select_functor_from_matrix(const std::array<T, S> &elements, std::size_t index, RemainingIndexes... ri) {
-        return variant_base_visitor::select_functor_from_matrix(elements[index], ri...);
-    }
-
-public:
-    template <typename Func, typename... VariantBases>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr decltype(auto) visit_alternative(Func &&f, VariantBases &&... vars) {
-        constexpr auto functor_matrix = variant_base_visitor::make_functor_matrix<Func &&, decltype(std::forward<VariantBases>(vars))...>();
-        return variant_base_visitor::select_functor_from_matrix(functor_matrix, vars.get_index()...)(std::forward<Func>(f), std::forward<VariantBases>(vars)...);
-    }
-
-    template <typename Func, typename... VariantBases>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr decltype(auto) visit_alternative_at(std::size_t index, Func &&f, VariantBases &&... vars) {
-        constexpr auto functor_diagonal = variant_base_visitor::make_functor_diagonal<Func &&, decltype(std::forward<VariantBases>(vars))...>();
-        return functor_diagonal[index](std::forward<Func>(f), std::forward<VariantBases>(vars)...);
     }
 };
 
@@ -347,12 +179,12 @@ private:
 public:
     template <typename Visitor, typename... Variants>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr decltype(auto) visit_alternative(Visitor &&vis, Variants &&... vars) {
-        return deep::core::detail::variant_impl::variant_base_visitor::visit_alternative(std::forward<Visitor>(vis), std::forward<Variants>(vars).as_base()...);
+        return deep::core::detail::visit_union_alternative(std::forward<Visitor>(vis), deep::core::detail::variant_impl::variant_acessor::as_union(std::forward<Variants>(vars))...);
     }
 
     template <typename Visitor, typename... Variants>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr decltype(auto) visit_alternative_at(std::size_t index, Visitor &&vis, Variants &&... vars) {
-        return deep::core::detail::variant_impl::variant_base_visitor::visit_alternative_at(index, std::forward<Visitor>(vis), std::forward<Variants>(vars).as_base()...);
+        return deep::core::detail::visit_union_alternative_at(index, std::forward<Visitor>(vis), deep::core::detail::variant_impl::variant_acessor::as_union(std::forward<Variants>(vars))...);
     }
 
     template <typename Visitor, typename... Variants>
@@ -498,188 +330,8 @@ constexpr static deep::core::detail::variant_impl::special_member_avaiability ge
     return deep::core::detail::variant_impl::get_special_member_availability<std::is_copy_assignable, std::is_trivially_copy_assignable, T...>();
 }
 
-template <deep::core::detail::variant_impl::special_member_avaiability DestructorAvailability, std::size_t N, typename... T>
-union DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE storage;
-
-template <deep::core::detail::variant_impl::special_member_avaiability DestructorAvailability, std::size_t N>
-union DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE storage<DestructorAvailability, N>
-{
-};
-
-template <std::size_t N, typename T, typename... Remaining>
-union DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE storage<deep::core::detail::variant_impl::special_member_avaiability::unavailable, N, T, Remaining...>
-{
-public:
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr explicit storage(deep::core::detail::variant_impl::valueless_t) noexcept : dummy_()
-    {
-    }
-
-    template <typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit storage(deep::core::in_place_index_t<0>, Args &&... a)
-        : head_(deep::core::in_place_t(), std::forward<Args>(a)...)
-    {
-    }
-
-    template <std::size_t I, typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit storage(deep::core::in_place_index_t<I>, Args &&... a)
-        : tail_(deep::core::in_place_index_t<I - 1>(), std::forward<Args>(a)...)
-    {
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS storage(storage &&) = default;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS storage(const storage &) = default;
-    ~storage() = delete;
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS storage &operator=(storage &&) = default;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS storage &operator=(const storage &) = default;
-
-private:
-    friend deep::core::detail::variant_impl::storage_acessor;
-
-    char dummy_;
-    deep::core::detail::variant_impl::alternative<N, T> head_;
-    deep::core::detail::variant_impl::storage<deep::core::detail::variant_impl::special_member_avaiability::unavailable, N + 1, Remaining...> tail_;
-};
-
-template <std::size_t N, typename T, typename... Remaining>
-union DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE storage<deep::core::detail::variant_impl::special_member_avaiability::available, N, T, Remaining...>
-{
-public:
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr explicit storage(deep::core::detail::variant_impl::valueless_t) noexcept : dummy_()
-    {
-    }
-
-    template <typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit storage(deep::core::in_place_index_t<0>, Args &&... a)
-        : head_(deep::core::in_place_t(), std::forward<Args>(a)...)
-    {
-    }
-
-    template <std::size_t I, typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit storage(deep::core::in_place_index_t<I>, Args &&... a)
-        : tail_(deep::core::in_place_index_t<I - 1>(), std::forward<Args>(a)...)
-    {
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS storage(storage &&) = default;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS storage(const storage &) = default;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~storage() {}
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS storage &operator=(storage &&) = default;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS storage &operator=(const storage &) = default;
-
-private:
-    friend deep::core::detail::variant_impl::storage_acessor;
-
-    char dummy_;
-    deep::core::detail::variant_impl::alternative<N, T> head_;
-    deep::core::detail::variant_impl::storage<deep::core::detail::variant_impl::special_member_avaiability::available, N + 1, Remaining...> tail_;
-};
-
-template <std::size_t N, typename T, typename... Remaining>
-union DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE storage<deep::core::detail::variant_impl::special_member_avaiability::trivially_available, N, T, Remaining...>
-{
-public:
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr explicit storage(deep::core::detail::variant_impl::valueless_t) noexcept : dummy_()
-    {
-    }
-
-    template <typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit storage(deep::core::in_place_index_t<0>, Args &&... a)
-        : head_(deep::core::in_place_t(), std::forward<Args>(a)...)
-    {
-    }
-
-    template <std::size_t I, typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit storage(deep::core::in_place_index_t<I>, Args &&... a)
-        : tail_(deep::core::in_place_index_t<I - 1>(), std::forward<Args>(a)...)
-    {
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS storage(storage &&) = default;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS storage(const storage &) = default;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~storage() = default;
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS storage &operator=(storage &&) = default;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS storage &operator=(const storage &) = default;
-
-private:
-    friend deep::core::detail::variant_impl::storage_acessor;
-
-    char dummy_;
-    deep::core::detail::variant_impl::alternative<N, T> head_;
-    deep::core::detail::variant_impl::storage<deep::core::detail::variant_impl::special_member_avaiability::trivially_available, N + 1, Remaining...> tail_;
-};
-
-template <std::size_t N, typename... T>
-using storage_t = deep::core::detail::variant_impl::storage<deep::core::detail::variant_impl::get_destructor_availability<T...>(), 0, T...>;
-
 template <typename... T>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE base_t
-{
-    using v_index = deep::core::detail::variant_impl::variant_index<T...>;
-
-public:
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS explicit constexpr base_t(deep::core::detail::variant_impl::valueless_t v) noexcept
-        : storage_(v),
-          index_(v_index::npos_value)
-    {
-    }
-
-    template <std::size_t N, typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE explicit constexpr base_t(deep::core::in_place_index_t<N> ip, Args &&... a)
-        : storage_(ip, std::forward<Args>(a)...),
-          index_(N)
-    {
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr std::size_t get_index() const noexcept {
-        if(this->index_ == v_index::npos_value)
-            return deep::core::variant_npos();
-
-        return this->index_;
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static constexpr std::size_t get_size() noexcept {
-        return sizeof...(T);
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr bool is_valueless() const noexcept {
-        return this->get_index() == deep::core::variant_npos();
-    }
-
-protected:
-    /*
-    * Havia um bug no GCC ao utilizar ref-qualifiers e o auto no tipo de retorno.
-    * Esse bug foi corrigido na versão 6.1.0
-    * Detalhes aqui: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=60943
-    */
-#if defined(DEEP_COMPILER_GCC) && DEEP_COMPILER_VERSION < DEEP_COMPILER_MAKEVERSION(6, 1, 0)
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr base_t &as_base() & noexcept { return *this; }
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr base_t &&as_base() && noexcept { return std::move(*this); }
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const base_t &as_base() const & noexcept { return *this; }
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const base_t &&as_base() const && noexcept { return std::move(*this); }
-#else
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr auto &as_base() & noexcept { return *this; }
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr auto &&as_base() && noexcept { return std::move(*this); }
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr auto &as_base() const & noexcept { return *this; }
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr auto &&as_base() const && noexcept { return std::move(*this); }
-#endif
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr void set_index(std::size_t new_index) noexcept {
-        if(new_index == deep::core::variant_npos())
-            this->index_ = v_index::npos_value;
-        else
-            this->index_ = new_index;
-    }
-
-private:
-    friend deep::core::detail::variant_impl::base_acessor;
-
-    deep::core::detail::variant_impl::storage_t<0, T...> storage_;
-    typename v_index::type index_;
-};
-
+using base_t = deep::core::detail::visitable_union<T...>;
 
 template <deep::core::detail::variant_impl::special_member_avaiability DestructorAvailability, typename... T>
 class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE destructor;
@@ -732,12 +384,12 @@ protected:
         if(this->is_valueless())
             return;
 
-        deep::core::detail::variant_impl::variant_base_visitor::visit_alternative([](auto &alt) noexcept {
-                                                                                      using alternative_type = deep::core::remove_cvref_t<decltype(alt)>;
-                                                                                      alt.~alternative_type();
-                                                                                  }, *this);
+        deep::core::detail::visit_union_alternative([](auto &alt) noexcept {
+                                                        using alternative_type = deep::core::remove_cvref_t<decltype(alt)>;
+                                                        alt.~alternative_type();
+                                                    }, *this);
 
-        this->set_index(deep::core::variant_npos());
+        this->set_index(destructor::index_info::npos_value);
     }
 };
 
@@ -761,7 +413,7 @@ public:
 
 protected:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS void do_destroy() noexcept {
-        this->set_index(deep::core::variant_npos());
+        this->set_index(destructor::index_info::npos_value);
     }
 };
 
@@ -788,7 +440,7 @@ public:
 protected:
     template <std::size_t I, typename... Args>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE auto &do_construct_alternative(Args &&... a) {
-        auto &r = constructor_t::do_construct_alternative_impl(deep::core::detail::variant_impl::base_acessor::get_alternative<I>(*this), std::forward<Args>(a)...);
+        auto &r = constructor_t::do_construct_alternative_impl(this->template get_alternative<I>(), std::forward<Args>(a)...);
 
         this->set_index(I);
 
@@ -800,13 +452,14 @@ protected:
         this->do_destroy();
 
         if(!other.is_valueless()) {
-            deep::core::detail::variant_impl::variant_base_visitor::visit_alternative_at(
+            deep::core::detail::visit_union_alternative_at(
                 other.get_index(),
                 [](auto &this_alt, auto &&other_alt) {
                     constructor_t::do_construct_alternative_impl(this_alt, std::forward<decltype(other_alt)>(other_alt).value_);
                 },
                 *this,
-                std::forward<O>(other));
+                std::forward<O>(other)
+            );
 
             this->set_index(other.get_index());
         }
@@ -814,7 +467,7 @@ protected:
 
 private:
     template <std::size_t I, typename Value, typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static auto &do_construct_alternative_impl(deep::core::detail::variant_impl::alternative<I, Value> &alt, Args &&... a) {
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static auto &do_construct_alternative_impl(deep::core::detail::visitable_union_impl::alternative<Value, I> &alt, Args &&... a) {
         ::new (static_cast<void *>(std::addressof(alt))) std::remove_reference_t<decltype(alt)>(deep::core::in_place_t(), std::forward<Args>(a)...);
         return alt.value_;
     }
@@ -927,7 +580,7 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS copy_constructor(const copy_constructor &other) noexcept(deep::core::conjunction<std::is_nothrow_copy_constructible<T>...>::value)
         : base_type(deep::core::detail::variant_impl::valueless_t())
     {
-        this->do_generic_construct(std::move(other));
+        this->do_generic_construct(other);
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~copy_constructor() = default;
@@ -984,7 +637,7 @@ protected:
 
     template <std::size_t I, typename Arg>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE void do_assign_alternative(Arg &&a) {
-        this->do_assign_alternative_impl(deep::core::detail::variant_impl::base_acessor::get_alternative<I>(*this), std::forward<Arg>(a));
+        this->do_assign_alternative_impl(this->template get_alternative<I>(), std::forward<Arg>(a));
     }
 
     template <typename O>
@@ -993,19 +646,20 @@ protected:
             if(!this->is_valueless())
                 this->do_destroy();
         } else {
-            deep::core::detail::variant_impl::variant_base_visitor::visit_alternative_at(
+            deep::core::detail::visit_union_alternative_at(
                 other.get_index(),
                 [this](auto &this_alt, auto &&other_alt) {
                     this->do_assign_alternative_impl(this_alt, std::forward<decltype(other_alt)>(other_alt).value_);
                 },
                 *this,
-                std::forward<O>(other));
+                std::forward<O>(other)
+            );
         }
     }
 
 private:
     template <std::size_t I, typename Value, typename Arg>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE void do_assign_alternative_impl(deep::core::detail::variant_impl::alternative<I, Value> &alt, Arg &&a) {
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE void do_assign_alternative_impl(deep::core::detail::visitable_union_impl::alternative<Value, I> &alt, Arg &&a) {
         if(this->get_index() == I) {
             alt.value_ = std::forward<Arg>(a);
         } else {
@@ -1174,14 +828,15 @@ protected:
             return;
 
         if(this->get_index() == other.get_index()) {
-            deep::core::detail::variant_impl::variant_base_visitor::visit_alternative_at(
+            deep::core::detail::visit_union_alternative_at(
                 this->get_index(),
                 [](auto &this_alt, auto &other_alt) {
                     using std::swap;
                     swap(this_alt.value_, other_alt.value_);
                 },
                 *this,
-                other);
+                other
+            );
         } else {
             swap_t *p1;
             swap_t *p2;
@@ -1249,7 +904,7 @@ struct variant_alternative<I, const volatile T> {
 template <std::size_t I, typename... T>
 struct variant_alternative<I, deep::core::variant<T...>> {
     static_assert(I < sizeof...(T), "Index out of bounds in deep::core::variant_alternative");
-    using type = typename deep::core::detail::variant_impl::alternative_impl<I, 0, T...>::type;
+    using type = typename deep::core::detail::variant_impl::variant_alternative_impl<I, 0, T...>::type;
 };
 
 template <std::size_t I, typename T>
