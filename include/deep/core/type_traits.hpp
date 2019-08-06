@@ -583,6 +583,25 @@ public:
 template <typename T, typename U>
 using copy_cv_t = typename deep::core::copy_cv<T, U>::type;
 
+/* [extension]: deep::core::copy_reference */
+template <typename T, typename U>
+struct copy_reference
+{
+    using type = std::conditional_t<
+                     std::is_rvalue_reference<U>::value,
+                     std::add_rvalue_reference_t<T>,
+                     std::conditional_t<
+                         std::is_lvalue_reference<U>::value,
+                         std::add_lvalue_reference_t<T>,
+                         T
+                     >
+                 >;
+};
+
+/* [extension]: deep::core::copy_reference_t */
+template <typename T, typename U>
+using copy_reference_t = typename deep::core::copy_reference<T, U>::type;
+
 DEEPBASE_VERSIONNAMESPACE_END
 } /* core */
 } /* deep */
