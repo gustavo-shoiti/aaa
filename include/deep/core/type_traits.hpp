@@ -602,6 +602,23 @@ struct copy_reference
 template <typename T, typename U>
 using copy_reference_t = typename deep::core::copy_reference<T, U>::type;
 
+/* [extension]: deep::core::copy_cv_ref */
+template <typename T, typename U>
+struct copy_cv_ref
+{
+    using type = deep::core::copy_reference_t<
+                     deep::core::copy_cv_t<
+                         T,
+                         std::remove_reference_t<U>
+                     >,
+                     U
+                 >;
+};
+
+/* [extension]: deep::core::copy_cv_ref_t */
+template <typename T, typename U>
+using copy_cv_ref_t = typename deep::core::copy_cv_ref<T, U>::type;
+
 DEEPBASE_VERSIONNAMESPACE_END
 } /* core */
 } /* deep */
