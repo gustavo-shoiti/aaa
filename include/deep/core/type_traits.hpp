@@ -560,6 +560,29 @@ struct invoke_result : deep::core::detail::invoke_impl::invoke_result_impl<deep:
 template <typename Func, typename... Args>
 using invoke_result_t = typename deep::core::invoke_result<Func, Args...>::type;
 
+/* [extension]: deep::core::copy_cv */
+template <typename T, typename U>
+struct copy_cv
+{
+private:
+    using VT = std::conditional_t<
+                   std::is_volatile<U>::value,
+                   std::add_volatile_t<T>,
+                   T
+               >;
+
+public:
+    using type = std::conditional_t<
+                     std::is_const<U>::value,
+                     std::add_const_t<VT>,
+                     VT
+                 >;
+};
+
+/* [extension]: deep::core::copy_cv_t */
+template <typename T, typename U>
+using copy_cv_t = typename deep::core::copy_cv<T, U>::type;
+
 DEEPBASE_VERSIONNAMESPACE_END
 } /* core */
 } /* deep */
