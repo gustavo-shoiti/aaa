@@ -51,6 +51,7 @@ SGBSysCppDynamicLibrary {
             "core/detail/integral_traits.hpp",
             "core/detail/datetime.hpp",
             "core/detail/processor_detection.hpp",
+            "core/detail/visitable_union.hpp",
 
             // core/detail/binary_encoding_algorithms
             "core/detail/binary_encoding_algorithms/base64.hpp",
