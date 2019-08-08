@@ -1027,6 +1027,9 @@ public:
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr std::size_t index() const noexcept {
+        if(this->get_index() == variant::index_info::npos_value)
+            return deep::core::variant_npos();
+
         return this->get_index();
     }
 
