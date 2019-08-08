@@ -171,6 +171,55 @@ TEST(ExpectedTest, ConvertingConstructorWorksCorrectly)
     EXPECT_EQ(*e2.get_value(), "AAA");
 }
 
+TEST(ExpectedTest, TransformIsCalledOnlyWhenContainsValue)
+{
+    deep::core::expected<int> e1(1);
+    deep::core::expected<int> e2 = deep::core::make_unexpected<std::string>("error");
+    int calls_count = 0;
+
+    auto e3 = e1.transform([&](int) { calls_count++; return "0123456789"; })
+                .transform([&](const char *s) { calls_count++; return std::string(s); })
+                .transform([&](const std::string &str) { calls_count++; return str.length(); });
+
+    EXPECT_EQ(calls_count, 3);
+    EXPECT_TRUE((std::is_same<decltype(e3), deep::core::expected<std::string::size_type>>::value));
+    EXPECT_FALSE(e3.has_error());
+    EXPECT_EQ(*e1, 1);
+    EXPECT_EQ(*e3, 10);
+
+    calls_count = 0;
+
+    auto e4 = e2.transform([&](int) { calls_count++; return "0123456789"; })
+                .transform([&](const char *s) { calls_count++; return std::string(s); })
+                .transform([&](const std::string &str) { calls_count++; return str.length(); });
+
+    EXPECT_EQ(calls_count, 0);
+    EXPECT_TRUE((std::is_same<decltype(e4), deep::core::expected<std::string::size_type>>::value));
+    EXPECT_TRUE(e4.has_error());
+    EXPECT_EQ(*e4.get_error<std::string>(), *e2.get_error<std::string>());
+}
+
+template <bool> struct A;
+template <typename> struct B;
+
+TEST(ExpectedTest, TransformWorksForPointerToMemberFunctionAndPointerToDataMember)
+{
+    struct S {
+        S(int n) : n_(n) {}
+
+        int get_value() const noexcept {
+            return this->n_;
+        }
+
+        int n_;
+    };
+
+    deep::core::expected<S> e1(42);
+
+    auto e2 = e1.transform(&S::get_value);
+    auto e3 = e1.transform(&S::n_);
+}
+
 int main(int argc, char **argv)
 {
     ::testing::InitGoogleTest(&argc, argv);
