@@ -30,7 +30,7 @@ public:
     void swap(writer &other) noexcept;
     void set_format(deep::archive::format fmt, deep::core::result::stack &rs);
     void add_filter(deep::archive::filter f, deep::core::result::stack &rs);
-    deep::archive::entry_writer add_entry(const deep::archive::entry &e, deep::core::result::stack &rs);
+    entry_writer add_entry(const deep::archive::entry &e, deep::core::result::stack &rs);
     void finish(deep::core::result::stack &rs);
 
     writer &operator=(writer &&other) noexcept;
@@ -40,8 +40,7 @@ private:
     friend deep::archive::entry_writer;
 
     struct data;
-
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl_ptr<data> impl_;
 };
 
 class DEEPBASE_ARCHIVE_VISIBILITY_CLASS entry_writer
@@ -63,8 +62,7 @@ private:
     friend deep::archive::writer;
 
     struct data;
-
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl_ptr<data> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

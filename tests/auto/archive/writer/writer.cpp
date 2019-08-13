@@ -24,7 +24,7 @@ public:
     const char *get_message(deep::core::result::severity, int value) const noexcept override {
         switch(value) {
         case device_error::unsupported_read_operation_t::get_value():
-            return "Unsupported read operarion (download xml)";
+            return "Unsupported read operation (download xml)";
         }
 
         this->show_invalid_value_message_and_exit(value);
@@ -107,6 +107,9 @@ TEST(WriterText, WriterZipFile) {
         while(bytes_written < fakefile.size()) {
             bytes_written += entry_writer.write_data(fakefile.data() + bytes_written, fakefile.size() - bytes_written, rs);
             EXPECT_FALSE(rs.has_failed());
+
+            if(rs.has_failed())
+                break;
         }
 
         entry_writer.finish(rs);

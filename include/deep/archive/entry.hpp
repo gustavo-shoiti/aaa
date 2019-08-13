@@ -5,7 +5,7 @@
 
 #include "deep/core/flags.hpp"
 #include "deep/core/datetime.hpp"
-#include "deep/core/pimpl.hpp"
+#include "deep/core/pimpl_ptr.hpp"
 
 #include <string>
 
@@ -88,11 +88,11 @@ public:
     long long get_group_id() const;
     void set_group_id(long long group_id);
 
-    entry &operator=(const entry &other);
+    entry &operator=(const entry &other) noexcept;
 
 private:
     struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl_ptr<data> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

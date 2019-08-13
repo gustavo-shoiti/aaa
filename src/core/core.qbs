@@ -5,6 +5,7 @@ SGBSysCppDynamicLibrary {
     Depends { name: "sgbsys.buildversion" }
 
     name: "lib-deep-core"
+    cpp.cxxStandardLibrary: "libc++"
     sgbsys.cpp.generateVersionFiles: true
 
     Group {

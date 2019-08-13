@@ -10,6 +10,7 @@
 
 #include <memory>
 #include <ctime>
+#include <iostream>
 
 namespace {
 
@@ -186,6 +187,15 @@ void deep_delete_archive_ptr(struct ::archive *&ptr)
 }
 
 struct DEEPBASE_ARCHIVE_VISIBILITY_HIDDEN deep::archive::writer::data {
+    data() : is_open_(false), ptr_(nullptr), device_(nullptr), current_entry_(nullptr){}
+
+    static data *ensure_created(deep::core::pimpl_ptr<deep::archive::writer::data> &p) {
+        if(p != nullptr)
+            return p.get();
+
+        return p.emplace();
+    }
+
     bool is_open_;
     struct ::archive *ptr_;
     deep::archive::io_device *device_;
@@ -193,27 +203,30 @@ struct DEEPBASE_ARCHIVE_VISIBILITY_HIDDEN deep::archive::writer::data {
 };
 
 struct DEEPBASE_ARCHIVE_VISIBILITY_HIDDEN deep::archive::entry_writer::data {
+    data() : current_writer_(nullptr){}
+
+    static data *ensure_created(deep::core::pimpl_ptr<deep::archive::entry_writer::data> &p) {
+        if (p != nullptr)
+            return p.get();
+
+        return p.emplace();
+    }
+
     deep::archive::writer *current_writer_;
 };
 
-deep::archive::writer::writer() noexcept
-{
-    this->impl_->ptr_ = nullptr;
-    this->impl_->device_ = nullptr;
-    this->impl_->is_open_ = false;
-    this->impl_->current_entry_ = nullptr;
-}
-
-deep::archive::writer::writer(deep::archive::io_device &dev)
-    : writer()
-{
-    this->impl_->device_ = &dev;
-}
-
+deep::archive::writer::writer() noexcept = default;
 deep::archive::writer::writer(deep::archive::writer &&other) noexcept
     : writer()
 {
+    this->impl_.emplace();
     this->swap(other);
+    this->impl_->current_entry_->impl_->current_writer_ = this;
+}
+
+deep::archive::writer::writer(deep::archive::io_device &dev)
+{
+    deep::archive::writer::data::ensure_created(this->impl_)->device_ = &dev;
 }
 
 deep::archive::writer::~writer()
@@ -223,8 +236,7 @@ deep::archive::writer::~writer()
 
         this->finish(ignored_rs);
         deep_delete_archive_ptr(this->impl_->ptr_);
-    }
-}
+    }}
 
 void deep::archive::writer::set_format(deep::archive::format fmt, deep::core::result::stack &rs)
 {
@@ -253,7 +265,7 @@ void deep::archive::writer::set_format(deep::archive::format fmt, deep::core::re
         return;
     }
 
-    deep_ensure_created_archive_ptr(this->impl_->ptr_, rs);
+    deep_ensure_created_archive_ptr(deep::archive::writer::data::ensure_created(this->impl_)->ptr_, rs);
 
     if(rs.has_failed())
         return;
@@ -292,8 +304,7 @@ void deep::archive::writer::add_filter(deep::archive::filter f, deep::core::resu
         return;
     }
 
-    deep_ensure_created_archive_ptr(this->impl_->ptr_, rs);
-
+    deep_ensure_created_archive_ptr(deep::archive::writer::data::ensure_created(this->impl_)->ptr_, rs);
     if(rs.has_failed())
         return;
 
@@ -302,8 +313,7 @@ void deep::archive::writer::add_filter(deep::archive::filter f, deep::core::resu
 
 deep::archive::entry_writer deep::archive::writer::add_entry(const deep::archive::entry &e, deep::core::result::stack &rs)
 {
-    deep_ensure_created_archive_ptr(this->impl_->ptr_, rs);
-
+    deep_ensure_created_archive_ptr(deep::archive::writer::data::ensure_created(this->impl_)->ptr_, rs);
     if(rs.has_failed())
         return {};
 
@@ -337,6 +347,7 @@ deep::archive::entry_writer deep::archive::writer::add_entry(const deep::archive
         return {};
 
     deep::archive::entry_writer entry_writer;
+    deep::archive::entry_writer::data::ensure_created(entry_writer.impl_);
 
     this->impl_->current_entry_ = &entry_writer;
     entry_writer.impl_->current_writer_ = this;
@@ -359,8 +370,8 @@ void deep::archive::writer::finish(deep::core::result::stack &rs)
 
 deep::archive::writer &deep::archive::writer::operator=(deep::archive::writer &&other) noexcept
 {
-    deep::archive::writer tmp(std::move(other));
-    this->swap(tmp);
+    this->swap(other);
+    this->impl_->current_entry_->impl_->current_writer_ = this;
     return *this;
 }
 
@@ -381,15 +392,14 @@ void deep::archive::writer::swap(deep::archive::writer &other) noexcept
 }
 
 /*** entry_writer ***/
-deep::archive::entry_writer::entry_writer() noexcept
-{
-    this->impl_->current_writer_ = nullptr;
-}
+deep::archive::entry_writer::entry_writer() noexcept = default;
 
 deep::archive::entry_writer::entry_writer(deep::archive::entry_writer &&other) noexcept
     : entry_writer()
 {
+    this->impl_.emplace();
     this->swap(other);
+    this->impl_->current_writer_->impl_->current_entry_ = this;
 }
 
 deep::archive::entry_writer::~entry_writer()
@@ -414,14 +424,14 @@ void deep::archive::entry_writer::swap(deep::archive::entry_writer &other) noexc
 std::size_t deep::archive::entry_writer::write_data(const void *buffer, std::size_t buffer_size, deep::core::result::stack &rs)
 {
     if(this->impl_->current_writer_ != nullptr && this->impl_->current_writer_->impl_->current_entry_ == this) {
-        const ssize_t bytes_written = ::archive_write_data(this->impl_->current_writer_->impl_->ptr_, buffer, buffer_size);
+            const ssize_t bytes_written = ::archive_write_data(this->impl_->current_writer_->impl_->ptr_, buffer, buffer_size);
 
-        if(bytes_written < 0) {
-            rs = deep::archive::detail::translate_libarchive_error(this->impl_->current_writer_->impl_->ptr_, -1);
-            return 0;
-        }
+            if(bytes_written < 0) {
+                rs = deep::archive::detail::translate_libarchive_error(this->impl_->current_writer_->impl_->ptr_, -1);
+                return 0;
+            }
 
-        return deep::core::adjust_integral<std::size_t>(bytes_written);
+            return deep::core::adjust_integral<std::size_t>(bytes_written);
     }
 
     rs.assign(deep::archive::result_code::inactive_entry_t());
@@ -431,7 +441,7 @@ std::size_t deep::archive::entry_writer::write_data(const void *buffer, std::siz
 
 void deep::archive::entry_writer::finish(deep::core::result::stack &rs)
 {
-    if(this->impl_->current_writer_ != nullptr && this->impl_->current_writer_->impl_->current_entry_ == this) {
+    if (deep::archive::entry_writer::data::ensure_created(this->impl_)->current_writer_ != nullptr && this->impl_->current_writer_->impl_->current_entry_ == this) {
         deep::archive::detail::execute_archive_function(rs, &::archive_write_finish_entry, this->impl_->current_writer_->impl_->ptr_);
 
         this->impl_->current_writer_->impl_->current_entry_ = nullptr;
@@ -441,7 +451,7 @@ void deep::archive::entry_writer::finish(deep::core::result::stack &rs)
 
 deep::archive::entry_writer &deep::archive::entry_writer::operator=(deep::archive::entry_writer &&other) noexcept
 {
-    deep::archive::entry_writer tmp(std::move(other));
-    this->swap(tmp);
+    this->swap(other);
+    this->impl_->current_writer_->impl_->current_entry_ = this;
     return *this;
 }
