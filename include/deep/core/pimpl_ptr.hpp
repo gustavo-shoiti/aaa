@@ -36,7 +36,7 @@ public:
 
     pimpl_ptr(const pimpl_ptr &) = delete;
 
-    template <typename... Args, std::enable_if_t<std::is_constructible<T, Args &&...>::value, int> = 0>
+    template <typename... Args, std::enable_if_t<std::is_constructible<T, Args ...>::value, int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE pimpl_ptr(deep::core::in_place_t, Args &&... a)
         : pimpl_ptr()
     {
@@ -80,7 +80,7 @@ public:
     }
 
     template <typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<std::is_constructible<T, Args &&...>::value, pimpl_ptr::pointer> emplace(Args &&... a)
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<std::is_constructible<T, Args ...>::value, pimpl_ptr::pointer> emplace(Args &&... a)
     {
         pimpl_ptr tmp(deep::core::in_place_t{}, std::forward<Args>(a)...);
 
