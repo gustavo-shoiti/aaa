@@ -434,6 +434,33 @@ template <typename Func, typename... Args> struct invoke_result_impl<true, Func,
     using type = typename deep::core::detail::invoke_impl::is_invocable<void, Func, Args...>::result_type;
 };
 
+/*
+* Isto foi necesário porque:
+*   1) Antes do C++20, a std::underlying_type não possuia
+*      comportamento definido (de propósito) para quando o tipo informado não
+*      fosse um 'enum'.
+*
+*   2) O MSVC (denovo :D) continua tentando resolver muita coisa do template
+*      quando não deveria porque ele não implementa 'two-phase dependent lookup'
+*      corretamente (mesmo no visual studio 2017).
+*/
+template <typename T, bool IsEnum>
+struct to_underlying_impl;
+
+template <typename T>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE to_underlying_impl<T, true>
+{
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static constexpr auto run(T v) noexcept {
+        return static_cast<std::underlying_type_t<T>>(v);
+    }
+};
+
+template <typename T>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE to_underlying_impl<T, false>
+{
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static constexpr void run(T) noexcept {}
+};
+
 } /* detail */
 
 /* [C++17]: std::is[_nothrow]_swappable[_with] */
@@ -495,6 +522,13 @@ struct invoke_result : deep::core::detail::invoke_result_impl<deep::core::is_inv
 
 template <typename Func, typename... Args>
 using invoke_result_t = typename deep::core::invoke_result<Func, Args...>::type;
+
+/* [C++23]: std::to_underlying (http://wg21.link/p1682r1) */
+template <typename T, std::enable_if_t<std::is_enum<T>::value, int> = 0>
+DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE constexpr inline auto to_underlying(T v) noexcept
+{
+    return deep::core::detail::to_underlying_impl<T, std::is_enum<T>::value>::run(v);
+}
 
 DEEPBASE_VERSIONNAMESPACE_END
 } /* core */
