@@ -7,6 +7,14 @@
             "changes": [
                 "New upstream version"
             ]
+        },
+        {
+            "version": "0.3.2",
+            "date": 1566933794,
+            "changes": [
+                "Corrigir conversão de tipos na deep::core::optional",
+                "Adicionar suporte ao deep::core::string_view no conversor de valores"
+            ]
         }
     ]
 }
