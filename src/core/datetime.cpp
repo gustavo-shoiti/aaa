@@ -27,7 +27,7 @@ const char * deep::core::error_datetime::get_name() const noexcept
     return "deep-core-error-date";
 }
 
-const char * deep::core::error_datetime::get_message(deep::core::result::severity, int value) const noexcept
+const char * deep::core::error_datetime::get_message(int value) const noexcept
 {
     switch(value) {
     case deep::core::error_datetime::invalid_format_t::get_value():

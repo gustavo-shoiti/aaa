@@ -9,7 +9,7 @@ const char *deep::core::converter_result_category::get_name() const noexcept
     return "deepbase-core-converter_result_category";
 }
 
-const char *deep::core::converter_result_category::get_message(deep::core::result::severity, int value) const noexcept
+const char *deep::core::converter_result_category::get_message(int value) const noexcept
 {
     switch (value) {
     case deep::core::converter_result_code::invalid_converter_parameter_t::get_value():

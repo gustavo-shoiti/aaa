@@ -793,7 +793,7 @@ deep::xml::attribute *deep::xml::detail::element_data::append_attribute(const de
 {
     auto it = this->insert_attribute(this->get_attribute_end(), attr, rs);
 
-    if(rs.has_succedded())
+    if (!rs.has_failed())
         return &*it;
 
     return nullptr;
@@ -803,7 +803,7 @@ deep::xml::attribute *deep::xml::detail::element_data::prepend_attribute(const d
 {
     auto it = this->insert_attribute(this->get_attribute_begin(), attr, rs);
 
-    if(rs.has_succedded())
+    if (!rs.has_failed())
         return &*it;
 
     return nullptr;
@@ -1048,7 +1048,7 @@ void deep::xml::detail::element_data::assign(const deep::xml::detail::element_da
 
             deep::xml::namespace_id *ns_found = this->search_best_namespace_match(*other_ns, search_rs);
 
-            if(search_rs.has_succedded())
+            if (!search_rs.has_failed())
                 return ns_found;
 
             search_rs.reset();

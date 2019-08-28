@@ -4,35 +4,24 @@
 
 namespace {
 
-class DEEPBASE_CORE_VISIBILITY_HIDDEN general_category final : public deep::core::result::category
+class DEEPBASE_CORE_VISIBILITY_HIDDEN success_category final : public deep::core::result::category
 {
 public:
     const char *get_name() const noexcept override {
-        return "deep-core-general";
+        return "deep-core-success";
     }
 
-    const char *get_message(deep::core::result::severity severity, int) const noexcept override {
-        switch(severity) {
-        case deep::core::result::severity::error:
-            return "Generic error";
-
-        case deep::core::result::severity::warning:
-            return "Generic warning";
-
-        case deep::core::result::severity::success:
-            return "Success";
-        }
-
-        deep::core::show_message_and_exit(("Invalid severity: " + std::to_string(static_cast<int>(severity))).data(), 1);
+    const char *get_message(int) const noexcept override {
+        return "Success";
     }
 
-    static general_category &instance() noexcept {
-        static general_category cat;
+    static success_category &instance() noexcept {
+        static success_category cat;
         return cat;
     }
 
 private:
-    general_category() noexcept = default;
+    success_category() noexcept = default;
 };
 
 struct DEEPBASE_CORE_VISIBILITY_HIDDEN stack_item_node : public deep::core::result::stack::item
@@ -115,9 +104,9 @@ void deep_stack_link_nodes(stack_item_node *pos, stack_item_node *first, stack_i
 
 struct DEEPBASE_CORE_VISIBILITY_HIDDEN concrete_stack_item : public stack_item_node
 {
-    explicit concrete_stack_item(int value, const deep::core::result::category &cat, deep::core::result::severity sev) noexcept
+    explicit concrete_stack_item(int value, const deep::core::result::category &cat, bool failed) noexcept
         : value_(value),
-          severity_(sev),
+          failed_(failed),
           category_(&cat)
     {
     }
@@ -130,15 +119,15 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN concrete_stack_item : public stack_item_n
     concrete_stack_item &operator=(const concrete_stack_item &) = delete;
 
     int value_;
-    deep::core::result::severity severity_;
+    bool failed_;
     const deep::core::result::category *category_;
     deep::core::result::argument_list arguments_;
 
-    static concrete_stack_item *new_item(int value, const deep::core::result::category &cat, deep::core::result::severity sev) noexcept {
-        auto ptr = new (std::nothrow) concrete_stack_item(value, cat, sev);
+    static concrete_stack_item *new_item(int value, const deep::core::result::category &cat, bool failed) noexcept {
+        auto ptr = new (std::nothrow) concrete_stack_item(value, cat, failed);
 
         if(ptr == nullptr) {
-            ptr = concrete_stack_item::static_objects_.construct(value, cat, sev);
+            ptr = concrete_stack_item::static_objects_.construct(value, cat, failed);
 
             if(ptr == nullptr)
                 deep::core::show_message_and_exit("Não foi possível obter um espaço estático para a construção de um item (result::stack)", 1);
@@ -168,7 +157,7 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN concrete_stack_item : public stack_item_n
 }
 
 deep::core::static_storage<concrete_stack_item, 64> concrete_stack_item::static_objects_{};
-static concrete_stack_item s_default_success_item(0, general_category::instance(), deep::core::result::severity::success);
+static concrete_stack_item s_default_success_item(0, success_category::instance(), false);
 
 deep::core::result::stack::stack() noexcept
 {
@@ -187,7 +176,7 @@ deep::core::result::stack::stack(const deep::core::result::stack &other)
     stack_item_node * const this_root = stack_item_node::from_storage(this->impl_);
 
     for(auto &item : other) {
-        auto *new_item = concrete_stack_item::new_item(item.get_value(), item.get_category(), item.get_severity());
+        auto *new_item = concrete_stack_item::new_item(item.get_value(), item.get_category(), item.has_failed());
 
         for(auto &arg : item.get_argument_range())
             new_item->arguments_.set_argument(arg.get_name(), arg.get_value());
@@ -319,26 +308,6 @@ bool deep::core::result::stack::has_failed() const noexcept
     return s_default_success_item.has_failed();
 }
 
-bool deep::core::result::stack::has_succedded() const noexcept
-{
-    auto it = this->begin();
-
-    if(it != this->end())
-        return it->has_succedded();
-
-    return s_default_success_item.has_succedded();
-}
-
-deep::core::result::severity deep::core::result::stack::get_severity() const noexcept
-{
-    auto it = this->begin();
-
-    if(it != this->end())
-        return it->get_severity();
-
-    return s_default_success_item.get_severity();
-}
-
 const char *deep::core::result::stack::get_message() const noexcept
 {
     auto it = this->begin();
@@ -414,7 +383,7 @@ bool deep::core::result::stack::operator!=(const deep::core::result::stack &othe
 
 deep::core::result::stack::item &deep::core::result::stack::push_item(const deep::core::result::category &cat, int value)
 {
-    auto new_item = concrete_stack_item::new_item(value, cat, deep::core::result::severity::error);
+    auto new_item = concrete_stack_item::new_item(value, cat, true);
 
     deep_stack_link_nodes(stack_item_node::from_storage(this->impl_), new_item, new_item);
 
@@ -427,34 +396,19 @@ int deep::core::result::stack::item::get_value() const noexcept
     return concrete_stack_item::downcast(this)->value_;
 }
 
-bool deep::core::result::stack::item::has_succedded() const noexcept
-{
-    return !this->has_failed();
-}
-
 bool deep::core::result::stack::item::has_failed() const noexcept
 {
-    return this->get_severity() == deep::core::result::severity::error;
+    return concrete_stack_item::downcast(this)->failed_;
 }
 
 const char *deep::core::result::stack::item::get_message() const noexcept
 {
-    return this->get_category().get_message(this->get_severity(), this->get_value());
+    return this->get_category().get_message(this->get_value());
 }
 
 const deep::core::result::category &deep::core::result::stack::item::get_category() const noexcept
 {
     return *concrete_stack_item::downcast(this)->category_;
-}
-
-void deep::core::result::stack::item::set_severity(deep::core::result::severity severity) noexcept
-{
-    concrete_stack_item::downcast(this)->severity_ = severity;
-}
-
-deep::core::result::severity deep::core::result::stack::item::get_severity() const noexcept
-{
-    return concrete_stack_item::downcast(this)->severity_;
 }
 
 void deep::core::result::stack::item::set_argument(const std::string &name, const std::string &value)

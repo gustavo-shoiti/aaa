@@ -41,7 +41,7 @@ public:
     ~method_result_category() override;
 
     const char *get_name() const noexcept override;
-    const char *get_message(core::result::severity severity, int value) const noexcept override;
+    const char *get_message(int value) const noexcept override;
 
     void create(deep::core::result::stack::item &i, deep::cryptography::xml::method_result_code::identifier_not_found_t, const std::string &identifier) const;
     void create(deep::core::result::stack::item &i, deep::cryptography::xml::method_result_code::invalid_value_t, const std::string &method_type, const std::string &method_value) const;
@@ -56,7 +56,7 @@ public:
     ~signer_result_category() override;
 
     const char *get_name() const noexcept override;
-    const char *get_message(core::result::severity severity, int value) const noexcept override;
+    const char *get_message(int value) const noexcept override;
 
     void create(deep::core::result::stack::item &i, deep::cryptography::xml::signer_result_code::element_not_found_t, const std::string &element_name) const;
     void create(deep::core::result::stack::item &i, deep::cryptography::xml::signer_result_code::attribute_not_found_t, const std::string &attribute_name, const deep::xml::element &element) const;

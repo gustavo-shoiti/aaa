@@ -60,7 +60,7 @@ void deep::xml::attribute::assign(const std::string &name, const std::string &va
 {
     this->set_name(name, rs);
 
-    if(rs.has_succedded())
+    if (!rs.has_failed())
         this->set_value(value);
 }
 
@@ -69,7 +69,7 @@ void deep::xml::attribute::assign(const std::string &name, const std::string &va
     if(this->impl_->is_associated_to_an_element()) {
         this->impl_->element_data_->set_attribute_name_and_namespace(*this->impl_, name, ns, rs);
 
-        if(rs.has_succedded()) {
+        if (!rs.has_failed()) {
             this->set_value(value);
             this->impl_->fallback_namespace_ = deep::core::nullopt;
         }
@@ -108,7 +108,7 @@ void deep::xml::attribute::set_namespace(const deep::xml::namespace_id &ns, deep
     if(this->impl_->is_associated_to_an_element()) {
         this->impl_->element_data_->set_attribute_namespace(*this->impl_, ns, rs);
 
-        if(rs.has_succedded())
+        if (!rs.has_failed())
             this->impl_->fallback_namespace_ = deep::core::nullopt;
     } else {
         this->impl_->fallback_namespace_ = ns;

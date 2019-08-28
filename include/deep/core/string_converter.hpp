@@ -7,6 +7,7 @@
 #include "pimpl.hpp"
 #include "optional.hpp"
 #include "result/stack.hpp"
+#include "deep/core/string_view.hpp"
 
 #include <cstring>
 #include <memory>
@@ -36,7 +37,7 @@ public:
     ~converter_result_category() override;
 
     const char * get_name() const noexcept override;
-    const char * get_message(deep::core::result::severity severity, int value) const noexcept override;
+    const char * get_message(int value) const noexcept override;
 
     void create(deep::core::result::stack::item &i, deep::core::converter_result_code::invalid_converter_parameter_t) const;
     void create(deep::core::result::stack::item &i, deep::core::converter_result_code::unsupported_argument_t) const;
@@ -118,12 +119,8 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN from_integer
 
 struct DEEPBASE_CORE_VISIBILITY_HIDDEN from_string
 {
-    deep::core::converter_status make_chars(char *buffer, std::size_t &buffer_size, const char *str)
-    {
-        return this->make_chars(buffer, buffer_size, str, std::strlen(str));
-    }
-
-    deep::core::converter_status make_chars(char *buffer, std::size_t &buffer_size, const std::string &str)
+public:
+    deep::core::converter_status make_chars(char *buffer, std::size_t &buffer_size, deep::core::string_view str)
     {
         return this->make_chars(buffer, buffer_size, str.data(), str.size());
     }
@@ -281,6 +278,9 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN chars_converter<const char *> : deep::cor
 
 template <>
 struct DEEPBASE_CORE_VISIBILITY_HIDDEN chars_converter<std::string> : deep::core::detail::from_string {};
+
+template <>
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN chars_converter<deep::core::string_view> : deep::core::detail::from_string {};
 
 template <typename T, typename Converter>
 DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline deep::core::converter_status to_chars(Converter &&conv, char *str, std::size_t &size, const T &value)

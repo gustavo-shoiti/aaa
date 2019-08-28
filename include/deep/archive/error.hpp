@@ -33,7 +33,7 @@ public:
     ~result_category() override;
 
     const char *get_name() const noexcept override;
-    const char *get_message(core::result::severity severity, int value) const noexcept override;
+    const char *get_message(int value) const noexcept override;
 
     void create(deep::core::result::stack::item &i, deep::archive::result_code::inactive_entry_t) const;
     void create(deep::core::result::stack::item &i, deep::archive::result_code::entry_already_active_t) const;

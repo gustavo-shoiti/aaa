@@ -381,7 +381,7 @@ std::string deep::xml::detail::deep_xml_save_element(const deep::xml::element &e
                 return false;
 
             deep_xml_get_element_name(e, buffer, rs);
-            return rs.has_succedded();
+            return !rs.has_failed();
         }
 
         return false;

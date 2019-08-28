@@ -10,7 +10,7 @@ const char *deep::xml::tree_result_category::get_name() const noexcept
     return "deepbase-xml-tree";
 }
 
-const char *deep::xml::tree_result_category::get_message(deep::core::result::severity, int value) const noexcept
+const char *deep::xml::tree_result_category::get_message(int value) const noexcept
 {
     switch(value) {
     case deep::xml::tree_result_code::namespace_not_found_t::get_value():
@@ -113,7 +113,7 @@ const char *deep::xml::save_result_category::get_name() const noexcept
     return "deepbase-xml-save";
 }
 
-const char *deep::xml::save_result_category::get_message(core::result::severity, int value) const noexcept
+const char *deep::xml::save_result_category::get_message(int value) const noexcept
 {
     switch (value) {
     case deep::xml::save_result_code::invalid_codepoint_t::get_value():
@@ -168,7 +168,7 @@ const char *deep::xml::load_result_category::get_name() const noexcept
     return "deepbase-xml-load";
 }
 
-const char *deep::xml::load_result_category::get_message(deep::core::result::severity, int value) const noexcept
+const char *deep::xml::load_result_category::get_message(int value) const noexcept
 {
     switch(value) {
     case deep::xml::load_result_code::read_error_t::get_value():
@@ -215,7 +215,7 @@ const char *deep::xml::c14n_result_category::get_name() const noexcept
     return "deepbase-xml-c14n";
 }
 
-const char *deep::xml::c14n_result_category::get_message(deep::core::result::severity, int value) const noexcept
+const char *deep::xml::c14n_result_category::get_message(int value) const noexcept
 {
     switch(value) {
     case deep::xml::c14n_result_code::read_error_t::get_value():

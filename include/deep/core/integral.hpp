@@ -37,7 +37,7 @@ public:
     ~integral_conversion_error() override;
 
     const char *get_name() const noexcept override;
-    const char *get_message(deep::core::result::severity severity, int value) const noexcept override;
+    const char *get_message(int value) const noexcept override;
 
     void create(deep::core::result::stack::item &item, decltype(integral_conversion_error::overflow), const std::string &str) const;
     void create(deep::core::result::stack::item &item, decltype(integral_conversion_error::invalid_value), const std::string &str) const;
