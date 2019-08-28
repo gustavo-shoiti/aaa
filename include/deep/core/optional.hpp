@@ -90,6 +90,22 @@ struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE optional_base_impl : deep::core::d
         return std::move(this->value_);
     }
 
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr optional_base_impl &as_base_impl() & noexcept {
+        return *this;
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const optional_base_impl &as_base_impl() const & noexcept {
+        return *this;
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr optional_base_impl &&as_base_impl() && noexcept {
+        return std::move(*this);
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const optional_base_impl &&as_base_impl() const && noexcept {
+        return std::move(*this);
+    }
+
     template <typename... Args>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE void emplace_construct(Args &&... a) noexcept(std::is_nothrow_constructible<T, Args &&...>::value) {
         if(this->has_value_) {
@@ -150,7 +166,7 @@ struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE optional_copy_constructible_base<T
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS optional_copy_constructible_base(optional_copy_constructible_base &&) = default;
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS optional_copy_constructible_base(const optional_copy_constructible_base &other) noexcept(noexcept(std::declval<optional_copy_constructible_base>().construct_from_other(other))) {
-        this->construct_from_other(other);
+        this->construct_from_other(other.as_base_impl());
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~optional_copy_constructible_base() = default;
@@ -195,7 +211,7 @@ struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE optional_copy_assignable_base<T, t
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS optional_copy_assignable_base &operator=(optional_copy_assignable_base &&) = default;
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS optional_copy_assignable_base &operator=(const optional_copy_assignable_base &other) noexcept(noexcept(std::declval<optional_copy_assignable_base>().assign_from_other(other))) {
-        this->assign_from_other(other);
+        this->assign_from_other(other.as_base_impl());
         return *this;
     }
 };
@@ -231,7 +247,7 @@ struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE optional_move_constructible_base<T
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS optional_move_constructible_base() = default;
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS optional_move_constructible_base(optional_move_constructible_base &&other) noexcept(noexcept(std::declval<optional_move_constructible_base>().construct_from_other(std::move(other)))) {
-        this->construct_from_other(std::move(other));
+        this->construct_from_other(std::move(other).as_base_impl());
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS optional_move_constructible_base(const optional_move_constructible_base &) = default;
@@ -275,7 +291,7 @@ struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE optional_move_assignable_base<T, t
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~optional_move_assignable_base() = default;
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS optional_move_assignable_base &operator=(optional_move_assignable_base &&other) noexcept(noexcept(std::declval<optional_move_assignable_base>().assign_from_other(std::move(other)))) {
-        this->assign_from_other(std::move(other));
+        this->assign_from_other(std::move(other).as_base_impl());
         return *this;
     }
 
@@ -399,22 +415,22 @@ public:
 
     template <typename U, std::enable_if_t<converting_move_constructor_properties<U>::must_be_implicit(), int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE optional(optional<U> &&other) {
-        this->construct_from_other(std::move(other));
+        this->construct_from_other(std::move(other).as_base_impl());
     }
 
     template <typename U, std::enable_if_t<converting_move_constructor_properties<U>::must_be_explicit(), int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE explicit optional(optional<U> &&other) {
-        this->construct_from_other(std::move(other));
+        this->construct_from_other(std::move(other).as_base_impl());
     }
 
     template <typename U, std::enable_if_t<converting_copy_constructor_properties<U>::must_be_implicit(), int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE optional(const optional<U> &other) {
-        this->construct_from_other(other);
+        this->construct_from_other(other.as_base_impl());
     }
 
     template <typename U, std::enable_if_t<converting_copy_constructor_properties<U>::must_be_explicit(), int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE explicit optional(const optional<U> &other) {
-        this->construct_from_other(other);
+        this->construct_from_other(other.as_base_impl());
     }
 
     template <typename... Args, std::enable_if_t<std::is_constructible<T, Args&&...>::value, int> = 0>
@@ -575,6 +591,9 @@ public:
         this->assign_from_other(other);
         return *this;
     }
+
+    template <typename>
+    friend class deep::core::optional;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END
