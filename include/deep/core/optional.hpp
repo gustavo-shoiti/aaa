@@ -320,22 +320,20 @@ class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE optional : private deep::core::deta
 
     template <typename U, typename Q>
     struct converting_assignment_properties_impl {
-        static constexpr bool is_enabled() noexcept {
-            return std::is_constructible<T, Q>::value &&
-                   std::is_assignable<T &, Q>::value &&
-                   !std::is_constructible<T, deep::core::optional<U> &>::value &&
-                   !std::is_constructible<T, const deep::core::optional<U> &>::value &&
-                   !std::is_constructible<T, deep::core::optional<U> &&>::value &&
-                   !std::is_constructible<T, const deep::core::optional<U> &&>::value &&
-                   !std::is_convertible<deep::core::optional<U> &, T>::value &&
-                   !std::is_convertible<const deep::core::optional<U> &, T>::value &&
-                   !std::is_convertible<deep::core::optional<U> &&, T>::value &&
-                   !std::is_convertible<const deep::core::optional<U> &&, T>::value &&
-                   !std::is_assignable<T &, deep::core::optional<U> &>::value &&
-                   !std::is_assignable<T &, const deep::core::optional<U> &>::value &&
-                   !std::is_assignable<T &, deep::core::optional<U> &&>::value &&
-                   !std::is_assignable<T &, const deep::core::optional<U> &&>::value;
-        }
+        static constexpr bool is_enabled = std::is_constructible<T, Q>::value &&
+                                           std::is_assignable<T &, Q>::value &&
+                                           !std::is_constructible<T, deep::core::optional<U> &>::value &&
+                                           !std::is_constructible<T, const deep::core::optional<U> &>::value &&
+                                           !std::is_constructible<T, deep::core::optional<U> &&>::value &&
+                                           !std::is_constructible<T, const deep::core::optional<U> &&>::value &&
+                                           !std::is_convertible<deep::core::optional<U> &, T>::value &&
+                                           !std::is_convertible<const deep::core::optional<U> &, T>::value &&
+                                           !std::is_convertible<deep::core::optional<U> &&, T>::value &&
+                                           !std::is_convertible<const deep::core::optional<U> &&, T>::value &&
+                                           !std::is_assignable<T &, deep::core::optional<U> &>::value &&
+                                           !std::is_assignable<T &, const deep::core::optional<U> &>::value &&
+                                           !std::is_assignable<T &, deep::core::optional<U> &&>::value &&
+                                           !std::is_assignable<T &, const deep::core::optional<U> &&>::value;
     };
 
     template <typename U>
