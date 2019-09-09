@@ -4,7 +4,7 @@ include:
     file: 'packaging.yml'
 
 variables:
-  DEEP_CITEMPLATES_PACKAGINGREF: '8bfa5edfdb30eace0aa2dafa0d1facdce921a645'
+  DEEP_CITEMPLATES_PACKAGINGREF: '40ea4e726096ad0f0fd9085edf3f9b5c6e4122c6'
 
 stages:
   - build
@@ -22,6 +22,15 @@ stages:
   tags:
     - linux
 
+.upload-packages-base: &upload-packages-base
+  extends: .linux-package-generation-before-script
+  image: 192.168.1.246:62104/deep/ci/images/ubuntu:bionic-amd64
+  stage: upload
+  script:
+    - ${DEEP_PACKAGEHELPER_SCRIPT} upload
+  tags:
+    - linux
+
 package-ubuntu-16.04-amd64:
   <<: *package-linux-base
   image: 192.168.1.246:62104/deep/ci/images/ubuntu:xenial-amd64
@@ -30,14 +39,14 @@ package-ubuntu-18.04-amd64:
   <<: *package-linux-base
   image: 192.168.1.246:62104/deep/ci/images/ubuntu:bionic-amd64
 
-upload-packages:
-  extends: .linux-package-generation-before-script
-  image: 192.168.1.246:62104/deep/ci/images/ubuntu:bionic-amd64
-  stage: upload
-  script:
-    - ${DEEP_PACKAGEHELPER_SCRIPT} upload
-  tags:
-    - linux
+upload-release-packages:
+  <<: *upload-packages-base
   only:
     - tags
     - ^release/.*$
+
+upload-devel-packages:
+  <<: *upload-packages-base
+  except:
+    - tags
+  when: manual
