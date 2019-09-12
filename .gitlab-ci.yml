@@ -4,7 +4,7 @@ include:
     file: 'packaging.yml'
 
 variables:
-  DEEP_CITEMPLATES_PACKAGINGREF: '886e11dcc45b329fd760e67f4f8bb560708349f6'
+  DEEP_CITEMPLATES_PACKAGINGREF: 'c81288340a32e5950c1d8656596289aa4803711c'
 
 stages:
   - build
