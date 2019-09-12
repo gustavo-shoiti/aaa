@@ -1,6 +1,6 @@
 include:
   - project: 'desenvolvimento/tools/gitlab-ci-templates'
-    ref: 'fbc232803d4b32450ee8d30b379b5b23cb6a9798'
+    ref: '6ab6b5e9c998e34c974d45855026d8cfff27af7f'
     file: 'packaging.yml'
 
 variables:
