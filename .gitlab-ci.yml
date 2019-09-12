@@ -39,6 +39,14 @@ package-ubuntu-18.04-amd64:
   <<: *package-linux-base
   image: 192.168.1.246:62104/deep/ci/images/ubuntu:bionic-amd64
 
+package-raspbian-stretch-arm:
+  <<: *package-linux-base
+  image: 192.168.1.246:62104/deep/ci/images/raspbian:stretch-arm
+
+package-raspbian-buster-arm:
+  <<: *package-linux-base
+  image: 192.168.1.246:62104/deep/ci/images/raspbian:buster-arm
+
 upload-release-packages:
   <<: *upload-packages-base
   only:
