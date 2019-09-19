@@ -15,13 +15,6 @@
                 "Corrigir conversão de tipos na deep::core::optional",
                 "Adicionar suporte ao deep::core::string_view no conversor de valores"
             ]
-        },
-        {
-            "version": "0.4.0",
-            "date": 1558724163,
-            "changes": [
-                "New upstream version"
-            ]
         }
     ]
 }
