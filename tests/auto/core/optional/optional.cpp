@@ -26,9 +26,3 @@ TEST(OptionalTest, DefaultConstructedDoesNotHaveValue)
     EXPECT_FALSE(opt1.has_value());
     EXPECT_FALSE(opt2.has_value());
 }
-
-int main(int argc, char **argv)
-{
-    ::testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}

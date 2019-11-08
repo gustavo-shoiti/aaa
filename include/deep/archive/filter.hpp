@@ -1,7 +1,7 @@
 #ifndef DEEP_ARCHIVE_FILTER_HPP_INCLUDED
 #define DEEP_ARCHIVE_FILTER_HPP_INCLUDED
 
-#include "deep/archive/config.hpp"
+#include "deep/archive/config.h"
 
 namespace deep {
 namespace archive {

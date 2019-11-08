@@ -1,7 +1,7 @@
 #ifndef DEEP_LOG_DETAIL_SYSLOG_HPP_INCLUDED
 #define DEEP_LOG_DETAIL_SYSLOG_HPP_INCLUDED
 
-#include "deep/log/config.hpp"
+#include "deep/log/config.h"
 #include "deep/log/writer.hpp"
 
 #include "deep/core/result/stack.hpp"

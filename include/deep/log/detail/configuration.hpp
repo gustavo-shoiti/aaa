@@ -1,7 +1,7 @@
 #ifndef DEEP_LOG_DETAIL_CONFIGURATION_HPP_INCLUDED
 #define DEEP_LOG_DETAIL_CONFIGURATION_HPP_INCLUDED
 
-#include "deep/log/config.hpp"
+#include "deep/log/config.h"
 
 #include "deep/log/category.hpp"
 

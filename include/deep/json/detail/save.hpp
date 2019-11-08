@@ -1,7 +1,7 @@
 #ifndef DEEP_JSON_DETAIL_SAVE_HPP_INCLUDED
 #define DEEP_JSON_DETAIL_SAVE_HPP_INCLUDED
 
-#include "deep/json/config.hpp"
+#include "deep/json/config.h"
 #include "deep/json/document.hpp"
 
 namespace deep {

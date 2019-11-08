@@ -1,7 +1,7 @@
 #ifndef DEEP_JSON_DETAIL_LOAD_HPP_INCLUED
 #define DEEP_JSON_DETAIL_LOAD_HPP_INCLUED
 
-#include "deep/json/config.hpp"
+#include "deep/json/config.h"
 #include "deep/json/document.hpp"
 
 #include "deep/core/result/stack.hpp"

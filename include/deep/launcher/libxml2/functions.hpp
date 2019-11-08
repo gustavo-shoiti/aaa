@@ -1,7 +1,7 @@
 #ifndef DEEP_LAUNCHER_LIBXML2_FUNCTIONS_HPP_INCLUDED
 #define DEEP_LAUNCHER_LIBXML2_FUNCTIONS_HPP_INCLUDED
 
-#include "deep/launcher/libxml2/config.hpp"
+#include "deep/launcher/libxml2/config.h"
 
 #include "deep/core/pimpl.hpp"
 

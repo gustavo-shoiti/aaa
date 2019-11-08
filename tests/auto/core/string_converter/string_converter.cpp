@@ -80,10 +80,3 @@ TEST(StringConverterTest, integer) {
 
     EXPECT_EQ(number, number2);
 }
-
-int main(int argc, char **argv)
-{
-    ::testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}
-

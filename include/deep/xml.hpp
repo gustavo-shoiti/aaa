@@ -1,6 +1,7 @@
 #ifndef DEEP_XML_HPP_INCLUDED
 #define DEEP_XML_HPP_INCLUDED
 
+#include "deep/xml.h"
 #include "deep/xml/attribute.hpp"
 #include "deep/xml/attribute_range.hpp"
 #include "deep/xml/canonicalization.hpp"

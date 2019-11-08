@@ -1,9 +1,9 @@
 #ifndef DEEP_JSON_HPP_INCLUDED
 #define DEEP_JSON_HPP_INCLUDED
 
+#include "deep/json.h"
 #include "json/array.hpp"
 #include "json/boolean.hpp"
-#include "json/config.hpp"
 #include "json/document.hpp"
 #include "json/member.hpp"
 #include "json/null.hpp"

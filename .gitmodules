@@ -1,0 +1,7 @@
+[submodule "cmake-scripts"]
+	path = third_party/cmake
+	url = ../cmake-scripts.git
+[submodule "googletest"]
+	path = third_party/googletest
+	url = ../third-party/googletest.git
+	branch = upstream-1.10

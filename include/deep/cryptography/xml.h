@@ -1,0 +1,6 @@
+#ifndef DEEPBASE_CRYPTOGRAPHY_XML_H_INCLUDED
+#define DEEPBASE_CRYPTOGRAPHY_XML_H_INCLUDED
+
+#include "deep/cryptography/xml/config.h"
+
+#endif /* DEEPBASE_CRYPTOGRAPHY_XML_H_INCLUDED */

@@ -1,7 +1,7 @@
 #ifndef DEEP_CRYPTOGRAPHY_EVPPRIVATEKEY_HPP_INCLUDED
 #define DEEP_CRYPTOGRAPHY_EVPPRIVATEKEY_HPP_INCLUDED
 
-#include "deep/cryptography/config.hpp"
+#include "deep/cryptography/config.h"
 #include "deep/cryptography/encoding.hpp"
 
 #include "deep/core/byte_array.hpp"

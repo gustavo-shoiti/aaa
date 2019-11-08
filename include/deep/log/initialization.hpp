@@ -1,7 +1,7 @@
 #ifndef DEEP_LOG_INITIALIZATION_HPP_INCLUDED
 #define DEEP_LOG_INITIALIZATION_HPP_INCLUDED
 
-#include "config.hpp"
+#include "config.h"
 #include "writer.hpp"
 
 #include "deep/core/result/stack.hpp"

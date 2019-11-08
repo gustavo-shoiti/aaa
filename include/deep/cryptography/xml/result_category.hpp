@@ -1,7 +1,7 @@
 #ifndef DEEP_CRYPTOGRAPHY_XML_RESULTCATEGORY_HPP_INCLUDED
 #define DEEP_CRYPTOGRAPHY_XML_RESULTCATEGORY_HPP_INCLUDED
 
-#include "deep/cryptography/xml/config.hpp"
+#include "deep/cryptography/xml/config.h"
 
 #include "deep/xml/element.hpp"
 #include "deep/xml/attribute.hpp"

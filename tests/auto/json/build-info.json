@@ -1,0 +1,13 @@
+{
+    "kind": "autotest",
+    "name": "json",
+    "sources": [
+        "main.cpp",
+        "array.cpp",
+        "load.cpp",
+        "object.cpp"
+    ],
+    "cmake_append": [
+        "target_link_libraries(\"@SGBSYS_TARGET_NAME@\" deep::json deep::core)"
+    ]
+}

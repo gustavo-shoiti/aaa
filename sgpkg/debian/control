@@ -1,5 +1,5 @@
 Source: deep-base-src
-Maintainer: Raphael Gozzo <raphael@sgsistemas.com.br>
+Maintainer: SG Sistemas Packaging Team <sg-pkg-team@sgsistemas.com.br>
 Section: non-free/libs
 Priority: optional
 Standards-Version: 3.9.7
@@ -8,14 +8,12 @@ Build-depends:
  debhelper (>= 9),
  pkg-kde-tools (>= 0.15.20~),
  pkg-config,
- deep-qbsscripts,
- deep3rd-imported-qtcreator,
+ cmake,
  libcurl4-openssl-dev,
  libssl-dev,
  libxml2-dev,
  libarchive-dev,
- libsystemd-dev,
- libgtest-dev
+ libsystemd-dev
 XS-Autobuild: yes
 
 Package: libdeep-core0

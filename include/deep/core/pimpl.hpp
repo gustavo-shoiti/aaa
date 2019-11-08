@@ -1,7 +1,7 @@
 #ifndef DEEP_CORE_PIMPL_HPP_INCLUDED
 #define DEEP_CORE_PIMPL_HPP_INCLUDED
 
-#include "deep/core/config.hpp"
+#include "deep/core/config.h"
 #include "deep/core/utility.hpp"
 #include "deep/core/type_traits.hpp"
 

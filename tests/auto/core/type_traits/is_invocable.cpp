@@ -102,10 +102,3 @@ TEST(IsInvocableTest, DetectsTheResultTypeCorrectly) {
     EXPECT_TRUE((std::is_same<double &&, deep::core::invoke_result_t<double S::*, S &&>>::value));
     EXPECT_TRUE((std::is_same<float, deep::core::invoke_result_t<float(S::*)(int, int), S, int, int>>::value));
 }
-
-int main(int argc, char **argv)
-{
-    ::testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}
-

@@ -1,0 +1,16 @@
+{
+    "kind": "module",
+    "framework": "deep",
+    "name": "base",
+    "has_scope": false,
+    "main_library": "core",
+    "subdirectories": [
+        "src",
+        "tests",
+        { "directory": "third_party", "raw": true }
+    ],
+    "cpp_version": {
+        "id": "14",
+        "required": true
+    }
+}

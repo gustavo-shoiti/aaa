@@ -1,7 +1,7 @@
 #ifndef DEEP_ARCHIVE_ENTRY_HPP_INCLUDED
 #define DEEP_ARCHIVE_ENTRY_HPP_INCLUDED
 
-#include "deep/archive/config.hpp"
+#include "deep/archive/config.h"
 
 #include "deep/core/flags.hpp"
 #include "deep/core/datetime.hpp"
