@@ -1,10 +1,11 @@
 include:
   - project: 'desenvolvimento/tools/gitlab-ci-templates'
-    ref: '94b491786694479d96812d98932896319c2c0c74'
+    ref: '62bf65fcc099e29f8bccb79f09920a1425b90a9a'
     file: 'packaging.yml'
 
 variables:
-  DEEP_CITEMPLATES_PACKAGINGREF: 'c58c1334019ddbfbfe0884a72cc4ad1df163bbdc'
+  DEEP_CITEMPLATES_PACKAGINGREF: 'melhorar_geracao_pacotes'
+  GIT_SUBMODULE_STRATEGY: recursive
 
 stages:
   - build

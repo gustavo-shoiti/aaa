@@ -1,7 +1,7 @@
 #ifndef DEEP_CRYPTOGRAPHY_ENCODING_HPP_INCLUDED
 #define DEEP_CRYPTOGRAPHY_ENCODING_HPP_INCLUDED
 
-#include "deep/cryptography/config.hpp"
+#include "deep/cryptography/config.h"
 
 namespace deep {
 namespace cryptography {

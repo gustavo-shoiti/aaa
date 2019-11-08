@@ -1,0 +1,11 @@
+{
+    "kind": "autotest",
+    "name": "cryptography-xml",
+    "sources": [
+        "main.cpp",
+        "signature.cpp"
+    ],
+    "cmake_append": [
+        "target_link_libraries(\"@SGBSYS_TARGET_NAME@\" deep::cryptography::xml deep::xml deep::cryptography deep::launcher deep::core)"
+    ]
+}

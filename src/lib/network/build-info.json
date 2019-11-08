@@ -1,0 +1,15 @@
+{
+    "kind": "library",
+    "name": "network",
+    "export": true,
+    "headers": [
+        "config.h",
+        "proxy.hpp"
+    ],
+    "sources": [
+        "proxy.cpp"
+    ],
+    "cmake_append": [
+        "target_link_libraries(\"@SGBSYS_TARGET_NAME@\" PUBLIC deep::core)"
+    ]
+}

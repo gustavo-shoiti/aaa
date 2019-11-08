@@ -1,7 +1,7 @@
 #ifndef DEEP_CORE_SHOWMESSAGEANDEXIT_HPP_INCLUED
 #define DEEP_CORE_SHOWMESSAGEANDEXIT_HPP_INCLUED
 
-#include "deep/core/config.hpp"
+#include "deep/core/config.h"
 
 #include <cstdlib>
 #include <cstdio>

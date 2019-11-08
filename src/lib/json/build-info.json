@@ -1,0 +1,40 @@
+{
+    "kind": "library",
+    "name": "json",
+    "export": true,
+    "headers": [
+        "array.hpp",
+        "boolean.hpp",
+        "config.h",
+        "document.hpp",
+        "member.hpp",
+        "null.hpp",
+        "number.hpp",
+        "object.hpp",
+        "status_code.hpp",
+        "string.hpp",
+        "value.hpp",
+
+        "detail/load.hpp",
+        "detail/save.hpp"
+    ],
+    "sources": [
+        "array.cpp",
+        "boolean.cpp",
+        "document.cpp",
+        "member.cpp",
+        "null.cpp",
+        "number.cpp",
+        "object.cpp",
+        "status_code.cpp",
+        "string.cpp",
+        "value.cpp",
+
+        "detail/load.cpp",
+        "detail/save.cpp"
+    ],
+    "cmake_append": [
+        "target_link_libraries(\"@SGBSYS_TARGET_NAME@\" PUBLIC deep::core)",
+        "target_include_directories(\"@SGBSYS_TARGET_NAME@\" PRIVATE \"${CMAKE_CURRENT_SOURCE_DIR}/bundled/rapidjson/include\")"
+    ]
+}

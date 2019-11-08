@@ -1,0 +1,22 @@
+{
+    "kind": "library",
+    "name": "openssl",
+    "export": true,
+    "cmake_prepend": [
+        "find_package(OpenSSL REQUIRED)"
+    ],
+    "headers": [
+        "config.h",
+        "functions.hpp",
+        "library_specification.hpp",
+
+        "detail/functions_impl.hpp"
+    ],
+    "sources": [
+        "functions.cpp",
+        "library_specification.cpp"
+    ],
+    "cmake_append": [
+        "target_link_libraries(\"@SGBSYS_TARGET_NAME@\" PUBLIC deep::core deep::launcher OpenSSL::SSL OpenSSL::Crypto)"
+    ]
+}

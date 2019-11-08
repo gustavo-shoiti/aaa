@@ -1,7 +1,7 @@
 #ifndef DEEP_CRYPTOGRAPHY_XML_METHOD_SIGNATURE_HPP_INCLUDED
 #define DEEP_CRYPTOGRAPHY_XML_METHOD_SIGNATURE_HPP_INCLUDED
 
-#include "deep/cryptography/xml/config.hpp"
+#include "deep/cryptography/xml/config.h"
 
 #include "deep/cryptography/cryptographic_hash.hpp"
 #include "deep/cryptography/evp_private_key.hpp"

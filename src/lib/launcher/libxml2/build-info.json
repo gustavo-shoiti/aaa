@@ -1,0 +1,34 @@
+{
+    "kind": "library",
+    "name": "libxml2",
+    "export": true,
+    "cmake_prepend": [
+        "find_package(LibXml2 REQUIRED)",
+        "",
+        "if(\"${CMAKE_VERSION}\" VERSION_LESS \"3.12\")",
+        "    add_library(LibXml2::LibXml2 UNKNOWN IMPORTED)",
+        "    set_target_properties(LibXml2::LibXml2 PROPERTIES INTERFACE_COMPILE_OPTIONS \"${LIBXML2_DEFINITIONS}\")",
+        "    set_property(TARGET LibXml2::LibXml2 APPEND PROPERTY IMPORTED_LOCATION \"${LIBXML2_LIBRARIES}\")",
+        "",
+        "    if(\"${CMAKE_VERSION}\" VERSION_LESS \"3.10\")",
+        "        set_target_properties(LibXml2::LibXml2 PROPERTIES INTERFACE_INCLUDE_DIRECTORIES \"${LIBXML2_INCLUDE_DIR}\")",
+        "    else()",
+        "        set_target_properties(LibXml2::LibXml2 PROPERTIES INTERFACE_INCLUDE_DIRECTORIES \"${LIBXML2_INCLUDE_DIRS}\")",
+        "    endif()",
+        "endif()"
+    ],
+    "headers": [
+        "config.h",
+        "functions.hpp",
+        "library_specification.hpp",
+
+        "detail/functions_impl.hpp"
+    ],
+    "sources": [
+        "functions.cpp",
+        "library_specification.cpp"
+    ],
+    "cmake_append": [
+        "target_link_libraries(\"@SGBSYS_TARGET_NAME@\" PUBLIC deep::core deep::launcher LibXml2::LibXml2)"
+    ]
+}

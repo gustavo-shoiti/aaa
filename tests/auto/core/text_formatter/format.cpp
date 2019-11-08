@@ -16,9 +16,3 @@ TEST(TextFormatterTest, AllowEmptyArgumentsForNumbers)
     EXPECT_EQ("0001234", deep::core::format("{0: |7}", 1234));
     EXPECT_EQ("335", deep::core::format("{0: ||10}", 335));
 }
-
-int main(int argc, char **argv)
-{
-    ::testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}

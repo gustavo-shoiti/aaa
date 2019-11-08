@@ -1,7 +1,7 @@
 #ifndef DEEP_XML_NODETYPE_HPP_INCLUDED
 #define DEEP_XML_NODETYPE_HPP_INCLUDED
 
-#include "deep/xml/config.hpp"
+#include "deep/xml/config.h"
 
 namespace deep {
 namespace xml {

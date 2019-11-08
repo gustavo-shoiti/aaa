@@ -1,7 +1,7 @@
 #ifndef DEEP_CRYPTOGRAPHY_DETAIL_OPENSSL_EVPMDCTX_HPP_INCLUDED
 #define DEEP_CRYPTOGRAPHY_DETAIL_OPENSSL_EVPMDCTX_HPP_INCLUDED
 
-#include "deep/cryptography/config.hpp"
+#include "deep/cryptography/config.h"
 #include <openssl/ossl_typ.h>
 
 namespace deep {

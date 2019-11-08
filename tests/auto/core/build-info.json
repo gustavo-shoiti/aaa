@@ -1,0 +1,38 @@
+{
+    "kind": "autotest",
+    "name": "core",
+    "sources": [
+        "main.cpp",
+
+        "byte_array/byte_array.cpp",
+
+        "functional/invoke.cpp",
+
+        "math/absolute_number.cpp",
+
+        "optional/optional.cpp",
+
+        "result_status/result_status.cpp",
+
+        "string_converter/string_converter.cpp",
+
+        "string_view/string_view.cpp",
+
+        "text_formatter/format.cpp",
+
+        "type_traits/is_invocable.cpp",
+
+        "variant/assignment.cpp",
+        "variant/comparsion_operators.cpp",
+        "variant/default_constructor.cpp",
+        "variant/get.cpp",
+        "variant/get_if.cpp",
+        "variant/holds_alternative.cpp",
+        "variant/monostate.cpp",
+        "variant/variant_alternative.cpp",
+        "variant/variant_size.cpp"
+    ],
+    "cmake_append": [
+        "target_link_libraries(\"@SGBSYS_TARGET_NAME@\" deep::core)"
+    ]
+}

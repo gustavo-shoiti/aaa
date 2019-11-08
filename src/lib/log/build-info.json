@@ -1,0 +1,59 @@
+{
+    "kind": "library",
+    "name": "log",
+    "export": true,
+    "cmake_prepend": [
+        "find_package(PkgConfig REQUIRED)",
+        "",
+        "if(\"${CMAKE_VERSION}\" VERSION_LESS \"3.6\")",
+        "    pkg_check_modules(systemd REQUIRED \"libsystemd\")",
+        "",
+        "    add_library(\"PkgConfig::systemd\" INTERFACE IMPORTED)",
+        "",
+        "    if(systemd_INCLUDE_DIRS)",
+        "        set_property(TARGET PkgConfig::systemd PROPERTY INTERFACE_INCLUDE_DIRECTORIES \"${systemd_INCLUDE_DIRS}\")",
+        "    endif()",
+        "",
+        "    if(systemd_LINK_LIBRARIES)",
+        "        set_property(TARGET PkgConfig::systemd PROPERTY INTERFACE_LINK_LIBRARIES \"${systemd_LINK_LIBRARIES}\")",
+        "    endif()",
+        "",
+        "    if(systemd_LDFLAGS_OTHER)",
+        "        set_property(TARGET PkgConfig::systemd PROPERTY INTERFACE_LINK_OPTIONS \"${systemd_LDFLAGS_OTHER}\")",
+        "    endif()",
+        "",
+        "    if(systemd_CFLAGS_OTHER)",
+        "        set_property(TARGET PkgConfig::systemd PROPERTY INTERFACE_COMPILE_OPTIONS \"${systemd_CFLAGS_OTHER}\")",
+        "    endif()",
+        "else()",
+        "    pkg_check_modules(systemd REQUIRED IMPORTED_TARGET \"libsystemd\")",
+        "endif()"
+    ],
+    "headers": [
+        "category.hpp",
+        "config.h",
+        "initialization.hpp",
+        "status_code.hpp",
+        "writer.hpp",
+
+        "detail/configuration.hpp",
+        "detail/debug.hpp",
+        "detail/journal.hpp",
+        "detail/syslog.hpp"
+    ],
+    "sources": [
+        "category.cpp",
+        "initialization.cpp",
+        "status_code.cpp",
+        "writer.cpp",
+
+        "detail/configuration.cpp",
+        "detail/debug.cpp",
+        "detail/journal.cpp",
+        "detail/syslog.cpp"
+    ],
+    "cmake_append": [
+        "target_link_libraries(\"@SGBSYS_TARGET_NAME@\" PUBLIC deep::core)",
+        "target_link_libraries(\"@SGBSYS_TARGET_NAME@\" PRIVATE PkgConfig::systemd)"
+    ]
+}

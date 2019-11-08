@@ -1,8 +1,7 @@
 #ifndef DEEP_CORE_STRINGVIEW_HPP_INCLUDED
 #define DEEP_CORE_STRINGVIEW_HPP_INCLUDED
 
-#include "config.hpp"
-
+#include "deep/core/config.h"
 #include "deep/core/show_message_and_exit.hpp"
 
 #include <type_traits>

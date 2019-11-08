@@ -1,0 +1,29 @@
+{
+    "kind": "library",
+    "name": "archive",
+    "export": true,
+    "cmake_prepend": [
+        "find_package(LibArchive REQUIRED)"
+    ],
+    "headers": [
+        "config.h",
+        "entry.hpp",
+        "error.hpp",
+        "filter.hpp",
+        "format.hpp",
+        "io_device.hpp",
+        "writer.hpp",
+
+        "detail/helper.hpp"
+    ],
+    "sources": [
+        "entry.cpp",
+        "error.cpp",
+        "io_device.cpp",
+        "writer.cpp"
+    ],
+    "cmake_append": [
+        "target_include_directories(\"@SGBSYS_TARGET_NAME@\" PRIVATE ${LibArchive_INCLUDE_DIRS})",
+        "target_link_libraries(\"@SGBSYS_TARGET_NAME@\" PUBLIC deep::core PRIVATE ${LibArchive_LIBRARIES})"
+    ]
+}

@@ -1,7 +1,7 @@
 #ifndef DEEP_ARCHIVE_ERROR_HPP_INCLUDED
 #define DEEP_ARCHIVE_ERROR_HPP_INCLUDED
 
-#include "deep/archive/config.hpp"
+#include "deep/archive/config.h"
 #include "deep/archive/format.hpp"
 #include "deep/archive/filter.hpp"
 

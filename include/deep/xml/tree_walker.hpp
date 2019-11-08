@@ -1,7 +1,7 @@
 #ifndef DEEP_XML_TREEWALKER_HPP_INCLUDED
 #define DEEP_XML_TREEWALKER_HPP_INCLUDED
 
-#include "deep/xml/config.hpp"
+#include "deep/xml/config.h"
 
 #include "deep/core/result/stack.hpp"
 #include "deep/core/pimpl.hpp"

@@ -1,0 +1,22 @@
+{
+    "kind": "library",
+    "name": "launcher",
+    "export": true,
+    "headers": [
+        "abstract_library_dependency.hpp",
+        "config.h",
+        "initialization.hpp"
+    ],
+    "sources": [
+        "abstract_library_dependency.cpp",
+        "initialization.cpp"
+    ],
+    "cmake_append": [
+        "target_link_libraries(\"@SGBSYS_TARGET_NAME@\" PUBLIC deep::core)"
+    ],
+    "subdirectories": [
+        "curl",
+        "libxml2",
+        "openssl"
+    ]
+}

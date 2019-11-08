@@ -1,7 +1,7 @@
 #ifndef DEEP_XML_NODERANGE_HPP_INCLUDED
 #define DEEP_XML_NODERANGE_HPP_INCLUDED
 
-#include "deep/xml/config.hpp"
+#include "deep/xml/config.h"
 #include "deep/xml/node.hpp"
 
 #include "deep/core/pimpl.hpp"

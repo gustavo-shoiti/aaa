@@ -1,7 +1,7 @@
 #ifndef DEEP_CORE_RESULT_ARGUMENT_HPP_INCLUDED
 #define DEEP_CORE_RESULT_ARGUMENT_HPP_INCLUDED
 
-#include "deep/core/config.hpp"
+#include "deep/core/config.h"
 
 #include <utility>
 #include <string>

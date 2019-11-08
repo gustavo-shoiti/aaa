@@ -1,7 +1,7 @@
 #ifndef DEEP_LOG_WRITER_HPP_INCLUDED
 #define DEEP_LOG_WRITER_HPP_INCLUDED
 
-#include "config.hpp"
+#include "config.h"
 #include "category.hpp"
 
 #include "deep/core/text_formatter.hpp"

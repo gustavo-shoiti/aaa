@@ -1,9 +1,9 @@
 #ifndef DEEP_CORE_MATH_HPP_INCLUDED
 #define DEEP_CORE_MATH_HPP_INCLUDED
 
-#include "deep/core/config.hpp"
+#include "deep/core/config.h"
+#include "deep/core/compiler_detection.h"
 #include "deep/core/detail/integral_traits.hpp"
-#include "deep/core/detail/compilerdetection.hpp"
 
 #include <type_traits>
 #include <cstdlib>

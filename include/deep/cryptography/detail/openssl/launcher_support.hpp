@@ -1,7 +1,7 @@
 #ifndef DEEP_CRYPTOGRAPHY_DETAIL_OPENSSL_LAUNCHERSUPPORT_HPP_INCLUDED
 #define DEEP_CRYPTOGRAPHY_DETAIL_OPENSSL_LAUNCHERSUPPORT_HPP_INCLUDED
 
-#include "deep/cryptography/config.hpp"
+#include "deep/cryptography/config.h"
 
 #include "deep/launcher/openssl/functions.hpp"
 

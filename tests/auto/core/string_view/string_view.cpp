@@ -135,9 +135,3 @@ TEST(StringViewTest, NonMemberOperators)
     EXPECT_TRUE("SEGUNDO" <= sv);
     EXPECT_TRUE(sv2 <= "SEGUNDO_STRING_VIEW_TEST");
 }
-
-int main(int argc, char **argv)
-{
-    ::testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}
