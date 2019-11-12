@@ -4,15 +4,40 @@ include:
     file: 'packaging.yml'
 
 variables:
-  DEEP_CITEMPLATES_PACKAGINGREF: 'c58c1334019ddbfbfe0884a72cc4ad1df163bbdc'
+  DEEP_CITEMPLATES_PACKAGINGREF: 'd915fc2abfd6d03c73de5321bb09c024e8c6a441'
 
 stages:
+  - workaround
+  - abi-test
   - build
   - upload
+
+workaround-gitlab:
+  stage: workaround
+  image: 192.168.1.246:62104/deep/ci/images/ubuntu:bionic-amd64
+  script:
+    - echo "This build is a workaround for 'https://gitlab.com/gitlab-org/gitlab/issues/30631'"
+  tags:
+    - linux
+
+.abi-test-base: &abi-test-base
+  extends: .linux-package-generation-before-script
+  stage: abi-test
+  needs: ["workaround-gitlab"]
+  script:
+    - ${DEEP_PACKAGEHELPER_SCRIPT} abi-checker --project-name deepbase --jobs 2
+  artifacts:
+    when: always
+    expire_in: 1 day
+    paths:
+      - result/*
+  tags:
+    - linux
 
 .package-linux-base: &package-linux-base
   extends: .linux-package-generation-before-script
   stage: build
+  needs: ["workaround-gitlab"]
   script:
     - ${DEEP_PACKAGEHELPER_SCRIPT} build --jobs 4 --dont-sign
   artifacts:
@@ -30,6 +55,14 @@ stages:
     - ${DEEP_PACKAGEHELPER_SCRIPT} upload
   tags:
     - linux
+
+abi-check-ubuntu-16.04-amd64:
+  <<: *abi-test-base
+  image: 192.168.1.246:62104/deep/ci/images/ubuntu:xenial-amd64
+
+abi-check-ubuntu-18.04-amd64:
+  <<: *abi-test-base
+  image: 192.168.1.246:62104/deep/ci/images/ubuntu:bionic-amd64
 
 package-ubuntu-16.04-amd64:
   <<: *package-linux-base
