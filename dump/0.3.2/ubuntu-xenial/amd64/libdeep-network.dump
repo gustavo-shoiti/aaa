@@ -1,0 +1,1134 @@
+$VAR1 = {
+          'ABI_DUMPER_VERSION' => '1.1',
+          'ABI_DUMP_VERSION' => '3.5',
+          'Arch' => 'x86_64',
+          'Compiler' => 'GNU C++14 5.4.0 20160609 -m64 -mtune=generic -march=x86-64 -g -O0 -Og -std=c++14 -fexceptions -fvisibility=hidden -fvisibility-inlines-hidden -fstack-protector-strong -fPIC -fstack-protector-strong',
+          'Headers' => {
+                         'alloc_traits.h' => 1,
+                         'allocator.h' => 1,
+                         'basic_string.h' => 1,
+                         'basic_string.tcc' => 1,
+                         'c++config.h' => 1,
+                         'new_allocator.h' => 1,
+                         'pimpl.hpp' => 1,
+                         'proxy.hpp' => 1,
+                         'stl_iterator_base_types.h' => 1,
+                         'stringfwd.h' => 1,
+                         'type_traits' => 1
+                       },
+          'Language' => 'C++',
+          'LibraryName' => 'libdeep-network.so.0.3.2',
+          'LibraryVersion' => '0.3.2',
+          'NameSpaces' => {
+                            '__gnu_cxx' => 1,
+                            'deep::core::v0::pimpl' => 1,
+                            'deep::core::v0::pimpl::detail' => 1,
+                            'deep::network::v0' => 1,
+                            'std' => 1,
+                            'std::__cxx11' => 1,
+                            'std::__exception_ptr' => 1
+                          },
+          'Needed' => {
+                        'libc.so.6' => 1,
+                        'libgcc_s.so.1' => 1,
+                        'libstdc++.so.6' => 1
+                      },
+          'Sources' => {
+                         'proxy.cpp' => 1
+                       },
+          'SymbolInfo' => {
+                            '14354' => {
+                                         'Class' => '13932',
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '23',
+                                         'MnglName' => '_ZN4deep7network2v05proxyaSEOS2_',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '22532'
+                                                             },
+                                                      '1' => {
+                                                               'name' => 'p1',
+                                                               'type' => '26622'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi',
+                                                    '1' => 'rsi'
+                                                  },
+                                         'Return' => '20002',
+                                         'ShortName' => 'operator='
+                                       },
+                            '14389' => {
+                                         'Class' => '13932',
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '24',
+                                         'MnglName' => '_ZN4deep7network2v05proxyaSERKS2_',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '22532'
+                                                             },
+                                                      '1' => {
+                                                               'name' => 'p1',
+                                                               'type' => '19996'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi',
+                                                    '1' => 'rsi'
+                                                  },
+                                         'Return' => '20002',
+                                         'ShortName' => 'operator='
+                                       },
+                            '14424' => {
+                                         'Class' => '13932',
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '26',
+                                         'MnglName' => '_ZN4deep7network2v05proxy8set_hostENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '22532'
+                                                             },
+                                                      '1' => {
+                                                               'name' => 'host',
+                                                               'type' => '6690'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi',
+                                                    '1' => 'rsi'
+                                                  },
+                                         'Return' => '1',
+                                         'ShortName' => 'set_host',
+                                         'Source' => 'proxy.cpp'
+                                       },
+                            '14455' => {
+                                         'Class' => '13932',
+                                         'Const' => 1,
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '27',
+                                         'MnglName' => '_ZNK4deep7network2v05proxy8get_hostB5cxx11Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '30212'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rsi'
+                                                  },
+                                         'Return' => '6679',
+                                         'ShortName' => 'get_host',
+                                         'Source' => 'proxy.cpp',
+                                         'SourceLine' => '31'
+                                       },
+                            '14485' => {
+                                         'Class' => '13932',
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '29',
+                                         'MnglName' => '_ZN4deep7network2v05proxy8set_portEj',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '22532'
+                                                             },
+                                                      '1' => {
+                                                               'name' => 'port',
+                                                               'type' => '13029'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi',
+                                                    '1' => 'rsi'
+                                                  },
+                                         'Return' => '1',
+                                         'ShortName' => 'set_port',
+                                         'Source' => 'proxy.cpp',
+                                         'SourceLine' => '36'
+                                       },
+                            '14516' => {
+                                         'Class' => '13932',
+                                         'Const' => 1,
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '30',
+                                         'MnglName' => '_ZNK4deep7network2v05proxy8get_portEv',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '30212'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi'
+                                                  },
+                                         'Return' => '13029',
+                                         'ShortName' => 'get_port',
+                                         'Source' => 'proxy.cpp',
+                                         'SourceLine' => '41'
+                                       },
+                            '14546' => {
+                                         'Class' => '13932',
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '32',
+                                         'MnglName' => '_ZN4deep7network2v05proxy8set_userERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '22532'
+                                                             },
+                                                      '1' => {
+                                                               'name' => 'user',
+                                                               'type' => '19908'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi',
+                                                    '1' => 'rsi'
+                                                  },
+                                         'Return' => '1',
+                                         'ShortName' => 'set_user',
+                                         'Source' => 'proxy.cpp',
+                                         'SourceLine' => '46'
+                                       },
+                            '14577' => {
+                                         'Class' => '13932',
+                                         'Const' => 1,
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '33',
+                                         'MnglName' => '_ZNK4deep7network2v05proxy8get_userB5cxx11Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '30212'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rsi'
+                                                  },
+                                         'Return' => '6679',
+                                         'ShortName' => 'get_user',
+                                         'Source' => 'proxy.cpp',
+                                         'SourceLine' => '51'
+                                       },
+                            '14607' => {
+                                         'Class' => '13932',
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '35',
+                                         'MnglName' => '_ZN4deep7network2v05proxy12set_passwordERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '22532'
+                                                             },
+                                                      '1' => {
+                                                               'name' => 'password',
+                                                               'type' => '19908'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi',
+                                                    '1' => 'rsi'
+                                                  },
+                                         'Return' => '1',
+                                         'ShortName' => 'set_password',
+                                         'Source' => 'proxy.cpp',
+                                         'SourceLine' => '56'
+                                       },
+                            '14638' => {
+                                         'Class' => '13932',
+                                         'Const' => 1,
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '36',
+                                         'MnglName' => '_ZNK4deep7network2v05proxy12get_passwordB5cxx11Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '30212'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rsi'
+                                                  },
+                                         'Return' => '6679',
+                                         'ShortName' => 'get_password',
+                                         'Source' => 'proxy.cpp',
+                                         'SourceLine' => '60'
+                                       },
+                            '22537' => {
+                                         'Class' => '13932',
+                                         'Constructor' => 1,
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '19',
+                                         'MnglName' => '_ZN4deep7network2v05proxyC2Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '22532'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi'
+                                                  },
+                                         'ShortName' => 'proxy'
+                                       },
+                            '22538' => {
+                                         'Class' => '13932',
+                                         'Constructor' => 1,
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '19',
+                                         'MnglName' => '_ZN4deep7network2v05proxyC1Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '22532'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi'
+                                                  },
+                                         'ShortName' => 'proxy'
+                                       },
+                            '23176' => {
+                                         'Class' => '13932',
+                                         'Destructor' => 1,
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '20',
+                                         'MnglName' => '_ZN4deep7network2v05proxyD2Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '22532'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi'
+                                                  },
+                                         'ShortName' => 'proxy'
+                                       },
+                            '24435' => {
+                                         'Class' => '13932',
+                                         'Constructor' => 1,
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '17',
+                                         'MnglName' => '_ZN4deep7network2v05proxyC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEjSA_SA_',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '22532'
+                                                             },
+                                                      '1' => {
+                                                               'name' => 'host',
+                                                               'type' => '19908'
+                                                             },
+                                                      '2' => {
+                                                               'name' => 'port',
+                                                               'type' => '13029'
+                                                             },
+                                                      '3' => {
+                                                               'name' => 'user',
+                                                               'type' => '19908'
+                                                             },
+                                                      '4' => {
+                                                               'name' => 'password',
+                                                               'type' => '19908'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi',
+                                                    '1' => 'rsi',
+                                                    '2' => 'rdx',
+                                                    '3' => 'rcx',
+                                                    '4' => 'r8'
+                                                  },
+                                         'ShortName' => 'proxy',
+                                         'Source' => 'proxy.cpp',
+                                         'SourceLine' => '13'
+                                       },
+                            '24436' => {
+                                         'Class' => '13932',
+                                         'Constructor' => 1,
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '17',
+                                         'MnglName' => '_ZN4deep7network2v05proxyC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEjSA_SA_',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '22532'
+                                                             },
+                                                      '1' => {
+                                                               'name' => 'host',
+                                                               'type' => '19908'
+                                                             },
+                                                      '2' => {
+                                                               'name' => 'port',
+                                                               'type' => '13029'
+                                                             },
+                                                      '3' => {
+                                                               'name' => 'user',
+                                                               'type' => '19908'
+                                                             },
+                                                      '4' => {
+                                                               'name' => 'password',
+                                                               'type' => '19908'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi',
+                                                    '1' => 'rsi',
+                                                    '2' => 'rdx',
+                                                    '3' => 'rcx',
+                                                    '4' => 'r8'
+                                                  },
+                                         'ShortName' => 'proxy',
+                                         'Source' => 'proxy.cpp',
+                                         'SourceLine' => '13'
+                                       },
+                            '26627' => {
+                                         'Class' => '13932',
+                                         'Constructor' => 1,
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '21',
+                                         'MnglName' => '_ZN4deep7network2v05proxyC2EOS2_',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '22532'
+                                                             },
+                                                      '1' => {
+                                                               'name' => 'p1',
+                                                               'type' => '26622'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi',
+                                                    '1' => 'rsi'
+                                                  },
+                                         'ShortName' => 'proxy'
+                                       },
+                            '26628' => {
+                                         'Class' => '13932',
+                                         'Constructor' => 1,
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '21',
+                                         'MnglName' => '_ZN4deep7network2v05proxyC1EOS2_',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '22532'
+                                                             },
+                                                      '1' => {
+                                                               'name' => 'p1',
+                                                               'type' => '26622'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi',
+                                                    '1' => 'rsi'
+                                                  },
+                                         'ShortName' => 'proxy'
+                                       },
+                            '31630' => {
+                                         'Class' => '13932',
+                                         'Constructor' => 1,
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '22',
+                                         'MnglName' => '_ZN4deep7network2v05proxyC2ERKS2_',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '22532'
+                                                             },
+                                                      '1' => {
+                                                               'name' => 'p1',
+                                                               'type' => '19996'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi',
+                                                    '1' => 'rsi'
+                                                  },
+                                         'ShortName' => 'proxy'
+                                       },
+                            '31631' => {
+                                         'Class' => '13932',
+                                         'Constructor' => 1,
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '22',
+                                         'MnglName' => '_ZN4deep7network2v05proxyC1ERKS2_',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '22532'
+                                                             },
+                                                      '1' => {
+                                                               'name' => 'p1',
+                                                               'type' => '19996'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi',
+                                                    '1' => 'rsi'
+                                                  },
+                                         'ShortName' => 'proxy'
+                                       },
+                            '35146' => {
+                                         'Class' => '13932',
+                                         'Destructor' => 1,
+                                         'Header' => 'proxy.hpp',
+                                         'Line' => '20',
+                                         'MnglName' => '_ZN4deep7network2v05proxyD1Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '22532'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi'
+                                                  },
+                                         'ShortName' => 'proxy'
+                                       },
+                            '6597' => {
+                                        'Class' => '63',
+                                        'Header' => 'basic_string.tcc',
+                                        'InLine' => 2,
+                                        'Line' => '210',
+                                        'MnglName' => '_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPcEEvT_S7_St20forward_iterator_tag',
+                                        'Param' => {
+                                                     '0' => {
+                                                              'name' => 'this',
+                                                              'type' => '20132'
+                                                            },
+                                                     '1' => {
+                                                              'name' => '__beg',
+                                                              'type' => '16176'
+                                                            },
+                                                     '2' => {
+                                                              'name' => '__end',
+                                                              'type' => '16176'
+                                                            },
+                                                     '3' => {
+                                                              'name' => 'p3',
+                                                              'offset' => '0',
+                                                              'type' => '7447'
+                                                            }
+                                                   },
+                                        'Private' => 1,
+                                        'Reg' => {
+                                                   '0' => 'rdi',
+                                                   '1' => 'rsi',
+                                                   '2' => 'rdx'
+                                                 },
+                                        'Return' => '1',
+                                        'ShortName' => '_M_construct<char*>',
+                                        'TParam' => {
+                                                      '0' => {
+                                                               'key' => '_FwdIterator',
+                                                               'type' => '16176'
+                                                             }
+                                                    }
+                                      }
+                          },
+          'SymbolVersion' => {},
+          'Symbols' => {
+                         'libdeep-network.so.0.3.2' => {
+                                                         '_ZN4deep7network2v05proxy12set_passwordERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE' => 1,
+                                                         '_ZN4deep7network2v05proxy8set_hostENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE' => 1,
+                                                         '_ZN4deep7network2v05proxy8set_portEj' => 1,
+                                                         '_ZN4deep7network2v05proxy8set_userERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE' => 1,
+                                                         '_ZN4deep7network2v05proxyC1EOS2_' => 1,
+                                                         '_ZN4deep7network2v05proxyC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEjSA_SA_' => 1,
+                                                         '_ZN4deep7network2v05proxyC1ERKS2_' => 1,
+                                                         '_ZN4deep7network2v05proxyC1Ev' => 1,
+                                                         '_ZN4deep7network2v05proxyC2EOS2_' => 1,
+                                                         '_ZN4deep7network2v05proxyC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEjSA_SA_' => 1,
+                                                         '_ZN4deep7network2v05proxyC2ERKS2_' => 1,
+                                                         '_ZN4deep7network2v05proxyC2Ev' => 1,
+                                                         '_ZN4deep7network2v05proxyD1Ev' => 1,
+                                                         '_ZN4deep7network2v05proxyD2Ev' => 1,
+                                                         '_ZN4deep7network2v05proxyaSEOS2_' => 1,
+                                                         '_ZN4deep7network2v05proxyaSERKS2_' => 1,
+                                                         '_ZNK4deep7network2v05proxy12get_passwordB5cxx11Ev' => 1,
+                                                         '_ZNK4deep7network2v05proxy8get_hostB5cxx11Ev' => 1,
+                                                         '_ZNK4deep7network2v05proxy8get_portEv' => 1,
+                                                         '_ZNK4deep7network2v05proxy8get_userB5cxx11Ev' => 1,
+                                                         '_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPcEEvT_S7_St20forward_iterator_tag' => 1,
+                                                         '_fini' => 1,
+                                                         '_init' => 1
+                                                       }
+                       },
+          'Target' => 'unix',
+          'TypeInfo' => {
+                          '1' => {
+                                   'Name' => 'void',
+                                   'Type' => 'Intrinsic'
+                                 },
+                          '10853' => {
+                                       'Header' => 'new_allocator.h',
+                                       'Line' => '58',
+                                       'Name' => '__gnu_cxx::new_allocator<char>',
+                                       'NameSpace' => '__gnu_cxx',
+                                       'Size' => '1',
+                                       'TParam' => {
+                                                     '0' => {
+                                                              'key' => '_Tp',
+                                                              'type' => '15341'
+                                                            }
+                                                   },
+                                       'Type' => 'Class'
+                                     },
+                          '11349' => {
+                                       'Base' => {
+                                                   '9221' => {
+                                                               'pos' => '0'
+                                                             }
+                                                 },
+                                       'Copied' => 1,
+                                       'Header' => 'alloc_traits.h',
+                                       'Line' => '95',
+                                       'Name' => 'struct __gnu_cxx::__alloc_traits<std::allocator<char> >',
+                                       'NameSpace' => '__gnu_cxx',
+                                       'Size' => '1',
+                                       'TParam' => {
+                                                     '0' => {
+                                                              'key' => '_Alloc',
+                                                              'type' => '8671'
+                                                            }
+                                                   },
+                                       'Type' => 'Struct'
+                                     },
+                          '11399' => {
+                                       'BaseType' => '9258',
+                                       'Header' => 'alloc_traits.h',
+                                       'Line' => '104',
+                                       'Name' => '__gnu_cxx::__alloc_traits<std::allocator<char> >::pointer',
+                                       'NameSpace' => '__gnu_cxx::__alloc_traits<std::allocator<char> >',
+                                       'Size' => '8',
+                                       'Type' => 'Typedef'
+                                     },
+                          '11421' => {
+                                       'BaseType' => '9294',
+                                       'Header' => 'alloc_traits.h',
+                                       'Line' => '106',
+                                       'Name' => '__gnu_cxx::__alloc_traits<std::allocator<char> >::size_type',
+                                       'NameSpace' => '__gnu_cxx::__alloc_traits<std::allocator<char> >',
+                                       'Size' => '8',
+                                       'Type' => 'Typedef'
+                                     },
+                          '12984' => {
+                                       'Name' => 'bool',
+                                       'Size' => '1',
+                                       'Type' => 'Intrinsic'
+                                     },
+                          '13008' => {
+                                       'Name' => 'unsigned long',
+                                       'Size' => '8',
+                                       'Type' => 'Intrinsic'
+                                     },
+                          '13015' => {
+                                       'Name' => 'unsigned char',
+                                       'Size' => '1',
+                                       'Type' => 'Intrinsic'
+                                     },
+                          '13029' => {
+                                       'Name' => 'unsigned int',
+                                       'Size' => '4',
+                                       'Type' => 'Intrinsic'
+                                     },
+                          '13135' => {
+                                       'Header' => 'pimpl.hpp',
+                                       'Line' => '19',
+                                       'Memb' => {
+                                                   '0' => {
+                                                            'name' => 'ptr_',
+                                                            'offset' => '0',
+                                                            'type' => '14680'
+                                                          },
+                                                   '1' => {
+                                                            'name' => 'storage_',
+                                                            'offset' => '0',
+                                                            'type' => '19914'
+                                                          }
+                                                 },
+                                       'Name' => 'union deep::core::v0::pimpl::detail::container_data_with_ptr<8ul, 8ul>',
+                                       'NameSpace' => 'deep::core::v0::pimpl::detail',
+                                       'Size' => '8',
+                                       'TParam' => {
+                                                     '0' => {
+                                                              'key' => 'Alignment',
+                                                              'type' => '13008',
+                                                              'val' => '8'
+                                                            },
+                                                     '1' => {
+                                                              'key' => 'Size',
+                                                              'type' => '13008',
+                                                              'val' => '8'
+                                                            }
+                                                   },
+                                       'Type' => 'Union'
+                                     },
+                          '13504' => {
+                                       'Header' => 'pimpl.hpp',
+                                       'Line' => '95',
+                                       'Memb' => {
+                                                   '0' => {
+                                                            'access' => 'private',
+                                                            'name' => 'data_',
+                                                            'offset' => '0',
+                                                            'type' => '13516'
+                                                          }
+                                                 },
+                                       'Name' => 'deep::core::v0::pimpl::container<deep::network::v0::proxy::data, 8ul, 8ul, true>',
+                                       'NameSpace' => 'deep::core::v0::pimpl',
+                                       'Size' => '8',
+                                       'TParam' => {
+                                                     '0' => {
+                                                              'key' => 'T',
+                                                              'type' => '13944'
+                                                            },
+                                                     '1' => {
+                                                              'key' => 'Size',
+                                                              'type' => '13008',
+                                                              'val' => '8'
+                                                            },
+                                                     '2' => {
+                                                              'key' => 'Alignment',
+                                                              'type' => '13008',
+                                                              'val' => '8'
+                                                            },
+                                                     '3' => {
+                                                              'key' => 'AllowDynamicAllocation',
+                                                              'type' => '12984',
+                                                              'val' => '1'
+                                                            }
+                                                   },
+                                       'Type' => 'Class'
+                                     },
+                          '13516' => {
+                                       'BaseType' => '9811',
+                                       'Header' => 'pimpl.hpp',
+                                       'Line' => '102',
+                                       'Name' => 'deep::core::v0::pimpl::container<deep::network::v0::proxy::data, 8ul, 8ul, true>::data_type',
+                                       'NameSpace' => 'deep::core::v0::pimpl::container<deep::network::v0::proxy::data, 8ul, 8ul, true>',
+                                       'Private' => 1,
+                                       'Size' => '8',
+                                       'Type' => 'Typedef'
+                                     },
+                          '13932' => {
+                                       'Header' => 'proxy.hpp',
+                                       'Line' => '14',
+                                       'Memb' => {
+                                                   '0' => {
+                                                            'access' => 'private',
+                                                            'name' => 'impl_',
+                                                            'offset' => '0',
+                                                            'type' => '13504'
+                                                          }
+                                                 },
+                                       'Name' => 'deep::network::v0::proxy',
+                                       'NameSpace' => 'deep::network::v0',
+                                       'Size' => '8',
+                                       'Type' => 'Class'
+                                     },
+                          '13944' => {
+                                       'Line' => '3',
+                                       'Memb' => {
+                                                   '0' => {
+                                                            'name' => 'host_',
+                                                            'offset' => '0',
+                                                            'type' => '6679'
+                                                          },
+                                                   '1' => {
+                                                            'name' => 'port_',
+                                                            'offset' => '32',
+                                                            'type' => '13029'
+                                                          },
+                                                   '2' => {
+                                                            'name' => 'user_',
+                                                            'offset' => '40',
+                                                            'type' => '6679'
+                                                          },
+                                                   '3' => {
+                                                            'name' => 'password_',
+                                                            'offset' => '72',
+                                                            'type' => '6679'
+                                                          }
+                                                 },
+                                       'Name' => 'struct deep::network::v0::proxy::data',
+                                       'NameSpace' => 'deep::network::v0::proxy',
+                                       'Private' => 1,
+                                       'Size' => '104',
+                                       'Source' => 'proxy.cpp',
+                                       'Type' => 'Struct'
+                                     },
+                          '14665' => {
+                                       'BaseType' => '13932',
+                                       'Name' => 'deep::network::v0::proxy const',
+                                       'Size' => '8',
+                                       'Type' => 'Const'
+                                     },
+                          '14680' => {
+                                       'BaseType' => '1',
+                                       'Name' => 'void*',
+                                       'Size' => '8',
+                                       'Type' => 'Pointer'
+                                     },
+                          '15341' => {
+                                       'Name' => 'char',
+                                       'Size' => '1',
+                                       'Type' => 'Intrinsic'
+                                     },
+                          '16176' => {
+                                       'BaseType' => '15341',
+                                       'Name' => 'char*',
+                                       'Size' => '8',
+                                       'Type' => 'Pointer'
+                                     },
+                          '165' => {
+                                     'BaseType' => '11399',
+                                     'Header' => 'basic_string.h',
+                                     'Line' => '86',
+                                     'Name' => 'std::__cxx11::basic_string<char>::pointer',
+                                     'NameSpace' => 'std::__cxx11::basic_string<char>',
+                                     'Size' => '8',
+                                     'Type' => 'Typedef'
+                                   },
+                          '196' => {
+                                     'Header' => 'basic_string.h',
+                                     'Line' => '120',
+                                     'Memb' => {
+                                                 '0' => {
+                                                          'name' => '_M_local_buf',
+                                                          'offset' => '0',
+                                                          'type' => '19832'
+                                                        },
+                                                 '1' => {
+                                                          'name' => '_M_allocated_capacity',
+                                                          'offset' => '0',
+                                                          'type' => '227'
+                                                        }
+                                               },
+                                     'Name' => 'std::__cxx11::basic_string<char>::anon-union-basic_string.h-120',
+                                     'NameSpace' => 'std::__cxx11::basic_string<char>',
+                                     'Private' => 1,
+                                     'Size' => '16',
+                                     'Type' => 'Union'
+                                   },
+                          '19832' => {
+                                       'BaseType' => '15341',
+                                       'Name' => 'char[16]',
+                                       'Size' => '16',
+                                       'Type' => 'Array'
+                                     },
+                          '19848' => {
+                                       'BaseType' => '63',
+                                       'Name' => 'std::__cxx11::basic_string<char>*',
+                                       'Size' => '8',
+                                       'Type' => 'Pointer'
+                                     },
+                          '19854' => {
+                                       'BaseType' => '6674',
+                                       'Name' => 'std::__cxx11::basic_string<char>const*',
+                                       'Size' => '8',
+                                       'Type' => 'Pointer'
+                                     },
+                          '19908' => {
+                                       'BaseType' => '6690',
+                                       'Name' => 'std::__cxx11::string const&',
+                                       'Size' => '8',
+                                       'Type' => 'Ref'
+                                     },
+                          '19914' => {
+                                       'BaseType' => '13015',
+                                       'Name' => 'unsigned char[8]',
+                                       'Size' => '8',
+                                       'Type' => 'Array'
+                                     },
+                          '19984' => {
+                                       'BaseType' => '13932',
+                                       'Name' => 'deep::network::v0::proxy*',
+                                       'Size' => '8',
+                                       'Type' => 'Pointer'
+                                     },
+                          '19990' => {
+                                       'BaseType' => '13932',
+                                       'Name' => 'deep::network::v0::proxy&&',
+                                       'Size' => '8',
+                                       'Type' => 'RvalueRef'
+                                     },
+                          '19996' => {
+                                       'BaseType' => '14665',
+                                       'Name' => 'deep::network::v0::proxy const&',
+                                       'Size' => '8',
+                                       'Type' => 'Ref'
+                                     },
+                          '20002' => {
+                                       'BaseType' => '13932',
+                                       'Name' => 'deep::network::v0::proxy&',
+                                       'Size' => '8',
+                                       'Type' => 'Ref'
+                                     },
+                          '20008' => {
+                                       'BaseType' => '14665',
+                                       'Name' => 'deep::network::v0::proxy const*',
+                                       'Size' => '8',
+                                       'Type' => 'Pointer'
+                                     },
+                          '20132' => {
+                                       'BaseType' => '19848',
+                                       'Name' => 'std::__cxx11::basic_string<char>*const',
+                                       'Size' => '8',
+                                       'Type' => 'Const'
+                                     },
+                          '20209' => {
+                                       'BaseType' => '19854',
+                                       'Name' => 'std::__cxx11::basic_string<char>const*const',
+                                       'Size' => '8',
+                                       'Type' => 'Const'
+                                     },
+                          '22532' => {
+                                       'BaseType' => '19984',
+                                       'Name' => 'deep::network::v0::proxy*const',
+                                       'Size' => '8',
+                                       'Type' => 'Const'
+                                     },
+                          '227' => {
+                                     'BaseType' => '11421',
+                                     'Header' => 'basic_string.h',
+                                     'Line' => '82',
+                                     'Name' => 'std::__cxx11::basic_string<char>::size_type',
+                                     'NameSpace' => 'std::__cxx11::basic_string<char>',
+                                     'Size' => '8',
+                                     'Type' => 'Typedef'
+                                   },
+                          '26622' => {
+                                       'BaseType' => '19990',
+                                       'Name' => 'deep::network::v0::proxy&&const',
+                                       'Size' => '8',
+                                       'Type' => 'Const'
+                                     },
+                          '30212' => {
+                                       'BaseType' => '20008',
+                                       'Name' => 'deep::network::v0::proxy const*const',
+                                       'Size' => '8',
+                                       'Type' => 'Const'
+                                     },
+                          '63' => {
+                                    'Header' => 'basic_string.h',
+                                    'Line' => '71',
+                                    'Memb' => {
+                                                '0' => {
+                                                         'access' => 'private',
+                                                         'name' => '_M_dataplus',
+                                                         'offset' => '0',
+                                                         'type' => '75'
+                                                       },
+                                                '1' => {
+                                                         'access' => 'private',
+                                                         'name' => '_M_string_length',
+                                                         'offset' => '8',
+                                                         'type' => '227'
+                                                       },
+                                                '2' => {
+                                                         'access' => 'private',
+                                                         'name' => 'unnamed0',
+                                                         'offset' => '16',
+                                                         'type' => '196'
+                                                       }
+                                              },
+                                    'Name' => 'std::__cxx11::basic_string<char>',
+                                    'NameSpace' => 'std::__cxx11',
+                                    'Size' => '32',
+                                    'TParam' => {
+                                                  '0' => {
+                                                           'key' => '_CharT',
+                                                           'type' => '15341'
+                                                         }
+                                                },
+                                    'Type' => 'Class'
+                                  },
+                          '6674' => {
+                                      'BaseType' => '63',
+                                      'Name' => 'std::__cxx11::basic_string<char>const',
+                                      'Size' => '32',
+                                      'Type' => 'Const'
+                                    },
+                          '6679' => {
+                                      'BaseType' => '63',
+                                      'Header' => 'stringfwd.h',
+                                      'Line' => '74',
+                                      'Name' => 'std::__cxx11::string',
+                                      'NameSpace' => 'std::__cxx11',
+                                      'Size' => '32',
+                                      'Type' => 'Typedef'
+                                    },
+                          '6690' => {
+                                      'BaseType' => '6679',
+                                      'Name' => 'std::__cxx11::string const',
+                                      'Size' => '32',
+                                      'Type' => 'Const'
+                                    },
+                          '7439' => {
+                                      'Header' => 'stl_iterator_base_types.h',
+                                      'Line' => '89',
+                                      'Name' => 'struct std::input_iterator_tag',
+                                      'NameSpace' => 'std',
+                                      'Size' => '1',
+                                      'Type' => 'Struct'
+                                    },
+                          '7447' => {
+                                      'Base' => {
+                                                  '7439' => {
+                                                              'pos' => '0'
+                                                            }
+                                                },
+                                      'Header' => 'stl_iterator_base_types.h',
+                                      'Line' => '95',
+                                      'Name' => 'struct std::forward_iterator_tag',
+                                      'NameSpace' => 'std',
+                                      'Size' => '1',
+                                      'Type' => 'Struct'
+                                    },
+                          '75' => {
+                                    'Base' => {
+                                                '8671' => {
+                                                            'pos' => '0'
+                                                          }
+                                              },
+                                    'Header' => 'basic_string.h',
+                                    'Line' => '106',
+                                    'Memb' => {
+                                                '0' => {
+                                                         'name' => '_M_p',
+                                                         'offset' => '0',
+                                                         'type' => '165'
+                                                       }
+                                              },
+                                    'Name' => 'struct std::__cxx11::basic_string<char>::_Alloc_hider',
+                                    'NameSpace' => 'std::__cxx11::basic_string<char>',
+                                    'Private' => 1,
+                                    'Size' => '8',
+                                    'Type' => 'Struct'
+                                  },
+                          '8453' => {
+                                      'BaseType' => '13008',
+                                      'Header' => 'c++config.h',
+                                      'Line' => '196',
+                                      'Name' => 'std::size_t',
+                                      'NameSpace' => 'std',
+                                      'Size' => '8',
+                                      'Type' => 'Typedef'
+                                    },
+                          '8671' => {
+                                      'Base' => {
+                                                  '10853' => {
+                                                               'pos' => '0'
+                                                             }
+                                                },
+                                      'Header' => 'allocator.h',
+                                      'Line' => '92',
+                                      'Name' => 'std::allocator<char>',
+                                      'NameSpace' => 'std',
+                                      'Size' => '1',
+                                      'TParam' => {
+                                                    '0' => {
+                                                             'name' => 'char'
+                                                           }
+                                                  },
+                                      'Type' => 'Class'
+                                    },
+                          '9221' => {
+                                      'Copied' => 1,
+                                      'Header' => 'alloc_traits.h',
+                                      'Line' => '442',
+                                      'Name' => 'struct std::allocator_traits<std::allocator<char> >',
+                                      'NameSpace' => 'std',
+                                      'Size' => '1',
+                                      'TParam' => {
+                                                    '0' => {
+                                                             'key' => '_Alloc',
+                                                             'type' => '8671'
+                                                           }
+                                                  },
+                                      'Type' => 'Struct'
+                                    },
+                          '9258' => {
+                                      'BaseType' => '16176',
+                                      'Header' => 'alloc_traits.h',
+                                      'Line' => '450',
+                                      'Name' => 'std::allocator_traits<std::allocator<char> >::pointer',
+                                      'NameSpace' => 'std::allocator_traits<std::allocator<char> >',
+                                      'Size' => '8',
+                                      'Type' => 'Typedef'
+                                    },
+                          '9294' => {
+                                      'BaseType' => '8453',
+                                      'Header' => 'alloc_traits.h',
+                                      'Line' => '465',
+                                      'Name' => 'std::allocator_traits<std::allocator<char> >::size_type',
+                                      'NameSpace' => 'std::allocator_traits<std::allocator<char> >',
+                                      'Size' => '8',
+                                      'Type' => 'Typedef'
+                                    },
+                          '9785' => {
+                                      'Header' => 'type_traits',
+                                      'Line' => '2113',
+                                      'Name' => 'struct std::conditional<true, deep::core::v0::pimpl::detail::container_data_with_ptr<8ul, 8ul>, deep::core::v0::pimpl::detail::container_data_without_ptr<8ul, 8ul> >',
+                                      'NameSpace' => 'std',
+                                      'Size' => '1',
+                                      'TParam' => {
+                                                    '0' => {
+                                                             'name' => 'true'
+                                                           },
+                                                    '1' => {
+                                                             'type' => '13135'
+                                                           },
+                                                    '2' => {
+                                                             'name' => 'deep::core::v0::pimpl::detail::container_data_without_ptr<8ul, 8ul>'
+                                                           }
+                                                  },
+                                      'Type' => 'Struct'
+                                    },
+                          '9798' => {
+                                      'BaseType' => '13135',
+                                      'Header' => 'type_traits',
+                                      'Line' => '2114',
+                                      'Name' => 'std::conditional<true, deep::core::v0::pimpl::detail::container_data_with_ptr<8ul, 8ul>, deep::core::v0::pimpl::detail::container_data_without_ptr<8ul, 8ul> >::type',
+                                      'NameSpace' => 'std::conditional<true, deep::core::v0::pimpl::detail::container_data_with_ptr<8ul, 8ul>, deep::core::v0::pimpl::detail::container_data_without_ptr<8ul, 8ul> >',
+                                      'Size' => '8',
+                                      'Type' => 'Typedef'
+                                    },
+                          '9811' => {
+                                      'BaseType' => '9798',
+                                      'Header' => 'type_traits',
+                                      'Line' => '2392',
+                                      'Name' => 'std::conditional_t',
+                                      'NameSpace' => 'std',
+                                      'Size' => '8',
+                                      'Type' => 'Typedef'
+                                    }
+                        },
+          'UndefinedSymbols' => {
+                                  'libdeep-network.so.0.3.2' => {
+                                                                  '_ITM_deregisterTMCloneTable' => 0,
+                                                                  '_ITM_registerTMCloneTable' => 0,
+                                                                  '_Jv_RegisterClasses' => 0,
+                                                                  '_Unwind_Resume@GCC_3.0' => 0,
+                                                                  '_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4swapERS4_@GLIBCXX_3.4.21' => 0,
+                                                                  '_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_@GLIBCXX_3.4.21' => 0,
+                                                                  '_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm@GLIBCXX_3.4.21' => 0,
+                                                                  '_ZSt19__throw_logic_errorPKc@GLIBCXX_3.4' => 0,
+                                                                  '_ZdlPv@GLIBCXX_3.4' => 0,
+                                                                  '_ZdlPvm@CXXABI_1.3.9' => 0,
+                                                                  '_Znwm@GLIBCXX_3.4' => 0,
+                                                                  '__cxa_finalize@GLIBC_2.2.5' => 0,
+                                                                  '__gmon_start__' => 0,
+                                                                  '__gxx_personality_v0@CXXABI_1.3' => 0,
+                                                                  '__stack_chk_fail@GLIBC_2.4' => 0,
+                                                                  'memcpy@GLIBC_2.14' => 0
+                                                                }
+                                },
+          'WordSize' => '8'
+        };
