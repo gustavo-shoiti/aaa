@@ -2,18 +2,18 @@
     "source-package-name": "deep-base-src",
     "releases": [
         {
+            "version": "0.3.2",
+            "date": 1566933794,
+            "changes": [
+                "Corrigir convers\u00e3o de tipos na deep::core::optional",
+                "Adicionar suporte ao deep::core::string_view no conversor de valores"
+            ]
+        },
+        {
             "version": "0.3.1",
             "date": 1556823131,
             "changes": [
                 "New upstream version"
-            ]
-        },
-        {
-            "version": "0.3.2",
-            "date": 1566933794,
-            "changes": [
-                "Corrigir conversão de tipos na deep::core::optional",
-                "Adicionar suporte ao deep::core::string_view no conversor de valores"
             ]
         }
     ]
