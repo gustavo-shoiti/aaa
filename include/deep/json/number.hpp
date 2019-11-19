@@ -11,7 +11,7 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 
 class DEEPBASE_JSON_VISIBILITY_CLASS number
 {
-    template <typename T, typename R> using enable_numeric_convertion = std::enable_if_t<std::is_integral<T>::value && !std::is_same<bool, deep::core::remove_cvref_t<T>>::value, R>;
+    template <typename T, typename R> using enable_numeric_convertion = std::enable_if_t<std::is_integral<deep::core::remove_cvref_t<T>>::value && !std::is_same<bool, deep::core::remove_cvref_t<T>>::value, R>;
 
 public:
     number();

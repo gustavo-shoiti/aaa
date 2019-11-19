@@ -1,10 +1,10 @@
 include:
   - project: 'desenvolvimento/tools/gitlab-ci-templates'
-    ref: 'fbc232803d4b32450ee8d30b379b5b23cb6a9798'
+    ref: '94b491786694479d96812d98932896319c2c0c74'
     file: 'packaging.yml'
 
 variables:
-  DEEP_CITEMPLATES_PACKAGINGREF: '471a002643cd81048343afdeb6dde40c6dfc56d3'
+  DEEP_CITEMPLATES_PACKAGINGREF: '50b5259d3bf2a640e56e56e941a0bd3445e0b791'
 
 stages:
   - build
