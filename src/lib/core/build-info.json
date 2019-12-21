@@ -15,6 +15,7 @@
         "functional.hpp",
         "integral.hpp",
         "math.hpp",
+        "old_pimpl.hpp",
         "optional.hpp",
         "pimpl.hpp",
         "propagate_const.hpp",
