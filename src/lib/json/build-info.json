@@ -5,8 +5,8 @@
         "array.hpp",
         "boolean.hpp",
         "config.h",
+        "stdlib_conversions.hpp",
         "document.hpp",
-        "member.hpp",
         "null.hpp",
         "number.hpp",
         "object.hpp",
@@ -14,15 +14,19 @@
         "string.hpp",
         "value.hpp",
 
+        "detail/array_data.hpp",
+        "detail/boolean_data.hpp",
         "detail/load.hpp",
-        "detail/save.hpp"
+        "detail/number_data.hpp",
+        "detail/object_data.hpp",
+        "detail/save.hpp",
+        "detail/string_data.hpp",
+        "detail/value_data.hpp"
     ],
     "sources": [
         "array.cpp",
         "boolean.cpp",
         "document.cpp",
-        "member.cpp",
-        "null.cpp",
         "number.cpp",
         "object.cpp",
         "status_code.cpp",

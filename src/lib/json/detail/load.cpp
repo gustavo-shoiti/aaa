@@ -1,5 +1,11 @@
 #include "deep/json/detail/load.hpp"
 #include "deep/json/value.hpp"
+#include "deep/json/null.hpp"
+#include "deep/json/number.hpp"
+#include "deep/json/string.hpp"
+#include "deep/json/boolean.hpp"
+#include "deep/json/array.hpp"
+#include "deep/json/object.hpp"
 #include "deep/json/status_code.hpp"
 
 #include "rapidjson/istreamwrapper.h"
@@ -22,7 +28,7 @@ deep::json::array converter_array(const std::string &path, const rapidjson::Gene
             return {};
         }
 
-        a_rei.push_back(valor);
+        a_rei.append(valor);
     }
 
     return a_rei;
@@ -39,7 +45,7 @@ deep::json::object converter_object(const std::string &path, const rapidjson::Ge
             return {};
         }
 
-        obj.add(deep::json::member(it.name.GetString(), valor));
+        obj.set_value(it.name.GetString(), valor);
     }
 
     return obj;
@@ -88,7 +94,7 @@ deep::json::value converter_value(const std::string &path, const rapidjson::Gene
         return deep::json::string(value.GetString());
     }
 
-    rs.assign(deep::json::result_code::erro_interno_t(), path);
+    rs.assign(deep::json::result_code::unsupported_value_type_t(), path);
     return {};
 }
 

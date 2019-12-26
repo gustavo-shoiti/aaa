@@ -15,25 +15,33 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 class DEEPBASE_JSON_VISIBILITY_CLASS document
 {
 public:
-    document();
-    document(document &&other);
+    struct pimpl_allocator_type;
+
+    document() noexcept;
+    document(document &&other) noexcept;
     document(const document &other);
+    explicit document(deep::json::value &&v);
+    explicit document(const deep::json::value &v);
     ~document();
 
-    document(const deep::json::value &value);
+    void swap(document &other) noexcept;
 
     deep::json::value get_value() const;
-    void set_value(const deep::json::value &value);
+    void set_value(deep::json::value &&v);
+    void set_value(const deep::json::value &v);
 
     static document load(const deep::core::byte_array &data, deep::core::result::stack &rs);
     static deep::core::byte_array save(const document &doc, deep::core::result::stack &rs);
 
-    document& operator=(const document &other);
-    document& operator=(document &&other);
+    document &operator=(document &&other) noexcept;
+    document &operator=(const document &other);
 
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    DEEPBASE_JSON_VISIBILITY_HIDDEN friend inline void swap(deep::json::document &a, deep::json::document &b) noexcept {
+        a.swap(b);
+    }
+
+    deep::core::pimpl::storage<document> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END
