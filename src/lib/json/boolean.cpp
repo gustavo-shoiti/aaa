@@ -1,40 +1,80 @@
 #include "deep/json/boolean.hpp"
-#include "rapidjson/document.h"
+#include "deep/json/detail/boolean_data.hpp"
 
-struct DEEPBASE_JSON_VISIBILITY_HIDDEN deep::json::boolean::data
+#include "deep/core/utility.hpp"
+
+deep::json::boolean::boolean() noexcept(noexcept(deep::core::pimpl::construct_on(std::declval<deep::json::boolean *>(), nullptr)))
 {
-    bool bool_;
-};
+    deep::core::pimpl::construct_on(this, nullptr);
+}
 
-deep::json::boolean::boolean() = default;
-deep::json::boolean::boolean(deep::json::boolean &&) noexcept = default;
-deep::json::boolean::boolean(const deep::json::boolean &) = default;
-deep::json::boolean::~boolean() = default;
-
-void deep::json::boolean::set_bool(bool value)
+deep::json::boolean::boolean(deep::json::boolean &&other) noexcept
+    : boolean()
 {
-    this->impl_->bool_ = value;
+    this->swap(other);
+}
+
+deep::json::boolean::boolean(const deep::json::boolean &other)
+    : boolean()
+{
+    auto &other_d = deep::core::pimpl::get(&other);
+
+    if(other_d != nullptr)
+        deep::core::pimpl::get(this) = new deep::json::detail::boolean_data(*other_d);
+}
+
+deep::json::boolean::~boolean()
+{
+    {
+        auto &d = deep::core::pimpl::get(this);
+
+        if(d != nullptr) {
+            delete d.get();
+            d = nullptr;
+        }
+    }
+
+    deep::core::pimpl::destruct_on(this);
+}
+
+void deep::json::boolean::swap(deep::json::boolean &other) noexcept
+{
+    using std::swap;
+
+    swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
+}
+
+void deep::json::boolean::set_bool(bool b)
+{
+    auto &d = deep::core::pimpl::get(this);
+
+    if(d == nullptr && b)
+        d = new deep::json::detail::boolean_data;
+
+    if(d != nullptr)
+        d->b_ = b;
 }
 
 bool deep::json::boolean::get_bool() const noexcept
 {
-    return this->impl_->bool_;
+    auto &d = deep::core::pimpl::get(this);
+
+    return d != nullptr && d->b_;
 }
 
-/* explicit */ deep::json::boolean::operator bool()
+deep::json::boolean::operator bool() const noexcept
 {
-    return this->impl_->bool_;
+    return this->get_bool();
 }
 
-bool deep::json::boolean::operator==(const deep::json::boolean &other)
+deep::json::boolean &deep::json::boolean::operator=(deep::json::boolean &&other) noexcept
 {
-    return (this->impl_->bool_ == other.impl_->bool_);
+    deep::json::boolean(std::move(other)).swap(*this);
+    return *this;
 }
 
-bool deep::json::boolean::operator!=(const deep::json::boolean &other)
+deep::json::boolean &deep::json::boolean::operator=(const deep::json::boolean &other)
 {
-    return !(*this == other);
+    deep::json::boolean(other).swap(*this);
+    return *this;
 }
-
-deep::json::boolean& deep::json::boolean::operator=(const deep::json::boolean &other) = default;
-deep::json::boolean& deep::json::boolean::operator=(deep::json::boolean &&other) = default;

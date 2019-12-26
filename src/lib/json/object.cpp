@@ -1,321 +1,524 @@
 #include "deep/json/object.hpp"
+#include "deep/json/null.hpp"
+#include "deep/json/value.hpp"
+#include "deep/json/detail/object_data.hpp"
 
-struct deep::json::object::data
+struct DEEPBASE_JSON_VISIBILITY_HIDDEN deep::json::object_member::pimpl_allocator_type
 {
-    std::map<std::string, deep::core::double_linked_list<deep::json::member>::iterator> member_list_;
-    deep::core::double_linked_list<deep::json::member> member_;
-};
+    struct data_t {
+        deep::json::string name_;
+        deep::json::value value_;
+    };
 
-struct deep::json::object::iterator::data
-{
-    data() {}
-    data(deep::core::double_linked_list<deep::json::member>::iterator it) : it_(it) {}
-    deep::core::double_linked_list<deep::json::member>::iterator it_;
-};
+    template <typename NameType, typename ValueType>
+    static std::enable_if_t<
+               std::is_constructible<deep::json::string, NameType &&>::value && std::is_constructible<deep::json::value, ValueType &&>::value,
+               pimpl_allocator_type::data_t &
+           > construct(deep::json::object_member *om, NameType &&n, ValueType &&v) noexcept(std::is_nothrow_constructible<deep::json::string, NameType &&>::value &&
+                                                                                     std::is_nothrow_constructible<deep::json::value, ValueType &&>::value)
+    {
+        auto *p = new (static_cast<void *>(&om->storage_)) pimpl_allocator_type::data_t{std::forward<NameType>(n), std::forward<ValueType>(v)};
 
-struct deep::json::object::const_iterator::data
-{
-    data() {}
-    data(deep::core::double_linked_list<deep::json::member>::const_iterator it) : it_(it) {}
-    deep::core::double_linked_list<deep::json::member>::const_iterator it_;
-};
-
-deep::json::object::object() = default;
-deep::json::object::object(deep::json::object &&) = default;
-deep::json::object::object(const deep::json::object &other)
-{
-    for (const auto& member : other) {
-        this->add(member);
+        return *p;
     }
+
+    template <typename T>
+    static std::enable_if_t<
+               std::is_same<deep::core::remove_cvref_t<T>, pimpl_allocator_type::data_t>::value,
+               pimpl_allocator_type::data_t &
+           > construct(deep::json::object_member *om, T &&t) noexcept(std::is_nothrow_constructible<pimpl_allocator_type::data_t, T &&>::value)
+    {
+        auto *p = new (static_cast<void *>(&om->storage_)) pimpl_allocator_type::data_t(std::forward<T>(t));
+
+        return *p;
+    }
+
+    static void destruct(deep::json::object_member *om) noexcept(std::is_nothrow_destructible<pimpl_allocator_type::data_t>::value) {
+        pimpl_allocator_type::get(om).~data_t();
+    }
+
+    static pimpl_allocator_type::data_t &get(deep::json::object_member *om) noexcept {
+        return *reinterpret_cast<pimpl_allocator_type::data_t *>(&om->storage_);
+    }
+
+    static const pimpl_allocator_type::data_t &get(const deep::json::object_member *om) noexcept {
+        return *reinterpret_cast<const pimpl_allocator_type::data_t *>(&om->storage_);
+    }
+};
+
+struct DEEPBASE_JSON_VISIBILITY_HIDDEN deep::json::object::range_iterator::pimpl_allocator_type
+{
+    using private_type = deep::json::object_member *;
+
+    constexpr static auto &get_storage(deep::json::object::range_iterator *r) noexcept {
+        return r->impl_;
+    }
+
+    constexpr static const auto &get_storage(const deep::json::object::range_iterator *r) noexcept {
+        return r->impl_;
+    }
+};
+
+struct DEEPBASE_JSON_VISIBILITY_HIDDEN deep::json::object::range_const_iterator::pimpl_allocator_type
+{
+    using private_type = const deep::json::object_member *;
+
+    constexpr static auto &get_storage(deep::json::object::range_const_iterator *r) noexcept {
+        return r->impl_;
+    }
+
+    constexpr static const auto &get_storage(const deep::json::object::range_const_iterator *r) noexcept {
+        return r->impl_;
+    }
+};
+
+namespace {
+
+template <typename NameType, typename ValueType>
+deep::json::object_member &json_object_insert_member(deep::json::object *o, NameType &&name, ValueType &&value)
+{
+    auto &d = deep::core::pimpl::get(o);
+
+    if(d == nullptr)
+        d = new deep::json::detail::object_data;
+
+    auto m = d->find_member(name);
+
+    if(m != nullptr)
+        return *m;
+
+    auto it = d->members_.insert(d->members_.end(), deep::json::object_member(std::forward<NameType>(name), std::forward<ValueType>(value)));
+
+    d->index_map_[it->get_name()] = d->members_.size() - 1;
+
+    return *it;
 }
 
-deep::json::object::~object() = default;
+}
+
+/*** object member ***/
+deep::json::object_member::object_member(deep::json::string &&name, deep::json::value &&v)
+{
+    deep::core::pimpl::construct_on(this, std::move(name), std::move(v));
+}
+
+deep::json::object_member::object_member(const deep::json::string &name, deep::json::value &&v)
+{
+    deep::core::pimpl::construct_on(this, name, std::move(v));
+}
+
+deep::json::object_member::object_member(deep::json::string &&name, const deep::json::value &v)
+{
+    deep::core::pimpl::construct_on(this, std::move(name), v);
+}
+
+deep::json::object_member::object_member(const deep::json::string &name, const deep::json::value &v)
+{
+    deep::core::pimpl::construct_on(this, name, v);
+}
+
+deep::json::object_member::object_member(deep::json::object_member &&other) noexcept(noexcept(deep::core::pimpl::construct_on(std::declval<deep::json::object_member *>(), std::move(deep::core::pimpl::get(&other)))))
+{
+    deep::core::pimpl::construct_on(this, std::move(deep::core::pimpl::get(&other)));
+}
+
+deep::json::object_member::object_member(const deep::json::object_member &other)
+{
+    deep::core::pimpl::construct_on(this, deep::core::pimpl::get(&other));
+}
+
+deep::json::object_member::~object_member()
+{
+    deep::core::pimpl::destruct_on(this);
+}
+
+const deep::json::string &deep::json::object_member::get_name() const noexcept
+{
+    return deep::core::pimpl::get(this).name_;
+}
+
+deep::json::value &deep::json::object_member::get_value() & noexcept
+{
+    return deep::core::pimpl::get(this).value_;
+}
+
+deep::json::value &&deep::json::object_member::get_value() && noexcept
+{
+    return std::move(deep::core::pimpl::get(this).value_);
+}
+
+const deep::json::value &deep::json::object_member::get_value() const &noexcept
+{
+    return deep::core::pimpl::get(this).value_;
+}
+
+const deep::json::value &&deep::json::object_member::get_value() const && noexcept
+{
+    return std::move(deep::core::pimpl::get(this).value_);
+}
+
+void deep::json::object_member::set_value(deep::json::value &&v)
+{
+    deep::core::pimpl::get(this).value_ = std::move(v);
+}
+
+void deep::json::object_member::set_value(const deep::json::value &v)
+{
+    deep::core::pimpl::get(this).value_ = v;
+}
+
+deep::json::object_member &deep::json::object_member::operator=(deep::json::object_member &&other) noexcept(noexcept(deep::core::pimpl::get(std::declval<deep::json::object_member *>()) = std::move(deep::core::pimpl::get(&other))))
+{
+    deep::core::pimpl::get(this) = std::move(deep::core::pimpl::get(&other));
+    return *this;
+}
+
+deep::json::object_member &deep::json::object_member::operator=(const deep::json::object_member &other)
+{
+    deep::core::pimpl::get(this) = deep::core::pimpl::get(&other);
+    return *this;
+}
+
+/*** object ***/
+deep::json::object::object() noexcept(noexcept(deep::core::pimpl::construct_on(std::declval<deep::json::object *>(), nullptr)))
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+}
+
+deep::json::object::object(std::initializer_list<deep::json::object_member> ilist)
+    : object()
+{
+    for(auto &m : ilist)
+        this->set_value(m.get_name(), m.get_value());
+}
+
+deep::json::object::object(deep::json::object &&other) noexcept
+    : object()
+{
+    this->swap(other);
+}
+
+deep::json::object::object(const deep::json::object &other)
+    : object()
+{
+    auto &other_d = deep::core::pimpl::get(&other);
+
+    if(other_d != nullptr)
+        deep::core::pimpl::get(this) = new deep::json::detail::object_data(*other_d);
+}
+
+deep::json::object::~object()
+{
+    {
+        auto &d = deep::core::pimpl::get(this);
+
+        if(d != nullptr) {
+            delete d.get();
+            d = nullptr;
+        }
+    }
+
+    deep::core::pimpl::destruct_on(this);
+}
 
 void deep::json::object::swap(deep::json::object &other) noexcept
 {
-    this->impl_->member_.swap(other.impl_->member_);
-    this->impl_->member_list_.swap(other.impl_->member_list_);
+    using std::swap;
+
+    swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
 }
 
-bool deep::json::object::empty() const
+void deep::json::object::clear() noexcept
 {
-    return  this->impl_->member_list_.empty();
+    auto &d = deep::core::pimpl::get(this);
+
+    if(d != nullptr) {
+        d->index_map_.clear();
+        d->members_.clear();
+    }
 }
 
-size_t deep::json::object::size() const
+bool deep::json::object::is_empty() const noexcept
 {
-    return this->impl_->member_list_.size();
+    auto &d = deep::core::pimpl::get(this);
+
+    return d == nullptr || d->members_.empty();
 }
 
-deep::json::object::iterator deep::json::object::begin() noexcept
+std::size_t deep::json::object::get_size() const noexcept
 {
-    return deep::json::object::iterator(this->impl_->member_.begin());
+    auto &d = deep::core::pimpl::get(this);
+
+    if(d == nullptr)
+        return 0;
+
+    return d->members_.size();
 }
 
-deep::json::object::iterator deep::json::object::end() noexcept
+bool deep::json::object::contains(const deep::json::string &name) const
 {
-    return deep::json::object::iterator(this->impl_->member_.end());
+    auto &d = deep::core::pimpl::get(this);
+
+    return d != nullptr && d->find_member(name) != nullptr;
 }
 
-deep::json::object::const_iterator deep::json::object::begin() const noexcept
+deep::json::value deep::json::object::get_value(const deep::json::string &name) const
 {
-    return this->cbegin();
+    auto &d = deep::core::pimpl::get(this);
+
+    if(d == nullptr)
+        return deep::json::null();
+
+    auto m = d->find_member(name);
+
+    if(m == nullptr)
+        return deep::json::null();
+
+    return m->get_value();
 }
 
-deep::json::object::const_iterator deep::json::object::end() const noexcept
+void deep::json::object::set_value(deep::json::string &&name, deep::json::value &&v)
 {
-    return this->cend();
+    json_object_insert_member(this, std::move(name), std::move(v));
 }
 
-deep::json::object::const_iterator deep::json::object::cbegin() const noexcept
+void deep::json::object::set_value(deep::json::string &&name, const deep::json::value &v)
 {
-    return deep::json::object::const_iterator(this->impl_->member_.cbegin());
+    json_object_insert_member(this, std::move(name), v);
 }
 
-deep::json::object::const_iterator deep::json::object::cend() const noexcept
+void deep::json::object::set_value(const deep::json::string &name, deep::json::value &&v)
 {
-    return deep::json::object::const_iterator(this->impl_->member_.end());
+    json_object_insert_member(this, name, std::move(v));
 }
 
-deep::json::object::reverse_iterator deep::json::object::rbegin() noexcept
+void deep::json::object::set_value(const deep::json::string &name, const deep::json::value &v)
 {
-    return deep::json::object::reverse_iterator(this->end());
+    json_object_insert_member(this, name, v);
 }
 
-deep::json::object::reverse_iterator deep::json::object::rend() noexcept
+deep::json::object &deep::json::object::operator=(deep::json::object &&other) noexcept
 {
-    return deep::json::object::reverse_iterator(this->begin());
-}
-
-deep::json::object::const_reverse_iterator deep::json::object::rbegin() const noexcept
-{
-    return this->crbegin();
-}
-
-deep::json::object::const_reverse_iterator deep::json::object::rend() const noexcept
-{
-    return this->crend();
-}
-
-deep::json::object::const_reverse_iterator deep::json::object::crbegin() const noexcept
-{
-    return deep::json::object::const_reverse_iterator(this->cend());
-}
-
-deep::json::object::const_reverse_iterator deep::json::object::crend() const noexcept
-{
-    return deep::json::object::const_reverse_iterator(this->cbegin());
-}
-
-void deep::json::object::add(const deep::json::member &memb)
-{
-    this->impl_->member_list_.insert( {memb.get_name(), this->impl_->member_.insert(this->impl_->member_.end(), memb)} );
-}
-
-bool deep::json::object::has_member(const std::string &name) const
-{
-    return this->find(name) != this->end();
-}
-
-bool deep::json::object::has_member(const char* name) const
-{
-    return this->find(name) != this->end();
-}
-
-deep::json::object::iterator deep::json::object::find(const std::string &name)
-{
-    auto map = this->impl_->member_list_.find(name);
-
-    if (map == this->impl_->member_list_.end())
-        return this->end();
-
-    return deep::json::object_iterator(map->second);
-}
-
-deep::json::object::iterator deep::json::object::find(const char* name)
-{
-    auto map = this->impl_->member_list_.find(name);
-
-    if (map == this->impl_->member_list_.end())
-        return this->end();
-
-    return deep::json::object_iterator(map->second);
-}
-
-deep::json::object::const_iterator deep::json::object::find(const std::string &name) const
-{
-    auto map = this->impl_->member_list_.find(name);
-
-    if (map == this->impl_->member_list_.end())
-        return this->cend();
-
-    return deep::json::object_const_iterator(deep::core::double_linked_list<deep::json::member>::const_iterator(map->second));
-}
-
-deep::json::object::const_iterator deep::json::object::find(const char* name) const
-{
-    auto map = this->impl_->member_list_.find(name);
-
-    if (map == this->impl_->member_list_.end())
-        return this->cend();
-
-    return deep::json::object_const_iterator(deep::core::double_linked_list<deep::json::member>::const_iterator(map->second));
-}
-
-deep::json::object::reference deep::json::object::at(const std::string &value)
-{
-    return *this->impl_->member_list_.at(value);
-}
-
-deep::json::object::const_reference deep::json::object::at(const std::string &value) const
-{
-    return *this->impl_->member_list_.at(value);
-}
-
-deep::json::object::reference deep::json::object::operator[](const std::string &value)
-{
-    return *this->impl_->member_list_[value];
-}
-
-deep::json::object& deep::json::object::operator=(const deep::json::object &other) = default;
-deep::json::object& deep::json::object::operator=(deep::json::object &&other) = default;
-
-/*====================== ITERATOR ========================*/
-
-deep::json::object_iterator::object_iterator() noexcept
-{
-    this->impl_->it_ = deep::core::double_linked_list<deep::json::member>::iterator();
-}
-
-/* explicit */ deep::json::object_iterator::object_iterator(deep::json::object::iterator::data &&obj) noexcept
-{
-    this->impl_->it_ = std::move(obj.it_);
-}
-
-deep::json::object_iterator::object_iterator(deep::json::object_iterator &&) noexcept = default;
-deep::json::object_iterator::object_iterator(const deep::json::object_iterator &) noexcept = default;
-deep::json::object_iterator::~object_iterator() noexcept = default;
-
-deep::json::object_iterator &deep::json::object_iterator::operator++()
-{
-    ++this->impl_->it_;
+    deep::json::object(std::move(other)).swap(*this);
     return *this;
 }
 
-deep::json::object_iterator &deep::json::object_iterator::operator--()
+deep::json::object &deep::json::object::operator=(const deep::json::object &other)
 {
-    --this->impl_->it_;
+    deep::json::object(other).swap(*this);
     return *this;
 }
 
-deep::json::object_iterator deep::json::object_iterator::operator++(int)
+deep::json::value &deep::json::object::operator[](deep::json::string &&name) &
 {
-    deep::json::object_iterator it(*this);
-    ++(*this);
+    return json_object_insert_member(this, std::move(name), deep::json::null()).get_value();
+}
+
+deep::json::value &deep::json::object::operator[](const deep::json::string &name) &
+{
+    return json_object_insert_member(this, name, deep::json::null()).get_value();
+}
+
+deep::json::value &&deep::json::object::operator[](deep::json::string &&name) &&
+{
+    return std::move(json_object_insert_member(this, std::move(name), deep::json::null()).get_value());
+}
+
+deep::json::value &&deep::json::object::operator[](const deep::json::string &name) &&
+{
+    return std::move(json_object_insert_member(this, name, deep::json::null()).get_value());
+}
+
+deep::json::object::range_iterator deep::json::begin(deep::json::object &o) noexcept
+{
+    deep::json::object::range_iterator it;
+
+    if(!o.is_empty())
+        deep::core::pimpl::get(&it) = deep::core::pimpl::get(&o)->members_.data();
+
     return it;
 }
 
-deep::json::object_iterator deep::json::object_iterator::operator--(int)
+deep::json::object::range_iterator deep::json::end(deep::json::object &o) noexcept
 {
-    deep::json::object_iterator it(*this);
-    --(*this);
+    deep::json::object::range_iterator it;
+
+    if(!o.is_empty())
+        deep::core::pimpl::get(&it) = deep::core::pimpl::get(&o)->members_.data() + deep::core::pimpl::get(&o)->members_.size();
+
     return it;
 }
 
-bool deep::json::object_iterator::operator==(const deep::json::object_iterator &other)
+deep::json::object::range_const_iterator deep::json::begin(const deep::json::object &o) noexcept
 {
-    return (this->impl_->it_ == other.impl_->it_);
+    deep::json::object::range_const_iterator it;
+
+    if(!o.is_empty())
+        deep::core::pimpl::get(&it) = deep::core::pimpl::get(&o)->members_.data();
+
+    return it;
 }
 
-bool deep::json::object_iterator::operator!=(const deep::json::object_iterator &other)
+deep::json::object::range_const_iterator deep::json::end(const deep::json::object &o) noexcept
 {
-    return !(*this == other);
+    deep::json::object::range_const_iterator it;
+
+    if(!o.is_empty())
+        deep::core::pimpl::get(&it) = deep::core::pimpl::get(&o)->members_.data() + deep::core::pimpl::get(&o)->members_.size();
+
+    return it;
 }
 
-deep::json::object_iterator::const_reference deep::json::object_iterator::operator*() const
+/*** iterators ***/
+deep::json::object::range_iterator::range_iterator() noexcept(noexcept(deep::core::pimpl::construct_on(std::declval<deep::json::object::range_iterator *>(), nullptr)))
 {
-    return this->impl_->it_.operator*();
+    deep::core::pimpl::construct_on(this, nullptr);
 }
 
-deep::json::object_iterator::reference deep::json::object_iterator::operator*()
+deep::json::object::range_iterator::range_iterator(deep::json::object::range_iterator &&other) noexcept
+    : range_iterator()
 {
-    return this->impl_->it_.operator*();
+    this->swap(other);
 }
 
-deep::json::object_iterator::const_pointer deep::json::object_iterator::operator->() const
+deep::json::object::range_iterator::range_iterator(const deep::json::object::range_iterator &other)
 {
-    return this->impl_->it_.operator->();
+    deep::core::pimpl::construct_on(this, deep::core::pimpl::get(&other));
 }
 
-deep::json::object_iterator::pointer deep::json::object_iterator::operator->()
+deep::json::object::range_iterator::~range_iterator()
 {
-    return this->impl_->it_.operator->();
+    deep::core::pimpl::destruct_on(this);
 }
 
-deep::json::object_iterator& deep::json::object_iterator::operator=(const deep::json::object_iterator &other) = default;
-deep::json::object_iterator& deep::json::object_iterator::operator=(deep::json::object_iterator &&other) = default;
-
-/*====================== CONST_ITERATOR ========================*/
-
-deep::json::object_const_iterator::object_const_iterator() noexcept
+void deep::json::object::range_iterator::swap(deep::json::object::range_iterator &other) noexcept
 {
-    this->impl_->it_ = deep::core::double_linked_list<deep::json::member>::const_iterator();
+    using std::swap;
+
+    swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
 }
 
-/* explicit */ deep::json::object_const_iterator::object_const_iterator(deep::json::object_const_iterator::data &&obj) noexcept
+deep::json::object_member &deep::json::object::range_iterator::operator*()
 {
-    this->impl_->it_ = std::move(obj.it_);
+    return *deep::core::pimpl::get(this);
 }
 
-deep::json::object_const_iterator::object_const_iterator(deep::json::object_const_iterator &&) noexcept = default;
-deep::json::object_const_iterator::object_const_iterator(const deep::json::object_const_iterator &) noexcept = default;
-deep::json::object_const_iterator::~object_const_iterator() noexcept = default;
-
-deep::json::object_const_iterator &deep::json::object_const_iterator::operator++()
+const deep::json::object_member &deep::json::object::range_iterator::operator*() const
 {
-    ++this->impl_->it_;
+    return *deep::core::pimpl::get(this);
+}
+
+deep::json::object::range_iterator &deep::json::object::range_iterator::operator++()
+{
+    ++deep::core::pimpl::get(this);
     return *this;
 }
 
-deep::json::object_const_iterator &deep::json::object_const_iterator::operator--()
+bool deep::json::object::range_iterator::operator==(const deep::json::object::range_iterator &other) const noexcept
 {
-    --this->impl_->it_;
+    return deep::core::pimpl::get(this) == deep::core::pimpl::get(&other);
+}
+
+bool deep::json::object::range_iterator::operator==(const deep::json::object::range_const_iterator &other) const noexcept
+{
+    return deep::core::pimpl::get(this) == deep::core::pimpl::get(&other);
+}
+
+bool deep::json::object::range_iterator::operator!=(const deep::json::object::range_iterator &other) const noexcept
+{
+    return deep::core::pimpl::get(this) != deep::core::pimpl::get(&other);
+}
+
+bool deep::json::object::range_iterator::operator!=(const deep::json::object::range_const_iterator &other) const noexcept
+{
+    return deep::core::pimpl::get(this) != deep::core::pimpl::get(&other);
+}
+
+deep::json::object::range_iterator &deep::json::object::range_iterator::operator=(deep::json::object::range_iterator &&other) noexcept
+{
+    deep::json::object::range_iterator(std::move(other)).swap(*this);
     return *this;
 }
 
-deep::json::object_const_iterator deep::json::object_const_iterator::operator++(int)
+deep::json::object::range_iterator &deep::json::object::range_iterator::operator=(const deep::json::object::range_iterator &other)
 {
-    deep::json::object_const_iterator it(*this);
-    ++(*this);
-    return it;
+    deep::json::object::range_iterator(other).swap(*this);
+    return *this;
 }
 
-deep::json::object_const_iterator deep::json::object_const_iterator::operator--(int)
+/*** const_iterator ***/
+deep::json::object::range_const_iterator::range_const_iterator() noexcept(noexcept(deep::core::pimpl::construct_on(std::declval<deep::json::object::range_const_iterator *>(), nullptr)))
 {
-    deep::json::object_const_iterator it(*this);
-    --(*this);
-    return it;
+    deep::core::pimpl::construct_on(this, nullptr);
 }
 
-bool deep::json::object_const_iterator::operator==(const deep::json::object_const_iterator &other)
+deep::json::object::range_const_iterator::range_const_iterator(deep::json::object::range_const_iterator &&other) noexcept
+    : range_const_iterator()
 {
-    return (this->impl_->it_ == other.impl_->it_);
+    this->swap(other);
 }
 
-bool deep::json::object_const_iterator::operator!=(const deep::json::object_const_iterator &other)
+deep::json::object::range_const_iterator::range_const_iterator(const deep::json::object::range_const_iterator &other)
 {
-    return !(*this == other);
+    deep::core::pimpl::construct_on(this, deep::core::pimpl::get(&other));
 }
 
-deep::json::object_const_iterator::reference deep::json::object_const_iterator::operator*() const
+deep::json::object::range_const_iterator::range_const_iterator(const deep::json::object::range_iterator &other)
 {
-    return *this->impl_->it_;
+    deep::core::pimpl::construct_on(this, deep::core::pimpl::get(&other));
 }
 
-deep::json::object_const_iterator::pointer deep::json::object_const_iterator::operator->() const
+deep::json::object::range_const_iterator::~range_const_iterator()
 {
-    return this->impl_->it_.operator->();
+    deep::core::pimpl::destruct_on(this);
 }
 
-deep::json::object_const_iterator& deep::json::object_const_iterator::operator=(const deep::json::object_const_iterator &other) = default;
-deep::json::object_const_iterator& deep::json::object_const_iterator::operator=(deep::json::object_const_iterator &&other) = default;
+void deep::json::object::range_const_iterator::swap(deep::json::object::range_const_iterator &other) noexcept
+{
+    using std::swap;
+
+    swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
+}
+
+const deep::json::object_member &deep::json::object::range_const_iterator::operator*() const
+{
+    return *deep::core::pimpl::get(this);
+}
+
+deep::json::object::range_const_iterator &deep::json::object::range_const_iterator::operator++()
+{
+    ++deep::core::pimpl::get(this);
+    return *this;
+}
+
+bool deep::json::object::range_const_iterator::operator==(const deep::json::object::range_const_iterator &other) const noexcept
+{
+    return deep::core::pimpl::get(this) == deep::core::pimpl::get(&other);
+}
+
+bool deep::json::object::range_const_iterator::operator==(const deep::json::object::range_iterator &other) const noexcept
+{
+    return deep::core::pimpl::get(this) == deep::core::pimpl::get(&other);
+}
+
+bool deep::json::object::range_const_iterator::operator!=(const deep::json::object::range_const_iterator &other) const noexcept
+{
+    return deep::core::pimpl::get(this) != deep::core::pimpl::get(&other);
+}
+
+bool deep::json::object::range_const_iterator::operator!=(const deep::json::object::range_iterator &other) const noexcept
+{
+    return deep::core::pimpl::get(this) != deep::core::pimpl::get(&other);
+}
+
+deep::json::object::range_const_iterator &deep::json::object::range_const_iterator::operator=(deep::json::object::range_const_iterator &&other) noexcept
+{
+    deep::json::object::range_const_iterator(std::move(other)).swap(*this);
+    return *this;
+}
+
+deep::json::object::range_const_iterator &deep::json::object::range_const_iterator::operator=(const deep::json::object::range_const_iterator &other)
+{
+    deep::json::object::range_const_iterator(other).swap(*this);
+    return *this;
+}

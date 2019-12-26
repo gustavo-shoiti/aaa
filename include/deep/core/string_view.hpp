@@ -327,99 +327,39 @@ public:
     }
 
 private:
+    DEEPBASE_CORE_VISIBILITY_HIDDEN friend inline bool operator==(deep::core::string_view lhs, deep::core::string_view rhs) noexcept
+    {
+        return (lhs.compare(rhs) == 0);
+    }
+
+    DEEPBASE_CORE_VISIBILITY_HIDDEN friend inline bool operator!=(deep::core::string_view lhs, deep::core::string_view rhs) noexcept
+    {
+        return !(lhs == rhs);
+    }
+
+    DEEPBASE_CORE_VISIBILITY_HIDDEN friend inline bool operator>(deep::core::string_view lhs, deep::core::string_view rhs) noexcept
+    {
+        return (lhs.compare(rhs) > 0);
+    }
+
+    DEEPBASE_CORE_VISIBILITY_HIDDEN friend inline bool operator<(deep::core::string_view lhs, deep::core::string_view rhs) noexcept
+    {
+        return (lhs.compare(rhs) < 0);
+    }
+
+    DEEPBASE_CORE_VISIBILITY_HIDDEN friend inline bool operator>=(deep::core::string_view lhs, deep::core::string_view rhs) noexcept
+    {
+        return !(lhs < rhs);
+    }
+
+    DEEPBASE_CORE_VISIBILITY_HIDDEN friend inline bool operator<=(deep::core::string_view lhs, deep::core::string_view rhs) noexcept
+    {
+        return !(lhs > rhs);
+    }
+
     string_view::const_pointer data_;
     string_view::size_type size_;
 };
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator==(deep::core::string_view lhs, deep::core::string_view rhs) noexcept
-{
-    return (lhs.compare(rhs) == 0);
-}
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator==(deep::core::string_view lhs, const char *c) noexcept
-{
-    return (lhs.compare(c) == 0);
-}
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator==(const char *c, deep::core::string_view rhs) noexcept
-{
-    return (rhs.compare(c) == 0);
-}
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator!=(deep::core::string_view lhs, deep::core::string_view rhs) noexcept
-{
-    return !(lhs == rhs);
-}
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator!=(deep::core::string_view lhs, const char *c) noexcept
-{
-    return !(lhs == c);
-}
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator!=(const char *c, deep::core::string_view rhs) noexcept
-{
-    return !(c == rhs);
-}
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator>(deep::core::string_view lhs, deep::core::string_view rhs) noexcept
-{
-    return (lhs.compare(rhs) > 0);
-}
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator>(deep::core::string_view lhs, const char *c) noexcept
-{
-    return (lhs.compare(c) > 0);
-}
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator>(const char *c, deep::core::string_view rhs) noexcept
-{
-    return (rhs.compare(c) < 0);
-}
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator<(deep::core::string_view lhs, deep::core::string_view rhs) noexcept
-{
-    return (lhs.compare(rhs) < 0);
-}
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator<(deep::core::string_view lhs, const char *c) noexcept
-{
-    return (lhs.compare(c) < 0);
-}
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator<(const char *c, deep::core::string_view rhs) noexcept
-{
-    return (rhs.compare(c) > 0);
-}
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator>=(deep::core::string_view lhs, deep::core::string_view rhs) noexcept
-{
-    return !(lhs < rhs);
-}
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator>=(deep::core::string_view lhs, const char *c) noexcept
-{
-    return !(lhs < c);
-}
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator>=(const char *c, deep::core::string_view rhs) noexcept
-{
-    return !(c < rhs);
-}
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator<=(deep::core::string_view lhs, deep::core::string_view rhs) noexcept
-{
-    return !(lhs > rhs);
-}
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator<=(deep::core::string_view lhs, const char *c) noexcept
-{
-    return !(lhs > c);
-}
-
-DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator<=(const char *c, deep::core::string_view rhs) noexcept
-{
-    return !(c > rhs);
-}
 
 } /* core */
 } /* deep */

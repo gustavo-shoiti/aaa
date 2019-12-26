@@ -1,37 +1,86 @@
 #include "deep/json/document.hpp"
-#include "deep/json/status_code.hpp"
-
 #include "deep/json/detail/load.hpp"
 #include "deep/json/detail/save.hpp"
 
-#include "deep/core/variant.hpp"
-
-struct DEEPBASE_JSON_VISIBILITY_HIDDEN deep::json::document::data
+struct DEEPBASE_JSON_VISIBILITY_HIDDEN deep::json::document::pimpl_allocator_type
 {
-    deep::json::value value_;
+    using private_type = deep::json::value;
+
+    constexpr static auto &get_storage(deep::json::document *doc) noexcept {
+        return doc->impl_;
+    }
+
+    constexpr static const auto &get_storage(const deep::json::document *doc) noexcept {
+        return doc->impl_;
+    }
 };
 
-deep::json::document::document()
+deep::json::document::document() noexcept(noexcept(deep::core::pimpl::construct_on(std::declval<deep::json::document *>())))
 {
+    deep::core::pimpl::construct_on(this);
 }
 
-deep::json::document::document(deep::json::document &&) = default;
-deep::json::document::document(const deep::json::document &) = default;
-deep::json::document::~document() = default;
-
-deep::json::document::document(const deep::json::value &value)
+deep::json::document::document(deep::json::document &&other) noexcept
+    : document()
 {
-    this->impl_->value_ = value;
+    this->swap(other);
+}
+
+deep::json::document::document(const deep::json::document &other)
+    : document()
+{
+    deep::core::pimpl::get(this) = deep::core::pimpl::get(&other);
+}
+
+deep::json::document::document(deep::json::value &&v)
+    : document()
+{
+    this->set_value(std::move(v));
+}
+
+deep::json::document::document(const deep::json::value &v)
+    : document()
+{
+    this->set_value(v);
+}
+
+deep::json::document::~document()
+{
+    deep::core::pimpl::destruct_on(this);
+}
+
+void deep::json::document::swap(deep::json::document &other) noexcept
+{
+    using std::swap;
+
+    swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
 }
 
 deep::json::value deep::json::document::get_value() const
 {
-    return this->impl_->value_;
+    return deep::core::pimpl::get(this);
 }
 
-void deep::json::document::set_value(const deep::json::value &value)
+void deep::json::document::set_value(deep::json::value &&v)
 {
-    this->impl_->value_ = value;
+    deep::core::pimpl::get(this) = std::move(v);
+}
+
+void deep::json::document::set_value(const deep::json::value &v)
+{
+    deep::core::pimpl::get(this) = v;
+}
+
+deep::json::document &deep::json::document::operator=(deep::json::document &&other) noexcept
+{
+    deep::json::document(std::move(other)).swap(*this);
+    return *this;
+}
+
+deep::json::document &deep::json::document::operator=(const deep::json::document &other)
+{
+    deep::json::document(other).swap(*this);
+    return *this;
 }
 
 /* static */ deep::json::document deep::json::document::load(const deep::core::byte_array &data, deep::core::result::stack &rs)
@@ -43,6 +92,3 @@ void deep::json::document::set_value(const deep::json::value &value)
 {
     return deep::json::detail::save_document(doc, rs);
 }
-
-deep::json::document& deep::json::document::operator=(const deep::json::document &other) = default;
-deep::json::document& deep::json::document::operator=(deep::json::document &&other) = default;

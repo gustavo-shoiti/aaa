@@ -4,8 +4,12 @@
     "sources": [
         "main.cpp",
         "array.cpp",
-        "load.cpp",
-        "object.cpp"
+        "boolean.cpp",
+        "document.cpp",
+        "number.cpp",
+        "object.cpp",
+        "string.cpp",
+        "value.cpp"
     ],
     "cmake_append": [
         "target_link_libraries(\"@SGBSYS_TARGET_NAME@\" deep::json deep::core)"

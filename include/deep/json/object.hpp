@@ -2,164 +2,207 @@
 #define DEEP_JSON_OBJECT_HPP_INCLUDED
 
 #include "deep/json/config.h"
-#include "deep/json/member.hpp"
+#include "deep/json/string.hpp"
+#include "deep/json/stdlib_conversions.hpp"
 
-#include "deep/core/double_linked_list.hpp"
 #include "deep/core/pimpl.hpp"
-
-#include <string>
-#include <map>
 
 namespace deep {
 namespace json {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 
-class DEEPBASE_JSON_VISIBILITY_CLASS object_iterator
+class value;
+
+class DEEPBASE_JSON_VISIBILITY_CLASS object_member
 {
 public:
-    object_iterator() noexcept;
-    object_iterator(object_iterator &&other) noexcept;
-    object_iterator(const object_iterator &other) noexcept;
-    ~object_iterator() noexcept;
+    struct pimpl_allocator_type;
 
-    using iterator_category = std::bidirectional_iterator_tag;
-    using difference_type = std::ptrdiff_t;
-    using value_type = deep::json::member;
-    using const_pointer = const value_type *;
-    using pointer = value_type *;
-    using const_reference = const value_type &;
-    using reference = value_type &;
+    object_member(deep::json::string &&name, deep::json::value &&v);
+    object_member(const deep::json::string &name, deep::json::value &&v);
+    object_member(deep::json::string &&name, const deep::json::value &v);
+    object_member(const deep::json::string &name, const deep::json::value &v);
+    object_member(object_member &&other) noexcept;
+    object_member(const object_member &other);
+    ~object_member();
 
-    object_iterator &operator++();
-    object_iterator &operator--();
-    object_iterator operator++(int);
-    object_iterator operator--(int);
+    const deep::json::string &get_name() const noexcept;
 
-    bool operator==(const object_iterator &other);
-    bool operator!=(const object_iterator &other);
+    deep::json::value &get_value() & noexcept;
+    deep::json::value &&get_value() && noexcept;
+    const deep::json::value &get_value() const & noexcept;
+    const deep::json::value &&get_value() const && noexcept;
 
-    const_reference operator*() const;
-    reference operator*();
-    const_pointer operator->() const;
-    pointer operator->();
+    void set_value(deep::json::value &&v);
+    void set_value(const deep::json::value &v);
 
-    object_iterator& operator=(const object_iterator &other);
-    object_iterator& operator=(object_iterator &&other);
+    object_member &operator=(object_member &&other) noexcept;
+    object_member &operator=(const object_member &other);
 
 private:
-    struct data;
-    friend class object;
-
-    explicit object_iterator(data &&obj) noexcept;
-
-    deep::core::pimpl::container<data> impl_;
+    struct {
+        alignas(void *) unsigned char data_[sizeof(void *) * 2];
+    } storage_;
 };
 
-class DEEPBASE_JSON_VISIBILITY_CLASS object_const_iterator
+class object;
+
+template <typename T>
+std::enable_if_t<deep::json::detail::is_std_container_compatible_with_object<T>::value, deep::json::object> make_json_object(T &&t);
+
+namespace detail {
+
+template <typename T, typename... Args>
+struct is_object_compatible_impl : std::false_type {};
+
+template <typename... Args>
+struct is_object_compatible_impl<deep::core::void_t<decltype(make_json_object(std::declval<Args &&>()...))>, Args...>
+    : std::true_type
 {
-public:
-    object_const_iterator() noexcept;
-    object_const_iterator(object_const_iterator &&other) noexcept;
-    object_const_iterator(const object_const_iterator &other) noexcept;
-    ~object_const_iterator() noexcept;
-
-    using iterator_category = std::bidirectional_iterator_tag;
-    using difference_type = std::ptrdiff_t;
-    using value_type = deep::json::member;
-    using pointer = const value_type *;
-    using const_pointer = const value_type *;
-    using reference = const value_type &;
-    using const_reference = const value_type &;
-
-    object_const_iterator &operator++();
-    object_const_iterator &operator--();
-    object_const_iterator operator++(int);
-    object_const_iterator operator--(int);
-
-    bool operator==(const object_const_iterator &other);
-    bool operator!=(const object_const_iterator &other);
-
-    reference operator*() const;
-    pointer operator->() const;
-
-    object_const_iterator& operator=(const object_const_iterator &other);
-    object_const_iterator& operator=(object_const_iterator &&other);
-
-private:
-    struct data;
-    friend class object;
-
-    explicit object_const_iterator(data &&obj) noexcept;
-
-    deep::core::pimpl::container<data> impl_;
 };
+
+template <typename... Args>
+struct is_object_compatible : deep::json::detail::is_object_compatible_impl<deep::core::void_t<>, Args...>
+{
+};
+
+} /* detail */
 
 class DEEPBASE_JSON_VISIBILITY_CLASS object
 {
 public:
-    using const_iterator = deep::json::object_const_iterator;
-    using iterator = deep::json::object_iterator;
-    using const_reverse_iterator = std::reverse_iterator<const_iterator>;
-    using reverse_iterator = std::reverse_iterator<iterator>;
-    using const_pointer = const deep::json::member *;
-    using pointer = deep::json::member *;
-    using const_reference = const deep::json::member &;
-    using reference = deep::json::member &;
+    struct pimpl_allocator_type;
+    class range_iterator;
+    class range_const_iterator;
 
-    object();
-    object(object &&other);
+    object() noexcept;
+    object(std::initializer_list<deep::json::object_member> ilist);
+    object(object &&other) noexcept;
     object(const object &other);
     ~object();
 
+    template <typename... Args, std::enable_if_t<deep::json::detail::is_object_compatible<Args &&...>::value, int> = 0>
+    DEEPBASE_JSON_VISIBILITY_METHODTEMPLATE object(Args &&... a)
+        : object()
+    {
+        *this = make_json_object(std::forward<Args>(a)...);
+    }
+
     void swap(object &other) noexcept;
+    void clear() noexcept;
 
-    bool empty() const;
-    std::size_t size() const;
+    bool is_empty() const noexcept;
+    std::size_t get_size() const noexcept;
+    bool contains(const deep::json::string &name) const;
 
-    iterator begin() noexcept;
-    iterator end() noexcept;
+    deep::json::value get_value(const deep::json::string &name) const;
+    void set_value(deep::json::string &&name, deep::json::value &&v);
+    void set_value(deep::json::string &&name, const deep::json::value &v);
+    void set_value(const deep::json::string &name, deep::json::value &&v);
+    void set_value(const deep::json::string &name, const deep::json::value &v);
 
-    const_iterator begin() const noexcept;
-    const_iterator end() const noexcept;
+    object &operator=(object &&other) noexcept;
+    object &operator=(const object &other);
+    deep::json::value &operator[](deep::json::string &&name) &;
+    deep::json::value &operator[](const deep::json::string &name) &;
+    deep::json::value &&operator[](deep::json::string &&name) &&;
+    deep::json::value &&operator[](const deep::json::string &name) &&;
 
-    const_iterator cbegin() const noexcept;
-    const_iterator cend() const noexcept;
-
-    reverse_iterator rbegin() noexcept;
-    reverse_iterator rend() noexcept;
-
-    const_reverse_iterator rbegin() const noexcept;
-    const_reverse_iterator rend() const noexcept;
-
-    const_reverse_iterator crbegin() const noexcept;
-    const_reverse_iterator crend() const noexcept;
-
-    void add(const deep::json::member &memb);
-
-    bool has_member(const std::string &name) const;
-    bool has_member(const char* name) const;
-
-    iterator find(const std::string &name);
-    iterator find(const char* name);
-
-    const_iterator find(const std::string &name) const;
-    const_iterator find(const char* name) const;
-
-    reference at(const std::string &value);
-    const_reference at(const std::string &value) const;
-
-    reference operator[](const std::string &value);
-
-    object& operator=(const object &other);
-    object& operator=(object &&other);
+    template <typename T>
+    DEEPBASE_JSON_VISIBILITY_METHODTEMPLATE std::enable_if_t<deep::json::detail::is_object_compatible<T>::value, object &> operator=(T &&t)
+    {
+        *this = make_json_object(std::forward<T>(t));
+        return *this;
+    }
 
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    DEEPBASE_JSON_VISIBILITY_HIDDEN friend inline void swap(deep::json::object &a, deep::json::object &b) noexcept {
+        a.swap(b);
+    }
 
-    friend iterator;
-    friend const_iterator;
+    DEEPBASE_JSON_VISIBILITY_FUNCTION friend deep::json::object::range_iterator begin(deep::json::object &o) noexcept;
+    DEEPBASE_JSON_VISIBILITY_FUNCTION friend deep::json::object::range_iterator end(deep::json::object &o) noexcept;
+    DEEPBASE_JSON_VISIBILITY_FUNCTION friend deep::json::object::range_const_iterator begin(const deep::json::object &o) noexcept;
+    DEEPBASE_JSON_VISIBILITY_FUNCTION friend deep::json::object::range_const_iterator end(const deep::json::object &o) noexcept;
+
+    deep::core::pimpl::storage<object> impl_;
 };
+
+class DEEPBASE_JSON_VISIBILITY_CLASS object::range_iterator
+{
+public:
+    struct pimpl_allocator_type;
+
+    range_iterator() noexcept;
+    range_iterator(range_iterator &&other) noexcept;
+    range_iterator(const range_iterator &other);
+    ~range_iterator();
+
+    void swap(range_iterator &other) noexcept;
+
+    deep::json::object_member &operator*();
+    const deep::json::object_member &operator*() const;
+    range_iterator &operator++();
+    bool operator==(const range_iterator &other) const noexcept;
+    bool operator==(const deep::json::object::range_const_iterator &other) const noexcept;
+    bool operator!=(const range_iterator &other) const noexcept;
+    bool operator!=(const deep::json::object::range_const_iterator &other) const noexcept;
+    range_iterator &operator=(range_iterator &&other) noexcept;
+    range_iterator &operator=(const range_iterator &other);
+
+private:
+    DEEPBASE_JSON_VISIBILITY_HIDDEN friend inline void swap(deep::json::object::range_iterator &a, deep::json::object::range_iterator &b) noexcept {
+        a.swap(b);
+    }
+
+    deep::core::pimpl::storage<range_iterator> impl_;
+};
+
+class DEEPBASE_JSON_VISIBILITY_CLASS object::range_const_iterator
+{
+public:
+    struct pimpl_allocator_type;
+
+    range_const_iterator() noexcept;
+    range_const_iterator(range_const_iterator &&other) noexcept;
+    range_const_iterator(const range_const_iterator &other);
+    range_const_iterator(const deep::json::object::range_iterator &other);
+    ~range_const_iterator();
+
+    void swap(range_const_iterator &other) noexcept;
+
+    const deep::json::object_member &operator*() const;
+    range_const_iterator &operator++();
+    bool operator==(const range_const_iterator &other) const noexcept;
+    bool operator==(const deep::json::object::range_iterator &other) const noexcept;
+    bool operator!=(const range_const_iterator &other) const noexcept;
+    bool operator!=(const deep::json::object::range_iterator &other) const noexcept;
+    range_const_iterator &operator=(range_const_iterator &&other) noexcept;
+    range_const_iterator &operator=(const range_const_iterator &other);
+
+private:
+    DEEPBASE_JSON_VISIBILITY_HIDDEN friend inline void swap(deep::json::object::range_const_iterator &a, deep::json::object::range_const_iterator &b) noexcept {
+        a.swap(b);
+    }
+
+    deep::core::pimpl::storage<range_const_iterator> impl_;
+};
+
+template <typename T>
+DEEPBASE_JSON_VISIBILITY_FUNCTIONTEMPLATE std::enable_if_t<
+                                              deep::json::detail::is_std_container_compatible_with_object<T>::value,
+                                              deep::json::object
+                                          > make_json_object(T &&t)
+{
+    deep::json::object o;
+
+    for(auto &&x : std::forward<T>(t)) {
+        o.set_value(std::forward<deep::core::copy_cvref_t<decltype(x.first), T &&>>(x.first),
+                    std::forward<deep::core::copy_cvref_t<decltype(x.second), T &&>>(x.second));
+    }
+
+    return o;
+}
 
 DEEPBASE_VERSIONNAMESPACE_END
 } /* json */
