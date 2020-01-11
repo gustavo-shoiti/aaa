@@ -13,6 +13,7 @@ SGBSysTestProject {
         "byte_array/byte_array.qbs",
         "string_view/string_view.qbs",
         "string_converter/string_converter.qbs",
-        "text_formatter/text_formatter.qbs"
+        "text_formatter/text_formatter.qbs",
+        "range/range.qbs"
     ]
 }
