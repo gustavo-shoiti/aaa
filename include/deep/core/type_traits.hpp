@@ -530,6 +530,41 @@ DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE constexpr inline auto to_underlying(T 
     return deep::core::detail::to_underlying_impl<T, std::is_enum<T>::value>::run(v);
 }
 
+/* [Library Fundamentals v2]: std::experimental::is_detected and friends */
+namespace detail {
+
+template <typename Default, typename Dummy, template <class...> class Op, typename... Args>
+struct detector {
+    using type = Default;
+    using value_t = std::false_type;
+};
+
+template <typename Default, template <class...> class Op, typename... Args>
+struct detector<Default, deep::core::void_t<Op<Args...>>, Op, Args...>
+{
+    using type = Op<Args...>;
+    using value_t = std::true_type;
+};
+
+} /* detail */
+
+struct nonesuch
+{
+    nonesuch(const nonesuch &) = delete;
+    ~nonesuch() = delete;
+
+    nonesuch &operator=(const nonesuch &) = delete;
+};
+
+template <template <class...> class Op, typename... Args>
+using is_detected = typename deep::core::detail::detector<deep::core::nonesuch, void, Op, Args...>::value_t;
+
+template <template <class...> class Op, typename... Args>
+using detected_t = typename deep::core::detail::detector<deep::core::nonesuch, void, Op, Args...>::type;
+
+template <typename Default, template <class...> class Op, typename... Args>
+using detected_or = typename deep::core::detail::detector<Default, void, Op, Args...>::type;
+
 DEEPBASE_VERSIONNAMESPACE_END
 } /* core */
 } /* deep */
