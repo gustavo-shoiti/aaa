@@ -138,7 +138,8 @@ struct is_nothrow_swappable_with_impl<T, U, true> {
 };
 
 /* Esta struct contém os detalhes de implementação da expressão INVOKE() definido no n4762 (item 19.14.3, paragrafo 1) */
-template <typename Func> struct invoke_traits_base
+template <typename Func>
+struct invoke_traits_base
 {
     using functor_type = Func;
 
@@ -153,7 +154,8 @@ template <typename Func> struct invoke_traits_base
     }
 };
 
-template <typename Func> struct invoke_traits_impl : deep::core::detail::invoke_traits_base<Func>
+template <typename Func>
+struct invoke_traits_impl : deep::core::detail::invoke_traits_base<Func>
 {
     template <typename...>
     static constexpr bool first_argument_can_be_used_as_an_object() noexcept {
@@ -244,35 +246,6 @@ struct invoke_impl
 private:
     struct dummy_t {};
     struct any_t { any_t(...); };
-
-    template <typename T, typename = void> struct can_be_used_in_invoke_impl : std::false_type {};
-    template <typename T> struct can_be_used_in_invoke_impl<T, decltype(void(sizeof(T)))> : std::true_type {};
-
-    template <typename T> struct can_be_used_in_invoke : std::conditional_t<std::is_void<T>::value, std::true_type, invoke_impl::can_be_used_in_invoke_impl<T>> {};
-
-    template <typename R, typename... Args>
-    struct can_be_used_in_invoke<R(*)(Args...)> : deep::core::conjunction<
-                                                      invoke_impl::can_be_used_in_invoke<R>,
-                                                      invoke_impl::can_be_used_in_invoke<Args>...
-                                                  > {};
-
-    template <typename R, typename C, typename... Args>
-    struct can_be_used_in_invoke<R (C::*)(Args...)> : deep::core::conjunction<
-                                                          invoke_impl::can_be_used_in_invoke<R>,
-                                                          invoke_impl::can_be_used_in_invoke<C>,
-                                                          invoke_impl::can_be_used_in_invoke<Args>...
-                                                      > {};
-
-    template <typename R, typename C>
-    struct can_be_used_in_invoke<R C::*> : deep::core::conjunction<
-                                               invoke_impl::can_be_used_in_invoke<R>,
-                                               invoke_impl::can_be_used_in_invoke<C>
-                                           > {};
-
-    template <typename R, typename... Args> struct can_be_used_in_invoke<R(&)(Args...)> : invoke_impl::can_be_used_in_invoke<R(*)(Args...)> {};
-    template <typename R, typename... Args> struct can_be_used_in_invoke<R(&&)(Args...)> : invoke_impl::can_be_used_in_invoke<R(*)(Args...)> {};
-    template <typename T> struct can_be_used_in_invoke<T &> : invoke_impl::can_be_used_in_invoke<T> {};
-    template <typename T> struct can_be_used_in_invoke<T &&> : invoke_impl::can_be_used_in_invoke<T> {};
 
 public:
     template <typename... Args>
@@ -400,28 +373,12 @@ private:
 
 public:
     template <typename Result, typename Func, typename... Args>
-    struct is_invocable : std::conditional_t<
-                              deep::core::conjunction<
-                                  invoke_impl::can_be_used_in_invoke<Result>,
-                                  invoke_impl::can_be_used_in_invoke<Func>,
-                                  invoke_impl::can_be_used_in_invoke<Args>...
-                              >::value,
-                              invoke_impl::is_invocable_impl<Result, Func, Args...>,
-                              std::false_type
-                          > {};
+    struct is_invocable : invoke_impl::is_invocable_impl<Result, Func, Args...> {};
 
 #if defined(DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE)
 #if DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE
     template <typename Result, typename Func, typename... Args>
-    struct is_nothrow_invocable : std::conditional_t<
-                                      deep::core::conjunction<
-                                          invoke_impl::can_be_used_in_invoke<Result>,
-                                          invoke_impl::can_be_used_in_invoke<Func>,
-                                          invoke_impl::can_be_used_in_invoke<Args>...
-                                      >::value,
-                                      invoke_impl::is_nothrow_invocable_impl<Result, Func, Args...>,
-                                      std::false_type
-                                  > {};
+    struct is_nothrow_invocable : invoke_impl::is_nothrow_invocable_impl<Result, Func, Args...> {};
 #endif
 #endif
 
