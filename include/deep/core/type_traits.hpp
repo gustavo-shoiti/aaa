@@ -99,6 +99,17 @@ struct is_refereceable : std::integral_constant<bool, !std::is_same<decltype(is_
 template <typename T> struct is_reference_wrapper : std::false_type {};
 template <typename T> struct is_reference_wrapper<std::reference_wrapper<T>> : std::true_type {};
 
+namespace swappable_adl_helper {
+
+using std::swap;
+
+template <typename T, typename U>
+auto test_swap(T &&a, U &&b) noexcept(noexcept(swap(std::forward<T>(a), std::forward<U>(b)))) -> decltype(swap(std::forward<T>(a), std::forward<U>(b))) {
+    return swap(std::forward<T>(a), std::forward<U>(b));
+}
+
+} /* swappable_adl_helper */
+
 template <typename T, typename U, bool BothTypesAreVoid = std::is_void<T>::value && std::is_void<U>::value>
 struct is_swappable_with_impl;
 
@@ -112,7 +123,7 @@ private:
     struct dummy_t {};
 
     template <typename L, typename R>
-    static decltype(swap(std::declval<L>(), std::declval<R>())) test(int);
+    static decltype(swappable_adl_helper::test_swap(std::declval<L>(), std::declval<R>())) test(int);
 
     template <typename, typename>
     static is_swappable_with_impl::dummy_t test(long);
@@ -133,8 +144,8 @@ struct is_nothrow_swappable_with_impl<T, U, false> : std::false_type {};
 
 template <typename T, typename U>
 struct is_nothrow_swappable_with_impl<T, U, true> {
-    static constexpr bool value = noexcept(swap(std::declval<T>(), std::declval<U>())) &&
-                                  noexcept(swap(std::declval<U>(), std::declval<T>()));
+    static constexpr bool value = noexcept(swappable_adl_helper::test_swap(std::declval<T>(), std::declval<U>())) &&
+                                  noexcept(swappable_adl_helper::test_swap(std::declval<U>(), std::declval<T>()));
 };
 
 /* Esta struct contém os detalhes de implementação da expressão INVOKE() definido no n4762 (item 19.14.3, paragrafo 1) */
