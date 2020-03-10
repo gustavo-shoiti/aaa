@@ -21,6 +21,7 @@
         "text_formatter/format.cpp",
 
         "type_traits/is_invocable.cpp",
+        "type_traits/is_swappable.cpp",
 
         "variant/assignment.cpp",
         "variant/comparsion_operators.cpp",
