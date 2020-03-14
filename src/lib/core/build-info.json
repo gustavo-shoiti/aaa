@@ -18,6 +18,7 @@
         "math.hpp",
         "optional.hpp",
         "pimpl.hpp",
+        "propagate_const.hpp",
         "show_message_and_exit.hpp",
         "static_storage.hpp",
         "stopwatch.hpp",
