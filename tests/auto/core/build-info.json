@@ -12,6 +12,8 @@
 
         "optional/optional.cpp",
 
+        "propagate_const/propagate_const.cpp",
+
         "result_status/result_status.cpp",
 
         "string_converter/string_converter.cpp",
