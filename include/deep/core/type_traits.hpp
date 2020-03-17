@@ -533,6 +533,13 @@ using detected_t = typename deep::core::detail::detector<deep::core::nonesuch, v
 template <typename Default, template <class...> class Op, typename... Args>
 using detected_or = typename deep::core::detail::detector<Default, void, Op, Args...>::type;
 
+/* [P2098R0 (C++23)]: std::is_specialization_of */
+template <typename T, template <class...> class Primary>
+struct is_specialization_of : std::false_type {};
+
+template <template <class...> class Primary, typename... Args>
+struct is_specialization_of<Primary<Args...>, Primary> : std::true_type {};
+
 DEEPBASE_VERSIONNAMESPACE_END
 } /* core */
 } /* deep */
