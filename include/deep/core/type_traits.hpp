@@ -540,6 +540,15 @@ struct is_specialization_of : std::false_type {};
 template <template <class...> class Primary, typename... Args>
 struct is_specialization_of<Primary<Args...>, Primary> : std::true_type {};
 
+/* [C++20]: std::type_identity */
+template <typename T>
+struct type_identity {
+    using type = T;
+};
+
+template <typename T>
+using type_identity_t = typename deep::core::type_identity<T>::type;
+
 DEEPBASE_VERSIONNAMESPACE_END
 } /* core */
 } /* deep */
