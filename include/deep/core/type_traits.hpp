@@ -549,6 +549,32 @@ struct type_identity {
 template <typename T>
 using type_identity_t = typename deep::core::type_identity<T>::type;
 
+/*
+* A partir desse ponto estão as definições dos 'traits' adicionais que (ao menos no
+* momento da implementação) não estão implementados no C++ std.
+*/
+namespace detail {
+
+template <typename T>
+struct is_char_impl : deep::core::disjunction<
+                          std::is_same<T, char>,
+                          std::is_same<T, wchar_t>,
+//#if defined(__cpp_char8_t) && __cpp_char8_t >= 201811L
+//                          std::is_same<T, char8_t>,
+//#endif
+                          std::is_same<T, char16_t>,
+                          std::is_same<T, char32_t>
+                      >
+{
+};
+
+} /* detail */
+
+template <typename T>
+struct is_char : deep::core::detail::is_char_impl<std::remove_cv_t<T>> {};
+
+/*** por favor, faça backport dos type_traits antes deste bloco ***/
+
 DEEPBASE_VERSIONNAMESPACE_END
 } /* core */
 } /* deep */
