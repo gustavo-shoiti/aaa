@@ -573,6 +573,24 @@ struct is_char_impl : deep::core::disjunction<
 template <typename T>
 struct is_char : deep::core::detail::is_char_impl<std::remove_cv_t<T>> {};
 
+template <typename To, typename From>
+struct copy_cvref
+{
+private:
+    using UnrefFrom = std::remove_reference_t<From>;
+
+    using U1 = std::conditional_t<std::is_const<UnrefFrom>::value, std::add_const_t<To>, To>;
+    using U2 = std::conditional_t<std::is_volatile<UnrefFrom>::value, std::add_volatile_t<U1>, U1>;
+    using U3 = std::conditional_t<std::is_lvalue_reference<From>::value, std::add_lvalue_reference_t<U2>, U2>;
+    using U4 = std::conditional_t<std::is_rvalue_reference<From>::value, std::add_rvalue_reference_t<U3>, U3>;
+
+public:
+    using type = U4;
+};
+
+template <typename To, typename From>
+using copy_cvref_t = typename deep::core::copy_cvref<To, From>::type;
+
 /*** por favor, faça backport dos type_traits antes deste bloco ***/
 
 DEEPBASE_VERSIONNAMESPACE_END
