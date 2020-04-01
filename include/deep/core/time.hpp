@@ -15,11 +15,15 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 class DEEPBASE_CORE_VISIBILITY_CLASS time
 {
 public:
-    time();
-    time(const time &other);
+    struct pimpl_allocator_type;
+
+    time() noexcept;
     time(time &&other) noexcept;
+    time(const time &other);
     time(int h, unsigned int m, unsigned int s, unsigned int ms = 0);
     ~time();
+
+    void swap(time &other) noexcept;
 
     void set_hour(int hour);
     int get_hour() const noexcept;
@@ -37,6 +41,8 @@ public:
 
     static time from_milliseconds(std::int32_t milliseconds);
 
+    time &operator=(time &&other) noexcept;
+    time &operator=(const time &other);
     bool operator<(const deep::core::time &other) const;
     bool operator>(const deep::core::time &other) const;
     bool operator<=(const deep::core::time &other) const;
@@ -44,12 +50,8 @@ public:
     bool operator==(const deep::core::time &other) const;
     bool operator!=(const deep::core::time &other) const;
 
-    time &operator=(const time &other);
-    time &operator=(time &&other) noexcept;
-
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<time> impl_;
 };
 
 template <> struct DEEPBASE_CORE_VISIBILITY_CLASS chars_converter<deep::core::time>
