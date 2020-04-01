@@ -1,8 +1,10 @@
 #include "deep/core/datetime.hpp"
 #include "deep/core/utility.hpp"
-
 #include "deep/core/detail/datetime.hpp"
 #include "deep/core/adjust_integral.hpp"
+#include "deep/core/utility.hpp"
+
+#include <regex>
 
 #if defined(DEEP_OS_WINDOWS)
 #include <windows.h>
@@ -10,106 +12,106 @@
 #include <sys/time.h>
 #endif
 
-#include <regex>
-
-deep::core::error_datetime::~error_datetime()
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::datetime::pimpl_allocator_type
+    : deep::core::detail::datetime_pimpl_allocator_impl<pimpl_allocator_type, deep::core::datetime, deep::core::detail::timestamp>
 {
-}
-
-const deep::core::error_datetime &deep::core::error_datetime::instance() noexcept
-{
-    static deep::core::error_datetime p;
-    return p;
-}
-
-const char * deep::core::error_datetime::get_name() const noexcept
-{
-    return "deep-core-error-date";
-}
-
-const char * deep::core::error_datetime::get_message(int value) const noexcept
-{
-    switch(value) {
-    case deep::core::error_datetime::invalid_format_t::get_value():
-        return "O formato informado está fora do esperado";
+    static auto &get_storage_impl(deep::core::datetime *d) noexcept {
+        return d->impl_;
     }
 
-    this->show_invalid_value_message_and_exit(value);
-}
-
-void deep::core::error_datetime::create(deep::core::result::stack::item &i, deep::core::error_datetime::invalid_format_t, const std::string &received_value) const
-{
-    i.set_argument("expected-format", "YYYY-mm-ddTHH:MM:SS[.sssss](Z|(+|-)HH:MM)");
-    i.set_argument("received-value", received_value);
-}
-
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::datetime::data
-{
-    deep::core::detail::timestamp ts_;
+    static const auto &get_storage_impl(const deep::core::datetime *d) noexcept {
+        return d->impl_;
+    }
 };
 
-deep::core::datetime::datetime() = default;
-
-deep::core::datetime::datetime(const deep::core::date &d, const deep::core::time &t, int offset)
+deep::core::datetime::datetime() noexcept(noexcept(deep::core::pimpl::construct_on(std::declval<deep::core::datetime *>())))
 {
-    this->impl_->ts_.set_julian_day(d.to_julian_day());
-    this->impl_->ts_.set_time_in_msecs(t.to_milliseconds());
-    this->impl_->ts_.set_offset(offset);
+    deep::core::pimpl::construct_on(this);
 }
 
-deep::core::datetime::datetime(const deep::core::datetime &) = default;
-deep::core::datetime::datetime(deep::core::datetime &&) noexcept (noexcept (std::is_nothrow_move_constructible<deep::core::detail::timestamp>::value)) = default;
-deep::core::datetime::~datetime() = default;
+deep::core::datetime::datetime(const deep::core::date &d, const deep::core::time &t, int offset)
+    : datetime()
+{
+    auto &ts = deep::core::pimpl::get(this);
+
+    ts.set_julian_day(d.to_julian_day());
+    ts.set_time_in_msecs(t.to_milliseconds());
+    ts.set_offset(offset);
+}
+
+deep::core::datetime::datetime(deep::core::datetime &&other) noexcept
+    : datetime()
+{
+    this->swap(other);
+}
+
+deep::core::datetime::datetime(const deep::core::datetime &other)
+    : datetime()
+{
+    deep::core::pimpl::get(this) = deep::core::pimpl::get(&other);
+}
+
+deep::core::datetime::~datetime()
+{
+    deep::core::pimpl::destruct_on(this);
+}
+
+void deep::core::datetime::swap(deep::core::datetime &other) noexcept
+{
+    using std::swap;
+
+    swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
+}
 
 void deep::core::datetime::set_date(const deep::core::date &date)
 {
-    this->impl_->ts_.set_julian_day(date.to_julian_day());
+    deep::core::pimpl::get(this).set_julian_day(date.to_julian_day());
 }
 
 deep::core::date deep::core::datetime::get_date() const noexcept
 {
-    return deep::core::date::from_julian_day(this->impl_->ts_.get_julian_day());
+    return deep::core::date::from_julian_day(deep::core::pimpl::get(this).get_julian_day());
 }
 
 void deep::core::datetime::set_time(const deep::core::time &time)
 {
-    this->impl_->ts_.set_time_in_msecs(time.to_milliseconds());
+    deep::core::pimpl::get(this).set_time_in_msecs(time.to_milliseconds());
 }
 
 deep::core::time deep::core::datetime::get_time() const noexcept
 {
-    return deep::core::time::from_milliseconds(this->impl_->ts_.get_time_in_msecs());
+    return deep::core::time::from_milliseconds(deep::core::pimpl::get(this).get_time_in_msecs());
 }
 
 void deep::core::datetime::set_offset(int offset)
 {
-    this->impl_->ts_.set_offset(offset);
+    deep::core::pimpl::get(this).set_offset(offset);
 }
 
 int deep::core::datetime::get_offset() const noexcept
 {
-    return this->impl_->ts_.get_offset();
+    return deep::core::pimpl::get(this).get_offset();
 }
 
 long long int deep::core::datetime::to_msecs_since_epoch() const
 {
-    return this->impl_->ts_.get_msec_since_epoch();
+    return deep::core::pimpl::get(this).get_msec_since_epoch();
 }
 
 deep::core::datetime deep::core::datetime::to_offset(int secs_offset)
 {
-    deep::core::datetime dt = deep::core::datetime::from_msecs_since_epoch(this->impl_->ts_.get_msec_since_epoch() + (secs_offset * 1000));
+    deep::core::datetime dt = deep::core::datetime::from_msecs_since_epoch(deep::core::pimpl::get(this).get_msec_since_epoch() + (secs_offset * 1000));
+
     dt.set_offset(secs_offset);
+
     return dt;
 }
 
 deep::core::datetime deep::core::datetime::from_msecs_since_epoch(long long int msecs_since_epoch)
 {
-    deep::core::detail::timestamp t;
-    t.set_epoch_in_msecs(msecs_since_epoch);
-
     deep::core::datetime dt;
-    dt.impl_->ts_ = t;
+
+    deep::core::pimpl::get(&dt).set_epoch_in_msecs(msecs_since_epoch);
 
     return dt;
 }
@@ -142,6 +144,18 @@ deep::core::datetime deep::core::datetime::now()
     return deep::core::datetime{d, t, 0};
 }
 
+deep::core::datetime &deep::core::datetime::operator=(deep::core::datetime &&other) noexcept
+{
+    deep::core::datetime(std::move(other)).swap(*this);
+    return *this;
+}
+
+deep::core::datetime &deep::core::datetime::operator=(const deep::core::datetime &other)
+{
+    deep::core::datetime(other).swap(*this);
+    return *this;
+}
+
 bool deep::core::datetime::operator>(const deep::core::datetime &other) const
 {
     return this->to_msecs_since_epoch() > other.to_msecs_since_epoch();
@@ -172,8 +186,36 @@ bool deep::core::datetime::operator!=(const deep::core::datetime &other) const
     return this->to_msecs_since_epoch() != other.to_msecs_since_epoch();
 }
 
-deep::core::datetime &deep::core::datetime::operator=(const deep::core::datetime &) = default;
-deep::core::datetime &deep::core::datetime::operator=(deep::core::datetime &&other) noexcept  (noexcept (std::is_nothrow_move_assignable<deep::core::detail::timestamp>::value)) = default;
+deep::core::error_datetime::~error_datetime()
+{
+}
+
+const deep::core::error_datetime &deep::core::error_datetime::instance() noexcept
+{
+    static deep::core::error_datetime p;
+    return p;
+}
+
+const char *deep::core::error_datetime::get_name() const noexcept
+{
+    return "deep-core-error-date";
+}
+
+const char *deep::core::error_datetime::get_message(int value) const noexcept
+{
+    switch(value) {
+    case deep::core::error_datetime::invalid_format_t::get_value():
+        return "O formato informado está fora do esperado";
+    }
+
+    this->show_invalid_value_message_and_exit(value);
+}
+
+void deep::core::error_datetime::create(deep::core::result::stack::item &i, deep::core::error_datetime::invalid_format_t, const std::string &received_value) const
+{
+    i.set_argument("expected-format", "YYYY-mm-ddTHH:MM:SS[.sssss](Z|(+|-)HH:MM)");
+    i.set_argument("received-value", received_value);
+}
 
 namespace {
 
