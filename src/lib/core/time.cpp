@@ -1,72 +1,107 @@
 #include "deep/core/time.hpp"
 #include "deep/core/utility.hpp"
+#include "deep/core/utility.hpp"
 #include "deep/core/detail/datetime.hpp"
 
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::time::data
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::time::pimpl_allocator_type
 {
-    deep::core::detail::time_in_msecs tm_;
+    using private_type = deep::core::detail::time_in_msecs;
+
+    static auto &get_storage(deep::core::time *t) noexcept {
+        return t->impl_;
+    }
+
+    static const auto &get_storage(const deep::core::time *t) noexcept {
+        return t->impl_;
+    }
 };
 
-deep::core::time::time() = default;
-deep::core::time::time(const deep::core::time &) = default;
-deep::core::time::time(deep::core::time &&) noexcept = default;
-
-deep::core::time::time(int hour, unsigned int minute, unsigned int second, unsigned int milliseconds)
+deep::core::time::time() noexcept(noexcept(deep::core::pimpl::construct_on(std::declval<deep::core::time *>())))
 {
-    this->impl_->tm_.set_hms(hour, minute, second, milliseconds);
+    deep::core::pimpl::construct_on(this);
 }
 
-deep::core::time::~time() = default;
+deep::core::time::time(deep::core::time &&other) noexcept
+    : time()
+{
+    this->swap(other);
+}
+
+deep::core::time::time(const deep::core::time &other)
+    : time()
+{
+    deep::core::pimpl::get(this) = deep::core::pimpl::get(&other);
+}
+
+deep::core::time::time(int hour, unsigned int minute, unsigned int second, unsigned int milliseconds)
+    : time()
+{
+    deep::core::pimpl::get(this).set_hms(hour, minute, second, milliseconds);
+}
+
+deep::core::time::~time()
+{
+    deep::core::pimpl::destruct_on(this);
+}
+
+void deep::core::time::swap(deep::core::time &other) noexcept
+{
+    using std::swap;
+
+    swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
+}
 
 void deep::core::time::set_hour(int hour)
 {
-    this->impl_->tm_.set_hour(hour);
+    deep::core::pimpl::get(this).set_hour(hour);
 }
 
 int deep::core::time::get_hour() const noexcept
 {
-    return this->impl_->tm_.get_hour();
+    return deep::core::pimpl::get(this).get_hour();
 }
 
 void deep::core::time::set_minute(unsigned int minute)
 {
-    this->impl_->tm_.set_minute(minute);
+    deep::core::pimpl::get(this).set_minute(minute);
 }
 
 unsigned int deep::core::time::get_minute() const noexcept
 {
-    return this->impl_->tm_.get_minute();
+    return deep::core::pimpl::get(this).get_minute();
 }
 
 void deep::core::time::set_second(unsigned int second)
 {
-    this->impl_->tm_.set_second(second);
+    deep::core::pimpl::get(this).set_second(second);
 }
 
 unsigned int deep::core::time::get_second() const noexcept
 {
-    return this->impl_->tm_.get_second();
+    return deep::core::pimpl::get(this).get_second();
 }
 
 void deep::core::time::set_milliseconds(unsigned int milliseconds)
 {
-    this->impl_->tm_.set_milliseconds(milliseconds);
+    deep::core::pimpl::get(this).set_milliseconds(milliseconds);
 }
 
 unsigned int deep::core::time::get_milliseconds() const noexcept
 {
-    return this->impl_->tm_.get_milliseconds();
+    return deep::core::pimpl::get(this).get_milliseconds();
 }
 
 std::int32_t deep::core::time::to_milliseconds() const
 {
-    return this->impl_->tm_.get_value_in_milliseconds();
+    return deep::core::pimpl::get(this).get_value_in_milliseconds();
 }
 
 deep::core::time deep::core::time::from_milliseconds(std::int32_t milliseconds)
 {
     deep::core::time t;
-    t.impl_->tm_.set_value_in_milliseconds(milliseconds);
+
+    deep::core::pimpl::get(&t).set_value_in_milliseconds(milliseconds);
+
     return t;
 }
 
@@ -100,8 +135,17 @@ bool deep::core::time::operator!=(const deep::core::time &other) const
     return this->to_milliseconds() != other.to_milliseconds();
 }
 
-deep::core::time &deep::core::time::operator=(const deep::core::time &) = default;
-deep::core::time &deep::core::time::operator=(deep::core::time &&) noexcept = default;
+deep::core::time &deep::core::time::operator=(deep::core::time &&other) noexcept
+{
+    deep::core::time(std::move(other)).swap(*this);
+    return *this;
+}
+
+deep::core::time &deep::core::time::operator=(const deep::core::time &other)
+{
+    deep::core::time(other).swap(*this);
+    return *this;
+}
 
 namespace  {
 

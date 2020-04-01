@@ -6,6 +6,7 @@ enable_testing()
 include(sgbsys-googletest)
 
 add_executable("autotest.deep.core" "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp"
+                                    "${CMAKE_CURRENT_SOURCE_DIR}/date.cpp"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/byte_array/byte_array.cpp"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/functional/invoke.cpp"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/math/absolute_number.cpp"

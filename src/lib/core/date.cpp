@@ -1,62 +1,95 @@
 #include "deep/core/date.hpp"
+#include "deep/core/utility.hpp"
 #include "deep/core/detail/datetime.hpp"
 
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::date::data
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::date::pimpl_allocator_type
+    : deep::core::detail::datetime_pimpl_allocator_impl<pimpl_allocator_type, deep::core::date, deep::core::detail::julian_day_number>
 {
-    deep::core::detail::julian_day_number jd_;
+    static auto &get_storage_impl(deep::core::date *d) noexcept {
+        return d->impl_;
+    }
+
+    static const auto &get_storage_impl(const deep::core::date *d) noexcept {
+        return d->impl_;
+    }
 };
 
-deep::core::date::date() = default;
-
-deep::core::date::date(unsigned int d, unsigned int m, int y)
+deep::core::date::date() noexcept(noexcept(deep::core::pimpl::construct_on(std::declval<deep::core::date *>())))
 {
-    this->impl_->jd_.set_dmy(d, m, y);
+    deep::core::pimpl::construct_on(this);
 }
 
-deep::core::date::date(const deep::core::date &) = default;
+deep::core::date::date(unsigned int d, unsigned int m, int y)
+    : date()
+{
+    deep::core::pimpl::get(this).set_dmy(d, m, y);
+}
 
-deep::core::date::date(deep::core::date &&) noexcept = default;
-deep::core::date::~date() = default;
+deep::core::date::date(deep::core::date &&other) noexcept
+    : date()
+{
+    this->swap(other);
+}
+
+deep::core::date::date(const deep::core::date &other)
+    : date()
+{
+    deep::core::pimpl::get(this) = deep::core::pimpl::get(&other);
+}
+
+deep::core::date::~date()
+{
+    deep::core::pimpl::destruct_on(this);
+}
+
+void deep::core::date::swap(deep::core::date &other) noexcept
+{
+    using std::swap;
+
+    swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
+}
 
 void deep::core::date::set_day(unsigned int day)
 {
-    this->impl_->jd_.set_day(day);
+    deep::core::pimpl::get(this).set_day(day);
 }
 
 unsigned int deep::core::date::get_day() const noexcept
 {
-    return this->impl_->jd_.get_day();
+    return deep::core::pimpl::get(this).get_day();
 }
 
 void deep::core::date::set_month(unsigned int month)
 {
-    this->impl_->jd_.set_month(month);
+    deep::core::pimpl::get(this).set_month(month);
 }
 
 unsigned int deep::core::date::get_month() const noexcept
 {
-    return this->impl_->jd_.get_month();
+    return deep::core::pimpl::get(this).get_month();
 }
 
 void deep::core::date::set_year(int year)
 {
-    this->impl_->jd_.set_year(year);
+    deep::core::pimpl::get(this).set_year(year);
 }
 
 int deep::core::date::get_year() const noexcept
 {
-    return this->impl_->jd_.get_year();
+    return deep::core::pimpl::get(this).get_year();
 }
 
 long long int deep::core::date::to_julian_day() const noexcept
 {
-    return this->impl_->jd_.get_value_in_julian_day_number();
+    return deep::core::pimpl::get(this).get_value_in_julian_day_number();
 }
 
 deep::core::date deep::core::date::from_julian_day(long long int julian_day)
 {
     deep::core::date d;
-    d.impl_->jd_.set_value_in_julian_day_number(julian_day);
+
+    deep::core::pimpl::get(&d).set_value_in_julian_day_number(julian_day);
+
     return d;
 }
 
@@ -68,6 +101,18 @@ bool deep::core::date::operator<(const deep::core::date &other) const
 bool deep::core::date::operator>(const deep::core::date &other) const
 {
     return this->to_julian_day() > other.to_julian_day();
+}
+
+deep::core::date &deep::core::date::operator=(deep::core::date &&other) noexcept
+{
+    deep::core::date(std::move(other)).swap(*this);
+    return *this;
+}
+
+deep::core::date &deep::core::date::operator=(const deep::core::date &other)
+{
+    deep::core::date(other).swap(*this);
+    return *this;
 }
 
 bool deep::core::date::operator<=(const deep::core::date &other) const
@@ -89,9 +134,6 @@ bool deep::core::date::operator!=(const deep::core::date &other) const
 {
     return this->to_julian_day() != other.to_julian_day();
 }
-
-deep::core::date &deep::core::date::operator=(const deep::core::date &) = default;
-deep::core::date &deep::core::date::operator=(deep::core::date &&) noexcept = default;
 
 namespace {
 

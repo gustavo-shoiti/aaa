@@ -6,36 +6,22 @@
 #include "deep/core/time.hpp"
 #include "deep/core/string_converter.hpp"
 
-#include <regex>
-
 namespace deep {
 namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 
-/* TODO: alterar erros de formato para algo mais elaborado */
-class DEEPBASE_CORE_VISIBILITY_CLASS error_datetime : public deep::core::result::category
-{
-public:
-    using invalid_format_t = deep::core::result::code<error_datetime, 1>;
-
-    ~error_datetime();
-
-    const char *get_name() const noexcept override;
-    const char *get_message(int value) const noexcept override;
-
-    void create(deep::core::result::stack::item &i, error_datetime::invalid_format_t, const std::string &received_value) const;
-
-    static const error_datetime &instance() noexcept;
-};
-
 class DEEPBASE_CORE_VISIBILITY_CLASS datetime
 {
 public:
-    datetime();
+    struct pimpl_allocator_type;
+
+    datetime() noexcept;
     datetime(const deep::core::date &d, const deep::core::time &t, int offset);
-    datetime(const datetime &other);
     datetime(datetime &&other) noexcept;
+    datetime(const datetime &other);
     ~datetime();
+
+    void swap(datetime &other) noexcept;
 
     void set_date(const deep::core::date &date);
     deep::core::date get_date() const noexcept;
@@ -52,6 +38,8 @@ public:
     static datetime from_msecs_since_epoch(long long int msecs_since_epoch);
     static datetime now();
 
+    datetime &operator=(datetime &&other) noexcept;
+    datetime &operator=(const datetime &other);
     bool operator>(const datetime &other) const;
     bool operator<(const datetime &other) const;
     bool operator>=(const datetime &other) const;
@@ -59,12 +47,24 @@ public:
     bool operator==(const datetime &other) const;
     bool operator!=(const datetime &other) const;
 
-    datetime &operator=(const datetime &other);
-    datetime &operator=(datetime &&other) noexcept;
-
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<datetime> impl_;
+};
+
+/* TODO: alterar erros de formato para algo mais elaborado */
+class DEEPBASE_CORE_VISIBILITY_CLASS error_datetime : public deep::core::result::category
+{
+public:
+    using invalid_format_t = deep::core::result::code<error_datetime, 1>;
+
+    ~error_datetime();
+
+    const char *get_name() const noexcept override;
+    const char *get_message(int value) const noexcept override;
+
+    void create(deep::core::result::stack::item &i, error_datetime::invalid_format_t, const std::string &received_value) const;
+
+    static const error_datetime &instance() noexcept;
 };
 
 template <> struct DEEPBASE_CORE_VISIBILITY_CLASS chars_converter<deep::core::datetime>

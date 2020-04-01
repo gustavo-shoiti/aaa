@@ -3,6 +3,7 @@
     "name": "core",
     "sources": [
         "main.cpp",
+        "date.cpp",
 
         "byte_array/byte_array.cpp",
 
