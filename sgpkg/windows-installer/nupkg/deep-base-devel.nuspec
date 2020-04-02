@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+    <metadata>
+        <id>%PACKAGE_NAME%</id>
+        <version>%PROJECT_VERSION%</version>
+        <description>Instalador do pacote de desenvolvimento da lib deep-base</description>
+        <authors>SG Sistemas</authors>
+
+        <language>1046</language>
+        <title>%MSI_NAME%</title>
+
+        <dependencies>
+            <dependency id="deep-libxml2-devel1" version="2.9.10-git79e7cb2c"/>
+            <dependency id="deep-openssl-devel1" version="1.1.1-git815bc5d8"/>
+            <dependency id="deep-libcurl-devel1" version="7.68-gitdc375fc1"/>
+        </dependencies>
+    </metadata>
+    <files>
+        <file src="tools\**" target="tools"/>
+    </files>
+</package>

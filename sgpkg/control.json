@@ -1,0 +1,20 @@
+{
+	"package": "deep-base",
+	"version": "0.4.0-alpha1",
+	"dependencies": {
+		"windows": [
+			{
+			    "name": "deep-libxml2-devel1",
+			    "version": "2.9.10-git79e7cb2c"
+			},
+			{
+			    "name": "deep-openssl-devel1",
+			    "version": "1.1.1-git815bc5d8"
+			},
+			{
+			    "name": "deep-libcurl-devel1",
+			    "version": "7.68.0-gitdc375fc1"
+			}
+		]
+	}
+}

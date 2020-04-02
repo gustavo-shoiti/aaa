@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="96ED9F4D-FFA2-4D68-9079-C5A07D7DAACD" Name="deep-base-devel" Language="1046" Codepage="65001" Version="0.4.1.0" Manufacturer="SG Sistemas" UpgradeCode="5CEEB7FD-A879-4DBD-8433-97CCBCEA8539">
+    <Package Id="9E63AA7A-8E99-4038-A2E1-C03B0A70EE1A" InstallerVersion="405" Compressed="yes" InstallScope="perMachine" Description="Instalador da deep-base de desenvolvimento" Platform="x86"/>
+
+    <MajorUpgrade AllowDowngrades="yes"/>
+    <MediaTemplate EmbedCab="yes"/>
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="bin.dir" Name="bin"/>
+
+      <Directory Id="cmake.dir" Name="cmake"/>
+      
+      <Directory Id="include.dir" Name="include">
+        <Directory Id="include.deep.dir" Name="deep">
+          <Directory Id="include.deep.core.dir" Name="core">
+
+            <Directory Id="include.deep.core.detail.dir" Name="detail">
+              <Directory Id="include.deep.core.detail.bea.dir" Name="binary_encoding_algorithms"/>
+            </Directory>
+
+            <Directory Id="include.deep.core.result.dir" Name="result"/>
+
+          </Directory>
+
+          <Directory Id="include.deep.cryptography.dir" Name="cryptography">
+            
+            <Directory Id="include.deep.cryptography.detail.dir" Name="detail">
+              <Directory Id="include.deep.cryptography.detail.openssl.dir" Name="openssl"/>
+            </Directory>
+
+            <Directory Id="include.deep.cryptography.xml.dir" Name="xml">
+              <Directory Id="include.deep.cryptography.xml.method.dir" Name="method"/>
+            </Directory>
+
+          </Directory>
+
+          <Directory Id="include.deep.launcher.dir" Name="launcher">
+            
+            <Directory Id="include.deep.launcher.curl.dir" Name="curl">
+              <Directory Id="include.deep.launcher.curl.detail.dir" Name="detail"/>
+            </Directory>
+            
+            <Directory Id="include.deep.launcher.libxml2.dir" Name="libxml2">
+              <Directory Id="include.deep.launcher.libxml2.detail.dir" Name="detail"/>
+            </Directory>
+
+            <Directory Id="include.deep.launcher.openssl.dir" Name="openssl">
+              <Directory Id="include.deep.launcher.openssl.detail.dir" Name="detail"/>
+            </Directory>
+
+          </Directory>
+
+          <Directory Id="include.deep.network.dir" Name="network"/>
+
+          <Directory Id="include.deep.xml.dir" Name="xml">
+
+            <Directory Id="include.deep.xml.detail.dir" Name="detail">
+              <Directory Id="include.deep.xml.detail.libxml2.dir" Name="libxml2"/>
+            </Directory>            
+
+          </Directory>
+        </Directory>
+      </Directory>
+
+      <Directory Id="lib.dir" Name="lib"/>
+
+      <Directory Id="CommonAppDataFolder">
+        <Directory Id="appdata.sgsistemas.dir" Name="SG Sistemas">
+          <Directory Id="appdata.sgsistemas.sgpkg.dir" Name="sgpkg">
+            <Directory Id="appdata.sgsistemas.sgpkg.deep_base.dir" Name="deep-base"/>
+          </Directory>
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <SetProperty Id="TARGETDIR" Value="[ProgramFilesFolder][Manufacturer]\deep-base" Sequence="first" Before="CostFinalize">NOT Installed AND NOT TARGETDIR</SetProperty>
+    
+    <DirectoryRef Id="TARGETDIR">
+      <Component Id="deep_base.sxs.comp" Guid="DB504C36-9F8C-4297-98E1-51B8BD991423">
+        <File Id="deep_base.cat" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-base$(env.SGPKG_SONAME).cat" AssemblyManifest="deep_base.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
+        <File Id="deep_base.manifest" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-base$(env.SGPKG_SONAME).manifest" Vital="yes"/>
+        <File Id="deep_core.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-core$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_cryptography.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-cryptography$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_cryptography_xml.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-cryptography-xml$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_launcher_curl.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-launcher-curl$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_launcher.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-launcher$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_launcher_libxml2.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-launcher-libxml2-$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_launcher_openssl.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-launcher-openssl$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_network.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-network$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_xml.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-xml$(env.SGPKG_SONAME).dll" Vital="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="bin.dir">
+      <Component Id="deep_base.release.bin.comp" Guid="A8921040-9173-4548-8E04-52D634865F8D">
+        <File Id="deep_core.release.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-core$(env.SGPKG_SONAME).dll" Vital="yes" KeyPath="yes"/>
+        <File Id="deep_cryptography.release.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-cryptography$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_cryptography_xml.release.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-cryptography-xml$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_launcher_curl.release.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-launcher-curl$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_launcher.release.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-launcher$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_launcher_libxml2.release.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-launcher-libxml2-$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_launcher_openssl.release.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-launcher-openssl$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_network.release.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-network$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_xml.release.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-xml$(env.SGPKG_SONAME).dll" Vital="yes"/>
+      </Component>
+
+      <Component Id="deep_base.debug.bin.comp" Guid="EB02806B-808B-4981-BD9F-7EC422ED32C0">
+        <File Id="deep_core.debug.dll" Source="$(env.SGPKG_DEBUG_DEST_DIR)\bin\deep-core$(env.SGPKG_SONAME)d.dll" KeyPath="yes"/>
+        <File Id="deep_cryptography.debug.dll" Source="$(env.SGPKG_DEBUG_DEST_DIR)\bin\deep-cryptography$(env.SGPKG_SONAME)d.dll"/>
+        <File Id="deep_cryptography_xml.debug.dll" Source="$(env.SGPKG_DEBUG_DEST_DIR)\bin\deep-cryptography-xml$(env.SGPKG_SONAME)d.dll"/>
+        <File Id="deep_launcher_curl.debug.dll" Source="$(env.SGPKG_DEBUG_DEST_DIR)\bin\deep-launcher-curl$(env.SGPKG_SONAME)d.dll"/>
+        <File Id="deep_launcher.debug.dll" Source="$(env.SGPKG_DEBUG_DEST_DIR)\bin\deep-launcher$(env.SGPKG_SONAME)d.dll"/>
+        <File Id="deep_launcher_libxml2.debug.dll" Source="$(env.SGPKG_DEBUG_DEST_DIR)\bin\deep-launcher-libxml2-$(env.SGPKG_SONAME)d.dll"/>
+        <File Id="deep_launcher_openssl.debug.dll" Source="$(env.SGPKG_DEBUG_DEST_DIR)\bin\deep-launcher-openssl$(env.SGPKG_SONAME)d.dll"/>
+        <File Id="deep_network.debug.dll" Source="$(env.SGPKG_DEBUG_DEST_DIR)\bin\deep-network$(env.SGPKG_SONAME)d.dll"/>
+        <File Id="deep_xml.debug.dll" Source="$(env.SGPKG_DEBUG_DEST_DIR)\bin\deep-xml$(env.SGPKG_SONAME)d.dll"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="cmake.dir">
+      <Component Id="deep_base.release.cmake.comp" Guid="02B346E4-0736-4C7C-A4D5-B5A2ACCF4DFE">
+        <File Id="deep_core_config.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-core-config.cmake" KeyPath="yes"/>
+        <File Id="deep_core_config_version.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-core-config-version.cmake"/>
+        <File Id="deep_core_targets.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-core-targets.cmake"/>
+        <File Id="deep_core_targets_release.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-core-targets-release.cmake"/>
+        <File Id="deep_cryptography_config.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-cryptography-config.cmake"/>
+        <File Id="deep_cryptography_config_version.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-cryptography-config-version.cmake"/>
+        <File Id="deep_cryptography_targets.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-cryptography-targets.cmake"/>
+        <File Id="deep_cryptography_targets_release.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-cryptography-targets-release.cmake"/>
+        <File Id="deep_cryptography_xml_config.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-cryptography-xml-config.cmake"/>
+        <File Id="deep_cryptography_xml_config_version.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-cryptography-xml-config-version.cmake"/>
+        <File Id="deep_cryptography_xml_targets.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-cryptography-xml-targets.cmake"/>
+        <File Id="deep_cryptography_xml_targets_release.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-cryptography-xml-targets-release.cmake"/>
+        <File Id="deep_launcher_config.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-launcher-config.cmake"/>
+        <File Id="deep_launcher_config_version.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-launcher-config-version.cmake"/>
+        <File Id="deep_launcher_curl_config.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-launcher-curl-config.cmake"/>
+        <File Id="deep_launcher_curl_config_version.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-launcher-curl-config-version.cmake"/>
+        <File Id="deep_launcher_curl_targets.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-launcher-curl-targets.cmake"/>
+        <File Id="deep_launcher_curl_targets_release.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-launcher-curl-targets-release.cmake"/>
+        <File Id="deep_launcher_libxml2_config.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-launcher-libxml2-config.cmake"/>
+        <File Id="deep_launcher_libxml2_config_version.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-launcher-libxml2-config-version.cmake"/>
+        <File Id="deep_launcher_libxml2_targets.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-launcher-libxml2-targets.cmake"/>
+        <File Id="deep_launcher_libxml2_targets_release.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-launcher-libxml2-targets-release.cmake"/>
+        <File Id="deep_launcher_openssl_config.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-launcher-openssl-config.cmake"/>
+        <File Id="deep_launcher_openssl_config_version.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-launcher-openssl-config-version.cmake"/>
+        <File Id="deep_launcher_openssl_targets.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-launcher-openssl-targets.cmake"/>
+        <File Id="deep_launcher_openssl_targets_release.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-launcher-openssl-targets-release.cmake"/>
+        <File Id="deep_launcher_targets.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-launcher-targets.cmake"/>
+        <File Id="deep_launcher_targets_release.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-launcher-targets-release.cmake"/>
+        <File Id="deep_network_config.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-network-config.cmake"/>
+        <File Id="deep_network_config_version.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-network-config-version.cmake"/>
+        <File Id="deep_network_targets.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-network-targets.cmake"/>
+        <File Id="deep_network_targets_release.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-network-targets-release.cmake"/>
+        <File Id="deep_xml_config.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-xml-config.cmake"/>
+        <File Id="deep_xml_config_version.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-xml-config-version.cmake"/>
+        <File Id="deep_xml_targets.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-xml-targets.cmake"/>
+        <File Id="deep_xml_targets_release.cmake" Source="$(env.SGPKG_RELEASE_DEST_DIR)\cmake\deep-xml-targets-release.cmake"/>
+      </Component>
+
+      <Component Id="deep_base.debug.cmake.comp" Guid="C23AEE52-82DD-4E39-B2E8-5055A44AE859">
+        <File Id="deep_core_targets_debug.cmake" Source="$(env.SGPKG_DEBUG_DEST_DIR)\cmake\deep-core-targets-debug.cmake" KeyPath="yes"/>
+        <File Id="deep_cryptography_targets_debug.cmake" Source="$(env.SGPKG_DEBUG_DEST_DIR)\cmake\deep-cryptography-targets-debug.cmake"/>
+        <File Id="deep_cryptography_xml_targets_debug.cmake" Source="$(env.SGPKG_DEBUG_DEST_DIR)\cmake\deep-cryptography-xml-targets-debug.cmake"/>
+        <File Id="deep_launcher_curl_targets_debug.cmake" Source="$(env.SGPKG_DEBUG_DEST_DIR)\cmake\deep-launcher-curl-targets-debug.cmake"/>
+        <File Id="deep_launcher_libxml2_targets_debug.cmake" Source="$(env.SGPKG_DEBUG_DEST_DIR)\cmake\deep-launcher-libxml2-targets-debug.cmake"/>
+        <File Id="deep_launcher_openssl_targets_debug.cmake" Source="$(env.SGPKG_DEBUG_DEST_DIR)\cmake\deep-launcher-openssl-targets-debug.cmake"/>
+        <File Id="deep_launcher_targets_debug.cmake" Source="$(env.SGPKG_DEBUG_DEST_DIR)\cmake\deep-launcher-targets-debug.cmake"/>
+        <File Id="deep_network_targets_debug.cmake" Source="$(env.SGPKG_DEBUG_DEST_DIR)\cmake\deep-network-targets-debug.cmake"/>
+        <File Id="deep_xml_targets_debug.cmake" Source="$(env.SGPKG_DEBUG_DEST_DIR)\cmake\deep-xml-targets-debug.cmake"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.dir">
+      <Component Id="deep_base.include.comp" Guid="BEDBB153-2743-473F-82C9-AD6656B6240D">
+        <File Id="deep_base.core.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core.h" KeyPath="yes"/>
+        <File Id="deep_base.core.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core.hpp"/>
+        <File Id="deep_base.cryptography.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography.h"/>
+        <File Id="deep_base.cryptography.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography.hpp"/>
+        <File Id="deep_base.launcher.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher.h"/>
+        <File Id="deep_base.launcher.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher.hpp"/>
+        <File Id="deep_base.network.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\network.h"/>
+        <File Id="deep_base.network.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\network.hpp"/>
+        <File Id="deep_base.xml.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml.h"/>
+        <File Id="deep_base.xml.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml.hpp"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.core.dir">
+      <Component Id="deep_base.include.core.comp" Guid="BC6CA2C9-6F19-4FD4-A67D-9F895D46D03A">
+        <File Id="deep_base.core.adjust_integral.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\adjust_integral.hpp"/>
+        <File Id="deep_base.core.binary_encoding.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\binary_encoding.hpp"/>
+        <File Id="deep_base.core.byte_array.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\byte_array.hpp"/>
+        <File Id="deep_base.core.detail.compiler_detection.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\compiler_detection.h"/>
+        <File Id="deep_base.core.config.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\config.h" KeyPath="yes"/>
+        <File Id="deep_base.core.date.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\date.hpp"/>
+        <File Id="deep_base.core.datetime.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\datetime.hpp"/>
+        <File Id="deep_base.core.decimal.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\decimal.hpp"/>
+        <File Id="deep_base.core.double_linked_list.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\double_linked_list.hpp"/>
+        <File Id="deep_base.core.error.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\error.hpp"/>
+        <File Id="deep_base.core.expected.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\expected.hpp"/>
+        <File Id="deep_base.core.flags.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\flags.hpp"/>
+        <File Id="deep_base.core.functional.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\functional.hpp"/>
+        <File Id="deep_base.core.integral.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\integral.hpp"/>
+        <File Id="deep_base.core.math.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\math.hpp"/>
+        <File Id="deep_base.core.old_pimpl.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\old_pimpl.hpp"/>
+        <File Id="deep_base.core.optional.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\optional.hpp"/>
+        <File Id="deep_base.core.pimpl.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\pimpl.hpp"/>
+        <File Id="deep_base.core.processor_detection.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\processor_detection.h"/>
+        <File Id="deep_base.core.propagate_const.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\propagate_const.hpp"/>
+        <File Id="deep_base.core.show_message_and_exit.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\show_message_and_exit.hpp"/>
+        <File Id="deep_base.core.static_storage.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\static_storage.hpp"/>
+        <File Id="deep_base.core.stopwatch.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\stopwatch.hpp"/>
+        <File Id="deep_base.core.string_converter.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\string_converter.hpp"/>
+        <File Id="deep_base.core.string_view.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\string_view.hpp"/>
+        <File Id="deep_base.core.detail.system_detection.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\system_detection.h"/>
+        <File Id="deep_base.core.tag_invoke.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\tag_invoke.hpp"/>
+        <File Id="deep_base.core.text_formatter.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\text_formatter.hpp"/>
+        <File Id="deep_base.core.time.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\time.hpp"/>
+        <File Id="deep_base.core.type_traits.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\type_traits.hpp"/>
+        <File Id="deep_base.core.utility.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\utility.hpp"/>
+        <File Id="deep_base.core.variant.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\variant.hpp"/>
+        <File Id="deep_base.core.version.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\version.hpp"/>
+        <File Id="deep_base.core.version_info.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\version_info.h"/>
+        <File Id="deep_base.core.visibility.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\visibility.h"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.core.detail.dir">
+      <Component Id="deep_base.include.core.detail.comp" Guid="CE988E08-0493-43DC-B075-BE0A76E997B8">
+        <File Id="deep_base.core.detail.binary_encoding_algorithms.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\detail\binary_encoding_algorithms.hpp" KeyPath="yes"/>
+        <File Id="deep_base.core.detail.byte_array_data.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\detail\byte_array_data.hpp"/>
+        <File Id="deep_base.core.detail.datetime.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\detail\datetime.hpp"/>
+        <File Id="deep_base.core.detail.integral_traits.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\detail\integral_traits.hpp"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.core.detail.bea.dir">
+      <Component Id="deep_base.include.core.detail.binary_encoding_algorithms.comp" Guid="0443BECB-2515-4C83-88BA-0DDEFB39C26A">
+        <File Id="deep_base.core.detail.binary_encoding_algorithms.base64.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\detail\binary_encoding_algorithms\base64.hpp" KeyPath="yes"/>
+        <File Id="deep_base.core.detail.binary_encoding_algorithms.hex.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\detail\binary_encoding_algorithms\hex.hpp"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.core.result.dir">
+      <Component Id="deep_base.include.core.result.comp" Guid="AD80C612-A41F-4422-9E6E-762E8CBE39BC">
+        <File Id="deep_base.core.result.argument.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\result\argument.hpp"/>
+        <File Id="deep_base.core.result.category.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\result\category.hpp"/>
+        <File Id="deep_base.core.result.code.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\result\code.hpp"/>
+        <File Id="deep_base.core.result.stack.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\core\result\stack.hpp" KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.cryptography.dir">
+      <Component Id="deep_base.include.cryptography.comp" Guid="159EC303-4E72-4092-83BE-057E4FC9F0CC">
+        <File Id="deep_base.cryptography.config.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\config.h" KeyPath="yes"/>
+        <File Id="deep_base.cryptography.cryptographic_hash.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\cryptographic_hash.hpp"/>
+        <File Id="deep_base.cryptography.cryptographic_system.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\cryptographic_system.hpp"/>
+        <File Id="deep_base.cryptography.encoding.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\encoding.hpp"/>
+        <File Id="deep_base.cryptography.evp_private_key.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\evp_private_key.hpp"/>
+        <File Id="deep_base.cryptography.pkcs12.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\pkcs12.hpp"/>
+        <File Id="deep_base.cryptography.result_category.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\result_category.hpp"/>
+        <File Id="deep_base.cryptography.visibility.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\visibility.h"/>
+        <File Id="deep_base.cryptography.x509_certificate.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\x509_certificate.hpp"/>
+        <File Id="deep_base.cryptography.xml.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\xml.h"/>
+        <File Id="deep_base.cryptography.xml.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\xml.hpp"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.cryptography.detail.openssl.dir">
+      <Component Id="deep_base.include.cryptography.detail.openssl.comp" Guid="BC282D20-43C8-4EA0-89FD-B0BD4B880408">
+        <File Id="deep_base.cryptography.detail.openssl.errors.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\detail\openssl\errors.hpp"/>
+        <File Id="deep_base.cryptography.detail.openssl.evp_md_ctx.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\detail\openssl\evp_md_ctx.hpp"/>
+        <File Id="deep_base.cryptography.detail.openssl.evp_pkey.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\detail\openssl\evp_pkey.hpp"/>
+        <File Id="deep_base.cryptography.detail.openssl.evp_pkey_type.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\detail\openssl\evp_pkey_type.hpp"/>
+        <File Id="deep_base.cryptography.detail.openssl.get_result_status.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\detail\openssl\get_result_status.hpp"/>
+        <File Id="deep_base.cryptography.detail.openssl.launcher_support.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\detail\openssl\launcher_support.hpp" KeyPath="yes"/>
+        <File Id="deep_base.cryptography.detail.openssl.x509.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\detail\openssl\x509.hpp"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.cryptography.xml.dir">
+      <Component Id="deep_base.include.cryptography.xml.comp" Guid="A1C8B777-DDF7-4627-A63D-39A8F8ED91A2">
+        <File Id="deep_base.cryptography.xml.config.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\xml\config.h" KeyPath="yes"/>
+        <File Id="deep_base.cryptography.xml.key_info.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\xml\key_info.hpp"/>
+        <File Id="deep_base.cryptography.xml.object.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\xml\object.hpp"/>
+        <File Id="deep_base.cryptography.xml.reference.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\xml\reference.hpp"/>
+        <File Id="deep_base.cryptography.xml.result_category.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\xml\result_category.hpp"/>
+        <File Id="deep_base.cryptography.xml.signature_template.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\xml\signature_template.hpp"/>
+        <File Id="deep_base.cryptography.xml.signed_info.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\xml\signed_info.hpp"/>
+        <File Id="deep_base.cryptography.xml.signer.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\xml\signer.hpp"/>
+        <File Id="deep_base.cryptography.xml.visibility.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\xml\visibility.h"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.cryptography.xml.method.dir">
+      <Component Id="deep_base.include.cryptography.xml.method.comp" Guid="73901CE6-1F27-49D0-9731-89F127F809A4">
+        <File Id="deep_base.cryptography.xml.method.canonicalization.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\xml\method\canonicalization.hpp" KeyPath="yes"/>
+        <File Id="deep_base.cryptography.xml.method.digest.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\xml\method\digest.hpp"/>
+        <File Id="deep_base.cryptography.xml.method.signature.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\xml\method\signature.hpp"/>
+        <File Id="deep_base.cryptography.xml.method.transform.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\cryptography\xml\method\transform.hpp"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.launcher.dir">
+      <Component Id="deep_base.include.launcher.comp" Guid="62D2BE3B-5AD2-4F3C-8C8E-283FB4750AFA">
+        <File Id="deep_base.launcher.abstract_library_dependency.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\abstract_library_dependency.hpp"/>
+        <File Id="deep_base.launcher.config.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\config.h" KeyPath="yes"/>
+        <File Id="deep_base.launcher.curl.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\curl.h"/>
+        <File Id="deep_base.launcher.curl.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\curl.hpp"/>
+        <File Id="deep_base.launcher.initialization.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\initialization.hpp"/>
+        <File Id="deep_base.launcher.libxml2.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\libxml2.h"/>
+        <File Id="deep_base.launcher.libxml2.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\libxml2.hpp"/>
+        <File Id="deep_base.launcher.openssl.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\openssl.h"/>
+        <File Id="deep_base.launcher.openssl.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\openssl.hpp"/>
+        <File Id="deep_base.launcher.visibility.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\visibility.h"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.launcher.curl.dir">
+      <Component Id="deep_base.include.launcher.curl.comp" Guid="DF4D6F18-568F-4185-8354-0C52A5F868E5">
+        <File Id="deep_base.launcher.curl.config.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\curl\config.h" KeyPath="yes"/>
+        <File Id="deep_base.launcher.curl.functions.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\curl\functions.hpp"/>
+        <File Id="deep_base.launcher.curl.library_specification.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\curl\library_specification.hpp"/>
+        <File Id="deep_base.launcher.curl.visibility.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\curl\visibility.h"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.launcher.curl.detail.dir">
+      <Component Id="deep_base.include.launcher.curl.detail.comp" Guid="DE6BBEBD-A99B-4198-B8CF-9520516E92E3">
+        <File Id="deep_base.launcher.curl.detail.functions_impl.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\curl\detail\functions_impl.hpp" KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.launcher.libxml2.dir">
+      <Component Id="deep_base.include.launcher.libxml2.comp" Guid="23E302FC-3080-4542-B266-81FA3AF9B457">
+        <File Id="deep_base.launcher.libxml2.config.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\libxml2\config.h" KeyPath="yes"/>
+        <File Id="deep_base.launcher.libxml2.functions.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\libxml2\functions.hpp"/>
+        <File Id="deep_base.launcher.libxml2.library_specification.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\libxml2\library_specification.hpp"/>
+        <File Id="deep_base.launcher.libxml2.visibility.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\libxml2\visibility.h"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.launcher.libxml2.detail.dir">
+      <Component Id="deep_base.include.launcher.libxml2.detail.comp" Guid="6847F597-BB71-47A8-A4D5-43E979A63B55">
+        <File Id="deep_base.launcher.libxml2.detail.functions_impl.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\libxml2\detail\functions_impl.hpp" KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.launcher.openssl.dir">
+      <Component Id="deep_base.include.launcher.openssl.comp" Guid="5B53B3A4-8B09-4039-9815-6BA65480203C">
+        <File Id="deep_base.launcher.openssl.config.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\openssl\config.h" KeyPath="yes"/>
+        <File Id="deep_base.launcher.openssl.functions.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\openssl\functions.hpp"/>
+        <File Id="deep_base.launcher.openssl.library_specification.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\openssl\library_specification.hpp"/>
+        <File Id="deep_base.launcher.openssl.visibility.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\openssl\visibility.h"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.launcher.openssl.detail.dir">
+      <Component Id="deep_base.include.launcher.openssl.detail.comp" Guid="91B88648-3785-4715-B851-F8896CB6B912">
+        <File Id="deep_base.launcher.openssl.detail.functions_impl.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\launcher\openssl\detail\functions_impl.hpp" KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.network.dir">
+      <Component Id="deep_base.include.network.comp" Guid="FC24582C-F5A0-416E-A08D-7FDFDDA95790">
+        <File Id="deep_base.network.config.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\network\config.h" KeyPath="yes"/>
+        <File Id="deep_base.network.proxy.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\network\proxy.hpp"/>
+        <File Id="deep_base.network.visibility.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\network\visibility.h"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.xml.dir">
+      <Component Id="deep_base.include.xml.comp" Guid="13D5CF5A-FC53-4840-BE28-C98A0336E685">
+        <File Id="deep_base.xml.attribute.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\attribute.hpp"/>
+        <File Id="deep_base.xml.attribute_range.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\attribute_range.hpp"/>
+        <File Id="deep_base.xml.canonicalization.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\canonicalization.hpp"/>
+        <File Id="deep_base.xml.cdata_section.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\cdata_section.hpp"/>
+        <File Id="deep_base.xml.config.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\config.h" KeyPath="yes"/>
+        <File Id="deep_base.xml.document.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\document.hpp"/>
+        <File Id="deep_base.xml.element.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\element.hpp"/>
+        <File Id="deep_base.xml.namespace_id.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\namespace_id.hpp"/>
+        <File Id="deep_base.xml.namespace_range.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\namespace_range.hpp"/>
+        <File Id="deep_base.xml.node.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\node.hpp"/>
+        <File Id="deep_base.xml.node_range.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\node_range.hpp"/>
+        <File Id="deep_base.xml.node_type.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\node_type.hpp"/>
+        <File Id="deep_base.xml.result_category.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\result_category.hpp"/>
+        <File Id="deep_base.xml.text.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\text.hpp"/>
+        <File Id="deep_base.xml.tree_walker.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\tree_walker.hpp"/>
+        <File Id="deep_base.xml.visibility.h" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\visibility.h"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.xml.detail.dir">
+      <Component Id="deep_base.include.xml.detail.comp" Guid="877A2113-983F-4D2F-A5DC-B2E61D517B0A">
+        <File Id="deep_base.xml.detail.attribute_data.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\detail\attribute_data.hpp"/>
+        <File Id="deep_base.xml.detail.element_data.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\detail\element_data.hpp"/>
+        <File Id="deep_base.xml.detail.load_document.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\detail\load_document.hpp" KeyPath="yes"/>
+        <File Id="deep_base.xml.detail.namespace_data.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\detail\namespace_data.hpp"/>
+        <File Id="deep_base.xml.detail.save_document.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\detail\save_document.hpp"/>
+        <File Id="deep_base.xml.detail.save_element.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\detail\save_element.hpp"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="include.deep.xml.detail.libxml2.dir">
+      <Component Id="deep_base.include.xml.detail.libxml2.comp" Guid="6DEA7ED9-7585-4F3D-8C3C-268E0E61353D">
+        <File Id="deep_base.xml.detail.libxml2.launcher_support.hpp" Source="$(env.SGPKG_RELEASE_DEST_DIR)\include\deep\xml\detail\libxml2\launcher_support.hpp" KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="lib.dir">
+      <Component Id="deep_base.release.lib.comp" Guid="8BB53BB8-6176-436D-A8B0-B18025A53A42">
+        <File Id="deep_core.lib" Source="$(env.SGPKG_RELEASE_DEST_DIR)\lib\deep-core.lib" KeyPath="yes"/>
+        <File Id="deep_cryptography.lib" Source="$(env.SGPKG_RELEASE_DEST_DIR)\lib\deep-cryptography.lib"/>
+        <File Id="deep_cryptography_xml.lib" Source="$(env.SGPKG_RELEASE_DEST_DIR)\lib\deep-cryptography-xml.lib"/>
+        <File Id="deep_launcher_curl.lib" Source="$(env.SGPKG_RELEASE_DEST_DIR)\lib\deep-launcher-curl.lib"/>
+        <File Id="deep_launcher.lib" Source="$(env.SGPKG_RELEASE_DEST_DIR)\lib\deep-launcher.lib"/>
+        <File Id="deep_launcher_libxml2.lib" Source="$(env.SGPKG_RELEASE_DEST_DIR)\lib\deep-launcher-libxml2.lib"/>
+        <File Id="deep_launcher_openssl.lib" Source="$(env.SGPKG_RELEASE_DEST_DIR)\lib\deep-launcher-openssl.lib"/>
+        <File Id="deep_network.lib" Source="$(env.SGPKG_RELEASE_DEST_DIR)\lib\deep-network.lib"/>
+        <File Id="deep_xml.lib" Source="$(env.SGPKG_RELEASE_DEST_DIR)\lib\deep-xml.lib"/>
+      </Component>
+
+      <Component Id="deep_base.debug.lib.comp" Guid="5FB008B5-6994-4446-9467-5CE093746EC6">
+        <File Id="deep_cored.lib" Source="$(env.SGPKG_DEBUG_DEST_DIR)\lib\deep-cored.lib" KeyPath="yes"/>
+        <File Id="deep_cryptographyd.lib" Source="$(env.SGPKG_DEBUG_DEST_DIR)\lib\deep-cryptographyd.lib"/>
+        <File Id="deep_cryptography_xmld.lib" Source="$(env.SGPKG_DEBUG_DEST_DIR)\lib\deep-cryptography-xmld.lib"/>
+        <File Id="deep_launcher_curld.lib" Source="$(env.SGPKG_DEBUG_DEST_DIR)\lib\deep-launcher-curld.lib"/>
+        <File Id="deep_launcherd.lib" Source="$(env.SGPKG_DEBUG_DEST_DIR)\lib\deep-launcherd.lib"/>
+        <File Id="deep_launcher_libxml2d.lib" Source="$(env.SGPKG_DEBUG_DEST_DIR)\lib\deep-launcher-libxml2d.lib"/>
+        <File Id="deep_launcher_openssld.lib" Source="$(env.SGPKG_DEBUG_DEST_DIR)\lib\deep-launcher-openssld.lib"/>
+        <File Id="deep_networkd.lib" Source="$(env.SGPKG_DEBUG_DEST_DIR)\lib\deep-networkd.lib"/>
+        <File Id="deep_xmld.lib" Source="$(env.SGPKG_DEBUG_DEST_DIR)\lib\deep-xmld.lib"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="appdata.sgsistemas.sgpkg.deep_base.dir">
+      <Component Id="deep_base.assembly.info.comp" Guid="C4E53D00-E29A-4032-A72B-89AAE367AF6D">
+        <File Id="deep_base.manifest.json" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-base$(env.SGPKG_SONAME).manifest.json" KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <Feature Id="deep_base.ft" Title="deep-base-devel" Description="Conteúdos da deep-base" Level="1" ConfigurableDirectory="TARGETDIR" Absent="disallow">
+      <Feature Id="deep_base.debug.ft" Title="deep-base-debug-src" Description="Conteúdos da deep-base compilados em debug" Level="1">
+        <Feature Id="deep_base.debug.bin.ft" Title="deep-base-debug-bin" Description="Binários gerados em debug" Level="1">
+          <ComponentRef Id="deep_base.debug.bin.comp"/>
+        </Feature>
+
+        <Feature Id="deep_base.debug.cmake.ft" Title="deep-base-debug-cmake" Description="Arquivos de cmake gerados em debug" Level="1">
+          <ComponentRef Id="deep_base.debug.cmake.comp"/>
+        </Feature>
+
+        <Feature Id="deep_base.debug.lib.ft" Title="deep-base-debug-lib" Description="Arquivos lib gerados em debug" Level="1">
+          <ComponentRef Id="deep_base.debug.lib.comp"/>
+        </Feature>
+      </Feature>
+      
+      <Feature Id="deep_base.release.ft" Title="deep-base-release-src" Description="Conteúdos da deep-base compilados em release" Level="1" Absent="disallow">
+        <Feature Id="deep_base.release.bin.ft" Title="deep-base-release-bin" Description="Binários gerados em release" Level="1" Absent="disallow">
+          <ComponentRef Id="deep_base.release.bin.comp"/>
+        </Feature>
+
+        <Feature Id="deep_base.release.cmake.ft" Title="deep-base-release-cmake" Description="Arquivos de cmake gerados em release" Level="1">
+          <ComponentRef Id="deep_base.release.cmake.comp"/>
+        </Feature>
+
+        <Feature Id="deep_base.release.lib.ft" Title="deep-base-release-lib" Description="Arquivos lib gerados em release" Level="1">
+          <ComponentRef Id="deep_base.release.lib.comp"/>
+        </Feature>
+      </Feature>
+
+      <Feature Id="deep_base.sxs.ft" Title="deep-base-sxs" Description="Arquivos para configuração side by side" Level="1" Absent="disallow">
+        <ComponentRef Id="deep_base.sxs.comp"/>
+      </Feature>
+
+      <Feature Id="deep_base.headers.ft" Title="deep-base-include-src" Description="Arquivos de include da deep-base" Level="1">
+        <ComponentRef Id="deep_base.include.comp"/>
+        <ComponentRef Id="deep_base.include.core.comp"/>
+        <ComponentRef Id="deep_base.include.core.detail.comp"/>
+        <ComponentRef Id="deep_base.include.core.detail.binary_encoding_algorithms.comp"/>
+        <ComponentRef Id="deep_base.include.core.result.comp"/>
+        <ComponentRef Id="deep_base.include.cryptography.comp"/>
+        <ComponentRef Id="deep_base.include.cryptography.detail.openssl.comp"/>
+        <ComponentRef Id="deep_base.include.cryptography.xml.comp"/>
+        <ComponentRef Id="deep_base.include.cryptography.xml.method.comp"/>
+        <ComponentRef Id="deep_base.include.launcher.comp"/>
+        <ComponentRef Id="deep_base.include.launcher.curl.comp"/>
+        <ComponentRef Id="deep_base.include.launcher.curl.detail.comp"/>
+        <ComponentRef Id="deep_base.include.launcher.libxml2.comp"/>
+        <ComponentRef Id="deep_base.include.launcher.libxml2.detail.comp"/>
+        <ComponentRef Id="deep_base.include.launcher.openssl.comp"/>
+        <ComponentRef Id="deep_base.include.launcher.openssl.detail.comp"/>
+        <ComponentRef Id="deep_base.include.network.comp"/>
+        <ComponentRef Id="deep_base.include.xml.comp"/>
+        <ComponentRef Id="deep_base.include.xml.detail.comp"/>
+        <ComponentRef Id="deep_base.include.xml.detail.libxml2.comp"/>
+      </Feature>
+    </Feature>
+
+    <Feature Id="deep_base.appdata.ft" Title="app-data" Description="Informações sobre a lib" Level="1" Absent="disallow">
+      <ComponentRef Id="deep_base.assembly.info.comp"/>
+    </Feature>
+
+    <Property Id="WIXUI_INSTALLDIR" Value="TARGETDIR"/>
+    <UI Id="Mondo">
+      <UIRef Id="WixUI_Mondo"/>
+      <UIRef Id="WixUI_ErrorProgressText"/>
+
+      <!-- Pular licensa -->
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="SetupTypeDlg" Order="1">1</Publish>
+      <Publish Dialog="SetupTypeDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="2">1</Publish>
+    </UI>
+  </Product>
+</Wix>

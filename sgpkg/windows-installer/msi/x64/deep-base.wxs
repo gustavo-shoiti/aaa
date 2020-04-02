@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="160B9DD4-642E-4B09-A3EA-8E4C1501C4FF" Name="deep-base" Language="1046" Codepage="65001" Version="0.4.1.0" Manufacturer="SG Sistemas" UpgradeCode="4FACB9CD-D85B-4BD5-9782-9A5B3EF0D5F8">
+    <Package Id="430F99EF-49D7-4132-9B70-9E35E7B7ABDC" InstallerVersion="405" Compressed="yes" InstallScope="perMachine" Description="Instalador da deep-base" Platform="x64"/>
+
+    <MajorUpgrade AllowDowngrades="yes"/>
+    <MediaTemplate EmbedCab="yes"/>
+
+    <Directory Id="TARGETDIR" Name="SourceDir"/>
+
+    <SetProperty Id="TARGETDIR" Value="[ProgramFiles64Folder][Manufacturer]\deep-base" Sequence="first" Before="CostFinalize">NOT Installed AND NOT TARGETDIR</SetProperty>
+
+    <DirectoryRef Id="TARGETDIR">
+      <Component Id="deep_base.sxs.comp" Guid="0A77B370-20C4-42B2-9682-A9E4F2DBE8AA">
+        <File Id="deep_base.cat" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-base$(env.SGPKG_SONAME).cat" AssemblyManifest="deep_base.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
+        <File Id="deep_base.manifest" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-base$(env.SGPKG_SONAME).manifest" Vital="yes"/>
+        <File Id="deep_core.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-core$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_cryptography.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-cryptography$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_cryptography_xml.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-cryptography-xml$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_launcher_curl.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-launcher-curl$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_launcher.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-launcher$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_launcher_libxml2.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-launcher-libxml2-$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_launcher_openssl.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-launcher-openssl$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_network.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-network$(env.SGPKG_SONAME).dll" Vital="yes"/>
+        <File Id="deep_xml.sxs.dll" Source="$(env.SGPKG_RELEASE_DEST_DIR)\bin\deep-xml$(env.SGPKG_SONAME).dll" Vital="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <Feature Id="deep_base.sxs.ft" Title="deep-base-sxs" Description="Conteúdos da deep-base" Level="1" Absent="disallow">
+      <ComponentRef Id="deep_base.sxs.comp"/>
+    </Feature>
+
+    <Property Id="WIXUI_INSTALLDIR" Value="TARGETDIR"/>
+    <UI Id="Mondo">
+      <UIRef Id="WixUI_Mondo"/>
+      <UIRef Id="WixUI_ErrorProgressText"/>
+
+      <!-- Pular licensa -->
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="SetupTypeDlg" Order="1">1</Publish>
+      <Publish Dialog="SetupTypeDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="2">1</Publish>
+    </UI>
+  </Product>
+</Wix>
