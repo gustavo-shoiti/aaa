@@ -37,4 +37,14 @@
 #define DEEPBASE_VERSIONNAMESPACE_END \
     }
 
+#if defined(__cplusplus)
+    #define DEEP_EXTERNC       extern "C"
+    #define DEEP_EXTERNC_BEGIN extern "C" {
+    #define DEEP_EXTERNC_END   }
+#else
+    #define DEEP_EXTERNC
+    #define DEEP_EXTERNC_BEGIN
+    #define DEEP_EXTERNC_END
+#endif
+
 #endif /* DEEP_CORE_CONFIG_H_INCLUDED */
