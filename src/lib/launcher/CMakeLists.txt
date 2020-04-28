@@ -5,8 +5,7 @@
 include(GNUInstallDirs)
 include(sgbsys-version)
 
-sgbsys_version_from_file(_current_version "${SGBSYS_ROOT_DIRECTORY}/VERSION")
-sgbsys_version_split(_major_version _minor_version _patch_version _status_version _str_version "${_current_version}")
+sgbsys_version_from_file(_major_version _minor_version _patch_version _status_version "${SGBSYS_ROOT_DIRECTORY}/VERSION")
 
 add_library("library.deep.launcher" SHARED "${SGBSYS_ROOT_SOURCE_DIRECTORY}/lib/launcher/abstract_library_dependency.cpp"
                                            "${SGBSYS_ROOT_SOURCE_DIRECTORY}/lib/launcher/initialization.cpp"
@@ -22,16 +21,21 @@ add_library("deep::launcher" ALIAS "library.deep.launcher")
 add_dependencies("module.deep.base" "library.deep.launcher")
 
 set_target_properties("library.deep.launcher" PROPERTIES EXPORT_NAME "deep::launcher")
-set_target_properties("library.deep.launcher" PROPERTIES VERSION "${_major_version}.${_minor_version}.${_patch_version}")
-set_target_properties("library.deep.launcher" PROPERTIES SOVERSION "${_major_version}")
 set_target_properties("library.deep.launcher" PROPERTIES DEFINE_SYMBOL "")
-set_target_properties("library.deep.launcher" PROPERTIES OUTPUT_NAME "deep-launcher")
 set_target_properties("library.deep.launcher" PROPERTIES C_VISIBILITY_PRESET hidden)
 set_target_properties("library.deep.launcher" PROPERTIES CXX_VISIBILITY_PRESET hidden)
 set_target_properties("library.deep.launcher" PROPERTIES VISIBILITY_INLINES_HIDDEN TRUE)
 
 if(WIN32)
-    set_target_properties("library.deep.launcher" PROPERTIES OUTPUT_NAME_DEBUG "deep-launcherd")
+    set_target_properties("library.deep.launcher" PROPERTIES VERSION "${_major_version}.${_minor_version}.${_patch_version}")
+    set_target_properties("library.deep.launcher" PROPERTIES OUTPUT_NAME "deep-launcher${_major_version}")
+    set_target_properties("library.deep.launcher" PROPERTIES OUTPUT_NAME_DEBUG "deep-launcher${_major_version}d")
+    set_target_properties("library.deep.launcher" PROPERTIES ARCHIVE_OUTPUT_NAME "deep-launcher")
+    set_target_properties("library.deep.launcher" PROPERTIES ARCHIVE_OUTPUT_NAME_DEBUG "deep-launcherd")
+else()
+    set_target_properties("library.deep.launcher" PROPERTIES VERSION "${_major_version}.${_minor_version}.${_patch_version}")
+    set_target_properties("library.deep.launcher" PROPERTIES SOVERSION "${_major_version}")
+    set_target_properties("library.deep.launcher" PROPERTIES OUTPUT_NAME "deep-launcher")
 endif()
 
 target_compile_definitions("library.deep.launcher" PRIVATE "DEEPBASE_LAUNCHER_BEING_BUILD")

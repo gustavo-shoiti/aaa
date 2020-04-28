@@ -7,8 +7,7 @@ find_package(LibArchive REQUIRED)
 include(GNUInstallDirs)
 include(sgbsys-version)
 
-sgbsys_version_from_file(_current_version "${SGBSYS_ROOT_DIRECTORY}/VERSION")
-sgbsys_version_split(_major_version _minor_version _patch_version _status_version _str_version "${_current_version}")
+sgbsys_version_from_file(_major_version _minor_version _patch_version _status_version "${SGBSYS_ROOT_DIRECTORY}/VERSION")
 
 add_library("library.deep.archive" SHARED "${SGBSYS_ROOT_SOURCE_DIRECTORY}/lib/archive/entry.cpp"
                                           "${SGBSYS_ROOT_SOURCE_DIRECTORY}/lib/archive/error.cpp"
@@ -31,16 +30,21 @@ add_library("deep::archive" ALIAS "library.deep.archive")
 add_dependencies("module.deep.base" "library.deep.archive")
 
 set_target_properties("library.deep.archive" PROPERTIES EXPORT_NAME "deep::archive")
-set_target_properties("library.deep.archive" PROPERTIES VERSION "${_major_version}.${_minor_version}.${_patch_version}")
-set_target_properties("library.deep.archive" PROPERTIES SOVERSION "${_major_version}")
 set_target_properties("library.deep.archive" PROPERTIES DEFINE_SYMBOL "")
-set_target_properties("library.deep.archive" PROPERTIES OUTPUT_NAME "deep-archive")
 set_target_properties("library.deep.archive" PROPERTIES C_VISIBILITY_PRESET hidden)
 set_target_properties("library.deep.archive" PROPERTIES CXX_VISIBILITY_PRESET hidden)
 set_target_properties("library.deep.archive" PROPERTIES VISIBILITY_INLINES_HIDDEN TRUE)
 
 if(WIN32)
-    set_target_properties("library.deep.archive" PROPERTIES OUTPUT_NAME_DEBUG "deep-archived")
+    set_target_properties("library.deep.archive" PROPERTIES VERSION "${_major_version}.${_minor_version}.${_patch_version}")
+    set_target_properties("library.deep.archive" PROPERTIES OUTPUT_NAME "deep-archive${_major_version}")
+    set_target_properties("library.deep.archive" PROPERTIES OUTPUT_NAME_DEBUG "deep-archive${_major_version}d")
+    set_target_properties("library.deep.archive" PROPERTIES ARCHIVE_OUTPUT_NAME "deep-archive")
+    set_target_properties("library.deep.archive" PROPERTIES ARCHIVE_OUTPUT_NAME_DEBUG "deep-archived")
+else()
+    set_target_properties("library.deep.archive" PROPERTIES VERSION "${_major_version}.${_minor_version}.${_patch_version}")
+    set_target_properties("library.deep.archive" PROPERTIES SOVERSION "${_major_version}")
+    set_target_properties("library.deep.archive" PROPERTIES OUTPUT_NAME "deep-archive")
 endif()
 
 target_compile_definitions("library.deep.archive" PRIVATE "DEEPBASE_ARCHIVE_BEING_BUILD")
