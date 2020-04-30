@@ -1,7 +1,6 @@
 {
     "kind": "library",
     "name": "network",
-    "export": true,
     "headers": [
         "config.h",
         "proxy.hpp"

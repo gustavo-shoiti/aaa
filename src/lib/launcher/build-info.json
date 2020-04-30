@@ -1,7 +1,6 @@
 {
     "kind": "library",
     "name": "launcher",
-    "export": true,
     "headers": [
         "abstract_library_dependency.hpp",
         "config.h",

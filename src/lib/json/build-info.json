@@ -1,7 +1,6 @@
 {
     "kind": "library",
     "name": "json",
-    "export": true,
     "headers": [
         "array.hpp",
         "boolean.hpp",

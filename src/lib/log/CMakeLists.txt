@@ -31,8 +31,7 @@ endif()
 include(GNUInstallDirs)
 include(sgbsys-version)
 
-sgbsys_version_from_file(_current_version "${SGBSYS_ROOT_DIRECTORY}/VERSION")
-sgbsys_version_split(_major_version _minor_version _patch_version _status_version _str_version "${_current_version}")
+sgbsys_version_from_file(_major_version _minor_version _patch_version _status_version "${SGBSYS_ROOT_DIRECTORY}/VERSION")
 
 add_library("library.deep.log" SHARED "${SGBSYS_ROOT_SOURCE_DIRECTORY}/lib/log/category.cpp"
                                       "${SGBSYS_ROOT_SOURCE_DIRECTORY}/lib/log/initialization.cpp"
@@ -60,16 +59,21 @@ add_library("deep::log" ALIAS "library.deep.log")
 add_dependencies("module.deep.base" "library.deep.log")
 
 set_target_properties("library.deep.log" PROPERTIES EXPORT_NAME "deep::log")
-set_target_properties("library.deep.log" PROPERTIES VERSION "${_major_version}.${_minor_version}.${_patch_version}")
-set_target_properties("library.deep.log" PROPERTIES SOVERSION "${_major_version}")
 set_target_properties("library.deep.log" PROPERTIES DEFINE_SYMBOL "")
-set_target_properties("library.deep.log" PROPERTIES OUTPUT_NAME "deep-log")
 set_target_properties("library.deep.log" PROPERTIES C_VISIBILITY_PRESET hidden)
 set_target_properties("library.deep.log" PROPERTIES CXX_VISIBILITY_PRESET hidden)
 set_target_properties("library.deep.log" PROPERTIES VISIBILITY_INLINES_HIDDEN TRUE)
 
 if(WIN32)
-    set_target_properties("library.deep.log" PROPERTIES OUTPUT_NAME_DEBUG "deep-logd")
+    set_target_properties("library.deep.log" PROPERTIES VERSION "${_major_version}.${_minor_version}.${_patch_version}")
+    set_target_properties("library.deep.log" PROPERTIES OUTPUT_NAME "deep-log${_major_version}")
+    set_target_properties("library.deep.log" PROPERTIES OUTPUT_NAME_DEBUG "deep-log${_major_version}d")
+    set_target_properties("library.deep.log" PROPERTIES ARCHIVE_OUTPUT_NAME "deep-log")
+    set_target_properties("library.deep.log" PROPERTIES ARCHIVE_OUTPUT_NAME_DEBUG "deep-logd")
+else()
+    set_target_properties("library.deep.log" PROPERTIES VERSION "${_major_version}.${_minor_version}.${_patch_version}")
+    set_target_properties("library.deep.log" PROPERTIES SOVERSION "${_major_version}")
+    set_target_properties("library.deep.log" PROPERTIES OUTPUT_NAME "deep-log")
 endif()
 
 target_compile_definitions("library.deep.log" PRIVATE "DEEPBASE_LOG_BEING_BUILD")

@@ -5,8 +5,7 @@
 include(GNUInstallDirs)
 include(sgbsys-version)
 
-sgbsys_version_from_file(_current_version "${SGBSYS_ROOT_DIRECTORY}/VERSION")
-sgbsys_version_split(_major_version _minor_version _patch_version _status_version _str_version "${_current_version}")
+sgbsys_version_from_file(_major_version _minor_version _patch_version _status_version "${SGBSYS_ROOT_DIRECTORY}/VERSION")
 
 add_library("library.deep.json" SHARED "${SGBSYS_ROOT_SOURCE_DIRECTORY}/lib/json/array.cpp"
                                        "${SGBSYS_ROOT_SOURCE_DIRECTORY}/lib/json/boolean.cpp"
@@ -42,16 +41,21 @@ add_library("deep::json" ALIAS "library.deep.json")
 add_dependencies("module.deep.base" "library.deep.json")
 
 set_target_properties("library.deep.json" PROPERTIES EXPORT_NAME "deep::json")
-set_target_properties("library.deep.json" PROPERTIES VERSION "${_major_version}.${_minor_version}.${_patch_version}")
-set_target_properties("library.deep.json" PROPERTIES SOVERSION "${_major_version}")
 set_target_properties("library.deep.json" PROPERTIES DEFINE_SYMBOL "")
-set_target_properties("library.deep.json" PROPERTIES OUTPUT_NAME "deep-json")
 set_target_properties("library.deep.json" PROPERTIES C_VISIBILITY_PRESET hidden)
 set_target_properties("library.deep.json" PROPERTIES CXX_VISIBILITY_PRESET hidden)
 set_target_properties("library.deep.json" PROPERTIES VISIBILITY_INLINES_HIDDEN TRUE)
 
 if(WIN32)
-    set_target_properties("library.deep.json" PROPERTIES OUTPUT_NAME_DEBUG "deep-jsond")
+    set_target_properties("library.deep.json" PROPERTIES VERSION "${_major_version}.${_minor_version}.${_patch_version}")
+    set_target_properties("library.deep.json" PROPERTIES OUTPUT_NAME "deep-json${_major_version}")
+    set_target_properties("library.deep.json" PROPERTIES OUTPUT_NAME_DEBUG "deep-json${_major_version}d")
+    set_target_properties("library.deep.json" PROPERTIES ARCHIVE_OUTPUT_NAME "deep-json")
+    set_target_properties("library.deep.json" PROPERTIES ARCHIVE_OUTPUT_NAME_DEBUG "deep-jsond")
+else()
+    set_target_properties("library.deep.json" PROPERTIES VERSION "${_major_version}.${_minor_version}.${_patch_version}")
+    set_target_properties("library.deep.json" PROPERTIES SOVERSION "${_major_version}")
+    set_target_properties("library.deep.json" PROPERTIES OUTPUT_NAME "deep-json")
 endif()
 
 target_compile_definitions("library.deep.json" PRIVATE "DEEPBASE_JSON_BEING_BUILD")

@@ -1,7 +1,6 @@
 {
     "kind": "library",
     "name": "libxml2",
-    "export": true,
     "cmake_prepend": [
         "find_package(LibXml2 REQUIRED)",
         "",

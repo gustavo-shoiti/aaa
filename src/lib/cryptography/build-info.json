@@ -1,7 +1,6 @@
 {
     "kind": "library",
     "name": "cryptography",
-    "export": true,
     "headers": [
         "config.h",
         "cryptographic_hash.hpp",
@@ -11,7 +10,7 @@
         "pkcs12.hpp",
         "result_category.hpp",
         "x509_certificate.hpp",
-        
+
         "detail/openssl/errors.hpp",
         "detail/openssl/evp_md_ctx.hpp",
         "detail/openssl/evp_pkey.hpp",

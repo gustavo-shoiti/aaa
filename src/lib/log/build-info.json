@@ -1,7 +1,6 @@
 {
     "kind": "library",
     "name": "log",
-    "export": true,
     "cmake_prepend": [
         "find_package(PkgConfig REQUIRED)",
         "",

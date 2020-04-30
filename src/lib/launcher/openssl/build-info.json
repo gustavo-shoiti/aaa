@@ -1,7 +1,6 @@
 {
     "kind": "library",
     "name": "openssl",
-    "export": true,
     "cmake_prepend": [
         "find_package(OpenSSL REQUIRED)"
     ],

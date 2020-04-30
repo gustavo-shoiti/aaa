@@ -1,7 +1,6 @@
 {
     "kind": "library",
     "name": "curl",
-    "export": true,
     "cmake_prepend": [
         "if(\"${CMAKE_VERSION}\" VERSION_LESS \"3.17\")",
         "    if(WIN32)",

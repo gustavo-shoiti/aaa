@@ -1,7 +1,6 @@
 {
     "kind": "library",
     "name": "core",
-    "export": true,
     "headers": [
         "adjust_integral.hpp",
         "binary_encoding.hpp",

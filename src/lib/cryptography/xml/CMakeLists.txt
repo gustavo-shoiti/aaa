@@ -5,8 +5,7 @@
 include(GNUInstallDirs)
 include(sgbsys-version)
 
-sgbsys_version_from_file(_current_version "${SGBSYS_ROOT_DIRECTORY}/VERSION")
-sgbsys_version_split(_major_version _minor_version _patch_version _status_version _str_version "${_current_version}")
+sgbsys_version_from_file(_major_version _minor_version _patch_version _status_version "${SGBSYS_ROOT_DIRECTORY}/VERSION")
 
 add_library("library.deep.cryptography.xml" SHARED "${SGBSYS_ROOT_SOURCE_DIRECTORY}/lib/cryptography/xml/key_info.cpp"
                                                    "${SGBSYS_ROOT_SOURCE_DIRECTORY}/lib/cryptography/xml/object.cpp"
@@ -40,16 +39,21 @@ add_library("deep::cryptography::xml" ALIAS "library.deep.cryptography.xml")
 add_dependencies("module.deep.base" "library.deep.cryptography.xml")
 
 set_target_properties("library.deep.cryptography.xml" PROPERTIES EXPORT_NAME "deep::cryptography::xml")
-set_target_properties("library.deep.cryptography.xml" PROPERTIES VERSION "${_major_version}.${_minor_version}.${_patch_version}")
-set_target_properties("library.deep.cryptography.xml" PROPERTIES SOVERSION "${_major_version}")
 set_target_properties("library.deep.cryptography.xml" PROPERTIES DEFINE_SYMBOL "")
-set_target_properties("library.deep.cryptography.xml" PROPERTIES OUTPUT_NAME "deep-cryptography-xml")
 set_target_properties("library.deep.cryptography.xml" PROPERTIES C_VISIBILITY_PRESET hidden)
 set_target_properties("library.deep.cryptography.xml" PROPERTIES CXX_VISIBILITY_PRESET hidden)
 set_target_properties("library.deep.cryptography.xml" PROPERTIES VISIBILITY_INLINES_HIDDEN TRUE)
 
 if(WIN32)
-    set_target_properties("library.deep.cryptography.xml" PROPERTIES OUTPUT_NAME_DEBUG "deep-cryptography-xmld")
+    set_target_properties("library.deep.cryptography.xml" PROPERTIES VERSION "${_major_version}.${_minor_version}.${_patch_version}")
+    set_target_properties("library.deep.cryptography.xml" PROPERTIES OUTPUT_NAME "deep-cryptography-xml${_major_version}")
+    set_target_properties("library.deep.cryptography.xml" PROPERTIES OUTPUT_NAME_DEBUG "deep-cryptography-xml${_major_version}d")
+    set_target_properties("library.deep.cryptography.xml" PROPERTIES ARCHIVE_OUTPUT_NAME "deep-cryptography-xml")
+    set_target_properties("library.deep.cryptography.xml" PROPERTIES ARCHIVE_OUTPUT_NAME_DEBUG "deep-cryptography-xmld")
+else()
+    set_target_properties("library.deep.cryptography.xml" PROPERTIES VERSION "${_major_version}.${_minor_version}.${_patch_version}")
+    set_target_properties("library.deep.cryptography.xml" PROPERTIES SOVERSION "${_major_version}")
+    set_target_properties("library.deep.cryptography.xml" PROPERTIES OUTPUT_NAME "deep-cryptography-xml")
 endif()
 
 target_compile_definitions("library.deep.cryptography.xml" PRIVATE "DEEPBASE_CRYPTOGRAPHYXML_BEING_BUILD")

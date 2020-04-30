@@ -1,7 +1,6 @@
 {
     "kind": "library",
     "name": "xml",
-    "export": true,
     "headers": [
         "config.h",
         "key_info.hpp",

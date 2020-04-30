@@ -1,7 +1,6 @@
 {
     "kind": "library",
     "name": "archive",
-    "export": true,
     "cmake_prepend": [
         "find_package(LibArchive REQUIRED)"
     ],
