@@ -83,7 +83,7 @@ include(CMakePackageConfigHelpers)
 if(WIN32)
     set(_cmake_scripts_install_path "cmake")
 else()
-    set(_cmake_scripts_install_path "${CMAKE_INSTALL_LIBDIR}/cmake")
+    set(_cmake_scripts_install_path "${CMAKE_INSTALL_LIBDIR}/cmake/deep-launcher")
 endif()
 
 write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/deep-launcher-config-version.cmake
