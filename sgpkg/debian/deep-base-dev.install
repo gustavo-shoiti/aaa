@@ -11,18 +11,18 @@ opt/sgsistemas/lib/*/libdeep-launcher-curl.so
 opt/sgsistemas/lib/*/libdeep-launcher-libxml2.so
 opt/sgsistemas/lib/*/libdeep-launcher-openssl.so
 
-opt/sgsistemas/lib/*/cmake/deep-core-*.cmake
-opt/sgsistemas/lib/*/cmake/deep-json-*.cmake
-opt/sgsistemas/lib/*/cmake/deep-archive-*.cmake
-opt/sgsistemas/lib/*/cmake/deep-xml-*.cmake
-opt/sgsistemas/lib/*/cmake/deep-network-*.cmake
-opt/sgsistemas/lib/*/cmake/deep-cryptography-*.cmake
-opt/sgsistemas/lib/*/cmake/deep-cryptography-xml-*.cmake
-opt/sgsistemas/lib/*/cmake/deep-log-*.cmake
-opt/sgsistemas/lib/*/cmake/deep-launcher-*.cmake
-opt/sgsistemas/lib/*/cmake/deep-launcher-curl-*.cmake
-opt/sgsistemas/lib/*/cmake/deep-launcher-libxml2-*.cmake
-opt/sgsistemas/lib/*/cmake/deep-launcher-openssl-*.cmake
+opt/sgsistemas/lib/*/cmake/deep-core/*.cmake
+opt/sgsistemas/lib/*/cmake/deep-json/*.cmake
+opt/sgsistemas/lib/*/cmake/deep-archive/*.cmake
+opt/sgsistemas/lib/*/cmake/deep-xml/*.cmake
+opt/sgsistemas/lib/*/cmake/deep-network/*.cmake
+opt/sgsistemas/lib/*/cmake/deep-cryptography/*.cmake
+opt/sgsistemas/lib/*/cmake/deep-cryptography-xml/*.cmake
+opt/sgsistemas/lib/*/cmake/deep-log/*.cmake
+opt/sgsistemas/lib/*/cmake/deep-launcher/*.cmake
+opt/sgsistemas/lib/*/cmake/deep-launcher-curl/*.cmake
+opt/sgsistemas/lib/*/cmake/deep-launcher-libxml2/*.cmake
+opt/sgsistemas/lib/*/cmake/deep-launcher-openssl/*.cmake
 
 opt/sgsistemas/include/*/deep/core.h
 opt/sgsistemas/include/*/deep/core.hpp
