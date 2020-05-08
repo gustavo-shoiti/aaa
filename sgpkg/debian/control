@@ -13,8 +13,7 @@ Build-depends:
  libssl-dev,
  libxml2-dev,
  libarchive-dev,
- libsystemd-dev,
- libgtest-dev
+ libsystemd-dev
 XS-Autobuild: yes
 
 Package: libdeep-core0
