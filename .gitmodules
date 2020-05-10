@@ -1,7 +1,6 @@
 [submodule "cmake-scripts"]
 	path = third_party/cmake
 	url = ../cmake-scripts.git
-	branch = create_scripts
 [submodule "googletest"]
 	path = third_party/googletest
 	url = ../third-party/googletest.git
