@@ -38,6 +38,7 @@ SGBSysCppDynamicLibrary {
             "core/string_converter.hpp",
             "core/text_formatter.hpp",
             "core/vector.hpp",
+            "core/system_status.hpp",
 
             // core/detail
             "core/detail/system_detection.hpp",
@@ -74,6 +75,7 @@ SGBSysCppDynamicLibrary {
             "string_converter.cpp",
             "text_formatter.cpp",
             "vector.cpp",
+            "system_status.cpp",
 
             // detail
             "detail/binary_encoding_algorithms.cpp",
