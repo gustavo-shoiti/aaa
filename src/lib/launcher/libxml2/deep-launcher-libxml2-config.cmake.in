@@ -4,7 +4,12 @@ include(CMakeFindDependencyMacro)
 
 find_dependency(deep-core REQUIRED)
 find_dependency(deep-launcher REQUIRED)
-find_dependency(LibXml2 REQUIRED)
+
+if(WIN32)
+    find_dependency(libxml2 CONFIG REQUIRED)
+else()
+    find_dependency(LibXml2 REQUIRED)
+endif()
 
 if("${CMAKE_VERSION}" VERSION_LESS "3.12")
     add_library(LibXml2::LibXml2 UNKNOWN IMPORTED)

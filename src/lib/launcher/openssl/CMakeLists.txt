@@ -1,6 +1,12 @@
 include(sgbsys-library)
 
-find_package(OpenSSL REQUIRED)
+if(WIN32)
+    include(sgbsys-find)
+
+    sgbsys_find_package(OpenSSL)
+else()
+    find_package(OpenSSL REQUIRED)
+endif()
 
 set(DEEP_LAUNCHER_OPENSSL_HEADERS "config.h"
                                   "functions.hpp"
