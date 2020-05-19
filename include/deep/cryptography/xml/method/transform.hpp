@@ -1,7 +1,7 @@
 #ifndef DEEP_CRYPTOGRAPHY_XML_METHOD_TRANSFORM_HPP_INCLUDED
 #define DEEP_CRYPTOGRAPHY_XML_METHOD_TRANSFORM_HPP_INCLUDED
 
-#include "deep/cryptography/xml/config.hpp"
+#include "deep/cryptography/xml/config.h"
 
 #include "deep/core/byte_array.hpp"
 #include "deep/cryptography/xml/method/canonicalization.hpp"

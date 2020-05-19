@@ -34,9 +34,3 @@ TEST(MathTest, ReturnsIntegerForTypesSmallerThanInt)
     EXPECT_TRUE(std::is_integral<decltype(r_uc1)>::value);
     EXPECT_TRUE(std::is_integral<decltype(r_usi1)>::value);
 }
-
-int main(int argc, char **argv)
-{
-    ::testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}

@@ -1,7 +1,7 @@
 #ifndef DEEP_JSON_DOCUMENT_HPP_INCLUDED
 #define DEEP_JSON_DOCUMENT_HPP_INCLUDED
 
-#include "deep/json/config.hpp"
+#include "deep/json/config.h"
 #include "deep/json/value.hpp"
 
 #include "deep/core/pimpl.hpp"

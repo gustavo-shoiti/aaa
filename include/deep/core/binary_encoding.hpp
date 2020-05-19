@@ -1,7 +1,7 @@
 #ifndef DEEP_CORE_BINARY_ENCODING_HPP_INCLUDED
 #define DEEP_CORE_BINARY_ENCODING_HPP_INCLUDED
 
-#include "deep/core/config.hpp"
+#include "deep/core/config.h"
 #include "deep/core/byte_array.hpp"
 #include "deep/core/adjust_integral.hpp"
 #include "deep/core/type_traits.hpp"

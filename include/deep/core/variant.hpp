@@ -1,7 +1,7 @@
 #ifndef DEEP_CORE_VARIANT_HPP_INCLUDED
 #define DEEP_CORE_VARIANT_HPP_INCLUDED
 
-#include "deep/core/config.hpp"
+#include "deep/core/config.h"
 #include "deep/core/show_message_and_exit.hpp"
 #include "deep/core/type_traits.hpp"
 #include "deep/core/utility.hpp"
@@ -16,7 +16,7 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 
 template <typename... T> class variant;
 
-DEEPBASE_CORE_VISIBILITY_HIDDEN constexpr static inline std::size_t variant_npos() noexcept {
+constexpr static inline std::size_t variant_npos() noexcept {
     return std::size_t(-1);
 }
 
@@ -423,7 +423,7 @@ enum class special_member_avaiability : int {
     trivially_available
 };
 
-DEEPBASE_CORE_VISIBILITY_HIDDEN static constexpr deep::core::detail::variant_impl::special_member_avaiability get_member_availability_impl(bool is_available, bool is_trivially_available)
+static constexpr deep::core::detail::variant_impl::special_member_avaiability get_member_availability_impl(bool is_available, bool is_trivially_available)
 {
     if(is_trivially_available)
         return deep::core::detail::variant_impl::special_member_avaiability::trivially_available;
@@ -435,7 +435,7 @@ DEEPBASE_CORE_VISIBILITY_HIDDEN static constexpr deep::core::detail::variant_imp
 }
 
 template <template <typename> class Trait, template <typename> class TrivialTrait, typename... T>
-DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE static constexpr deep::core::detail::variant_impl::special_member_avaiability get_special_member_availability() noexcept {
+static constexpr deep::core::detail::variant_impl::special_member_avaiability get_special_member_availability() noexcept {
     constexpr const deep::core::detail::variant_impl::special_member_avaiability values[] = {
         deep::core::detail::variant_impl::get_member_availability_impl(Trait<T>::value, TrivialTrait<T>::value)...
     };
@@ -451,32 +451,32 @@ DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE static constexpr deep::core::detail::v
 }
 
 template <typename... T>
-DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE constexpr static deep::core::detail::variant_impl::special_member_avaiability get_default_constructor_availability() noexcept {
+constexpr static deep::core::detail::variant_impl::special_member_avaiability get_default_constructor_availability() noexcept {
     return deep::core::detail::variant_impl::get_special_member_availability<std::is_default_constructible, std::is_trivially_default_constructible, T...>();
 }
 
 template <typename... T>
-DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE constexpr static deep::core::detail::variant_impl::special_member_avaiability get_move_constructor_availability() noexcept {
+constexpr static deep::core::detail::variant_impl::special_member_avaiability get_move_constructor_availability() noexcept {
     return deep::core::detail::variant_impl::get_special_member_availability<std::is_move_constructible, std::is_trivially_move_constructible, T...>();
 }
 
 template <typename... T>
-DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE constexpr static deep::core::detail::variant_impl::special_member_avaiability get_copy_constructor_availability() noexcept {
+constexpr static deep::core::detail::variant_impl::special_member_avaiability get_copy_constructor_availability() noexcept {
     return deep::core::detail::variant_impl::get_special_member_availability<std::is_copy_constructible, std::is_trivially_copy_constructible, T...>();
 }
 
 template <typename... T>
-DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE constexpr static deep::core::detail::variant_impl::special_member_avaiability get_destructor_availability() noexcept {
+constexpr static deep::core::detail::variant_impl::special_member_avaiability get_destructor_availability() noexcept {
     return deep::core::detail::variant_impl::get_special_member_availability<std::is_destructible, std::is_trivially_destructible, T...>();
 }
 
 template <typename... T>
-DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE constexpr static deep::core::detail::variant_impl::special_member_avaiability get_move_assignment_availability() noexcept {
+constexpr static deep::core::detail::variant_impl::special_member_avaiability get_move_assignment_availability() noexcept {
     return deep::core::detail::variant_impl::get_special_member_availability<std::is_move_assignable, std::is_trivially_move_assignable, T...>();
 }
 
 template <typename... T>
-DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE constexpr static deep::core::detail::variant_impl::special_member_avaiability get_copy_assignment_availability() noexcept {
+constexpr static deep::core::detail::variant_impl::special_member_avaiability get_copy_assignment_availability() noexcept {
     return deep::core::detail::variant_impl::get_special_member_availability<std::is_copy_assignable, std::is_trivially_copy_assignable, T...>();
 }
 

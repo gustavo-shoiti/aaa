@@ -1,7 +1,7 @@
 #ifndef DEEP_LAUNCHER_INITIALIZATION_HPP_INCLUDED
 #define DEEP_LAUNCHER_INITIALIZATION_HPP_INCLUDED
 
-#include "deep/launcher/config.hpp"
+#include "deep/launcher/config.h"
 
 #include "deep/core/result/stack.hpp"
 

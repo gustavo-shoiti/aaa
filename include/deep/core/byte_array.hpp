@@ -1,7 +1,7 @@
 #ifndef DEEP_CORE_BYTE_ARRAY_HPP_INCLUDE
 #define DEEP_CORE_BYTE_ARRAY_HPP_INCLUDE
 
-#include "deep/core/config.hpp"
+#include "deep/core/config.h"
 #include "deep/core/pimpl.hpp"
 
 namespace deep {

@@ -1,12 +1,11 @@
 #ifndef DEEP_CORE_STRINGCONVERTER_HPP_INCLUDED
 #define DEEP_CORE_STRINGCONVERTER_HPP_INCLUDED
 
-#include "config.hpp"
-
-#include "math.hpp"
-#include "pimpl.hpp"
-#include "optional.hpp"
-#include "result/stack.hpp"
+#include "deep/core/config.h"
+#include "deep/core/math.hpp"
+#include "deep/core/pimpl.hpp"
+#include "deep/core/optional.hpp"
+#include "deep/core/result/stack.hpp"
 #include "deep/core/string_view.hpp"
 
 #include <cstring>

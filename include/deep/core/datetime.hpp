@@ -1,7 +1,7 @@
 #ifndef DEEP_CORE_DATETIME_HPP_INCLUDED
 #define DEEP_CORE_DATETIME_HPP_INCLUDED
 
-#include "deep/core/config.hpp"
+#include "deep/core/config.h"
 #include "deep/core/date.hpp"
 #include "deep/core/time.hpp"
 #include "deep/core/string_converter.hpp"

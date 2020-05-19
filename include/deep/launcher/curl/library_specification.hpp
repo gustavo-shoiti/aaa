@@ -1,7 +1,7 @@
 #ifndef DEEP_LAUNCHER_CURL_LIBRARYSPECIFICATION_HPP_INCLUDED
 #define DEEP_LAUNCHER_CURL_LIBRARYSPECIFICATION_HPP_INCLUDED
 
-#include "deep/launcher/curl/config.hpp"
+#include "deep/launcher/curl/config.h"
 #include "deep/launcher/curl/functions.hpp"
 
 #include "deep/core/pimpl.hpp"

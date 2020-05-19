@@ -1,0 +1,9 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+find_dependency(deep-core REQUIRED)
+find_dependency(deep-xml REQUIRED)
+find_dependency(deep-cryptography REQUIRED)
+
+include("${CMAKE_CURRENT_LIST_DIR}/deep-cryptography-xml-targets.cmake")

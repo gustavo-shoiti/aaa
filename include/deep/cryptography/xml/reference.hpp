@@ -1,7 +1,7 @@
 #ifndef DEEP_CRYPTOGRAPHY_REFERENCE_HPP_INCLUDED
 #define DEEP_CRYPTOGRAPHY_REFERENCE_HPP_INCLUDED
 
-#include "deep/cryptography/xml/config.hpp"
+#include "deep/cryptography/xml/config.h"
 
 #include "deep/xml/element.hpp"
 #include "deep/cryptography/xml/method/digest.hpp"

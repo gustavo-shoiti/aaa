@@ -1,7 +1,7 @@
 #ifndef DEEP_CORE_RESULT_STACK_HPP_INCLUDED
 #define DEEP_CORE_RESULT_STACK_HPP_INCLUDED
 
-#include "deep/core/config.hpp"
+#include "deep/core/config.h"
 #include "deep/core/result/category.hpp"
 #include "deep/core/result/code.hpp"
 #include "deep/core/result/argument.hpp"

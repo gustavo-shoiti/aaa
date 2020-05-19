@@ -1,7 +1,7 @@
 #ifndef DEEP_CORE_TEXTFORMATTER_HPP_INCLUDED
 #define DEEP_CORE_TEXTFORMATTER_HPP_INCLUDED
 
-#include "deep/core/config.hpp"
+#include "deep/core/config.h"
 #include "deep/core/pimpl.hpp"
 #include "deep/core/string_converter.hpp"
 #include "deep/core/string_view.hpp"

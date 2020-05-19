@@ -1,7 +1,7 @@
 #ifndef DEEP_LAUNCHER_OPENSSL_FUNCTIONS_HPP_INCLUDED
 #define DEEP_LAUNCHER_OPENSSL_FUNCTIONS_HPP_INCLUDED
 
-#include "deep/launcher/openssl/config.hpp"
+#include "deep/launcher/openssl/config.h"
 
 #include "deep/core/pimpl.hpp"
 

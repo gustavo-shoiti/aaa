@@ -1,10 +1,11 @@
 include:
   - project: 'desenvolvimento/tools/gitlab-ci-templates'
-    ref: '94b491786694479d96812d98932896319c2c0c74'
+    ref: '62bf65fcc099e29f8bccb79f09920a1425b90a9a'
     file: 'packaging.yml'
 
 variables:
-  DEEP_CITEMPLATES_PACKAGINGREF: '50b5259d3bf2a640e56e56e941a0bd3445e0b791'
+  DEEP_CITEMPLATES_PACKAGINGREF: '53d275a19db3b8b0ed42582bf5a004076311eff9'
+  GIT_SUBMODULE_STRATEGY: recursive
 
 stages:
   - build
@@ -38,6 +39,10 @@ package-ubuntu-16.04-amd64:
 package-ubuntu-18.04-amd64:
   <<: *package-linux-base
   image: 192.168.1.246:62104/deep/ci/images/ubuntu:bionic-amd64
+
+package-ubuntu-20.04-amd64:
+  <<: *package-linux-base
+  image: 192.168.1.246:62104/deep/ci/images/ubuntu:focal-amd64
 
 upload-release-packages:
   <<: *upload-packages-base

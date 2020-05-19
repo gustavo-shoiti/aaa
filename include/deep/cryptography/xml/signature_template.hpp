@@ -1,7 +1,7 @@
 #ifndef DEEP_CRYPTOGRAPHY_XML_SIGNATURETEMPLATE_HPP_INCLUDED
 #define DEEP_CRYPTOGRAPHY_XML_SIGNATURETEMPLATE_HPP_INCLUDED
 
-#include "deep/cryptography/xml/config.hpp"
+#include "deep/cryptography/xml/config.h"
 
 #include "deep/cryptography/xml/signed_info.hpp"
 #include "deep/cryptography/xml/key_info.hpp"

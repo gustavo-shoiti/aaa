@@ -1,7 +1,7 @@
 #ifndef DEEP_JSON_OBJECT_HPP_INCLUDED
 #define DEEP_JSON_OBJECT_HPP_INCLUDED
 
-#include "deep/json/config.hpp"
+#include "deep/json/config.h"
 #include "deep/json/member.hpp"
 
 #include "deep/core/double_linked_list.hpp"
