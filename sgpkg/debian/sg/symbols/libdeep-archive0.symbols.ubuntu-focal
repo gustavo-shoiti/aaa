@@ -1,4 +1,4 @@
-# SymbolsHelper-Confirmed: 0.3.3 amd64
+# SymbolsHelper-Confirmed: 0.4.0~alpha1 amd64
 libdeep-archive.so.0 libdeep-archive0 #MINVER#
  _ZN4deep7archive2v012entry_writer10write_dataEPKvmRNS_4core2v06result5stackE@Base 0.3.3
  _ZN4deep7archive2v012entry_writer4swapERS2_@Base 0.3.3
@@ -55,7 +55,7 @@ libdeep-archive.so.0 libdeep-archive0 #MINVER#
  _ZN4deep7archive2v09io_deviceD2Ev@Base 0.3.3
  _ZN4deep7archive2v09io_deviceaSEOS2_@Base 0.3.3
  (optional=templinst)_ZN9__gnu_cxx12__to_xstringINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEET_PFiPT0_mPKS8_P13__va_list_tagEmSB_z@Base 0.3.3
- _ZNK4deep7archive2v015result_category11get_messageENS_4core2v06result8severityEi@Base 0.3.3
+ _ZNK4deep7archive2v015result_category11get_messageEi@Base 0.4.0~alpha1
  _ZNK4deep7archive2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li1EEE@Base 0.3.3
  _ZNK4deep7archive2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li2EEE@Base 0.3.3
  _ZNK4deep7archive2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li3EEE@Base 0.3.3

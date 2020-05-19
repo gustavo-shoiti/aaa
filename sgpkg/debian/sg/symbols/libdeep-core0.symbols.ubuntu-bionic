@@ -1,4 +1,4 @@
-# SymbolsHelper-Confirmed: 0.4.0 amd64
+# SymbolsHelper-Confirmed: 0.4.0~alpha1 amd64
 libdeep-core.so.0 libdeep-core0 #MINVER#
 * Build-Depends-Package: deep-base-dev
  _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb0EEclEcE5__nul@Base 0.3.1
@@ -341,14 +341,14 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZNK4deep4core2v010byte_array8capacityEv@Base 0.3.1
  _ZNK4deep4core2v010byte_array8max_sizeEv@Base 0.3.1
  _ZNK4deep4core2v010byte_arrayixEm@Base 0.3.1
- _ZNK4deep4core2v014error_datetime11get_messageEi@Base 0.4.0
+ _ZNK4deep4core2v014error_datetime11get_messageEi@Base 0.4.0~alpha1
  _ZNK4deep4core2v014error_datetime6createERNS1_6result5stack4itemENS3_4codeIS2_Li1EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
  _ZNK4deep4core2v014error_datetime8get_nameEv@Base 0.3.1
- _ZNK4deep4core2v025converter_result_category11get_messageEi@Base 0.4.0
+ _ZNK4deep4core2v025converter_result_category11get_messageEi@Base 0.4.0~alpha1
  _ZNK4deep4core2v025converter_result_category6createERNS1_6result5stack4itemENS3_4codeIS2_Li1EEE@Base 0.3.1
  _ZNK4deep4core2v025converter_result_category6createERNS1_6result5stack4itemENS3_4codeIS2_Li2EEE@Base 0.3.1
  _ZNK4deep4core2v025converter_result_category8get_nameEv@Base 0.3.1
- _ZNK4deep4core2v025integral_conversion_error11get_messageEi@Base 0.4.0
+ _ZNK4deep4core2v025integral_conversion_error11get_messageEi@Base 0.4.0~alpha1
  _ZNK4deep4core2v025integral_conversion_error6createERNS1_6result5stack4itemENS3_4codeIS2_Li1EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
  _ZNK4deep4core2v025integral_conversion_error6createERNS1_6result5stack4itemENS3_4codeIS2_Li2EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
  _ZNK4deep4core2v025integral_conversion_error8get_nameEv@Base 0.3.1

@@ -1,4 +1,4 @@
-# SymbolsHelper-Confirmed: 0.4.0 amd64
+# SymbolsHelper-Confirmed: 0.4.0~alpha1 amd64
 libdeep-cryptography.so.0 libdeep-cryptography0 #MINVER#
 * Build-Depends-Package: deep-base-dev
  _ZN4deep12cryptography2v015evp_private_key15from_byte_arrayENS1_8encodingERKNS_4core2v010byte_arrayENS2_4typeERNS5_6result5stackE@Base 0.3.1
@@ -73,7 +73,7 @@ libdeep-cryptography.so.0 libdeep-cryptography0 #MINVER#
  _ZNK4deep12cryptography2v018cryptographic_hash13get_algorithmEv@Base 0.3.1
  _ZNK4deep12cryptography2v018cryptographic_hash6finishERNS_4core2v06result5stackE@Base 0.3.1
  _ZNK4deep12cryptography2v020cryptographic_system6finishERNS_4core2v06result5stackE@Base 0.3.1
- _ZNK4deep12cryptography2v027certificate_result_category11get_messageEi@Base 0.4.0
+ _ZNK4deep12cryptography2v027certificate_result_category11get_messageEi@Base 0.4.0~alpha1
  _ZNK4deep12cryptography2v027certificate_result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li1EEE@Base 0.3.1
  _ZNK4deep12cryptography2v027certificate_result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li2EEE@Base 0.3.1
  _ZNK4deep12cryptography2v027certificate_result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li3EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1

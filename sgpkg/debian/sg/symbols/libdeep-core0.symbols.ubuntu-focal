@@ -1,4 +1,4 @@
-# SymbolsHelper-Confirmed: 0.3.3 amd64
+# SymbolsHelper-Confirmed: 0.4.0~alpha1 amd64
 libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb0EEclEcE5__nul@Base 0.3.3
  _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb1EEclEcE5__nul@Base 0.3.3
@@ -226,7 +226,6 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZN4deep4core2v06result5stack18get_argument_rangeEv@Base 0.3.3
  _ZN4deep4core2v06result5stack3endEv@Base 0.3.3
  _ZN4deep4core2v06result5stack4item12set_argumentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESC_@Base 0.3.3
- _ZN4deep4core2v06result5stack4item12set_severityENS2_8severityE@Base 0.3.3
  _ZN4deep4core2v06result5stack4item18get_argument_rangeEv@Base 0.3.3
  _ZN4deep4core2v06result5stack4itemC1Ev@Base 0.3.3
  _ZN4deep4core2v06result5stack4itemC2Ev@Base 0.3.3
@@ -341,14 +340,14 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZNK4deep4core2v010byte_array8capacityEv@Base 0.3.3
  _ZNK4deep4core2v010byte_array8max_sizeEv@Base 0.3.3
  _ZNK4deep4core2v010byte_arrayixEm@Base 0.3.3
- _ZNK4deep4core2v014error_datetime11get_messageENS1_6result8severityEi@Base 0.3.3
+ _ZNK4deep4core2v014error_datetime11get_messageEi@Base 0.4.0~alpha1
  _ZNK4deep4core2v014error_datetime6createERNS1_6result5stack4itemENS3_4codeIS2_Li1EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.3
  _ZNK4deep4core2v014error_datetime8get_nameEv@Base 0.3.3
- _ZNK4deep4core2v025converter_result_category11get_messageENS1_6result8severityEi@Base 0.3.3
+ _ZNK4deep4core2v025converter_result_category11get_messageEi@Base 0.4.0~alpha1
  _ZNK4deep4core2v025converter_result_category6createERNS1_6result5stack4itemENS3_4codeIS2_Li1EEE@Base 0.3.3
  _ZNK4deep4core2v025converter_result_category6createERNS1_6result5stack4itemENS3_4codeIS2_Li2EEE@Base 0.3.3
  _ZNK4deep4core2v025converter_result_category8get_nameEv@Base 0.3.3
- _ZNK4deep4core2v025integral_conversion_error11get_messageENS1_6result8severityEi@Base 0.3.3
+ _ZNK4deep4core2v025integral_conversion_error11get_messageEi@Base 0.4.0~alpha1
  _ZNK4deep4core2v025integral_conversion_error6createERNS1_6result5stack4itemENS3_4codeIS2_Li1EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.3
  _ZNK4deep4core2v025integral_conversion_error6createERNS1_6result5stack4itemENS3_4codeIS2_Li2EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.3
  _ZNK4deep4core2v025integral_conversion_error8get_nameEv@Base 0.3.3
@@ -388,8 +387,6 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZNK4deep4core2v06result5stack10has_failedEv@Base 0.3.3
  _ZNK4deep4core2v06result5stack11get_messageEv@Base 0.3.3
  _ZNK4deep4core2v06result5stack12get_categoryEv@Base 0.3.3
- _ZNK4deep4core2v06result5stack12get_severityEv@Base 0.3.3
- _ZNK4deep4core2v06result5stack13has_succeddedEv@Base 0.3.3
  _ZNK4deep4core2v06result5stack14const_iteratordeEv@Base 0.3.3
  _ZNK4deep4core2v06result5stack14const_iteratoreqERKS4_@Base 0.3.3
  _ZNK4deep4core2v06result5stack14const_iteratorneERKS4_@Base 0.3.3
@@ -400,8 +397,6 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZNK4deep4core2v06result5stack4item10has_failedEv@Base 0.3.3
  _ZNK4deep4core2v06result5stack4item11get_messageEv@Base 0.3.3
  _ZNK4deep4core2v06result5stack4item12get_categoryEv@Base 0.3.3
- _ZNK4deep4core2v06result5stack4item12get_severityEv@Base 0.3.3
- _ZNK4deep4core2v06result5stack4item13has_succeddedEv@Base 0.3.3
  _ZNK4deep4core2v06result5stack4item18get_argument_rangeEv@Base 0.3.3
  _ZNK4deep4core2v06result5stack4item18get_argument_valueERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.3
  _ZNK4deep4core2v06result5stack4item9get_valueEv@Base 0.3.3
