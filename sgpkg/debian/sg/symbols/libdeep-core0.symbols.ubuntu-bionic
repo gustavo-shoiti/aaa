@@ -1,4 +1,4 @@
-# SymbolsHelper-Confirmed: 0.4.0 amd64
+# SymbolsHelper-Confirmed: 0.4.0~alpha1 amd64
 libdeep-core.so.0 libdeep-core0 #MINVER#
 * Build-Depends-Package: deep-base-dev
  _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb0EEclEcE5__nul@Base 0.3.1
@@ -130,6 +130,7 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZN4deep4core2v025integral_conversion_errorD1Ev@Base 0.3.1
  _ZN4deep4core2v025integral_conversion_errorD2Ev@Base 0.3.1
  _ZN4deep4core2v04date15from_julian_dayEx@Base 0.3.1
+ _ZN4deep4core2v04date4swapERS2_@Base 0.4.0~alpha1
  _ZN4deep4core2v04date7set_dayEj@Base 0.3.1
  _ZN4deep4core2v04date8set_yearEi@Base 0.3.1
  _ZN4deep4core2v04date9set_monthEj@Base 0.3.1
@@ -149,6 +150,7 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZN4deep4core2v04time10set_secondEj@Base 0.3.1
  _ZN4deep4core2v04time16set_millisecondsEj@Base 0.3.1
  _ZN4deep4core2v04time17from_millisecondsEi@Base 0.3.1
+ _ZN4deep4core2v04time4swapERS2_@Base 0.4.0~alpha1
  _ZN4deep4core2v04time8set_hourEi@Base 0.3.1
  _ZN4deep4core2v04timeC1EOS2_@Base 0.3.1
  _ZN4deep4core2v04timeC1ERKS2_@Base 0.3.1
@@ -294,6 +296,7 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZN4deep4core2v08datetime10set_offsetEi@Base 0.3.1
  _ZN4deep4core2v08datetime22from_msecs_since_epochEx@Base 0.3.1
  _ZN4deep4core2v08datetime3nowEv@Base 0.3.1
+ _ZN4deep4core2v08datetime4swapERS2_@Base 0.4.0~alpha1
  _ZN4deep4core2v08datetime8set_dateERKNS1_4dateE@Base 0.3.1
  _ZN4deep4core2v08datetime8set_timeERKNS1_4timeE@Base 0.3.1
  _ZN4deep4core2v08datetime9to_offsetEi@Base 0.3.1
@@ -341,14 +344,14 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZNK4deep4core2v010byte_array8capacityEv@Base 0.3.1
  _ZNK4deep4core2v010byte_array8max_sizeEv@Base 0.3.1
  _ZNK4deep4core2v010byte_arrayixEm@Base 0.3.1
- _ZNK4deep4core2v014error_datetime11get_messageEi@Base 0.4.0
+ _ZNK4deep4core2v014error_datetime11get_messageEi@Base 0.4.0~alpha1
  _ZNK4deep4core2v014error_datetime6createERNS1_6result5stack4itemENS3_4codeIS2_Li1EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
  _ZNK4deep4core2v014error_datetime8get_nameEv@Base 0.3.1
- _ZNK4deep4core2v025converter_result_category11get_messageEi@Base 0.4.0
+ _ZNK4deep4core2v025converter_result_category11get_messageEi@Base 0.4.0~alpha1
  _ZNK4deep4core2v025converter_result_category6createERNS1_6result5stack4itemENS3_4codeIS2_Li1EEE@Base 0.3.1
  _ZNK4deep4core2v025converter_result_category6createERNS1_6result5stack4itemENS3_4codeIS2_Li2EEE@Base 0.3.1
  _ZNK4deep4core2v025converter_result_category8get_nameEv@Base 0.3.1
- _ZNK4deep4core2v025integral_conversion_error11get_messageEi@Base 0.4.0
+ _ZNK4deep4core2v025integral_conversion_error11get_messageEi@Base 0.4.0~alpha1
  _ZNK4deep4core2v025integral_conversion_error6createERNS1_6result5stack4itemENS3_4codeIS2_Li1EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
  _ZNK4deep4core2v025integral_conversion_error6createERNS1_6result5stack4itemENS3_4codeIS2_Li2EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
  _ZNK4deep4core2v025integral_conversion_error8get_nameEv@Base 0.3.1
@@ -531,7 +534,6 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  (optional=templinst)_ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EE22_M_add_character_classERKNS1_12basic_stringIcSt11char_traitsIcESaIcEEEb@Base 0.3.1
  (optional=templinst)_ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EE8_M_readyEv@Base 0.3.1
  (optional=templinst)_ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0EE22_M_add_character_classERKNS1_12basic_stringIcSt11char_traitsIcESaIcEEEb@Base 0.3.1
- (optional=templinst)_ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0EE8_M_readyEv@Base 0.3.1
  (optional=templinst)_ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EE13_M_make_rangeEcc@Base 0.3.1
  (optional=templinst)_ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EE22_M_add_character_classERKNS1_12basic_stringIcSt11char_traitsIcESaIcEEEb@Base 0.3.1
  (optional=templinst)_ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EE8_M_readyEv@Base 0.3.1

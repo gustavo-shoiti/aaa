@@ -1,7 +1,7 @@
 #ifndef DEEP_ARCHIVE_IODEVICE_HPP_INCLUDED
 #define DEEP_ARCHIVE_IODEVICE_HPP_INCLUDED
 
-#include "deep/archive/config.hpp"
+#include "deep/archive/config.h"
 
 #include "deep/core/result/stack.hpp"
 

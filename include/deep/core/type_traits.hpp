@@ -1,7 +1,7 @@
 #ifndef DEEP_CORE_TYPETRAITS_HPP_INCLUDED
 #define DEEP_CORE_TYPETRAITS_HPP_INCLUDED
 
-#include "deep/core/config.hpp"
+#include "deep/core/config.h"
 
 #include <type_traits>
 #include <utility>
@@ -99,6 +99,17 @@ struct is_refereceable : std::integral_constant<bool, !std::is_same<decltype(is_
 template <typename T> struct is_reference_wrapper : std::false_type {};
 template <typename T> struct is_reference_wrapper<std::reference_wrapper<T>> : std::true_type {};
 
+namespace swappable_adl_helper {
+
+using std::swap;
+
+template <typename T, typename U>
+auto test_swap(T &&a, U &&b) noexcept(noexcept(swap(std::forward<T>(a), std::forward<U>(b)))) -> decltype(swap(std::forward<T>(a), std::forward<U>(b))) {
+    return swap(std::forward<T>(a), std::forward<U>(b));
+}
+
+} /* swappable_adl_helper */
+
 template <typename T, typename U, bool BothTypesAreVoid = std::is_void<T>::value && std::is_void<U>::value>
 struct is_swappable_with_impl;
 
@@ -112,7 +123,7 @@ private:
     struct dummy_t {};
 
     template <typename L, typename R>
-    static decltype(swap(std::declval<L>(), std::declval<R>())) test(int);
+    static decltype(swappable_adl_helper::test_swap(std::declval<L>(), std::declval<R>())) test(int);
 
     template <typename, typename>
     static is_swappable_with_impl::dummy_t test(long);
@@ -133,12 +144,13 @@ struct is_nothrow_swappable_with_impl<T, U, false> : std::false_type {};
 
 template <typename T, typename U>
 struct is_nothrow_swappable_with_impl<T, U, true> {
-    static constexpr bool value = noexcept(swap(std::declval<T>(), std::declval<U>())) &&
-                                  noexcept(swap(std::declval<U>(), std::declval<T>()));
+    static constexpr bool value = noexcept(swappable_adl_helper::test_swap(std::declval<T>(), std::declval<U>())) &&
+                                  noexcept(swappable_adl_helper::test_swap(std::declval<U>(), std::declval<T>()));
 };
 
 /* Esta struct contém os detalhes de implementação da expressão INVOKE() definido no n4762 (item 19.14.3, paragrafo 1) */
-template <typename Func> struct invoke_traits_base
+template <typename Func>
+struct invoke_traits_base
 {
     using functor_type = Func;
 
@@ -153,7 +165,8 @@ template <typename Func> struct invoke_traits_base
     }
 };
 
-template <typename Func> struct invoke_traits_impl : deep::core::detail::invoke_traits_base<Func>
+template <typename Func>
+struct invoke_traits_impl : deep::core::detail::invoke_traits_base<Func>
 {
     template <typename...>
     static constexpr bool first_argument_can_be_used_as_an_object() noexcept {
@@ -244,35 +257,6 @@ struct invoke_impl
 private:
     struct dummy_t {};
     struct any_t { any_t(...); };
-
-    template <typename T, typename = void> struct can_be_used_in_invoke_impl : std::false_type {};
-    template <typename T> struct can_be_used_in_invoke_impl<T, decltype(void(sizeof(T)))> : std::true_type {};
-
-    template <typename T> struct can_be_used_in_invoke : std::conditional_t<std::is_void<T>::value, std::true_type, invoke_impl::can_be_used_in_invoke_impl<T>> {};
-
-    template <typename R, typename... Args>
-    struct can_be_used_in_invoke<R(*)(Args...)> : deep::core::conjunction<
-                                                      invoke_impl::can_be_used_in_invoke<R>,
-                                                      invoke_impl::can_be_used_in_invoke<Args>...
-                                                  > {};
-
-    template <typename R, typename C, typename... Args>
-    struct can_be_used_in_invoke<R (C::*)(Args...)> : deep::core::conjunction<
-                                                          invoke_impl::can_be_used_in_invoke<R>,
-                                                          invoke_impl::can_be_used_in_invoke<C>,
-                                                          invoke_impl::can_be_used_in_invoke<Args>...
-                                                      > {};
-
-    template <typename R, typename C>
-    struct can_be_used_in_invoke<R C::*> : deep::core::conjunction<
-                                               invoke_impl::can_be_used_in_invoke<R>,
-                                               invoke_impl::can_be_used_in_invoke<C>
-                                           > {};
-
-    template <typename R, typename... Args> struct can_be_used_in_invoke<R(&)(Args...)> : invoke_impl::can_be_used_in_invoke<R(*)(Args...)> {};
-    template <typename R, typename... Args> struct can_be_used_in_invoke<R(&&)(Args...)> : invoke_impl::can_be_used_in_invoke<R(*)(Args...)> {};
-    template <typename T> struct can_be_used_in_invoke<T &> : invoke_impl::can_be_used_in_invoke<T> {};
-    template <typename T> struct can_be_used_in_invoke<T &&> : invoke_impl::can_be_used_in_invoke<T> {};
 
 public:
     template <typename... Args>
@@ -400,28 +384,12 @@ private:
 
 public:
     template <typename Result, typename Func, typename... Args>
-    struct is_invocable : std::conditional_t<
-                              deep::core::conjunction<
-                                  invoke_impl::can_be_used_in_invoke<Result>,
-                                  invoke_impl::can_be_used_in_invoke<Func>,
-                                  invoke_impl::can_be_used_in_invoke<Args>...
-                              >::value,
-                              invoke_impl::is_invocable_impl<Result, Func, Args...>,
-                              std::false_type
-                          > {};
+    struct is_invocable : invoke_impl::is_invocable_impl<Result, Func, Args...> {};
 
 #if defined(DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE)
 #if DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE
     template <typename Result, typename Func, typename... Args>
-    struct is_nothrow_invocable : std::conditional_t<
-                                      deep::core::conjunction<
-                                          invoke_impl::can_be_used_in_invoke<Result>,
-                                          invoke_impl::can_be_used_in_invoke<Func>,
-                                          invoke_impl::can_be_used_in_invoke<Args>...
-                                      >::value,
-                                      invoke_impl::is_nothrow_invocable_impl<Result, Func, Args...>,
-                                      std::false_type
-                                  > {};
+    struct is_nothrow_invocable : invoke_impl::is_nothrow_invocable_impl<Result, Func, Args...> {};
 #endif
 #endif
 
@@ -529,6 +497,101 @@ DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE constexpr inline auto to_underlying(T 
 {
     return deep::core::detail::to_underlying_impl<T, std::is_enum<T>::value>::run(v);
 }
+
+/* [Library Fundamentals v2]: std::experimental::is_detected and friends */
+namespace detail {
+
+template <typename Default, typename Dummy, template <class...> class Op, typename... Args>
+struct detector {
+    using type = Default;
+    using value_t = std::false_type;
+};
+
+template <typename Default, template <class...> class Op, typename... Args>
+struct detector<Default, deep::core::void_t<Op<Args...>>, Op, Args...>
+{
+    using type = Op<Args...>;
+    using value_t = std::true_type;
+};
+
+} /* detail */
+
+struct nonesuch
+{
+    nonesuch(const nonesuch &) = delete;
+    ~nonesuch() = delete;
+
+    nonesuch &operator=(const nonesuch &) = delete;
+};
+
+template <template <class...> class Op, typename... Args>
+using is_detected = typename deep::core::detail::detector<deep::core::nonesuch, void, Op, Args...>::value_t;
+
+template <template <class...> class Op, typename... Args>
+using detected_t = typename deep::core::detail::detector<deep::core::nonesuch, void, Op, Args...>::type;
+
+template <typename Default, template <class...> class Op, typename... Args>
+using detected_or = typename deep::core::detail::detector<Default, void, Op, Args...>::type;
+
+/* [P2098R0 (C++23)]: std::is_specialization_of */
+template <typename T, template <class...> class Primary>
+struct is_specialization_of : std::false_type {};
+
+template <template <class...> class Primary, typename... Args>
+struct is_specialization_of<Primary<Args...>, Primary> : std::true_type {};
+
+/* [C++20]: std::type_identity */
+template <typename T>
+struct type_identity {
+    using type = T;
+};
+
+template <typename T>
+using type_identity_t = typename deep::core::type_identity<T>::type;
+
+/*
+* A partir desse ponto estão as definições dos 'traits' adicionais que (ao menos no
+* momento da implementação) não estão implementados no C++ std.
+*/
+namespace detail {
+
+template <typename T>
+struct is_char_impl : deep::core::disjunction<
+                          std::is_same<T, char>,
+                          std::is_same<T, wchar_t>,
+//#if defined(__cpp_char8_t) && __cpp_char8_t >= 201811L
+//                          std::is_same<T, char8_t>,
+//#endif
+                          std::is_same<T, char16_t>,
+                          std::is_same<T, char32_t>
+                      >
+{
+};
+
+} /* detail */
+
+template <typename T>
+struct is_char : deep::core::detail::is_char_impl<std::remove_cv_t<T>> {};
+
+template <typename To, typename From>
+struct copy_cvref
+{
+private:
+    using UnrefFrom = std::remove_reference_t<From>;
+
+    using U1 = std::conditional_t<std::is_const<UnrefFrom>::value, std::add_const_t<To>, To>;
+    using U2 = std::conditional_t<std::is_volatile<UnrefFrom>::value, std::add_volatile_t<U1>, U1>;
+    using U3 = std::conditional_t<std::is_lvalue_reference<From>::value, std::add_lvalue_reference_t<U2>, U2>;
+    using U4 = std::conditional_t<std::is_rvalue_reference<From>::value, std::add_rvalue_reference_t<U3>, U3>;
+
+public:
+    using type = U4;
+};
+
+template <typename To, typename From>
+using copy_cvref_t = typename deep::core::copy_cvref<To, From>::type;
+
+/*** por favor, faça backport dos type_traits antes deste bloco ***/
 
 DEEPBASE_VERSIONNAMESPACE_END
 } /* core */

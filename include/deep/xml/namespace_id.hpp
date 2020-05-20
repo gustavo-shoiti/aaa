@@ -1,7 +1,7 @@
 #ifndef DEEP_XML_NAMESPACEID_HPP_INCLUDED
 #define DEEP_XML_NAMESPACEID_HPP_INCLUDED
 
-#include "deep/xml/config.hpp"
+#include "deep/xml/config.h"
 
 #include "deep/core/pimpl.hpp"
 #include "deep/core/result/stack.hpp"

@@ -1,174 +1,169 @@
 #ifndef DEEP_CORE_PIMPL_HPP_INCLUDED
 #define DEEP_CORE_PIMPL_HPP_INCLUDED
 
-#include "deep/core/config.hpp"
-#include "deep/core/utility.hpp"
+#include "deep/core/config.h"
+#include "deep/core/old_pimpl.hpp"
 #include "deep/core/type_traits.hpp"
-
-#include <new>
-#include <utility>
-#include <type_traits>
+#include "deep/core/utility.hpp"
 
 namespace deep {
 namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace pimpl {
+
+template <typename PublicType>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE storage
+{
+    storage() noexcept = default;
+    storage(storage &&) = delete;
+    storage(const storage &) = delete;
+    ~storage() noexcept = default;
+
+    storage &operator=(storage &&) = delete;
+    storage &operator=(const storage &) = delete;
+
+    struct {
+        alignas(void *) unsigned char data_[sizeof(void *)];
+    } s_;
+};
+
 namespace detail {
 
-template <std::size_t Alignment, std::size_t Size>
-union container_data_with_ptr {
-    void *ptr_;
-    alignas(Alignment) unsigned char storage_[Size];
-};
+template <typename T>
+using has_private_type_t = typename T::private_type;
 
-template <std::size_t Alignment, std::size_t Size>
-union container_data_without_ptr {
-    alignas(Alignment) unsigned char storage_[Size];
-};
+template <typename T, typename... Args>
+using has_get_storage_member_function_t = decltype(T::get_storage(std::declval<Args>()...));
 
-template <std::size_t Size, std::size_t Alignment>
-struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE container_impl
+template <typename T>
+struct is_default_pimpl_storage_impl : std::false_type {};
+
+template <typename T>
+struct is_default_pimpl_storage_impl<deep::core::pimpl::storage<T>> : std::true_type {};
+
+template <typename T>
+struct is_default_pimpl_storage : deep::core::pimpl::detail::is_default_pimpl_storage_impl<std::remove_cv_t<T>> {};
+
+template <
+    typename PublicType,
+    typename Allocator,
+    bool HasPrivateType = deep::core::is_detected<deep::core::pimpl::detail::has_private_type_t, Allocator>::value,
+    bool HasGetStorageFunction = deep::core::is_detected<deep::core::pimpl::detail::has_get_storage_member_function_t, Allocator, PublicType *>::value
+> class allocator_traits;
+
+template <typename PublicType, typename Allocator>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE allocator_traits<PublicType, Allocator, true, true>
 {
-private:
-    template <typename T>
-    struct must_allocate_dynamically : std::integral_constant<bool, (sizeof(T) > Size || alignof(T) > Alignment)> {};
+
+    using public_type        = PublicType;
+    using private_type       = typename Allocator::private_type;
+    using allocator_type     = Allocator;
+    using storage_type       = deep::core::detected_t<deep::core::pimpl::detail::has_get_storage_member_function_t, Allocator, PublicType *>;
+
+    static_assert(deep::core::pimpl::detail::is_default_pimpl_storage<
+                      std::remove_reference_t<allocator_traits::storage_type>
+                  >::value && std::is_reference<allocator_traits::storage_type>::value, "In order to use the default pimpl allocator the 'get_storage' funcion must return a reference to deep::core::pimpl::storage");
 
 public:
-    template <typename T, typename Data, typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static std::enable_if_t<!must_allocate_dynamically<T>::value> construct(Data &data, Args &&... a) noexcept (std::is_nothrow_constructible<T, Args&&...>::value)
+    template <typename... Args>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static std::enable_if_t<
+                                                       std::is_constructible<allocator_traits::private_type, Args...>::value,
+                                                       allocator_traits::private_type &
+                                                   > construct(allocator_traits::public_type *p, Args &&... a) noexcept(std::is_nothrow_constructible<allocator_traits::private_type, Args...>::value)
     {
-        new (static_cast<void *>(data.storage_)) T(std::forward<Args>(a)...);
+        static_assert(sizeof(allocator_traits::private_type) <= sizeof(decltype(allocator_traits::allocator_type::get_storage(p).s_)), "The size of the private type is greater than the supported by the storage");
+        static_assert(alignof(allocator_traits::private_type) <= alignof(decltype(allocator_traits::allocator_type::get_storage(p).s_)), "The alignment of the private type is stricter than the supported by the storage");
+
+        auto ptr = new (static_cast<void *>(&allocator_traits::allocator_type::get_storage(p).s_)) allocator_traits::private_type(std::forward<Args>(a)...);
+
+        return *ptr;
     }
 
-    template <typename T, typename Data, typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static std::enable_if_t<must_allocate_dynamically<T>::value> construct(Data &data, Args &&... a)
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static void destruct(allocator_traits::public_type *p) noexcept(std::is_nothrow_destructible<allocator_traits::private_type>::value)
     {
-        data.ptr_ = new T(std::forward<Args>(a)...);
+        using PType = allocator_traits::private_type;
+
+        reinterpret_cast<PType *>(&allocator_traits::allocator_type::get_storage(p).s_)->~PType();
     }
 
-    template <typename T, typename Data>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static std::enable_if_t<!must_allocate_dynamically<T>::value> destruct(Data &data) noexcept(std::is_nothrow_destructible<T>::value)
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static allocator_traits::private_type &get(allocator_traits::public_type *p) noexcept
     {
-        /*
-        * Em todas as versões anteriores à 7.1 do GCC testadas ocorre o erro abaixo caso este código
-        * esteja em uma linha só:
-        *
-        * ...../deep/core/pimpl.hpp:53:9: error: dereferencing type-punned pointer will break strict-aliasing rules [-Werror=strict-aliasing]
-        *          reinterpret_cast<T *>(&data.storage_)->~T();
-        *          ^
-        */
-        T *p = reinterpret_cast<T *>(data.storage_);
-        p->~T();
+        return *reinterpret_cast<allocator_traits::private_type *>(&allocator_traits::allocator_type::get_storage(p).s_);
     }
 
-    template <typename T, typename Data>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static std::enable_if_t<must_allocate_dynamically<T>::value> destruct(Data &data) noexcept(std::is_nothrow_destructible<T>::value)
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static const allocator_traits::private_type &get(const allocator_traits::public_type *p) noexcept
     {
-        delete reinterpret_cast<T *>(data.ptr_);
-        data.ptr_ = nullptr;
+        return *reinterpret_cast<const allocator_traits::private_type *>(&allocator_traits::allocator_type::get_storage(p).s_);
+    }
+};
+
+template <typename PublicType, typename Allocator>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE allocator_traits<PublicType, Allocator, false, false>
+{
+    using public_type = PublicType;
+    using allocator_type = Allocator;
+
+public:
+    template <typename... Args>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr static decltype(auto) construct(allocator_traits::public_type *p, Args &&... a) noexcept(noexcept(allocator_traits::allocator_type::construct(p, std::forward<Args>(a)...)))
+    {
+        return allocator_traits::allocator_type::construct(p, std::forward<Args>(a)...);
     }
 
-    template <typename T, typename Data>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static std::enable_if_t<!must_allocate_dynamically<T>::value, T *> get_pointer(Data &data) noexcept {
-        return reinterpret_cast<T *>(data.storage_);
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr static void destruct(allocator_traits::public_type *p) noexcept(noexcept(allocator_traits::allocator_type::destruct(p)))
+    {
+        allocator_traits::allocator_type::destruct(p);
     }
 
-    template <typename T, typename Data>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static std::enable_if_t<!must_allocate_dynamically<T>::value, const T *> get_pointer(const Data &data) noexcept {
-        return reinterpret_cast<const T *>(data.storage_);
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static decltype(auto) get(allocator_traits::public_type *p) noexcept(noexcept(allocator_traits::allocator_type::get(p)))
+    {
+        return allocator_traits::allocator_type::get(p);
     }
 
-    template <typename T, typename Data>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static std::enable_if_t<must_allocate_dynamically<T>::value, T *> get_pointer(Data &data) noexcept {
-        return reinterpret_cast<T *>(data.ptr_);
-    }
-
-    template <typename T, typename Data>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static std::enable_if_t<must_allocate_dynamically<T>::value, const T *> get_pointer(const Data &data) noexcept {
-        return reinterpret_cast<const T *>(data.ptr_);
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static decltype(auto) get(const allocator_traits::public_type *p) noexcept(noexcept(allocator_traits::allocator_type::get(p)))
+    {
+        return allocator_traits::allocator_type::get(p);
     }
 };
 
 } /* detail */
 
-template <typename T, std::size_t Size = sizeof(void *), std::size_t Alignment = alignof(void *), bool AllowDynamicAllocation = true>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE container
+template <
+    typename PublicType,
+    typename... Args,
+    typename Allocator = typename deep::core::remove_cvref_t<PublicType>::pimpl_allocator_type,
+    typename AllocatorTraits = deep::core::pimpl::detail::allocator_traits<deep::core::remove_cvref_t<PublicType>, Allocator>
+> DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline decltype(auto) construct_on(PublicType *p, Args &&... a) noexcept(noexcept(AllocatorTraits::construct(p, std::forward<Args>(a)...)))
 {
-    using impl_type = deep::core::pimpl::detail::container_impl<Size, Alignment>;
-    using data_type = std::conditional_t<
-                          AllowDynamicAllocation,
-                          deep::core::pimpl::detail::container_data_with_ptr<Alignment, Size>,
-                          deep::core::pimpl::detail::container_data_without_ptr<Alignment, Size>
-                      >;
+    return AllocatorTraits::construct(p, std::forward<Args>(a)...);
+}
 
-    static_assert(!AllowDynamicAllocation || sizeof(void *) <= Size, "The specified size must be at least the same size of void *");
-    static_assert(!AllowDynamicAllocation || alignof(void *) <= Alignment, "The specified alignment must be at least the same alignment of void *");
+template <
+    typename PublicType,
+    typename Allocator = typename deep::core::remove_cvref_t<PublicType>::pimpl_allocator_type,
+    typename AllocatorTraits = deep::core::pimpl::detail::allocator_traits<deep::core::remove_cvref_t<PublicType>, Allocator>
+> DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline void destruct_on(PublicType *p) noexcept(noexcept(AllocatorTraits::destruct(p)))
+{
+    return AllocatorTraits::destruct(p);
+}
 
-public:
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS container() noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>()))) {
-        impl_type::template construct<T>(this->data_);
-    }
+template <
+    typename PublicType,
+    typename Allocator = typename deep::core::remove_cvref_t<PublicType>::pimpl_allocator_type,
+    typename AllocatorTraits = deep::core::pimpl::detail::allocator_traits<deep::core::remove_cvref_t<PublicType>, Allocator>
+> DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline decltype(auto) get(PublicType *p) noexcept(noexcept(AllocatorTraits::get(p)))
+{
+    return AllocatorTraits::get(p);
+}
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS container(container &&other) noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>(), std::move(*other)))) {
-        impl_type::template construct<T>(this->data_, std::move(*other));
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS container(const container &other) noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>(), *other))) {
-        impl_type::template construct<T>(this->data_, *other);
-    }
-
-    template <typename U,
-              typename = std::enable_if_t<
-                  std::is_same<
-                      std::decay_t<U>,
-                      T
-                  >::value &&
-                  std::is_constructible<T, U &&>::value
-              >
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE container(U &&u) noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>(), std::forward<U>(u))))
-    {
-        impl_type::template construct<T>(this->data_, std::forward<U>(u));
-    }
-
-    template <typename... Args, typename = std::enable_if_t<std::is_constructible<T, Args &&...>::value>>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE container(deep::core::in_place_t, Args &&... a) noexcept(noexcept(impl_type::template construct<T>(std::declval<container::data_type &>(), std::forward<Args>(a)...)))
-    {
-        impl_type::template construct<T>(this->data_, std::forward<Args>(a)...);
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~container() {
-        impl_type::template destruct<T>(this->data_);
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS container &operator=(container &&other) noexcept(std::is_nothrow_move_assignable<T>::value) {
-        *impl_type::template get_pointer<T>(this->data_) = std::move(*impl_type::template get_pointer<T>(other.data_));
-        return *this;
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS container &operator=(const container &other) noexcept(std::is_nothrow_copy_assignable<T>::value) {
-        *impl_type::template get_pointer<T>(this->data_) = *impl_type::template get_pointer<T>(other.data_);
-        return *this;
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS T *operator->() & noexcept {
-        return impl_type::template get_pointer<T>(this->data_);
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS const T *operator->() const & noexcept {
-        return impl_type::template get_pointer<T>(this->data_);
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS T &operator*() & noexcept {
-        return *impl_type::template get_pointer<T>(this->data_);
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS const T &operator*() const & noexcept {
-        return *impl_type::template get_pointer<T>(this->data_);
-    }
-
-private:
-    data_type data_;
-};
+template <
+    typename PublicType,
+    typename Allocator = typename deep::core::remove_cvref_t<PublicType>::pimpl_allocator_type,
+    typename AllocatorTraits = deep::core::pimpl::detail::allocator_traits<deep::core::remove_cvref_t<PublicType>, Allocator>
+> DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline decltype(auto) get(const PublicType *p) noexcept(noexcept(AllocatorTraits::get(p)))
+{
+    return AllocatorTraits::get(p);
+}
 
 } /* pimpl */
 DEEPBASE_VERSIONNAMESPACE_END

@@ -1,6 +1,7 @@
 #ifndef DEEP_CORE_HPP_INCLUDED
 #define DEEP_CORE_HPP_INCLUDED
 
+#include "deep/core.h"
 #include "deep/core/adjust_integral.hpp"
 #include "deep/core/binary_encoding.hpp"
 #include "deep/core/byte_array.hpp"

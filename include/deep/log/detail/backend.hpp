@@ -1,7 +1,7 @@
 #ifndef DEEP_LOG_DETAIL_BACKEND_HPP_INCLUDED
 #define DEEP_LOG_DETAIL_BACKEND_HPP_INCLUDED
 
-#include "deep/log/config.hpp"
+#include "deep/log/config.h"
 #include "deep/log/initialization.hpp"
 
 #include "deep/core/result/stack.hpp"

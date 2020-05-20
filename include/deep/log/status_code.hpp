@@ -1,7 +1,7 @@
 #ifndef DEEP_LOG_STATUSCODE_HPP_INCLUDED
 #define DEEP_LOG_STATUSCODE_HPP_INCLUDED
 
-#include "config.hpp"
+#include "config.h"
 
 #include "deep/core/result/stack.hpp"
 

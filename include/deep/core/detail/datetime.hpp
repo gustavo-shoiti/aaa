@@ -1,7 +1,7 @@
 #ifndef DEEP_CORE_DETAIL_DATETIME_HPP_INCLUDED
 #define DEEP_CORE_DETAIL_DATETIME_HPP_INCLUDED
 
-#include "deep/core/config.hpp"
+#include "deep/core/config.h"
 #include "deep/core/adjust_integral.hpp"
 #include "deep/core/math.hpp"
 
@@ -12,8 +12,8 @@ namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 namespace detail {
 
-static inline constexpr std::int32_t jd_for_epoch() { return 2440588; }
-static inline constexpr std::int32_t msecs_per_day() { return 24*60*60*1000; }
+static inline constexpr std::int32_t jd_for_epoch() noexcept { return 2440588; }
+static inline constexpr std::int32_t msecs_per_day() noexcept { return 24*60*60*1000; }
 
 template <typename T>
 DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE
@@ -38,7 +38,7 @@ std::enable_if_t<
 class DEEPBASE_CORE_VISIBILITY_HIDDEN julian_day_number
 {
 public:
-    julian_day_number() = default;
+    constexpr julian_day_number() noexcept = default;
 
     unsigned int get_day() const noexcept { return this->get_internal().day_; }
     unsigned int get_month() const noexcept { return this->get_internal().month_; }
@@ -173,7 +173,7 @@ private:
 class DEEPBASE_CORE_VISIBILITY_HIDDEN timestamp
 {
 public:
-    timestamp() : epoch_in_msecs_(0), offset_(0) {}
+    timestamp() noexcept : epoch_in_msecs_(0), offset_(0) {}
 
     std::int64_t get_julian_day() const noexcept {
         std::int64_t jd = jd_for_epoch();
@@ -236,6 +236,82 @@ public:
 private:
     std::int64_t epoch_in_msecs_ : 47;
     std::int64_t offset_ : 17;
+};
+
+template <typename Derived, typename PublicType, typename PrivateType, bool CanUseTheDefaultStorage = (sizeof(PrivateType) <= sizeof(void *) && alignof(PrivateType) <= alignof(void *))>
+struct datetime_pimpl_allocator_impl;
+
+template <typename Derived, typename PublicType, typename PrivateType>
+struct datetime_pimpl_allocator_impl<Derived, PublicType, PrivateType, true>
+{
+    using private_type = PrivateType;
+
+    static auto &get_storage(PublicType *p) noexcept(noexcept(Derived::get_storage_impl(p))) {
+        return Derived::get_storage_impl(p);
+    }
+
+    static const auto &get_storage(const PublicType *p) noexcept(noexcept(Derived::get_storage_impl(p))) {
+        return Derived::get_storage_impl(p);
+    }
+};
+
+template <typename Derived, typename PublicType, typename PrivateType>
+struct datetime_pimpl_allocator_impl<Derived, PublicType, PrivateType, false>
+{
+private:
+    static PrivateType **reinterpret_storage_type(PublicType *d) noexcept {
+        return reinterpret_cast<PrivateType **>(&Derived::get_storage_impl(d).s_);
+    }
+
+    static PrivateType *const *reinterpret_storage_type(const PublicType *d) noexcept {
+        return reinterpret_cast<PrivateType *const *>(&Derived::get_storage_impl(d).s_);
+    }
+
+public:
+    /*
+    * Retornando 'void' aqui para que não seja necessário alocar no construtor padrão.
+    * Se for necessário utilizar o valor utilize o deep::core::pimpl::get().
+    */
+    static void construct(PublicType *d) noexcept
+    {
+        new (static_cast<void *>(datetime_pimpl_allocator_impl::reinterpret_storage_type(d))) PrivateType *(nullptr);
+    }
+
+    static void destruct(PublicType *d) noexcept(std::is_nothrow_destructible<PrivateType>::value)
+    {
+        PrivateType **pp = datetime_pimpl_allocator_impl::reinterpret_storage_type(d);
+
+        if(*pp != nullptr) {
+            using PrivateTypePtr = PrivateType *;
+
+            delete *pp;
+            pp->~PrivateTypePtr();
+
+            *pp = nullptr;
+        }
+    }
+
+    static PrivateType &get(PublicType *d)
+    {
+        PrivateType **pp = datetime_pimpl_allocator_impl::reinterpret_storage_type(d);
+
+        if(*pp == nullptr)
+            *pp = new PrivateType();
+
+        return **pp;
+    }
+
+    static const PrivateType &get(const PublicType *d) noexcept
+    {
+        static const PrivateType sf_shared_private_data{};
+
+        PrivateType *const *pp = datetime_pimpl_allocator_impl::reinterpret_storage_type(d);
+
+        if(*pp == nullptr)
+            return sf_shared_private_data;
+
+        return **pp;
+    }
 };
 
 } /* detail */

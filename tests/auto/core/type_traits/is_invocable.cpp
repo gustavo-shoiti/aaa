@@ -44,6 +44,17 @@ TEST(IsInvocableTest, WorksForFunctionMember) {
     EXPECT_TRUE((deep::core::is_invocable<f_ptr, S, float, const char *>::value));
     EXPECT_TRUE((deep::core::is_invocable<f_ptr, S, float, char *>::value));
     EXPECT_FALSE((deep::core::is_invocable<f_ptr, S, double, int *>::value));
+
+    using cf_ptr = int(S:: *)(double, const char *) const;
+
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<int, cf_ptr, S, double, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable_r<long long int, cf_ptr, S, double, const char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable_r<O, cf_ptr, S, double, const char *>::value));
+
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, S, float, const char *>::value));
+    EXPECT_TRUE((deep::core::is_invocable<cf_ptr, S, float, char *>::value));
+    EXPECT_FALSE((deep::core::is_invocable<cf_ptr, S, double, int *>::value));
 }
 
 TEST(IsInvocableTest, WorksForDataMember) {
@@ -84,15 +95,6 @@ TEST(IsInvocableTest, AllowOnlyValidTypeConversion) {
     EXPECT_TRUE((deep::core::is_invocable_r<S3 *, f3_ptr>::value));
 }
 
-TEST(IsInvocableTest, ReturnsValidValueForIncompleteTypes) {
-    struct S;
-
-    EXPECT_FALSE((deep::core::is_invocable<int(*)(S), S>::value));
-    EXPECT_FALSE((deep::core::is_invocable<S(*)(void)>::value));
-    EXPECT_FALSE((deep::core::is_invocable<double S::*>::value));
-    EXPECT_FALSE((deep::core::is_invocable<void (S::*)(const char *)>::value));
-};
-
 TEST(IsInvocableTest, DetectsTheResultTypeCorrectly) {
     struct S {};
 
@@ -102,10 +104,3 @@ TEST(IsInvocableTest, DetectsTheResultTypeCorrectly) {
     EXPECT_TRUE((std::is_same<double &&, deep::core::invoke_result_t<double S::*, S &&>>::value));
     EXPECT_TRUE((std::is_same<float, deep::core::invoke_result_t<float(S::*)(int, int), S, int, int>>::value));
 }
-
-int main(int argc, char **argv)
-{
-    ::testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}
-

@@ -1,0 +1,11 @@
+{
+    "kind": "project",
+    "subdirectories": [
+        { "directory": "archive", "condition": "TARGET deep::archive" },
+        "core",
+        "cryptography",
+        "cryptography-xml",
+        "json",
+        "xml"
+    ]
+}

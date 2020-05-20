@@ -9,9 +9,3 @@ TEST(ByteArrayTest, Constructor) {
 
     EXPECT_EQ(str, "byte array test");
 }
-
-int main(int argc, char **argv)
-{
-    ::testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}

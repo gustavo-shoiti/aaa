@@ -1,12 +1,10 @@
 #ifndef DEEP_CORE_DATE_HPP_INCLUDED
 #define DEEP_CORE_DATE_HPP_INCLUDED
 
-#include "deep/core/config.hpp"
+#include "deep/core/config.h"
 #include "deep/core/pimpl.hpp"
 #include "deep/core/result/stack.hpp"
 #include "deep/core/string_converter.hpp"
-
-#include <string>
 
 namespace deep {
 namespace core {
@@ -15,11 +13,15 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 class DEEPBASE_CORE_VISIBILITY_CLASS date
 {
 public:
-    date();
+    struct pimpl_allocator_type;
+
+    date() noexcept;
     date(unsigned int d, unsigned int m, int y);
-    date(const date &other);
     date(date &&other) noexcept;
+    date(const date &other);
     ~date();
+
+    void swap(date &other) noexcept;
 
     void set_day(unsigned int d);
     unsigned int get_day() const noexcept;
@@ -34,6 +36,8 @@ public:
 
     static date from_julian_day(long long int julian_day);
 
+    date &operator=(date &&other) noexcept;
+    date &operator=(const date &other);
     bool operator<(const deep::core::date &other) const;
     bool operator>(const deep::core::date &other) const;
     bool operator<=(const deep::core::date &other) const;
@@ -41,20 +45,16 @@ public:
     bool operator==(const deep::core::date &other) const;
     bool operator!=(const deep::core::date &other) const;
 
-    date &operator=(const date &other);
-    date &operator=(date &&other) noexcept;
-
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<date> impl_;
 };
 
-template <> struct DEEPBASE_CORE_VISIBILITY_FUNCTION chars_converter<deep::core::date>
+template <> struct DEEPBASE_CORE_VISIBILITY_CLASS chars_converter<deep::core::date>
 {
     deep::core::converter_status make_chars(char *buffer, std::size_t &buffer_size, deep::core::date date);
 };
 
-template <> struct DEEPBASE_CORE_VISIBILITY_FUNCTION value_converter<deep::core::date>
+template <> struct DEEPBASE_CORE_VISIBILITY_CLASS value_converter<deep::core::date>
 {
     deep::core::converter_status make_value(deep::core::date &date, const char *str, std::size_t size);
 };

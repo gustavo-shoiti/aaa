@@ -2,103 +2,22 @@
 
 include /usr/share/dpkg/architecture.mk
 
-DEEP_DOLLAR_SIGN := $$
-DEEP_QBS_SETTINGS_DIR := /tmp/deep-qbs-settings
-DEEP_QBS_PROFILE_NAME := cpp-compiler
-DEEP_QBS_TOOLCHAIN_PATH := $(shell which $(CXX))
-
-ifeq (,$(shell $(DEEP_QBS_TOOLCHAIN_PATH) -dM -E - < /dev/null | grep clang))
-DEEP_QBS_TOOLCHAIN_TYPE := gcc
-else
-DEEP_QBS_TOOLCHAIN_TYPE := clang
-endif
-
-ifneq (,$(filter parallel=%,$(DEB_BUILD_OPTIONS)))
-DEEP_QBS_JOBS := $(patsubst parallel=%,%,$(filter parallel=%,$(DEB_BUILD_OPTIONS)))
-else
-DEEP_QBS_JOBS := 1
-endif
-
-export PATH := /opt/deep/qtcreator/bin:$(PATH)
+export PATH := /opt/sgsistemas/bin:$(PATH)
 
 %:
 	dh $@ --with pkgkde_symbolshelper --parallel
 
-$(DEEP_QBS_SETTINGS_DIR):
-	mkdir -p $(DEEP_QBS_SETTINGS_DIR)
-
-	qbs setup-toolchains --settings-dir $(DEEP_QBS_SETTINGS_DIR) --type $(DEEP_QBS_TOOLCHAIN_TYPE) $(DEEP_QBS_TOOLCHAIN_PATH) $(DEEP_QBS_PROFILE_NAME)
-
-ifneq (,$(filter noopt,$(DEB_BUILD_OPTIONS)))
-	qbs config --settings-dir $(DEEP_QBS_SETTINGS_DIR) profiles.$(DEEP_QBS_PROFILE_NAME).cpp.optimization none
-else
-	qbs config --settings-dir $(DEEP_QBS_SETTINGS_DIR) profiles.$(DEEP_QBS_PROFILE_NAME).cpp.optimization fast
-endif
-
-	qbs config --settings-dir $(DEEP_QBS_SETTINGS_DIR) preferences.qbsSearchPaths /opt/sgsistemas/share/deep/qbsscripts
-	qbs config --settings-dir $(DEEP_QBS_SETTINGS_DIR) profiles.$(DEEP_QBS_PROFILE_NAME).cpp.commonCompilerFlags -Wdate-time
-	qbs config --settings-dir $(DEEP_QBS_SETTINGS_DIR) profiles.$(DEEP_QBS_PROFILE_NAME).cpp.defines '"_FORTIFY_SOURCE=2"'
-	qbs config --settings-dir $(DEEP_QBS_SETTINGS_DIR) profiles.$(DEEP_QBS_PROFILE_NAME).cpp.cFlags '[ "-fdebug-prefix-map=$(CURDIR)=.", "-fstack-protector-strong", "-Wformat", "-Werror=format-security" ]'
-	qbs config --settings-dir $(DEEP_QBS_SETTINGS_DIR) profiles.$(DEEP_QBS_PROFILE_NAME).cpp.cxxFlags '[ "-fdebug-prefix-map=$(CURDIR)=.", "-fstack-protector-strong", "-Wformat", "-Werror=format-security" ]'
-	qbs config --settings-dir $(DEEP_QBS_SETTINGS_DIR) profiles.$(DEEP_QBS_PROFILE_NAME).cpp.linkerFlags '[ "-z", "relro", "-z", "now" ]'
-	qbs config --settings-dir $(DEEP_QBS_SETTINGS_DIR) profiles.$(DEEP_QBS_PROFILE_NAME).qbs.buildVariant release
-	qbs config --settings-dir $(DEEP_QBS_SETTINGS_DIR) profiles.$(DEEP_QBS_PROFILE_NAME).qbs.debugInformation true
-	qbs config --settings-dir $(DEEP_QBS_SETTINGS_DIR) profiles.$(DEEP_QBS_PROFILE_NAME).qbs.installPrefix /opt/sgsistemas
-	qbs config --settings-dir $(DEEP_QBS_SETTINGS_DIR) profiles.$(DEEP_QBS_PROFILE_NAME).sgbsys.buildconfig.enableRPath true
-	qbs config --settings-dir $(DEEP_QBS_SETTINGS_DIR) profiles.$(DEEP_QBS_PROFILE_NAME).sgbsys.buildconfig.rpathList '[ "/opt/sgsistemas/lib/$(DEB_HOST_MULTIARCH)" ]'
-	qbs config --settings-dir $(DEEP_QBS_SETTINGS_DIR) profiles.$(DEEP_QBS_PROFILE_NAME).sgbsys.buildconfig.libraryInstallDirectory lib/$(DEB_HOST_MULTIARCH)
-	qbs config --settings-dir $(DEEP_QBS_SETTINGS_DIR) profiles.$(DEEP_QBS_PROFILE_NAME).sgbsys.buildconfig.includeInstallDirectory include/$(DEB_HOST_MULTIARCH)
-
-ifneq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
-	qbs config --settings-dir $(DEEP_QBS_SETTINGS_DIR) profiles.$(DEEP_QBS_PROFILE_NAME).sgbsys.buildconfig.enableTests false
-else
-	qbs config --settings-dir $(DEEP_QBS_SETTINGS_DIR) profiles.$(DEEP_QBS_PROFILE_NAME).sgbsys.buildconfig.enableTests true
-endif
-
-override_dh_auto_clean:
-	[ ! -d $(DEEP_QBS_SETTINGS_DIR) ] || qbs clean --settings-dir $(DEEP_QBS_SETTINGS_DIR) config:qbs-build
-
-override_dh_auto_configure: $(DEEP_QBS_SETTINGS_DIR)
-
-override_dh_auto_build: $(DEEP_QBS_SETTINGS_DIR)
-	qbs build --settings-dir $(DEEP_QBS_SETTINGS_DIR) \
-                  --command-echo-mode command-line \
-                  --no-install \
-                  --jobs $(DEEP_QBS_JOBS) \
-                  -f deepbase.qbs \
-                  modules.qbs.installRoot:$(CURDIR)/debian/tmp \
-                  config:qbs-build \
-                  profile:$(DEEP_QBS_PROFILE_NAME)
-
-override_dh_auto_install: $(DEEP_QBS_SETTINGS_DIR)
-	qbs install --settings-dir $(DEEP_QBS_SETTINGS_DIR) \
-                    --command-echo-mode command-line \
-                    --install-root $(CURDIR)/debian/tmp \
-                    --jobs $(DEEP_QBS_JOBS) \
-                    -f deepbase.qbs \
-                    config:qbs-build \
-                    profile:$(DEEP_QBS_PROFILE_NAME)
-
-override_dh_auto_test: $(DEEP_QBS_SETTINGS_DIR)
-	qbs build -p deep-base-autotest-runner \
-                  --settings-dir $(DEEP_QBS_SETTINGS_DIR) \
-                  --command-echo-mode command-line \
-                  --jobs 1 \
-                  -f deepbase.qbs \
-                  modules.qbs.installRoot:$(CURDIR)/debian/tmp \
-                  config:qbs-build \
-                  profile:$(DEEP_QBS_PROFILE_NAME)
+override_dh_auto_configure:
+	dh_auto_configure --buildsystem=cmake -- -DCMAKE_INSTALL_PREFIX=/opt/sgsistemas \
+	                                         -DCMAKE_INSTALL_LIBDIR=lib/$(DEB_HOST_GNU_TYPE) \
+	                                         -DCMAKE_INSTALL_INCLUDEDIR=include/$(DEB_HOST_GNU_TYPE) \
+	                                         -DCMAKE_INSTALL_RPATH=/opt/sgsistemas/lib/$(DEB_HOST_GNU_TYPE)
 
 override_dh_install:
 	dh_install --fail-missing
 
 override_dh_makeshlibs:
 	dh_makeshlibs -V
-
-override_dh_clean:
-	[ ! -d qbs-build ] || rm -r qbs-build
-	[ ! -d $(DEEP_QBS_SETTINGS_DIR) ] || rm -r $(DEEP_QBS_SETTINGS_DIR)
-	dh_clean
 
 override_dh_strip:
 	dh_strip --dbg-package=deep-base-dbg

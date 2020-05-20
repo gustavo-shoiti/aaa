@@ -1,4 +1,4 @@
-# SymbolsHelper-Confirmed: 0.4.0 amd64
+# SymbolsHelper-Confirmed: 0.4.0~alpha1 amd64
 libdeep-json.so.0 libdeep-json0 #MINVER#
 * Build-Depends-Package: deep-base-dev
  _ZN4deep4json2v014array_iteratorC1EONS2_4dataE@Base 0.3.1
@@ -232,7 +232,7 @@ libdeep-json.so.0 libdeep-json0 #MINVER#
  _ZNK4deep4json2v014array_iteratorptEv@Base 0.3.1
  _ZNK4deep4json2v015object_iteratordeEv@Base 0.3.1
  _ZNK4deep4json2v015object_iteratorptEv@Base 0.3.1
- _ZNK4deep4json2v015result_category11get_messageEi@Base 0.4.0
+ _ZNK4deep4json2v015result_category11get_messageEi@Base 0.4.0~alpha1
  _ZNK4deep4json2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li1EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
  _ZNK4deep4json2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li2EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESI_@Base 0.3.1
  _ZNK4deep4json2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li3EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1

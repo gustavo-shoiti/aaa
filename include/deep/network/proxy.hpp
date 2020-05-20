@@ -1,7 +1,7 @@
 #ifndef DEEP_NETWORK_PROXY_HPP_INCLUDED
 #define DEEP_NETWORK_PROXY_HPP_INCLUDED
 
-#include "deep/network/config.hpp"
+#include "deep/network/config.h"
 
 #include "deep/core/pimpl.hpp"
 

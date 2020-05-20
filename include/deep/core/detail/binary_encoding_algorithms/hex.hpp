@@ -1,7 +1,7 @@
 #ifndef DEEP_CORE_DETAIL_BINARY_ENCODING_ALGORITHMS_HEX_HPP_INCLUDED
 #define DEEP_CORE_DETAIL_BINARY_ENCODING_ALGORITHMS_HEX_HPP_INCLUDED
 
-#include "deep/core/config.hpp"
+#include "deep/core/config.h"
 #include "deep/core/detail/binary_encoding_algorithms.hpp"
 
 namespace deep {

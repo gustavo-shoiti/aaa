@@ -1,7 +1,7 @@
 #ifndef DEEP_CORE_ADJUST_INTEGRAL_HPP_INCLUDED
 #define DEEP_CORE_ADJUST_INTEGRAL_HPP_INCLUDED
 
-#include "deep/core/config.hpp"
+#include "deep/core/config.h"
 #include "deep/core/detail/integral_traits.hpp"
 
 #include <limits>
