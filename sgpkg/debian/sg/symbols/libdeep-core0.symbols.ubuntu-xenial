@@ -130,6 +130,7 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZN4deep4core2v025integral_conversion_errorD1Ev@Base 0.3.1
  _ZN4deep4core2v025integral_conversion_errorD2Ev@Base 0.3.1
  _ZN4deep4core2v04date15from_julian_dayEx@Base 0.3.1
+ _ZN4deep4core2v04date4swapERS2_@Base 0.4.0~alpha1
  _ZN4deep4core2v04date7set_dayEj@Base 0.3.1
  _ZN4deep4core2v04date8set_yearEi@Base 0.3.1
  _ZN4deep4core2v04date9set_monthEj@Base 0.3.1
@@ -149,6 +150,7 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZN4deep4core2v04time10set_secondEj@Base 0.3.1
  _ZN4deep4core2v04time16set_millisecondsEj@Base 0.3.1
  _ZN4deep4core2v04time17from_millisecondsEi@Base 0.3.1
+ _ZN4deep4core2v04time4swapERS2_@Base 0.4.0~alpha1
  _ZN4deep4core2v04time8set_hourEi@Base 0.3.1
  _ZN4deep4core2v04timeC1EOS2_@Base 0.3.1
  _ZN4deep4core2v04timeC1ERKS2_@Base 0.3.1
@@ -294,6 +296,7 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZN4deep4core2v08datetime10set_offsetEi@Base 0.3.1
  _ZN4deep4core2v08datetime22from_msecs_since_epochEx@Base 0.3.1
  _ZN4deep4core2v08datetime3nowEv@Base 0.3.1
+ _ZN4deep4core2v08datetime4swapERS2_@Base 0.4.0~alpha1
  _ZN4deep4core2v08datetime8set_dateERKNS1_4dateE@Base 0.3.1
  _ZN4deep4core2v08datetime8set_timeERKNS1_4timeE@Base 0.3.1
  _ZN4deep4core2v08datetime9to_offsetEi@Base 0.3.1
