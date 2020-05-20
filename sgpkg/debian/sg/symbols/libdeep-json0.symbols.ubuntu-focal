@@ -1,4 +1,4 @@
-# SymbolsHelper-Confirmed: 0.4.0~alpha1 amd64
+# SymbolsHelper-Confirmed: 0.5.0~alpha1 amd64
 libdeep-json.so.0 libdeep-json0 #MINVER#
  _ZN4deep4json2v014array_iteratorC1EONS2_4dataE@Base 0.3.3
  _ZN4deep4json2v014array_iteratorC1EOS2_@Base 0.3.3
@@ -129,6 +129,8 @@ libdeep-json.so.0 libdeep-json0 #MINVER#
  _ZN4deep4json2v05valueD2Ev@Base 0.3.3
  _ZN4deep4json2v05valueaSEOS2_@Base 0.3.3
  _ZN4deep4json2v05valueaSERKS2_@Base 0.3.3
+ _ZN4deep4json2v06member8set_nameERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.5.0~alpha1
+ _ZN4deep4json2v06member9set_valueERKNS1_5valueE@Base 0.5.0~alpha1
  _ZN4deep4json2v06memberC1EOS2_@Base 0.3.3
  _ZN4deep4json2v06memberC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.3
  _ZN4deep4json2v06memberC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS1_5valueE@Base 0.3.3
