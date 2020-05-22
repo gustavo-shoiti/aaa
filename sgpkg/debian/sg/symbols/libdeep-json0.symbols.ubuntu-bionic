@@ -1,102 +1,45 @@
 # SymbolsHelper-Confirmed: 0.4.0~alpha1 amd64
 libdeep-json.so.0 libdeep-json0 #MINVER#
 * Build-Depends-Package: deep-base-dev
- _ZN4deep4json2v014array_iteratorC1EONS2_4dataE@Base 0.3.1
- _ZN4deep4json2v014array_iteratorC1EOS2_@Base 0.3.1
- _ZN4deep4json2v014array_iteratorC1ERKS2_@Base 0.3.1
- _ZN4deep4json2v014array_iteratorC1Ev@Base 0.3.1
- _ZN4deep4json2v014array_iteratorC2EONS2_4dataE@Base 0.3.1
- _ZN4deep4json2v014array_iteratorC2EOS2_@Base 0.3.1
- _ZN4deep4json2v014array_iteratorC2ERKS2_@Base 0.3.1
- _ZN4deep4json2v014array_iteratorC2Ev@Base 0.3.1
- _ZN4deep4json2v014array_iteratorD1Ev@Base 0.3.1
- _ZN4deep4json2v014array_iteratorD2Ev@Base 0.3.1
- _ZN4deep4json2v014array_iteratoraSEOS2_@Base 0.3.1
- _ZN4deep4json2v014array_iteratoraSERKS2_@Base 0.3.1
- _ZN4deep4json2v014array_iteratordeEv@Base 0.3.1
- _ZN4deep4json2v014array_iteratoreqERKS2_@Base 0.3.1
- _ZN4deep4json2v014array_iteratormmEi@Base 0.3.1
- _ZN4deep4json2v014array_iteratormmEv@Base 0.3.1
- _ZN4deep4json2v014array_iteratorneERKS2_@Base 0.3.1
- _ZN4deep4json2v014array_iteratorppEi@Base 0.3.1
- _ZN4deep4json2v014array_iteratorppEv@Base 0.3.1
- _ZN4deep4json2v014array_iteratorptEv@Base 0.3.1
- _ZN4deep4json2v015object_iteratorC1EONS2_4dataE@Base 0.3.1
- _ZN4deep4json2v015object_iteratorC1EOS2_@Base 0.3.1
- _ZN4deep4json2v015object_iteratorC1ERKS2_@Base 0.3.1
- _ZN4deep4json2v015object_iteratorC1Ev@Base 0.3.1
- _ZN4deep4json2v015object_iteratorC2EONS2_4dataE@Base 0.3.1
- _ZN4deep4json2v015object_iteratorC2EOS2_@Base 0.3.1
- _ZN4deep4json2v015object_iteratorC2ERKS2_@Base 0.3.1
- _ZN4deep4json2v015object_iteratorC2Ev@Base 0.3.1
- _ZN4deep4json2v015object_iteratorD1Ev@Base 0.3.1
- _ZN4deep4json2v015object_iteratorD2Ev@Base 0.3.1
- _ZN4deep4json2v015object_iteratoraSEOS2_@Base 0.3.1
- _ZN4deep4json2v015object_iteratoraSERKS2_@Base 0.3.1
- _ZN4deep4json2v015object_iteratordeEv@Base 0.3.1
- _ZN4deep4json2v015object_iteratoreqERKS2_@Base 0.3.1
- _ZN4deep4json2v015object_iteratormmEi@Base 0.3.1
- _ZN4deep4json2v015object_iteratormmEv@Base 0.3.1
- _ZN4deep4json2v015object_iteratorneERKS2_@Base 0.3.1
- _ZN4deep4json2v015object_iteratorppEi@Base 0.3.1
- _ZN4deep4json2v015object_iteratorppEv@Base 0.3.1
- _ZN4deep4json2v015object_iteratorptEv@Base 0.3.1
+ _ZN4deep4json2v013object_member9set_valueEONS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v013object_member9set_valueERKNS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v013object_memberC1EONS1_6stringEONS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v013object_memberC1EONS1_6stringERKNS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v013object_memberC1EOS2_@Base 0.4.0~alpha1
+ _ZN4deep4json2v013object_memberC1ERKNS1_6stringEONS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v013object_memberC1ERKNS1_6stringERKNS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v013object_memberC1ERKS2_@Base 0.4.0~alpha1
+ _ZN4deep4json2v013object_memberC2EONS1_6stringEONS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v013object_memberC2EONS1_6stringERKNS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v013object_memberC2EOS2_@Base 0.4.0~alpha1
+ _ZN4deep4json2v013object_memberC2ERKNS1_6stringEONS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v013object_memberC2ERKNS1_6stringERKNS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v013object_memberC2ERKS2_@Base 0.4.0~alpha1
+ _ZN4deep4json2v013object_memberD1Ev@Base 0.4.0~alpha1
+ _ZN4deep4json2v013object_memberD2Ev@Base 0.4.0~alpha1
+ _ZN4deep4json2v013object_memberaSEOS2_@Base 0.4.0~alpha1
+ _ZN4deep4json2v013object_memberaSERKS2_@Base 0.4.0~alpha1
  _ZN4deep4json2v015result_category8instanceEv@Base 0.3.1
  _ZN4deep4json2v015result_categoryD0Ev@Base 0.3.1
  _ZN4deep4json2v015result_categoryD1Ev@Base 0.3.1
  _ZN4deep4json2v015result_categoryD2Ev@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratorC1EONS2_4dataE@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratorC1EOS2_@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratorC1ERKS2_@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratorC1Ev@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratorC2EONS2_4dataE@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratorC2EOS2_@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratorC2ERKS2_@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratorC2Ev@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratorD1Ev@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratorD2Ev@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratoraSEOS2_@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratoraSERKS2_@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratoreqERKS2_@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratormmEi@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratormmEv@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratorneERKS2_@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratorppEi@Base 0.3.1
- _ZN4deep4json2v020array_const_iteratorppEv@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratorC1EONS2_4dataE@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratorC1EOS2_@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratorC1ERKS2_@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratorC1Ev@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratorC2EONS2_4dataE@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratorC2EOS2_@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratorC2ERKS2_@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratorC2Ev@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratorD1Ev@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratorD2Ev@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratoraSEOS2_@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratoraSERKS2_@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratoreqERKS2_@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratormmEi@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratormmEv@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratorneERKS2_@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratorppEi@Base 0.3.1
- _ZN4deep4json2v021object_const_iteratorppEv@Base 0.3.1
- _ZN4deep4json2v04nullC1EOS2_@Base 0.3.1
- _ZN4deep4json2v04nullC1ERKS2_@Base 0.3.1
- _ZN4deep4json2v04nullC1Ev@Base 0.3.1
- _ZN4deep4json2v04nullC2EOS2_@Base 0.3.1
- _ZN4deep4json2v04nullC2ERKS2_@Base 0.3.1
- _ZN4deep4json2v04nullC2Ev@Base 0.3.1
- _ZN4deep4json2v04nullD1Ev@Base 0.3.1
- _ZN4deep4json2v04nullD2Ev@Base 0.3.1
- _ZN4deep4json2v04nullaSEOS2_@Base 0.3.1
- _ZN4deep4json2v04nullaSERKS2_@Base 0.3.1
- _ZN4deep4json2v05array3endEv@Base 0.3.1
- _ZN4deep4json2v05array4rendEv@Base 0.3.1
+ _ZN4deep4json2v03endERKNS1_5arrayE@Base 0.4.0~alpha1
+ _ZN4deep4json2v03endERKNS1_6objectE@Base 0.4.0~alpha1
+ _ZN4deep4json2v03endERNS1_5arrayE@Base 0.4.0~alpha1
+ _ZN4deep4json2v03endERNS1_6objectE@Base 0.4.0~alpha1
  _ZN4deep4json2v05array4swapERS2_@Base 0.3.1
- _ZN4deep4json2v05array5beginEv@Base 0.3.1
- _ZN4deep4json2v05array6rbeginEv@Base 0.3.1
- _ZN4deep4json2v05array9push_backERKNS1_5valueE@Base 0.3.1
+ _ZN4deep4json2v05array5clearEv@Base 0.4.0~alpha1
+ _ZN4deep4json2v05array6appendEONS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05array6appendERKNS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05array6insertEmONS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05array6insertEmRKNS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05array6removeEm@Base 0.4.0~alpha1
+ _ZN4deep4json2v05array6removeEmm@Base 0.4.0~alpha1
+ _ZN4deep4json2v05array6resizeEm@Base 0.4.0~alpha1
+ _ZN4deep4json2v05array6resizeEmRKNS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05array7prependEONS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05array7prependERKNS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05array8get_dataEv@Base 0.4.0~alpha1
  _ZN4deep4json2v05arrayC1EOS2_@Base 0.3.1
  _ZN4deep4json2v05arrayC1ERKS2_@Base 0.3.1
  _ZN4deep4json2v05arrayC1Ev@Base 0.3.1
@@ -107,7 +50,17 @@ libdeep-json.so.0 libdeep-json0 #MINVER#
  _ZN4deep4json2v05arrayD2Ev@Base 0.3.1
  _ZN4deep4json2v05arrayaSEOS2_@Base 0.3.1
  _ZN4deep4json2v05arrayaSERKS2_@Base 0.3.1
- _ZN4deep4json2v05arrayixEm@Base 0.3.1
+ _ZN4deep4json2v05beginERKNS1_5arrayE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05beginERKNS1_6objectE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05beginERNS1_5arrayE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05beginERNS1_6objectE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05value4swapERS2_@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueC1EONS1_4nullE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueC1EONS1_5arrayE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueC1EONS1_6numberE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueC1EONS1_6objectE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueC1EONS1_6stringE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueC1EONS1_7booleanE@Base 0.4.0~alpha1
  _ZN4deep4json2v05valueC1EOS2_@Base 0.3.1
  _ZN4deep4json2v05valueC1ERKNS1_4nullE@Base 0.3.1
  _ZN4deep4json2v05valueC1ERKNS1_5arrayE@Base 0.3.1
@@ -117,6 +70,12 @@ libdeep-json.so.0 libdeep-json0 #MINVER#
  _ZN4deep4json2v05valueC1ERKNS1_7booleanE@Base 0.3.1
  _ZN4deep4json2v05valueC1ERKS2_@Base 0.3.1
  _ZN4deep4json2v05valueC1Ev@Base 0.3.1
+ _ZN4deep4json2v05valueC2EONS1_4nullE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueC2EONS1_5arrayE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueC2EONS1_6numberE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueC2EONS1_6objectE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueC2EONS1_6stringE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueC2EONS1_7booleanE@Base 0.4.0~alpha1
  _ZN4deep4json2v05valueC2EOS2_@Base 0.3.1
  _ZN4deep4json2v05valueC2ERKNS1_4nullE@Base 0.3.1
  _ZN4deep4json2v05valueC2ERKNS1_5arrayE@Base 0.3.1
@@ -128,26 +87,22 @@ libdeep-json.so.0 libdeep-json0 #MINVER#
  _ZN4deep4json2v05valueC2Ev@Base 0.3.1
  _ZN4deep4json2v05valueD1Ev@Base 0.3.1
  _ZN4deep4json2v05valueD2Ev@Base 0.3.1
+ _ZN4deep4json2v05valueaSEONS1_4nullE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueaSEONS1_5arrayE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueaSEONS1_6numberE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueaSEONS1_6objectE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueaSEONS1_6stringE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueaSEONS1_7booleanE@Base 0.4.0~alpha1
  _ZN4deep4json2v05valueaSEOS2_@Base 0.3.1
+ _ZN4deep4json2v05valueaSERKNS1_4nullE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueaSERKNS1_5arrayE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueaSERKNS1_6numberE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueaSERKNS1_6objectE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueaSERKNS1_6stringE@Base 0.4.0~alpha1
+ _ZN4deep4json2v05valueaSERKNS1_7booleanE@Base 0.4.0~alpha1
  _ZN4deep4json2v05valueaSERKS2_@Base 0.3.1
- _ZN4deep4json2v06memberC1EOS2_@Base 0.3.1
- _ZN4deep4json2v06memberC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
- _ZN4deep4json2v06memberC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS1_5valueE@Base 0.3.1
- _ZN4deep4json2v06memberC1ERKS2_@Base 0.3.1
- _ZN4deep4json2v06memberC2EOS2_@Base 0.3.1
- _ZN4deep4json2v06memberC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
- _ZN4deep4json2v06memberC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS1_5valueE@Base 0.3.1
- _ZN4deep4json2v06memberC2ERKS2_@Base 0.3.1
- _ZN4deep4json2v06memberD1Ev@Base 0.3.1
- _ZN4deep4json2v06memberD2Ev@Base 0.3.1
- _ZN4deep4json2v06memberaSEOS2_@Base 0.3.1
- _ZN4deep4json2v06memberaSERKS2_@Base 0.3.1
- _ZN4deep4json2v06number10set_numberEi@Base 0.3.1
- _ZN4deep4json2v06number10set_numberEj@Base 0.3.1
- _ZN4deep4json2v06number10set_numberEl@Base 0.3.1
- _ZN4deep4json2v06number10set_numberEm@Base 0.3.1
- _ZN4deep4json2v06number10set_numberEx@Base 0.3.1
- _ZN4deep4json2v06number10set_numberEy@Base 0.3.1
+ _ZN4deep4json2v06number11set_integerEx@Base 0.4.0~alpha1
+ _ZN4deep4json2v06number4swapERS2_@Base 0.4.0~alpha1
  _ZN4deep4json2v06numberC1EOS2_@Base 0.3.1
  _ZN4deep4json2v06numberC1ERKS2_@Base 0.3.1
  _ZN4deep4json2v06numberC1Ev@Base 0.3.1
@@ -158,44 +113,64 @@ libdeep-json.so.0 libdeep-json0 #MINVER#
  _ZN4deep4json2v06numberD2Ev@Base 0.3.1
  _ZN4deep4json2v06numberaSEOS2_@Base 0.3.1
  _ZN4deep4json2v06numberaSERKS2_@Base 0.3.1
- _ZN4deep4json2v06object2atERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
- _ZN4deep4json2v06object3addERKNS1_6memberE@Base 0.3.1
- _ZN4deep4json2v06object3endEv@Base 0.3.1
- _ZN4deep4json2v06object4findEPKc@Base 0.3.1
- _ZN4deep4json2v06object4findERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
- _ZN4deep4json2v06object4rendEv@Base 0.3.1
+ _ZN4deep4json2v06object14range_iterator4swapERS3_@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object14range_iteratorC1EOS3_@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object14range_iteratorC1ERKS3_@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object14range_iteratorC1Ev@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object14range_iteratorC2EOS3_@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object14range_iteratorC2ERKS3_@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object14range_iteratorC2Ev@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object14range_iteratorD1Ev@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object14range_iteratorD2Ev@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object14range_iteratoraSEOS3_@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object14range_iteratoraSERKS3_@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object14range_iteratordeEv@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object14range_iteratorppEv@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object20range_const_iterator4swapERS3_@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object20range_const_iteratorC1EOS3_@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object20range_const_iteratorC1ERKNS2_14range_iteratorE@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object20range_const_iteratorC1ERKS3_@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object20range_const_iteratorC1Ev@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object20range_const_iteratorC2EOS3_@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object20range_const_iteratorC2ERKNS2_14range_iteratorE@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object20range_const_iteratorC2ERKS3_@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object20range_const_iteratorC2Ev@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object20range_const_iteratorD1Ev@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object20range_const_iteratorD2Ev@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object20range_const_iteratoraSEOS3_@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object20range_const_iteratoraSERKS3_@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object20range_const_iteratorppEv@Base 0.4.0~alpha1
  _ZN4deep4json2v06object4swapERS2_@Base 0.3.1
- _ZN4deep4json2v06object5beginEv@Base 0.3.1
- _ZN4deep4json2v06object6rbeginEv@Base 0.3.1
+ _ZN4deep4json2v06object5clearEv@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object9set_valueEONS1_6stringEONS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object9set_valueEONS1_6stringERKNS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object9set_valueERKNS1_6stringEONS1_5valueE@Base 0.4.0~alpha1
+ _ZN4deep4json2v06object9set_valueERKNS1_6stringERKNS1_5valueE@Base 0.4.0~alpha1
  _ZN4deep4json2v06objectC1EOS2_@Base 0.3.1
  _ZN4deep4json2v06objectC1ERKS2_@Base 0.3.1
+ _ZN4deep4json2v06objectC1ESt16initializer_listINS1_13object_memberEE@Base 0.4.0~alpha1
  _ZN4deep4json2v06objectC1Ev@Base 0.3.1
  _ZN4deep4json2v06objectC2EOS2_@Base 0.3.1
  _ZN4deep4json2v06objectC2ERKS2_@Base 0.3.1
+ _ZN4deep4json2v06objectC2ESt16initializer_listINS1_13object_memberEE@Base 0.4.0~alpha1
  _ZN4deep4json2v06objectC2Ev@Base 0.3.1
  _ZN4deep4json2v06objectD1Ev@Base 0.3.1
  _ZN4deep4json2v06objectD2Ev@Base 0.3.1
  _ZN4deep4json2v06objectaSEOS2_@Base 0.3.1
  _ZN4deep4json2v06objectaSERKS2_@Base 0.3.1
- _ZN4deep4json2v06objectixERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
+ _ZN4deep4json2v06string4swapERS2_@Base 0.4.0~alpha1
+ _ZN4deep4json2v06string6assignEPKcm@Base 0.4.0~alpha1
  _ZN4deep4json2v06stringC1EOS2_@Base 0.3.1
- _ZN4deep4json2v06stringC1EPKc@Base 0.3.1
- _ZN4deep4json2v06stringC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
  _ZN4deep4json2v06stringC1ERKS2_@Base 0.3.1
  _ZN4deep4json2v06stringC1Ev@Base 0.3.1
  _ZN4deep4json2v06stringC2EOS2_@Base 0.3.1
- _ZN4deep4json2v06stringC2EPKc@Base 0.3.1
- _ZN4deep4json2v06stringC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
  _ZN4deep4json2v06stringC2ERKS2_@Base 0.3.1
  _ZN4deep4json2v06stringC2Ev@Base 0.3.1
  _ZN4deep4json2v06stringD1Ev@Base 0.3.1
  _ZN4deep4json2v06stringD2Ev@Base 0.3.1
  _ZN4deep4json2v06stringaSEOS2_@Base 0.3.1
  _ZN4deep4json2v06stringaSERKS2_@Base 0.3.1
- _ZN4deep4json2v06stringeqERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
- _ZN4deep4json2v06stringeqERKS2_@Base 0.3.1
- _ZN4deep4json2v06stringneERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
- _ZN4deep4json2v06stringneERKS2_@Base 0.3.1
+ _ZN4deep4json2v07boolean4swapERS2_@Base 0.4.0~alpha1
  _ZN4deep4json2v07boolean8set_boolEb@Base 0.3.1
  _ZN4deep4json2v07booleanC1EOS2_@Base 0.3.1
  _ZN4deep4json2v07booleanC1ERKS2_@Base 0.3.1
@@ -207,16 +182,17 @@ libdeep-json.so.0 libdeep-json0 #MINVER#
  _ZN4deep4json2v07booleanD2Ev@Base 0.3.1
  _ZN4deep4json2v07booleanaSEOS2_@Base 0.3.1
  _ZN4deep4json2v07booleanaSERKS2_@Base 0.3.1
- _ZN4deep4json2v07booleancvbEv@Base 0.3.1
- _ZN4deep4json2v07booleaneqERKS2_@Base 0.3.1
- _ZN4deep4json2v07booleanneERKS2_@Base 0.3.1
  _ZN4deep4json2v08document4loadERKNS_4core2v010byte_arrayERNS4_6result5stackE@Base 0.3.1
  _ZN4deep4json2v08document4saveERKS2_RNS_4core2v06result5stackE@Base 0.3.1
+ _ZN4deep4json2v08document4swapERS2_@Base 0.4.0~alpha1
+ _ZN4deep4json2v08document9set_valueEONS1_5valueE@Base 0.4.0~alpha1
  _ZN4deep4json2v08document9set_valueERKNS1_5valueE@Base 0.3.1
+ _ZN4deep4json2v08documentC1EONS1_5valueE@Base 0.4.0~alpha1
  _ZN4deep4json2v08documentC1EOS2_@Base 0.3.1
  _ZN4deep4json2v08documentC1ERKNS1_5valueE@Base 0.3.1
  _ZN4deep4json2v08documentC1ERKS2_@Base 0.3.1
  _ZN4deep4json2v08documentC1Ev@Base 0.3.1
+ _ZN4deep4json2v08documentC2EONS1_5valueE@Base 0.4.0~alpha1
  _ZN4deep4json2v08documentC2EOS2_@Base 0.3.1
  _ZN4deep4json2v08documentC2ERKNS1_5valueE@Base 0.3.1
  _ZN4deep4json2v08documentC2ERKS2_@Base 0.3.1
@@ -226,105 +202,68 @@ libdeep-json.so.0 libdeep-json0 #MINVER#
  _ZN4deep4json2v08documentaSEOS2_@Base 0.3.1
  _ZN4deep4json2v08documentaSERKS2_@Base 0.3.1
  (optional=templinst)_ZN9__gnu_cxx12__to_xstringINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEET_PFiPT0_mPKS8_P13__va_list_tagEmSB_z@Base 0.3.1
- _ZNK4deep4json2v014array_iteratordeEv@Base 0.3.1
- _ZNK4deep4json2v014array_iteratorptEv@Base 0.3.1
- _ZNK4deep4json2v015object_iteratordeEv@Base 0.3.1
- _ZNK4deep4json2v015object_iteratorptEv@Base 0.3.1
+ _ZNK4deep4json2v013object_member8get_nameEv@Base 0.4.0~alpha1
  _ZNK4deep4json2v015result_category11get_messageEi@Base 0.4.0~alpha1
- _ZNK4deep4json2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li1EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
- _ZNK4deep4json2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li2EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESI_@Base 0.3.1
+ _ZNK4deep4json2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li1EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESI_@Base 0.4.0~alpha1
+ _ZNK4deep4json2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li2EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.4.0~alpha1
  _ZNK4deep4json2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li3EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
- _ZNK4deep4json2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li4EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
- _ZNK4deep4json2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li5EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESI_@Base 0.3.1
- _ZNK4deep4json2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li6EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
- _ZNK4deep4json2v015result_category6createERNS_4core2v06result5stack4itemENS5_4codeIS2_Li7EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
  _ZNK4deep4json2v015result_category8get_nameEv@Base 0.3.1
- _ZNK4deep4json2v020array_const_iteratordeEv@Base 0.3.1
- _ZNK4deep4json2v020array_const_iteratorptEv@Base 0.3.1
- _ZNK4deep4json2v021object_const_iteratordeEv@Base 0.3.1
- _ZNK4deep4json2v021object_const_iteratorptEv@Base 0.3.1
- _ZNK4deep4json2v05array3endEv@Base 0.3.1
- _ZNK4deep4json2v05array4cendEv@Base 0.3.1
- _ZNK4deep4json2v05array4rendEv@Base 0.3.1
- _ZNK4deep4json2v05array4sizeEv@Base 0.3.1
- _ZNK4deep4json2v05array5beginEv@Base 0.3.1
- _ZNK4deep4json2v05array5crendEv@Base 0.3.1
- _ZNK4deep4json2v05array5emptyEv@Base 0.3.1
- _ZNK4deep4json2v05array6cbeginEv@Base 0.3.1
- _ZNK4deep4json2v05array6rbeginEv@Base 0.3.1
- _ZNK4deep4json2v05array7crbeginEv@Base 0.3.1
- _ZNK4deep4json2v05arrayixEm@Base 0.3.1
- _ZNK4deep4json2v05value10get_numberERNS_4core2v06result5stackE@Base 0.3.1
- _ZNK4deep4json2v05value10get_objectERNS_4core2v06result5stackE@Base 0.3.1
- _ZNK4deep4json2v05value10get_stringERNS_4core2v06result5stackE@Base 0.3.1
- _ZNK4deep4json2v05value7is_boolEv@Base 0.3.1
- _ZNK4deep4json2v05value7is_nullEv@Base 0.3.1
- _ZNK4deep4json2v05value8get_boolERNS_4core2v06result5stackE@Base 0.3.1
- _ZNK4deep4json2v05value8get_nullERNS_4core2v06result5stackE@Base 0.3.1
- _ZNK4deep4json2v05value8is_arrayEv@Base 0.3.1
- _ZNK4deep4json2v05value9get_arrayERNS_4core2v06result5stackE@Base 0.3.1
- _ZNK4deep4json2v05value9is_numberEv@Base 0.3.1
- _ZNK4deep4json2v05value9is_objectEv@Base 0.3.1
- _ZNK4deep4json2v05value9is_stringEv@Base 0.3.1
- _ZNK4deep4json2v06member8get_nameB5cxx11Ev@Base 0.3.1
- _ZNK4deep4json2v06member9get_valueEv@Base 0.3.1
- _ZNK4deep4json2v06number10get_ullintEv@Base 0.3.1
- _ZNK4deep4json2v06number6is_intEv@Base 0.3.1
- _ZNK4deep4json2v06number7get_intEv@Base 0.3.1
- _ZNK4deep4json2v06number7is_lintEv@Base 0.3.1
- _ZNK4deep4json2v06number7is_uintEv@Base 0.3.1
- _ZNK4deep4json2v06number8get_lintEv@Base 0.3.1
- _ZNK4deep4json2v06number8get_uintEv@Base 0.3.1
- _ZNK4deep4json2v06number8is_llintEv@Base 0.3.1
- _ZNK4deep4json2v06number8is_ulintEv@Base 0.3.1
- _ZNK4deep4json2v06number9get_llintEv@Base 0.3.1
- _ZNK4deep4json2v06number9get_ulintEv@Base 0.3.1
- _ZNK4deep4json2v06number9is_ullintEv@Base 0.3.1
- _ZNK4deep4json2v06object10has_memberEPKc@Base 0.3.1
- _ZNK4deep4json2v06object10has_memberERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
- _ZNK4deep4json2v06object2atERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
- _ZNK4deep4json2v06object3endEv@Base 0.3.1
- _ZNK4deep4json2v06object4cendEv@Base 0.3.1
- _ZNK4deep4json2v06object4findEPKc@Base 0.3.1
- _ZNK4deep4json2v06object4findERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
- _ZNK4deep4json2v06object4rendEv@Base 0.3.1
- _ZNK4deep4json2v06object4sizeEv@Base 0.3.1
- _ZNK4deep4json2v06object5beginEv@Base 0.3.1
- _ZNK4deep4json2v06object5crendEv@Base 0.3.1
- _ZNK4deep4json2v06object5emptyEv@Base 0.3.1
- _ZNK4deep4json2v06object6cbeginEv@Base 0.3.1
- _ZNK4deep4json2v06object6rbeginEv@Base 0.3.1
- _ZNK4deep4json2v06object7crbeginEv@Base 0.3.1
- _ZNK4deep4json2v06string4dataEv@Base 0.3.1
- _ZNK4deep4json2v06string6lengthEv@Base 0.3.1
+ _ZNK4deep4json2v05array8get_dataEv@Base 0.4.0~alpha1
+ _ZNK4deep4json2v05array8get_sizeEv@Base 0.4.0~alpha1
+ _ZNK4deep4json2v05array8is_emptyEv@Base 0.4.0~alpha1
+ _ZNK4deep4json2v05value10to_booleanEv@Base 0.4.0~alpha1
+ _ZNK4deep4json2v05value7to_nullEv@Base 0.4.0~alpha1
+ _ZNK4deep4json2v05value8get_typeEv@Base 0.4.0~alpha1
+ _ZNK4deep4json2v05value8to_arrayEv@Base 0.4.0~alpha1
+ _ZNK4deep4json2v05value9to_numberEv@Base 0.4.0~alpha1
+ _ZNK4deep4json2v05value9to_objectEv@Base 0.4.0~alpha1
+ _ZNK4deep4json2v05value9to_stringEv@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06number11get_integerEv@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06object14range_iteratordeEv@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06object14range_iteratoreqERKNS2_20range_const_iteratorE@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06object14range_iteratoreqERKS3_@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06object14range_iteratorneERKNS2_20range_const_iteratorE@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06object14range_iteratorneERKS3_@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06object20range_const_iteratordeEv@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06object20range_const_iteratoreqERKNS2_14range_iteratorE@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06object20range_const_iteratoreqERKS3_@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06object20range_const_iteratorneERKNS2_14range_iteratorE@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06object20range_const_iteratorneERKS3_@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06object8containsERKNS1_6stringE@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06object8get_sizeEv@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06object8is_emptyEv@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06object9get_valueERKNS1_6stringE@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06string10get_lengthEv@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06string7compareERKS2_@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06string8get_dataEv@Base 0.4.0~alpha1
+ _ZNK4deep4json2v06string8is_emptyEv@Base 0.4.0~alpha1
  _ZNK4deep4json2v07boolean8get_boolEv@Base 0.3.1
+ _ZNK4deep4json2v07booleancvbEv@Base 0.4.0~alpha1
  _ZNK4deep4json2v08document9get_valueEv@Base 0.3.1
- _ZNKO4deep4json2v05value7as_boolEv@Base 0.3.1
- _ZNKO4deep4json2v05value7as_nullEv@Base 0.3.1
- _ZNKO4deep4json2v05value8as_arrayEv@Base 0.3.1
- _ZNKO4deep4json2v05value9as_numberEv@Base 0.3.1
- _ZNKO4deep4json2v05value9as_objectEv@Base 0.3.1
- _ZNKO4deep4json2v05value9as_stringEv@Base 0.3.1
- _ZNKR4deep4json2v05value7as_boolEv@Base 0.3.1
- _ZNKR4deep4json2v05value7as_nullEv@Base 0.3.1
- _ZNKR4deep4json2v05value8as_arrayEv@Base 0.3.1
- _ZNKR4deep4json2v05value9as_numberEv@Base 0.3.1
- _ZNKR4deep4json2v05value9as_objectEv@Base 0.3.1
- _ZNKR4deep4json2v05value9as_stringEv@Base 0.3.1
- _ZNO4deep4json2v05value7as_boolEv@Base 0.3.1
- _ZNO4deep4json2v05value7as_nullEv@Base 0.3.1
- _ZNO4deep4json2v05value8as_arrayEv@Base 0.3.1
- _ZNO4deep4json2v05value9as_numberEv@Base 0.3.1
- _ZNO4deep4json2v05value9as_objectEv@Base 0.3.1
- _ZNO4deep4json2v05value9as_stringEv@Base 0.3.1
- _ZNR4deep4json2v05value7as_boolEv@Base 0.3.1
- _ZNR4deep4json2v05value7as_nullEv@Base 0.3.1
- _ZNR4deep4json2v05value8as_arrayEv@Base 0.3.1
- _ZNR4deep4json2v05value9as_numberEv@Base 0.3.1
- _ZNR4deep4json2v05value9as_objectEv@Base 0.3.1
- _ZNR4deep4json2v05value9as_stringEv@Base 0.3.1
+ _ZNKO4deep4json2v013object_member9get_valueEv@Base 0.4.0~alpha1
+ _ZNKO4deep4json2v05arrayixEm@Base 0.4.0~alpha1
+ _ZNKR4deep4json2v013object_member9get_valueEv@Base 0.4.0~alpha1
+ _ZNKR4deep4json2v05arrayixEm@Base 0.4.0~alpha1
+ (optional=templinst)_ZNKSt8_Rb_treeIN4deep4json2v06stringESt4pairIKS3_mESt10_Select1stIS6_ESt4lessIS3_ESaIS6_EE4findERS5_@Base 0.4.0~alpha1
+ _ZNO4deep4json2v013object_member9get_valueEv@Base 0.4.0~alpha1
+ _ZNO4deep4json2v05arrayixEm@Base 0.4.0~alpha1
+ _ZNO4deep4json2v06objectixEONS1_6stringE@Base 0.4.0~alpha1
+ _ZNO4deep4json2v06objectixERKNS1_6stringE@Base 0.4.0~alpha1
+ _ZNR4deep4json2v013object_member9get_valueEv@Base 0.4.0~alpha1
+ _ZNR4deep4json2v05arrayixEm@Base 0.4.0~alpha1
+ _ZNR4deep4json2v06objectixEONS1_6stringE@Base 0.4.0~alpha1
+ _ZNR4deep4json2v06objectixERKNS1_6stringE@Base 0.4.0~alpha1
+ (optional=templinst)_ZNSt6vectorIN4deep4json2v013object_memberESaIS3_EE14_M_insert_rvalEN9__gnu_cxx17__normal_iteratorIPKS3_S5_EEOS3_@Base 0.4.0~alpha1
+ (optional=templinst)_ZNSt6vectorIN4deep4json2v013object_memberESaIS3_EE17_M_realloc_insertIJS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_@Base 0.4.0~alpha1
+ (optional=templinst)_ZNSt6vectorIN4deep4json2v013object_memberESaIS3_EED1Ev@Base 0.4.0~alpha1
+ (optional=templinst)_ZNSt6vectorIN4deep4json2v013object_memberESaIS3_EED2Ev@Base 0.4.0~alpha1
+ (optional=templinst)_ZNSt6vectorIN4deep4json2v05valueESaIS3_EE14_M_fill_insertEN9__gnu_cxx17__normal_iteratorIPS3_S5_EEmRKS3_@Base 0.4.0~alpha1
  (optional=templinst)_ZNSt6vectorIN4deep4json2v05valueESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_@Base 0.3.1
- (optional=templinst)_ZNSt6vectorIN4deep4json2v05valueESaIS3_EEaSERKS5_@Base 0.3.1
+ (optional=templinst)_ZNSt8_Rb_treeIN4deep4json2v06stringESt4pairIKS3_mESt10_Select1stIS6_ESt4lessIS3_ESaIS6_EE24_M_get_insert_unique_posERS5_@Base 0.4.0~alpha1
+ (optional=templinst)_ZNSt8_Rb_treeIN4deep4json2v06stringESt4pairIKS3_mESt10_Select1stIS6_ESt4lessIS3_ESaIS6_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS6_ERS5_@Base 0.4.0~alpha1
+ (optional=templinst)_ZNSt8_Rb_treeIN4deep4json2v06stringESt4pairIKS3_mESt10_Select1stIS6_ESt4lessIS3_ESaIS6_EE4findERS5_@Base 0.4.0~alpha1
+ (optional=templinst)_ZNSt8_Rb_treeIN4deep4json2v06stringESt4pairIKS3_mESt10_Select1stIS6_ESt4lessIS3_ESaIS6_EE7_M_copyINSC_11_Alloc_nodeEEEPSt13_Rb_tree_nodeIS6_EPKSG_PSt18_Rb_tree_node_baseRT_@Base 0.4.0~alpha1
+ (optional=templinst)_ZNSt8_Rb_treeIN4deep4json2v06stringESt4pairIKS3_mESt10_Select1stIS6_ESt4lessIS3_ESaIS6_EE8_M_eraseEPSt13_Rb_tree_nodeIS6_E@Base 0.4.0~alpha1
  _ZTIN4deep4json2v015result_categoryE@Base 0.3.1
  _ZTSN4deep4json2v015result_categoryE@Base 0.3.1
  _ZTVN4deep4json2v015result_categoryE@Base 0.3.1
