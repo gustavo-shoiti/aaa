@@ -1,0 +1,1187 @@
+$VAR1 = {
+          'ABI_DUMPER_VERSION' => '1.1',
+          'ABI_DUMP_VERSION' => '3.5',
+          'Arch' => 'x86_64',
+          'Compiler' => 'GNU C++14 9.3.0 -mtune=generic -march=x86-64 -g -Og -std=c++14 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -fasynchronous-unwind-tables -fstack-protector-strong -fstack-clash-protection -fcf-protection',
+          'Headers' => {
+                         'abstract_library_dependency.hpp' => 1,
+                         'old_pimpl.hpp' => 1,
+                         'refwrap.h' => 1,
+                         'stack.hpp' => 1,
+                         'std_function.h' => 1,
+                         'stl_function.h' => 1,
+                         'type_traits' => 1
+                       },
+          'Language' => 'C++',
+          'LibraryName' => 'libdeep-launcher.so.0.3.3',
+          'LibraryVersion' => '0.3.3',
+          'NameSpaces' => {
+                            '__gnu_cxx' => 1,
+                            'deep::core::v0::pimpl' => 1,
+                            'deep::core::v0::pimpl::detail' => 1,
+                            'deep::core::v0::result' => 1,
+                            'deep::launcher::v0' => 1,
+                            'deep::launcher::v0::detail' => 1,
+                            'std' => 1,
+                            'std::__cxx11' => 1,
+                            'std::__exception_ptr' => 1,
+                            'std::placeholders' => 1
+                          },
+          'Needed' => {
+                        'libc.so.6' => 1,
+                        'libdeep-core.so.0' => 1,
+                        'libgcc_s.so.1' => 1,
+                        'libstdc++.so.6' => 1
+                      },
+          'Sources' => {
+                         'abstract_library_dependency.cpp' => 1,
+                         'initialization.cpp' => 1
+                       },
+          'SymbolInfo' => {
+                            '12254' => {
+                                         'Class' => '11923',
+                                         'Const' => 1,
+                                         'Header' => 'std_function.h',
+                                         'InLine' => 2,
+                                         'Line' => '683',
+                                         'MnglName' => '_ZNKSt8functionIFvRN4deep8launcher2v027abstract_library_dependencyEEEclES4_',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '27839'
+                                                             },
+                                                      '1' => {
+                                                               'name' => '__args#0',
+                                                               'type' => '27803'
+                                                             }
+                                                    },
+                                         'Return' => '1',
+                                         'ShortName' => 'operator()'
+                                       },
+                            '20764' => {
+                                         'Class' => '20604',
+                                         'Header' => 'abstract_library_dependency.hpp',
+                                         'Line' => '30',
+                                         'MnglName' => '_ZN4deep8launcher2v027abstract_library_dependency17global_initializeERNS_4core2v06result5stackE',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '27792'
+                                                             },
+                                                      '1' => {
+                                                               'name' => 'p1',
+                                                               'type' => '27568'
+                                                             }
+                                                    },
+                                         'PureVirt' => 1,
+                                         'Return' => '1',
+                                         'ShortName' => 'global_initialize',
+                                         'VirtPos' => '2'
+                                       },
+                            '20804' => {
+                                         'Class' => '20604',
+                                         'Header' => 'abstract_library_dependency.hpp',
+                                         'Line' => '31',
+                                         'MnglName' => '_ZN4deep8launcher2v027abstract_library_dependency15global_finalizeEv',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '27792'
+                                                             }
+                                                    },
+                                         'PureVirt' => 1,
+                                         'Return' => '1',
+                                         'ShortName' => 'global_finalize',
+                                         'VirtPos' => '3'
+                                       },
+                            '20839' => {
+                                         'Class' => '20604',
+                                         'Header' => 'abstract_library_dependency.hpp',
+                                         'Line' => '32',
+                                         'MnglName' => '_ZN4deep8launcher2v027abstract_library_dependency17thread_initializeERNS_4core2v06result5stackE',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '27792'
+                                                             },
+                                                      '1' => {
+                                                               'name' => 'p1',
+                                                               'type' => '27568'
+                                                             }
+                                                    },
+                                         'PureVirt' => 1,
+                                         'Return' => '1',
+                                         'ShortName' => 'thread_initialize',
+                                         'VirtPos' => '4'
+                                       },
+                            '20879' => {
+                                         'Class' => '20604',
+                                         'Header' => 'abstract_library_dependency.hpp',
+                                         'Line' => '33',
+                                         'MnglName' => '_ZN4deep8launcher2v027abstract_library_dependency15thread_finalizeEv',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '27792'
+                                                             }
+                                                    },
+                                         'PureVirt' => 1,
+                                         'Return' => '1',
+                                         'ShortName' => 'thread_finalize',
+                                         'VirtPos' => '5'
+                                       },
+                            '28537' => {
+                                         'Artificial' => 1,
+                                         'Class' => '20170',
+                                         'Destructor' => 1,
+                                         'Header' => 'old_pimpl.hpp',
+                                         'InLine' => 1,
+                                         'Line' => '139',
+                                         'MnglName' => '_ZN4deep4core2v05pimpl9containerINS_8launcher2v027abstract_library_dependency4dataELm8ELm8ELb1EED2Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '27716'
+                                                             }
+                                                    },
+                                         'ShortName' => 'container'
+                                       },
+                            '28538' => {
+                                         'Artificial' => 1,
+                                         'Class' => '20170',
+                                         'Destructor' => 1,
+                                         'Header' => 'old_pimpl.hpp',
+                                         'InLine' => 1,
+                                         'Line' => '139',
+                                         'MnglName' => '_ZN4deep4core2v05pimpl9containerINS_8launcher2v027abstract_library_dependency4dataELm8ELm8ELb1EED0Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '27716'
+                                                             }
+                                                    },
+                                         'ShortName' => 'container'
+                                       },
+                            '28584' => {
+                                         'Artificial' => 1,
+                                         'Class' => '20170',
+                                         'Constructor' => 1,
+                                         'Header' => 'old_pimpl.hpp',
+                                         'InLine' => 1,
+                                         'Line' => '108',
+                                         'MnglName' => '_ZN4deep4core2v05pimpl9containerINS_8launcher2v027abstract_library_dependency4dataELm8ELm8ELb1EEC2Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '27716'
+                                                             }
+                                                    },
+                                         'ShortName' => 'container'
+                                       },
+                            '28585' => {
+                                         'Artificial' => 1,
+                                         'Class' => '20170',
+                                         'Constructor' => 1,
+                                         'Header' => 'old_pimpl.hpp',
+                                         'InLine' => 1,
+                                         'Line' => '108',
+                                         'MnglName' => '_ZN4deep4core2v05pimpl9containerINS_8launcher2v027abstract_library_dependency4dataELm8ELm8ELb1EEC1Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '27716'
+                                                             }
+                                                    },
+                                         'ShortName' => 'container'
+                                       },
+                            '28775' => {
+                                         'Class' => '20604',
+                                         'Destructor' => 1,
+                                         'Header' => 'abstract_library_dependency.hpp',
+                                         'MnglName' => '_ZN4deep8launcher2v027abstract_library_dependencyD0Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '27798'
+                                                             }
+                                                    },
+                                         'ShortName' => 'abstract_library_dependency',
+                                         'Source' => 'abstract_library_dependency.cpp',
+                                         'SourceLine' => '16',
+                                         'Virt' => 1
+                                       },
+                            '28776' => {
+                                         'Class' => '20604',
+                                         'Destructor' => 1,
+                                         'Header' => 'abstract_library_dependency.hpp',
+                                         'MnglName' => '_ZN4deep8launcher2v027abstract_library_dependencyD1Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '27798'
+                                                             }
+                                                    },
+                                         'ShortName' => 'abstract_library_dependency',
+                                         'Source' => 'abstract_library_dependency.cpp',
+                                         'SourceLine' => '16',
+                                         'Virt' => 1
+                                       },
+                            '28869' => {
+                                         'Class' => '20604',
+                                         'Destructor' => 1,
+                                         'Header' => 'abstract_library_dependency.hpp',
+                                         'MnglName' => '_ZN4deep8launcher2v027abstract_library_dependencyD2Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '27798'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi'
+                                                  },
+                                         'ShortName' => 'abstract_library_dependency',
+                                         'Source' => 'abstract_library_dependency.cpp',
+                                         'SourceLine' => '16',
+                                         'Virt' => 1
+                                       },
+                            '29232' => {
+                                         'Class' => '20604',
+                                         'Constructor' => 1,
+                                         'Header' => 'abstract_library_dependency.hpp',
+                                         'MnglName' => '_ZN4deep8launcher2v027abstract_library_dependencyC2Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '27798'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi'
+                                                  },
+                                         'ShortName' => 'abstract_library_dependency',
+                                         'Source' => 'abstract_library_dependency.cpp',
+                                         'SourceLine' => '10'
+                                       },
+                            '29233' => {
+                                         'Class' => '20604',
+                                         'Constructor' => 1,
+                                         'Header' => 'abstract_library_dependency.hpp',
+                                         'MnglName' => '_ZN4deep8launcher2v027abstract_library_dependencyC1Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '27798'
+                                                             }
+                                                    },
+                                         'Reg' => {
+                                                    '0' => 'rdi'
+                                                  },
+                                         'ShortName' => 'abstract_library_dependency',
+                                         'Source' => 'abstract_library_dependency.cpp',
+                                         'SourceLine' => '10'
+                                       },
+                            '34267' => {
+                                         'Line' => '31',
+                                         'MnglName' => '_ZN4deep8launcher2v015thread_finalizeEv',
+                                         'NameSpace' => 'deep::launcher::v0',
+                                         'Return' => '1',
+                                         'ShortName' => 'thread_finalize',
+                                         'Source' => 'initialization.cpp'
+                                       },
+                            '34279' => {
+                                         'Line' => '21',
+                                         'MnglName' => '_ZN4deep8launcher2v017thread_initializeERNS_4core2v06result5stackE',
+                                         'NameSpace' => 'deep::launcher::v0',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'rs',
+                                                               'type' => '27568'
+                                                             }
+                                                    },
+                                         'Return' => '1',
+                                         'ShortName' => 'thread_initialize',
+                                         'Source' => 'initialization.cpp'
+                                       },
+                            '34301' => {
+                                         'Line' => '14',
+                                         'MnglName' => '_ZN4deep8launcher2v015global_finalizeEv',
+                                         'NameSpace' => 'deep::launcher::v0',
+                                         'Return' => '1',
+                                         'ShortName' => 'global_finalize',
+                                         'Source' => 'initialization.cpp'
+                                       },
+                            '34313' => {
+                                         'Line' => '4',
+                                         'MnglName' => '_ZN4deep8launcher2v017global_initializeERNS_4core2v06result5stackE',
+                                         'NameSpace' => 'deep::launcher::v0',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'rs',
+                                                               'type' => '27568'
+                                                             }
+                                                    },
+                                         'Return' => '1',
+                                         'ShortName' => 'global_initialize',
+                                         'Source' => 'initialization.cpp'
+                                       },
+                            '65988' => {
+                                         'Artificial' => 1,
+                                         'Class' => '11923',
+                                         'Destructor' => 1,
+                                         'Header' => 'std_function.h',
+                                         'InLine' => 1,
+                                         'Line' => '369',
+                                         'MnglName' => '_ZNSt8functionIFvRN4deep8launcher2v027abstract_library_dependencyEEED2Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '58873'
+                                                             }
+                                                    },
+                                         'ShortName' => 'function'
+                                       },
+                            '65989' => {
+                                         'Artificial' => 1,
+                                         'Class' => '11923',
+                                         'Destructor' => 1,
+                                         'Header' => 'std_function.h',
+                                         'InLine' => 1,
+                                         'Line' => '369',
+                                         'MnglName' => '_ZNSt8functionIFvRN4deep8launcher2v027abstract_library_dependencyEEED0Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '58873'
+                                                             }
+                                                    },
+                                         'ShortName' => 'function'
+                                       },
+                            '66044' => {
+                                         'Artificial' => 1,
+                                         'Class' => '10698',
+                                         'Destructor' => 1,
+                                         'Header' => 'std_function.h',
+                                         'InLine' => 1,
+                                         'Line' => '257',
+                                         'MnglName' => '_ZNSt14_Function_baseD2Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '58806'
+                                                             }
+                                                    },
+                                         'ShortName' => '_Function_base'
+                                       },
+                            '66045' => {
+                                         'Artificial' => 1,
+                                         'Class' => '10698',
+                                         'Destructor' => 1,
+                                         'Header' => 'std_function.h',
+                                         'InLine' => 1,
+                                         'Line' => '257',
+                                         'MnglName' => '_ZNSt14_Function_baseD0Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '58806'
+                                                             }
+                                                    },
+                                         'ShortName' => '_Function_base'
+                                       },
+                            '66091' => {
+                                         'Artificial' => 1,
+                                         'Class' => '10698',
+                                         'Constructor' => 1,
+                                         'Header' => 'std_function.h',
+                                         'InLine' => 1,
+                                         'Line' => '255',
+                                         'MnglName' => '_ZNSt14_Function_baseC2Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '58806'
+                                                             }
+                                                    },
+                                         'ShortName' => '_Function_base'
+                                       },
+                            '66092' => {
+                                         'Artificial' => 1,
+                                         'Class' => '10698',
+                                         'Constructor' => 1,
+                                         'Header' => 'std_function.h',
+                                         'InLine' => 1,
+                                         'Line' => '255',
+                                         'MnglName' => '_ZNSt14_Function_baseC1Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '58806'
+                                                             }
+                                                    },
+                                         'ShortName' => '_Function_base'
+                                       },
+                            '66235' => {
+                                         'Artificial' => 1,
+                                         'Class' => '20170',
+                                         'Destructor' => 1,
+                                         'Header' => 'old_pimpl.hpp',
+                                         'InLine' => 1,
+                                         'Line' => '139',
+                                         'MnglName' => '_ZN4deep4core2v05pimpl9containerINS_8launcher2v027abstract_library_dependency4dataELm8ELm8ELb1EED1Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '27716'
+                                                             }
+                                                    },
+                                         'ShortName' => 'container'
+                                       },
+                            '66236' => {
+                                         'Artificial' => 1,
+                                         'Class' => '11923',
+                                         'Destructor' => 1,
+                                         'Header' => 'std_function.h',
+                                         'InLine' => 1,
+                                         'Line' => '369',
+                                         'MnglName' => '_ZNSt8functionIFvRN4deep8launcher2v027abstract_library_dependencyEEED1Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '58873'
+                                                             }
+                                                    },
+                                         'ShortName' => 'function'
+                                       },
+                            '66237' => {
+                                         'Artificial' => 1,
+                                         'Class' => '10698',
+                                         'Destructor' => 1,
+                                         'Header' => 'std_function.h',
+                                         'InLine' => 1,
+                                         'Line' => '257',
+                                         'MnglName' => '_ZNSt14_Function_baseD1Ev',
+                                         'Param' => {
+                                                      '0' => {
+                                                               'name' => 'this',
+                                                               'type' => '58806'
+                                                             }
+                                                    },
+                                         'ShortName' => '_Function_base'
+                                       }
+                          },
+          'SymbolVersion' => {},
+          'Symbols' => {
+                         'libdeep-launcher.so.0.3.3' => {
+                                                          '_ZN4deep8launcher2v015global_finalizeEv' => 1,
+                                                          '_ZN4deep8launcher2v015thread_finalizeEv' => 1,
+                                                          '_ZN4deep8launcher2v017global_initializeERNS_4core2v06result5stackE' => 1,
+                                                          '_ZN4deep8launcher2v017thread_initializeERNS_4core2v06result5stackE' => 1,
+                                                          '_ZN4deep8launcher2v027abstract_library_dependencyC1Ev' => 1,
+                                                          '_ZN4deep8launcher2v027abstract_library_dependencyC2Ev' => 1,
+                                                          '_ZN4deep8launcher2v027abstract_library_dependencyD0Ev' => 1,
+                                                          '_ZN4deep8launcher2v027abstract_library_dependencyD1Ev' => 1,
+                                                          '_ZN4deep8launcher2v027abstract_library_dependencyD2Ev' => 1,
+                                                          '_ZNKSt8functionIFvRN4deep8launcher2v027abstract_library_dependencyEEEclES4_' => 1,
+                                                          '_ZTIN4deep8launcher2v027abstract_library_dependencyE' => -16,
+                                                          '_ZTSN4deep8launcher2v027abstract_library_dependencyE' => -49,
+                                                          '_ZTVN4deep8launcher2v027abstract_library_dependencyE' => -64
+                                                        }
+                       },
+          'Target' => 'unix',
+          'TypeInfo' => {
+                          '-1' => {
+                                    'Name' => '...',
+                                    'Type' => 'Intrinsic'
+                                  },
+                          '1' => {
+                                   'Name' => 'void',
+                                   'Type' => 'Intrinsic'
+                                 },
+                          '10484' => {
+                                       'Header' => 'std_function.h',
+                                       'Line' => '77',
+                                       'Memb' => {
+                                                   '0' => {
+                                                            'name' => '_M_object',
+                                                            'offset' => '0',
+                                                            'type' => '21102'
+                                                          },
+                                                   '1' => {
+                                                            'name' => '_M_const_object',
+                                                            'offset' => '0',
+                                                            'type' => '24609'
+                                                          },
+                                                   '2' => {
+                                                            'name' => '_M_function_pointer',
+                                                            'offset' => '0',
+                                                            'type' => '25354'
+                                                          },
+                                                   '3' => {
+                                                            'name' => '_M_member_pointer',
+                                                            'offset' => '0',
+                                                            'type' => '27174'
+                                                          }
+                                                 },
+                                       'Name' => 'union std::_Nocopy_types',
+                                       'NameSpace' => 'std',
+                                       'Size' => '16',
+                                       'Type' => 'Union'
+                                     },
+                          '10546' => {
+                                       'Copied' => 1,
+                                       'Name' => 'std::_Undefined_class',
+                                       'NameSpace' => 'std',
+                                       'Type' => 'Class'
+                                     },
+                          '10551' => {
+                                       'Header' => 'std_function.h',
+                                       'Line' => '85',
+                                       'Memb' => {
+                                                   '0' => {
+                                                            'name' => '_M_unused',
+                                                            'offset' => '0',
+                                                            'type' => '10484'
+                                                          },
+                                                   '1' => {
+                                                            'name' => '_M_pod_data',
+                                                            'offset' => '0',
+                                                            'type' => '27054'
+                                                          }
+                                                 },
+                                       'Name' => 'union std::_Any_data',
+                                       'NameSpace' => 'std',
+                                       'Size' => '16',
+                                       'Type' => 'Union'
+                                     },
+                          '10649' => {
+                                       'BaseType' => '10551',
+                                       'Name' => 'union std::_Any_data const',
+                                       'Size' => '16',
+                                       'Type' => 'Const'
+                                     },
+                          '10654' => {
+                                       'Header' => 'std_function.h',
+                                       'Line' => '104',
+                                       'Memb' => {
+                                                   '0' => {
+                                                            'name' => '__get_type_info',
+                                                            'value' => '0'
+                                                          },
+                                                   '1' => {
+                                                            'name' => '__get_functor_ptr',
+                                                            'value' => '1'
+                                                          },
+                                                   '2' => {
+                                                            'name' => '__clone_functor',
+                                                            'value' => '2'
+                                                          },
+                                                   '3' => {
+                                                            'name' => '__destroy_functor',
+                                                            'value' => '3'
+                                                          }
+                                                 },
+                                       'Name' => 'enum std::_Manager_operation',
+                                       'NameSpace' => 'std',
+                                       'Size' => '4',
+                                       'Type' => 'Enum'
+                                     },
+                          '10698' => {
+                                       'Header' => 'std_function.h',
+                                       'Line' => '131',
+                                       'Memb' => {
+                                                   '0' => {
+                                                            'name' => '_M_functor',
+                                                            'offset' => '0',
+                                                            'type' => '10551'
+                                                          },
+                                                   '1' => {
+                                                            'name' => '_M_manager',
+                                                            'offset' => '16',
+                                                            'type' => '10846'
+                                                          }
+                                                 },
+                                       'Name' => 'std::_Function_base',
+                                       'NameSpace' => 'std',
+                                       'Size' => '24',
+                                       'Type' => 'Class'
+                                     },
+                          '10846' => {
+                                       'BaseType' => '27213',
+                                       'Header' => 'std_function.h',
+                                       'Line' => '265',
+                                       'Name' => 'std::_Function_base::_Manager_type',
+                                       'NameSpace' => 'std::_Function_base',
+                                       'Size' => '8',
+                                       'Type' => 'Typedef'
+                                     },
+                          '10876' => {
+                                       'BaseType' => '10698',
+                                       'Name' => 'std::_Function_base const',
+                                       'Size' => '24',
+                                       'Type' => 'Const'
+                                     },
+                          '11639' => {
+                                       'Header' => 'type_traits',
+                                       'Line' => '1932',
+                                       'Name' => 'struct std::aligned_storage<16ul, 8ul>',
+                                       'NameSpace' => 'std',
+                                       'Size' => '1',
+                                       'TParam' => {
+                                                     '0' => {
+                                                              'key' => '_Len',
+                                                              'type' => '15196',
+                                                              'val' => '16'
+                                                            },
+                                                     '1' => {
+                                                              'key' => '_Align',
+                                                              'type' => '15196',
+                                                              'val' => '8'
+                                                            }
+                                                   },
+                                       'Type' => 'Struct'
+                                     },
+                          '11653' => {
+                                       'Header' => 'type_traits',
+                                       'Line' => '1934',
+                                       'Memb' => {
+                                                   '0' => {
+                                                            'name' => '__data',
+                                                            'offset' => '0',
+                                                            'type' => '27286'
+                                                          },
+                                                   '1' => {
+                                                            'name' => '__align',
+                                                            'offset' => '0',
+                                                            'type' => '11669'
+                                                          }
+                                                 },
+                                       'Name' => 'union std::aligned_storage<16ul, 8ul>::type',
+                                       'NameSpace' => 'std::aligned_storage<16ul, 8ul>',
+                                       'Size' => '16',
+                                       'Type' => 'Union'
+                                     },
+                          '11669' => {
+                                       'Header' => 'type_traits',
+                                       'Line' => '1937',
+                                       'Name' => 'anon-struct-type_traits-1937',
+                                       'Size' => '8',
+                                       'Type' => 'Struct'
+                                     },
+                          '11815' => {
+                                       'Header' => 'type_traits',
+                                       'Line' => '2059',
+                                       'Name' => 'struct std::conditional<true, deep::core::v0::pimpl::detail::container_data_with_ptr<8, 8>, deep::core::v0::pimpl::detail::container_data_without_ptr<8, 8> >',
+                                       'NameSpace' => 'std',
+                                       'Size' => '1',
+                                       'TParam' => {
+                                                     '0' => {
+                                                              'name' => 'true'
+                                                            },
+                                                     '1' => {
+                                                              'name' => 'deep::core::v0::pimpl::detail::container_data_with_ptr<8, 8>'
+                                                            },
+                                                     '2' => {
+                                                              'name' => 'deep::core::v0::pimpl::detail::container_data_without_ptr<8, 8>'
+                                                            }
+                                                   },
+                                       'Type' => 'Struct'
+                                     },
+                          '11829' => {
+                                       'BaseType' => '19954',
+                                       'Header' => 'type_traits',
+                                       'Line' => '2060',
+                                       'Name' => 'std::conditional<true, deep::core::v0::pimpl::detail::container_data_with_ptr<8, 8>, deep::core::v0::pimpl::detail::container_data_without_ptr<8, 8> >::type',
+                                       'NameSpace' => 'std::conditional<true, deep::core::v0::pimpl::detail::container_data_with_ptr<8, 8>, deep::core::v0::pimpl::detail::container_data_without_ptr<8, 8> >',
+                                       'Size' => '8',
+                                       'Type' => 'Typedef'
+                                     },
+                          '11843' => {
+                                       'BaseType' => '11829',
+                                       'Header' => 'type_traits',
+                                       'Line' => '2388',
+                                       'Name' => 'std::conditional_t',
+                                       'NameSpace' => 'std',
+                                       'Size' => '8',
+                                       'Type' => 'Typedef'
+                                     },
+                          '11857' => {
+                                       'Header' => 'stl_function.h',
+                                       'Line' => '105',
+                                       'Name' => 'struct std::unary_function<deep::launcher::v0::abstract_library_dependency&, void>',
+                                       'NameSpace' => 'std',
+                                       'Size' => '1',
+                                       'TParam' => {
+                                                     '0' => {
+                                                              'key' => '_Arg',
+                                                              'type' => '27803'
+                                                            },
+                                                     '1' => {
+                                                              'key' => '_Result',
+                                                              'type' => '1'
+                                                            }
+                                                   },
+                                       'Type' => 'Struct'
+                                     },
+                          '11885' => {
+                                       'Base' => {
+                                                   '11857' => {
+                                                                'pos' => '0'
+                                                              }
+                                                 },
+                                       'Header' => 'refwrap.h',
+                                       'Line' => '57',
+                                       'Name' => 'struct std::_Maybe_unary_or_binary_function<void, deep::launcher::v0::abstract_library_dependency&>',
+                                       'NameSpace' => 'std',
+                                       'Size' => '1',
+                                       'TParam' => {
+                                                     '0' => {
+                                                              'key' => '_Res',
+                                                              'type' => '1'
+                                                            },
+                                                     '1' => {
+                                                              'key' => undef,
+                                                              'type' => '27803'
+                                                            }
+                                                   },
+                                       'Type' => 'Struct'
+                                     },
+                          '11923' => {
+                                       'Base' => {
+                                                   '10698' => {
+                                                                'pos' => '1'
+                                                              },
+                                                   '11885' => {
+                                                                'pos' => '0'
+                                                              }
+                                                 },
+                                       'Header' => 'std_function.h',
+                                       'Line' => '369',
+                                       'Memb' => {
+                                                   '0' => {
+                                                            'access' => 'private',
+                                                            'name' => '_M_invoker',
+                                                            'offset' => '24',
+                                                            'type' => '12319'
+                                                          }
+                                                 },
+                                       'Name' => 'std::function<void(deep::launcher::v0::abstract_library_dependency&)>',
+                                       'NameSpace' => 'std',
+                                       'Size' => '32',
+                                       'TParam' => {
+                                                     '0' => {
+                                                              'key' => '_Signature',
+                                                              'type' => '29484'
+                                                            }
+                                                   },
+                                       'Type' => 'Class'
+                                     },
+                          '12319' => {
+                                       'BaseType' => '27850',
+                                       'Header' => 'std_function.h',
+                                       'Line' => '610',
+                                       'Name' => 'std::function<void(deep::launcher::v0::abstract_library_dependency&)>::_Invoker_type',
+                                       'NameSpace' => 'std::function<void(deep::launcher::v0::abstract_library_dependency&)>',
+                                       'Private' => 1,
+                                       'Size' => '8',
+                                       'Type' => 'Typedef'
+                                     },
+                          '12357' => {
+                                       'BaseType' => '11923',
+                                       'Name' => 'std::function<void(deep::launcher::v0::abstract_library_dependency&)>const',
+                                       'Size' => '32',
+                                       'Type' => 'Const'
+                                     },
+                          '15172' => {
+                                       'Name' => 'bool',
+                                       'Size' => '1',
+                                       'Type' => 'Intrinsic'
+                                     },
+                          '15196' => {
+                                       'Name' => 'unsigned long',
+                                       'Size' => '8',
+                                       'Type' => 'Intrinsic'
+                                     },
+                          '15214' => {
+                                       'Name' => 'unsigned char',
+                                       'Size' => '1',
+                                       'Type' => 'Intrinsic'
+                                     },
+                          '15261' => {
+                                       'Name' => 'int',
+                                       'Size' => '4',
+                                       'Type' => 'Intrinsic'
+                                     },
+                          '17318' => {
+                                       'Header' => 'stack.hpp',
+                                       'Line' => '19',
+                                       'Memb' => {
+                                                   '0' => {
+                                                            'access' => 'private',
+                                                            'name' => 'impl_',
+                                                            'offset' => '0',
+                                                            'type' => '11653'
+                                                          }
+                                                 },
+                                       'Name' => 'deep::core::v0::result::stack',
+                                       'NameSpace' => 'deep::core::v0::result',
+                                       'Size' => '16',
+                                       'Type' => 'Class'
+                                     },
+                          '19954' => {
+                                       'Header' => 'old_pimpl.hpp',
+                                       'Line' => '19',
+                                       'Memb' => {
+                                                   '0' => {
+                                                            'name' => 'ptr_',
+                                                            'offset' => '0',
+                                                            'type' => '21102'
+                                                          },
+                                                   '1' => {
+                                                            'name' => 'storage_',
+                                                            'offset' => '0',
+                                                            'type' => '27694'
+                                                          }
+                                                 },
+                                       'Name' => 'union deep::core::v0::pimpl::detail::container_data_with_ptr<8ul, 8ul>',
+                                       'NameSpace' => 'deep::core::v0::pimpl::detail',
+                                       'Size' => '8',
+                                       'TParam' => {
+                                                     '0' => {
+                                                              'key' => 'Alignment',
+                                                              'type' => '15196',
+                                                              'val' => '8'
+                                                            },
+                                                     '1' => {
+                                                              'key' => 'Size',
+                                                              'type' => '15196',
+                                                              'val' => '8'
+                                                            }
+                                                   },
+                                       'Type' => 'Union'
+                                     },
+                          '20170' => {
+                                       'Header' => 'old_pimpl.hpp',
+                                       'Line' => '95',
+                                       'Memb' => {
+                                                   '0' => {
+                                                            'access' => 'private',
+                                                            'name' => 'data_',
+                                                            'offset' => '0',
+                                                            'type' => '20503'
+                                                          }
+                                                 },
+                                       'Name' => 'deep::core::v0::pimpl::container<deep::launcher::v0::abstract_library_dependency::data, 8ul, 8ul, true>',
+                                       'NameSpace' => 'deep::core::v0::pimpl',
+                                       'Size' => '8',
+                                       'TParam' => {
+                                                     '0' => {
+                                                              'key' => 'T',
+                                                              'type' => '20623'
+                                                            },
+                                                     '1' => {
+                                                              'key' => 'Size',
+                                                              'type' => '15196',
+                                                              'val' => '8'
+                                                            },
+                                                     '2' => {
+                                                              'key' => 'Alignment',
+                                                              'type' => '15196',
+                                                              'val' => '8'
+                                                            },
+                                                     '3' => {
+                                                              'key' => 'AllowDynamicAllocation',
+                                                              'type' => '15172',
+                                                              'val' => '1'
+                                                            }
+                                                   },
+                                       'Type' => 'Class'
+                                     },
+                          '20503' => {
+                                       'BaseType' => '11843',
+                                       'Header' => 'old_pimpl.hpp',
+                                       'Line' => '98',
+                                       'Name' => 'deep::core::v0::pimpl::container<deep::launcher::v0::abstract_library_dependency::data, 8ul, 8ul, true>::data_type',
+                                       'NameSpace' => 'deep::core::v0::pimpl::container<deep::launcher::v0::abstract_library_dependency::data, 8ul, 8ul, true>',
+                                       'Private' => 1,
+                                       'Size' => '8',
+                                       'Type' => 'Typedef'
+                                     },
+                          '20604' => {
+                                       'Header' => 'abstract_library_dependency.hpp',
+                                       'Line' => '23',
+                                       'Memb' => {
+                                                   '0' => {
+                                                            'name' => '_vptr',
+                                                            'offset' => '0',
+                                                            'type' => '27931'
+                                                          },
+                                                   '1' => {
+                                                            'access' => 'private',
+                                                            'name' => 'impl_',
+                                                            'offset' => '8',
+                                                            'type' => '20170'
+                                                          }
+                                                 },
+                                       'Name' => 'deep::launcher::v0::abstract_library_dependency',
+                                       'NameSpace' => 'deep::launcher::v0',
+                                       'Size' => '16',
+                                       'Type' => 'Class',
+                                       'VTable' => {
+                                                     '0' => '(int (*)(...)) 0',
+                                                     '16' => '0u',
+                                                     '24' => '0u',
+                                                     '32' => '(int (*)(...)) __cxa_pure_virtual',
+                                                     '40' => '(int (*)(...)) __cxa_pure_virtual',
+                                                     '48' => '(int (*)(...)) __cxa_pure_virtual',
+                                                     '56' => '(int (*)(...)) __cxa_pure_virtual',
+                                                     '8' => '(int (*)(...)) (& typeinfo for deep::launcher::v0::abstract_library_dependency) [_ZTIN4deep8launcher2v027abstract_library_dependencyE]'
+                                                   }
+                                     },
+                          '20623' => {
+                                       'Line' => '5',
+                                       'Memb' => {
+                                                   '0' => {
+                                                            'name' => 'ptr_',
+                                                            'offset' => '0',
+                                                            'type' => '27792'
+                                                          }
+                                                 },
+                                       'Name' => 'struct deep::launcher::v0::abstract_library_dependency::data',
+                                       'NameSpace' => 'deep::launcher::v0::abstract_library_dependency',
+                                       'Private' => 1,
+                                       'Size' => '8',
+                                       'Source' => 'abstract_library_dependency.cpp',
+                                       'Type' => 'Struct'
+                                     },
+                          '21075' => {
+                                       'BaseType' => '1',
+                                       'Name' => 'void const',
+                                       'Type' => 'Const'
+                                     },
+                          '21102' => {
+                                       'BaseType' => '1',
+                                       'Name' => 'void*',
+                                       'Size' => '8',
+                                       'Type' => 'Pointer'
+                                     },
+                          '21360' => {
+                                       'Name' => 'char',
+                                       'Size' => '1',
+                                       'Type' => 'Intrinsic'
+                                     },
+                          '24609' => {
+                                       'BaseType' => '21075',
+                                       'Name' => 'void const*',
+                                       'Size' => '8',
+                                       'Type' => 'Pointer'
+                                     },
+                          '25354' => {
+                                       'Name' => 'void(*)()',
+                                       'Return' => '1',
+                                       'Size' => '8',
+                                       'Type' => 'FuncPtr'
+                                     },
+                          '25360' => {
+                                       'Name' => 'void()',
+                                       'Return' => '1',
+                                       'Type' => 'Func'
+                                     },
+                          '27054' => {
+                                       'BaseType' => '21360',
+                                       'Name' => 'char[16]',
+                                       'Size' => '16',
+                                       'Type' => 'Array'
+                                     },
+                          '27174' => {
+                                       'Class' => '10546',
+                                       'Name' => 'void()(std::_Undefined_class::*)',
+                                       'Return' => '25360',
+                                       'Size' => '8',
+                                       'Type' => 'FieldPtr'
+                                     },
+                          '27196' => {
+                                       'BaseType' => '10698',
+                                       'Name' => 'std::_Function_base*',
+                                       'Size' => '8',
+                                       'Type' => 'Pointer'
+                                     },
+                          '27202' => {
+                                       'BaseType' => '10876',
+                                       'Name' => 'std::_Function_base const*',
+                                       'Size' => '8',
+                                       'Type' => 'Pointer'
+                                     },
+                          '27208' => {
+                                       'BaseType' => '27202',
+                                       'Name' => 'std::_Function_base const*const',
+                                       'Size' => '8',
+                                       'Type' => 'Const'
+                                     },
+                          '27213' => {
+                                       'Name' => 'bool(*)(union std::_Any_data&, union std::_Any_data const&, enum std::_Manager_operation)',
+                                       'Param' => {
+                                                    '0' => {
+                                                             'type' => '27244'
+                                                           },
+                                                    '1' => {
+                                                             'type' => '27250'
+                                                           },
+                                                    '2' => {
+                                                             'type' => '10654'
+                                                           }
+                                                  },
+                                       'Return' => '15172',
+                                       'Size' => '8',
+                                       'Type' => 'FuncPtr'
+                                     },
+                          '27244' => {
+                                       'BaseType' => '10551',
+                                       'Name' => 'union std::_Any_data&',
+                                       'Size' => '8',
+                                       'Type' => 'Ref'
+                                     },
+                          '27250' => {
+                                       'BaseType' => '10649',
+                                       'Name' => 'union std::_Any_data const&',
+                                       'Size' => '8',
+                                       'Type' => 'Ref'
+                                     },
+                          '27286' => {
+                                       'BaseType' => '15214',
+                                       'Name' => 'unsigned char[16]',
+                                       'Size' => '16',
+                                       'Type' => 'Array'
+                                     },
+                          '27568' => {
+                                       'BaseType' => '17318',
+                                       'Name' => 'deep::core::v0::result::stack&',
+                                       'Size' => '8',
+                                       'Type' => 'Ref'
+                                     },
+                          '27694' => {
+                                       'BaseType' => '15214',
+                                       'Name' => 'unsigned char[8]',
+                                       'Size' => '8',
+                                       'Type' => 'Array'
+                                     },
+                          '27710' => {
+                                       'BaseType' => '20170',
+                                       'Name' => 'deep::core::v0::pimpl::container<deep::launcher::v0::abstract_library_dependency::data, 8ul, 8ul, true>*',
+                                       'Size' => '8',
+                                       'Type' => 'Pointer'
+                                     },
+                          '27716' => {
+                                       'BaseType' => '27710',
+                                       'Name' => 'deep::core::v0::pimpl::container<deep::launcher::v0::abstract_library_dependency::data, 8ul, 8ul, true>*const',
+                                       'Size' => '8',
+                                       'Type' => 'Const'
+                                     },
+                          '27792' => {
+                                       'BaseType' => '20604',
+                                       'Name' => 'deep::launcher::v0::abstract_library_dependency*',
+                                       'Size' => '8',
+                                       'Type' => 'Pointer'
+                                     },
+                          '27798' => {
+                                       'BaseType' => '27792',
+                                       'Name' => 'deep::launcher::v0::abstract_library_dependency*const',
+                                       'Size' => '8',
+                                       'Type' => 'Const'
+                                     },
+                          '27803' => {
+                                       'BaseType' => '20604',
+                                       'Name' => 'deep::launcher::v0::abstract_library_dependency&',
+                                       'Size' => '8',
+                                       'Type' => 'Ref'
+                                     },
+                          '27809' => {
+                                       'BaseType' => '11923',
+                                       'Name' => 'std::function<void(deep::launcher::v0::abstract_library_dependency&)>*',
+                                       'Size' => '8',
+                                       'Type' => 'Pointer'
+                                     },
+                          '27833' => {
+                                       'BaseType' => '12357',
+                                       'Name' => 'std::function<void(deep::launcher::v0::abstract_library_dependency&)>const*',
+                                       'Size' => '8',
+                                       'Type' => 'Pointer'
+                                     },
+                          '27839' => {
+                                       'BaseType' => '27833',
+                                       'Name' => 'std::function<void(deep::launcher::v0::abstract_library_dependency&)>const*const',
+                                       'Size' => '8',
+                                       'Type' => 'Const'
+                                     },
+                          '27850' => {
+                                       'Name' => 'void(*)(union std::_Any_data const&, deep::launcher::v0::abstract_library_dependency&)',
+                                       'Param' => {
+                                                    '0' => {
+                                                             'type' => '27250'
+                                                           },
+                                                    '1' => {
+                                                             'type' => '27803'
+                                                           }
+                                                  },
+                                       'Return' => '1',
+                                       'Size' => '8',
+                                       'Type' => 'FuncPtr'
+                                     },
+                          '27931' => {
+                                       'BaseType' => '27937',
+                                       'Name' => 'int(**)(...)',
+                                       'Size' => '8',
+                                       'Type' => 'Pointer'
+                                     },
+                          '27937' => {
+                                       'Name' => 'int(*)(...)',
+                                       'Param' => {
+                                                    '0' => {
+                                                             'type' => '-1'
+                                                           }
+                                                  },
+                                       'Return' => '15261',
+                                       'Size' => '8',
+                                       'Type' => 'FuncPtr'
+                                     },
+                          '29484' => {
+                                       'Name' => 'void(deep::launcher::v0::abstract_library_dependency&)',
+                                       'Param' => {
+                                                    '0' => {
+                                                             'type' => '27803'
+                                                           }
+                                                  },
+                                       'Return' => '1',
+                                       'Type' => 'Func'
+                                     },
+                          '58806' => {
+                                       'BaseType' => '27196',
+                                       'Name' => 'std::_Function_base*const',
+                                       'Size' => '8',
+                                       'Type' => 'Const'
+                                     },
+                          '58873' => {
+                                       'BaseType' => '27809',
+                                       'Name' => 'std::function<void(deep::launcher::v0::abstract_library_dependency&)>*const',
+                                       'Size' => '8',
+                                       'Type' => 'Const'
+                                     }
+                        },
+          'UndefinedSymbols' => {
+                                  'libdeep-launcher.so.0.3.3' => {
+                                                                   '_ITM_deregisterTMCloneTable' => 0,
+                                                                   '_ITM_registerTMCloneTable' => 0,
+                                                                   '_Unwind_Resume@GCC_3.0' => 0,
+                                                                   '_ZNK4deep4core2v06result5stack10has_failedEv' => 0,
+                                                                   '_ZSt25__throw_bad_function_callv@GLIBCXX_3.4.14' => 0,
+                                                                   '_ZTVN10__cxxabiv117__class_type_infoE@CXXABI_1.3' => 0,
+                                                                   '_ZdlPvm@CXXABI_1.3.9' => 0,
+                                                                   '__cxa_finalize@GLIBC_2.2.5' => 0,
+                                                                   '__cxa_pure_virtual@CXXABI_1.3' => 0,
+                                                                   '__gmon_start__' => 0,
+                                                                   '__gxx_personality_v0@CXXABI_1.3' => 0,
+                                                                   '__stack_chk_fail@GLIBC_2.4' => 0
+                                                                 }
+                                },
+          'WordSize' => '8'
+        };
