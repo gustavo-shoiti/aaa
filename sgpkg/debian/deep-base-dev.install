@@ -1,5 +1,4 @@
 opt/sgsistemas/lib/*/libdeep-core.so
-opt/sgsistemas/lib/*/libdeep-json.so
 opt/sgsistemas/lib/*/libdeep-archive.so
 opt/sgsistemas/lib/*/libdeep-xml.so
 opt/sgsistemas/lib/*/libdeep-network.so
@@ -12,7 +11,6 @@ opt/sgsistemas/lib/*/libdeep-launcher-libxml2.so
 opt/sgsistemas/lib/*/libdeep-launcher-openssl.so
 
 opt/sgsistemas/lib/*/cmake/deep-core/*.cmake
-opt/sgsistemas/lib/*/cmake/deep-json/*.cmake
 opt/sgsistemas/lib/*/cmake/deep-archive/*.cmake
 opt/sgsistemas/lib/*/cmake/deep-xml/*.cmake
 opt/sgsistemas/lib/*/cmake/deep-network/*.cmake
@@ -27,9 +25,6 @@ opt/sgsistemas/lib/*/cmake/deep-launcher-openssl/*.cmake
 opt/sgsistemas/include/*/deep/core.h
 opt/sgsistemas/include/*/deep/core.hpp
 opt/sgsistemas/include/*/deep/core/*
-opt/sgsistemas/include/*/deep/json.h
-opt/sgsistemas/include/*/deep/json.hpp
-opt/sgsistemas/include/*/deep/json/*
 opt/sgsistemas/include/*/deep/archive.h
 opt/sgsistemas/include/*/deep/archive.hpp
 opt/sgsistemas/include/*/deep/archive/*

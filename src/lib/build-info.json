@@ -4,7 +4,6 @@
         { "directory": "archive", "condition": "NOT WIN32" },
         "core",
         "cryptography",
-        "json",
         "launcher",
         { "directory": "log", "condition": "NOT WIN32" },
         "network",

@@ -5,7 +5,6 @@
         "core",
         "cryptography",
         "cryptography-xml",
-        "json",
         "xml"
     ]
 }
