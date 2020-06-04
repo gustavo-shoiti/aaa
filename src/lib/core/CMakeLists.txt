@@ -32,6 +32,7 @@ set(DEEP_CORE_HEADERS "adjust_integral.hpp"
                       "type_traits.hpp"
                       "utility.hpp"
                       "variant.hpp"
+                      "vector.hpp"
                       "version.hpp"
 
                       # detail
@@ -62,6 +63,7 @@ set(DEEP_CORE_SOURCES "binary_encoding.cpp"
                       "string_converter.cpp"
                       "text_formatter.cpp"
                       "time.cpp"
+                      "vector.cpp"
                       "version.cpp"
 
                       # detail
