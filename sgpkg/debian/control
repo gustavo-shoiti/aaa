@@ -49,17 +49,6 @@ Description: deep archive library
  Esta lib faz parte do modulo 'base' e disponibiliza uma API
  para compactação/descompactação de arquivos em vários formatos.
 
-Package: libdeep-network0
-Architecture: any
-Multi-Arch: same
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Description: deep network library
- O framework deep é desenvolvido pela SG Sistemas e utilizado
- no desenvolvimento de vários produtos.
- .
- Esta lib faz parte do modulo 'base' e disponibiliza funcionalidades
- relacionadas à rede (socket, HTTP, SOAP, proxy, ...).
-
 Package: libdeep-cryptography0
 Architecture: any
 Multi-Arch: same
@@ -156,7 +145,6 @@ Depends:
  libdeep-core0 (= ${binary:Version}),
  libdeep-json0 (= ${binary:Version}),
  libdeep-archive0 (= ${binary:Version}),
- libdeep-network0 (= ${binary:Version}),
  libdeep-cryptography0 (= ${binary:Version}),
  libdeep-xml0 (= ${binary:Version}),
  libdeep-cryptography-xml0 (= ${binary:Version}),
