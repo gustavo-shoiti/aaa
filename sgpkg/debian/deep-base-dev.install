@@ -1,7 +1,6 @@
 opt/sgsistemas/lib/*/libdeep-core.so
 opt/sgsistemas/lib/*/libdeep-archive.so
 opt/sgsistemas/lib/*/libdeep-xml.so
-opt/sgsistemas/lib/*/libdeep-network.so
 opt/sgsistemas/lib/*/libdeep-cryptography.so
 opt/sgsistemas/lib/*/libdeep-cryptography-xml.so
 opt/sgsistemas/lib/*/libdeep-log.so
@@ -13,7 +12,6 @@ opt/sgsistemas/lib/*/libdeep-launcher-openssl.so
 opt/sgsistemas/lib/*/cmake/deep-core/*.cmake
 opt/sgsistemas/lib/*/cmake/deep-archive/*.cmake
 opt/sgsistemas/lib/*/cmake/deep-xml/*.cmake
-opt/sgsistemas/lib/*/cmake/deep-network/*.cmake
 opt/sgsistemas/lib/*/cmake/deep-cryptography/*.cmake
 opt/sgsistemas/lib/*/cmake/deep-cryptography-xml/*.cmake
 opt/sgsistemas/lib/*/cmake/deep-log/*.cmake
@@ -31,9 +29,6 @@ opt/sgsistemas/include/*/deep/archive/*
 opt/sgsistemas/include/*/deep/xml.h
 opt/sgsistemas/include/*/deep/xml.hpp
 opt/sgsistemas/include/*/deep/xml/*
-opt/sgsistemas/include/*/deep/network.h
-opt/sgsistemas/include/*/deep/network.hpp
-opt/sgsistemas/include/*/deep/network/*
 opt/sgsistemas/include/*/deep/cryptography.h
 opt/sgsistemas/include/*/deep/cryptography.hpp
 opt/sgsistemas/include/*/deep/cryptography/*
