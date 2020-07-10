@@ -1,11 +1,11 @@
-# SymbolsHelper-Confirmed: 0.4.0~alpha1 amd64
+# SymbolsHelper-Confirmed: 0.4.0~alpha1 amd64 i386
 libdeep-core.so.0 libdeep-core0 #MINVER#
 * Build-Depends-Package: deep-base-dev
  _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb0EEclEcE5__nul@Base 0.3.1
  _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb1EEclEcE5__nul@Base 0.3.1
  _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1ELb0EEclEcE5__nul@Base 0.3.1
  _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1ELb1EEclEcE5__nul@Base 0.3.1
- _ZN4deep4core2v010byte_array2atEm@Base 0.3.1
+ (subst)_ZN4deep4core2v010byte_array2atE{size_t}@Base 0.3.1
  _ZN4deep4core2v010byte_array3endEv@Base 0.3.1
  _ZN4deep4core2v010byte_array4backEv@Base 0.3.1
  _ZN4deep4core2v010byte_array4dataEv@Base 0.3.1
@@ -18,58 +18,58 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZN4deep4core2v010byte_array5frontEv@Base 0.3.1
  _ZN4deep4core2v010byte_array6appendEPKc@Base 0.3.1
  _ZN4deep4core2v010byte_array6appendEPKcS4_@Base 0.3.1
- _ZN4deep4core2v010byte_array6appendEPKcm@Base 0.3.1
+ (subst)_ZN4deep4core2v010byte_array6appendEPKc{size_t}@Base 0.3.1
  _ZN4deep4core2v010byte_array6appendEPKhS4_@Base 0.3.1
  _ZN4deep4core2v010byte_array6appendERKS2_@Base 0.3.1
  _ZN4deep4core2v010byte_array6appendESt16initializer_listIhE@Base 0.3.1
- _ZN4deep4core2v010byte_array6appendEmh@Base 0.3.1
+ (subst)_ZN4deep4core2v010byte_array6appendE{size_t}h@Base 0.3.1
  _ZN4deep4core2v010byte_array6assignEPKc@Base 0.3.1
  _ZN4deep4core2v010byte_array6assignEPKcS4_@Base 0.3.1
- _ZN4deep4core2v010byte_array6assignEPKcm@Base 0.3.1
+ (subst)_ZN4deep4core2v010byte_array6assignEPKc{size_t}@Base 0.3.1
  _ZN4deep4core2v010byte_array6assignEPKhS4_@Base 0.3.1
  _ZN4deep4core2v010byte_array6assignERKS2_@Base 0.3.1
  _ZN4deep4core2v010byte_array6assignESt16initializer_listIhE@Base 0.3.1
- _ZN4deep4core2v010byte_array6assignEmh@Base 0.3.1
+ (subst)_ZN4deep4core2v010byte_array6assignE{size_t}h@Base 0.3.1
  _ZN4deep4core2v010byte_array6insertEPKhPKc@Base 0.3.1
  _ZN4deep4core2v010byte_array6insertEPKhPKcS6_@Base 0.3.1
- _ZN4deep4core2v010byte_array6insertEPKhPKcm@Base 0.3.1
+ (subst)_ZN4deep4core2v010byte_array6insertEPKhPKc{size_t}@Base 0.3.1
  _ZN4deep4core2v010byte_array6insertEPKhRKS2_@Base 0.3.1
  _ZN4deep4core2v010byte_array6insertEPKhS4_S4_@Base 0.3.1
  _ZN4deep4core2v010byte_array6insertEPKhSt16initializer_listIhE@Base 0.3.1
  _ZN4deep4core2v010byte_array6insertEPKhh@Base 0.3.1
- _ZN4deep4core2v010byte_array6insertEPKhmh@Base 0.3.1
+ (subst)_ZN4deep4core2v010byte_array6insertEPKh{size_t}h@Base 0.3.1
  _ZN4deep4core2v010byte_array6rbeginEv@Base 0.3.1
- _ZN4deep4core2v010byte_array6resizeEm@Base 0.3.1
- _ZN4deep4core2v010byte_array6resizeEmh@Base 0.3.1
- _ZN4deep4core2v010byte_array7reserveEm@Base 0.3.1
+ (subst)_ZN4deep4core2v010byte_array6resizeE{size_t}@Base 0.3.1
+ (subst)_ZN4deep4core2v010byte_array6resizeE{size_t}h@Base 0.3.1
+ (subst)_ZN4deep4core2v010byte_array7reserveE{size_t}@Base 0.3.1
  _ZN4deep4core2v010byte_array8pop_backEv@Base 0.3.1
  _ZN4deep4core2v010byte_array9push_backEh@Base 0.3.1
  _ZN4deep4core2v010byte_arrayC1EOS2_@Base 0.3.1
  _ZN4deep4core2v010byte_arrayC1EPKc@Base 0.3.1
  _ZN4deep4core2v010byte_arrayC1ERKS2_@Base 0.3.1
  _ZN4deep4core2v010byte_arrayC1ESt16initializer_listIhE@Base 0.3.1
- _ZN4deep4core2v010byte_arrayC1Em@Base 0.3.1
- _ZN4deep4core2v010byte_arrayC1Emh@Base 0.3.1
  _ZN4deep4core2v010byte_arrayC1Ev@Base 0.3.1
+ (subst)_ZN4deep4core2v010byte_arrayC1E{size_t}@Base 0.3.1
+ (subst)_ZN4deep4core2v010byte_arrayC1E{size_t}h@Base 0.3.1
  _ZN4deep4core2v010byte_arrayC2EOS2_@Base 0.3.1
  _ZN4deep4core2v010byte_arrayC2EPKc@Base 0.3.1
  _ZN4deep4core2v010byte_arrayC2ERKS2_@Base 0.3.1
  _ZN4deep4core2v010byte_arrayC2ESt16initializer_listIhE@Base 0.3.1
- _ZN4deep4core2v010byte_arrayC2Em@Base 0.3.1
- _ZN4deep4core2v010byte_arrayC2Emh@Base 0.3.1
  _ZN4deep4core2v010byte_arrayC2Ev@Base 0.3.1
+ (subst)_ZN4deep4core2v010byte_arrayC2E{size_t}@Base 0.3.1
+ (subst)_ZN4deep4core2v010byte_arrayC2E{size_t}h@Base 0.3.1
  _ZN4deep4core2v010byte_arrayD1Ev@Base 0.3.1
  _ZN4deep4core2v010byte_arrayD2Ev@Base 0.3.1
  _ZN4deep4core2v010byte_arrayaSEOS2_@Base 0.3.1
  _ZN4deep4core2v010byte_arrayaSEPKc@Base 0.3.1
  _ZN4deep4core2v010byte_arrayaSERKS2_@Base 0.3.1
  _ZN4deep4core2v010byte_arrayaSESt16initializer_listIhE@Base 0.3.1
- _ZN4deep4core2v010byte_arrayixEm@Base 0.3.1
+ (subst)_ZN4deep4core2v010byte_arrayixE{size_t}@Base 0.3.1
  _ZN4deep4core2v014binary_decoder10add_stringEPKc@Base 0.3.1
- _ZN4deep4core2v014binary_decoder10add_stringEPKcm@Base 0.3.1
+ (subst)_ZN4deep4core2v014binary_decoder10add_stringEPKc{size_t}@Base 0.3.1
  _ZN4deep4core2v014binary_decoder10add_stringERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
  _ZN4deep4core2v014binary_decoder6decodeENS1_15binary_encodingEPKc@Base 0.3.1
- _ZN4deep4core2v014binary_decoder6decodeENS1_15binary_encodingEPKcm@Base 0.3.1
+ (subst)_ZN4deep4core2v014binary_decoder6decodeENS1_15binary_encodingEPKc{size_t}@Base 0.3.1
  _ZN4deep4core2v014binary_decoder6decodeENS1_15binary_encodingERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
  _ZN4deep4core2v014binary_decoder6finishEv@Base 0.3.1
  _ZN4deep4core2v014binary_decoderC1ENS1_15binary_encodingE@Base 0.3.1
@@ -79,10 +79,10 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZN4deep4core2v014binary_decoderD1Ev@Base 0.3.1
  _ZN4deep4core2v014binary_decoderD2Ev@Base 0.3.1
  _ZN4deep4core2v014binary_decoderaSERKS2_@Base 0.3.1
- _ZN4deep4core2v014binary_encoder6encodeB5cxx11ENS1_15binary_encodingEPKhm@Base 0.3.1
+ (subst)_ZN4deep4core2v014binary_encoder6encodeB5cxx11ENS1_15binary_encodingEPKh{size_t}@Base 0.3.1
  _ZN4deep4core2v014binary_encoder6encodeB5cxx11ENS1_15binary_encodingERKNS1_10byte_arrayE@Base 0.3.1
  _ZN4deep4core2v014binary_encoder6finishB5cxx11Ev@Base 0.3.1
- _ZN4deep4core2v014binary_encoder8add_dataEPKhm@Base 0.3.1
+ (subst)_ZN4deep4core2v014binary_encoder8add_dataEPKh{size_t}@Base 0.3.1
  _ZN4deep4core2v014binary_encoder8add_dataERKNS1_10byte_arrayE@Base 0.3.1
  _ZN4deep4core2v014binary_encoderC1ENS1_15binary_encodingE@Base 0.3.1
  _ZN4deep4core2v014binary_encoderC1ERKS2_@Base 0.3.1
@@ -96,9 +96,9 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZN4deep4core2v014error_datetimeD1Ev@Base 0.3.1
  _ZN4deep4core2v014error_datetimeD2Ev@Base 0.3.1
  _ZN4deep4core2v014text_formatter11make_stringB5cxx11Ev@Base 0.3.1
- _ZN4deep4core2v014text_formatter12has_arg_argsEm@Base 0.3.1
+ (subst)_ZN4deep4core2v014text_formatter12has_arg_argsE{size_t}@Base 0.3.1
  _ZN4deep4core2v014text_formatter13get_argumentsEv@Base 0.3.1
- _ZN4deep4core2v014text_formatter14has_arg_escapeEm@Base 0.3.1
+ (subst)_ZN4deep4core2v014text_formatter14has_arg_escapeE{size_t}@Base 0.3.1
  _ZN4deep4core2v014text_formatter23replace_arg_escape_implERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_@Base 0.3.1
  _ZN4deep4core2v014text_formatter6parserENS0_11string_viewE@Base 0.3.1
  _ZN4deep4core2v014text_formatterC1EOS2_@Base 0.3.1
@@ -111,12 +111,12 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZN4deep4core2v014text_formatterD2Ev@Base 0.3.1
  _ZN4deep4core2v014text_formatteraSEOS2_@Base 0.3.1
  _ZN4deep4core2v014text_formatteraSERKS2_@Base 0.3.1
- (optional=templinst)_ZN4deep4core2v015chars_converterINS1_4dateEE10make_charsEPcRmS3_@Base 0.3.1
- (optional=templinst)_ZN4deep4core2v015chars_converterINS1_4timeEE10make_charsEPcRmS3_@Base 0.3.1
- (optional=templinst)_ZN4deep4core2v015chars_converterINS1_8datetimeEE10make_charsEPcRmS3_@Base 0.3.1
- (optional=templinst)_ZN4deep4core2v015value_converterINS1_4dateEE10make_valueERS3_PKcm@Base 0.3.1
- (optional=templinst)_ZN4deep4core2v015value_converterINS1_4timeEE10make_valueERS3_PKcm@Base 0.3.1
- (optional=templinst)_ZN4deep4core2v015value_converterINS1_8datetimeEE10make_valueERS3_PKcm@Base 0.3.1
+ (optional=templinst|subst)_ZN4deep4core2v015chars_converterINS1_4dateEE10make_charsEPcR{size_t}S3_@Base 0.3.1
+ (optional=templinst|subst)_ZN4deep4core2v015chars_converterINS1_4timeEE10make_charsEPcR{size_t}S3_@Base 0.3.1
+ (optional=templinst|subst)_ZN4deep4core2v015chars_converterINS1_8datetimeEE10make_charsEPcR{size_t}S3_@Base 0.3.1
+ (optional=templinst|subst)_ZN4deep4core2v015value_converterINS1_4dateEE10make_valueERS3_PKc{size_t}@Base 0.3.1
+ (optional=templinst|subst)_ZN4deep4core2v015value_converterINS1_4timeEE10make_valueERS3_PKc{size_t}@Base 0.3.1
+ (optional=templinst|subst)_ZN4deep4core2v015value_converterINS1_8datetimeEE10make_valueERS3_PKc{size_t}@Base 0.3.1
  _ZN4deep4core2v018get_version_numberEv@Base 0.3.1
  _ZN4deep4core2v018get_version_stringEv@Base 0.3.1
  _ZN4deep4core2v025converter_result_category8instanceEv@Base 0.3.1
@@ -134,17 +134,17 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZN4deep4core2v04date7set_dayEj@Base 0.3.1
  _ZN4deep4core2v04date8set_yearEi@Base 0.3.1
  _ZN4deep4core2v04date9set_monthEj@Base 0.3.1
- _ZN4deep4core2v04dateC1EOS2_@Base 0.3.1
+ _ZN4deep4core2v04dateC1EOS2_@Base 0.4.0~alpha1
  _ZN4deep4core2v04dateC1ERKS2_@Base 0.3.1
  _ZN4deep4core2v04dateC1Ejji@Base 0.3.1
  _ZN4deep4core2v04dateC1Ev@Base 0.3.1
- _ZN4deep4core2v04dateC2EOS2_@Base 0.3.1
+ _ZN4deep4core2v04dateC2EOS2_@Base 0.4.0~alpha1
  _ZN4deep4core2v04dateC2ERKS2_@Base 0.3.1
  _ZN4deep4core2v04dateC2Ejji@Base 0.3.1
  _ZN4deep4core2v04dateC2Ev@Base 0.3.1
  _ZN4deep4core2v04dateD1Ev@Base 0.3.1
  _ZN4deep4core2v04dateD2Ev@Base 0.3.1
- _ZN4deep4core2v04dateaSEOS2_@Base 0.3.1
+ _ZN4deep4core2v04dateaSEOS2_@Base 0.4.0~alpha1
  _ZN4deep4core2v04dateaSERKS2_@Base 0.3.1
  _ZN4deep4core2v04time10set_minuteEj@Base 0.3.1
  _ZN4deep4core2v04time10set_secondEj@Base 0.3.1
@@ -283,9 +283,9 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZN4deep4core2v07nulloptE@Base 0.3.1
  _ZN4deep4core2v08argument10set_paramsERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
  _ZN4deep4core2v08argument12set_full_argERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
- _ZN4deep4core2v08argument7set_endERKm@Base 0.3.1
+ (subst)_ZN4deep4core2v08argument7set_endERK{size_t}@Base 0.3.1
  _ZN4deep4core2v08argument8set_nameERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
- _ZN4deep4core2v08argument9set_beginERKm@Base 0.3.1
+ (subst)_ZN4deep4core2v08argument9set_beginERK{size_t}@Base 0.3.1
  _ZN4deep4core2v08argumentC1ERKS2_@Base 0.3.1
  _ZN4deep4core2v08argumentC1Ev@Base 0.3.1
  _ZN4deep4core2v08argumentC2ERKS2_@Base 0.3.1
@@ -300,17 +300,17 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZN4deep4core2v08datetime8set_dateERKNS1_4dateE@Base 0.3.1
  _ZN4deep4core2v08datetime8set_timeERKNS1_4timeE@Base 0.3.1
  _ZN4deep4core2v08datetime9to_offsetEi@Base 0.3.1
- _ZN4deep4core2v08datetimeC1EOS2_@Base 0.3.1
+ _ZN4deep4core2v08datetimeC1EOS2_@Base 0.4.0~alpha1
  _ZN4deep4core2v08datetimeC1ERKNS1_4dateERKNS1_4timeEi@Base 0.3.1
  _ZN4deep4core2v08datetimeC1ERKS2_@Base 0.3.1
  _ZN4deep4core2v08datetimeC1Ev@Base 0.3.1
- _ZN4deep4core2v08datetimeC2EOS2_@Base 0.3.1
+ _ZN4deep4core2v08datetimeC2EOS2_@Base 0.4.0~alpha1
  _ZN4deep4core2v08datetimeC2ERKNS1_4dateERKNS1_4timeEi@Base 0.3.1
  _ZN4deep4core2v08datetimeC2ERKS2_@Base 0.3.1
  _ZN4deep4core2v08datetimeC2Ev@Base 0.3.1
  _ZN4deep4core2v08datetimeD1Ev@Base 0.3.1
  _ZN4deep4core2v08datetimeD2Ev@Base 0.3.1
- _ZN4deep4core2v08datetimeaSEOS2_@Base 0.3.1
+ _ZN4deep4core2v08datetimeaSEOS2_@Base 0.4.0~alpha1
  _ZN4deep4core2v08datetimeaSERKS2_@Base 0.3.1
  _ZN4deep4core2v09stopwatch4swapERS2_@Base 0.3.1
  _ZN4deep4core2v09stopwatch5resetEv@Base 0.3.1
@@ -326,8 +326,9 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZN4deep4core2v09stopwatchD2Ev@Base 0.3.1
  _ZN4deep4core2v09stopwatchaSEOS2_@Base 0.3.1
  _ZN4deep4core2v09stopwatchaSERKS2_@Base 0.3.1
- (optional=templinst)_ZN9__gnu_cxx12__to_xstringINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEET_PFiPT0_mPKS8_P13__va_list_tagEmSB_z@Base 0.3.1
- _ZNK4deep4core2v010byte_array2atEm@Base 0.3.1
+ (optional=templinst|arch=i386)_ZN9__gnu_cxx12__to_xstringINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEET_PFiPT0_jPKS8_PcEjSB_z@Base 0.3.4
+ (optional=templinst|arch=amd64)_ZN9__gnu_cxx12__to_xstringINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEET_PFiPT0_mPKS8_P13__va_list_tagEmSB_z@Base 0.3.1
+ (subst)_ZNK4deep4core2v010byte_array2atE{size_t}@Base 0.3.1
  _ZNK4deep4core2v010byte_array3endEv@Base 0.3.1
  _ZNK4deep4core2v010byte_array4backEv@Base 0.3.1
  _ZNK4deep4core2v010byte_array4cendEv@Base 0.3.1
@@ -343,7 +344,7 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZNK4deep4core2v010byte_array7crbeginEv@Base 0.3.1
  _ZNK4deep4core2v010byte_array8capacityEv@Base 0.3.1
  _ZNK4deep4core2v010byte_array8max_sizeEv@Base 0.3.1
- _ZNK4deep4core2v010byte_arrayixEm@Base 0.3.1
+ (subst)_ZNK4deep4core2v010byte_arrayixE{size_t}@Base 0.3.1
  _ZNK4deep4core2v014error_datetime11get_messageEi@Base 0.4.0~alpha1
  _ZNK4deep4core2v014error_datetime6createERNS1_6result5stack4itemENS3_4codeIS2_Li1EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 0.3.1
  _ZNK4deep4core2v014error_datetime8get_nameEv@Base 0.3.1
@@ -438,21 +439,21 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZNK4deep4core2v08datetimeleERKS2_@Base 0.3.1
  _ZNK4deep4core2v08datetimeltERKS2_@Base 0.3.1
  _ZNK4deep4core2v08datetimeneERKS2_@Base 0.3.1
- (optional=templinst)_ZNKSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE19_M_find_before_nodeEmRS7_m@Base 0.3.1
+ (optional=templinst|subst)_ZNKSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE19_M_find_before_nodeE{size_t}RS7_{size_t}@Base 0.3.1
  (optional=templinst)_ZNKSt7__cxx1112regex_traitsIcE16lookup_classnameIPKcEENS1_10_RegexMaskET_S6_b@Base 0.3.1
  (optional=templinst)_ZNKSt7__cxx1112regex_traitsIcE17transform_primaryIPKcEENS_12basic_stringIcSt11char_traitsIcESaIcEEET_SA_@Base 0.3.1
  (optional=templinst)_ZNKSt7__cxx1112regex_traitsIcE18lookup_collatenameIPKcEENS_12basic_stringIcSt11char_traitsIcESaIcEEET_SA_@Base 0.3.1
  (optional=templinst)_ZNKSt7__cxx1112regex_traitsIcE5valueEci@Base 0.3.1
  (optional=templinst)_ZNKSt7__cxx1112regex_traitsIcE7isctypeEcNS1_10_RegexMaskE@Base 0.3.1
- (optional=templinst)_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE21_M_insert_unique_nodeEmmPNSA_10_Hash_nodeIS8_Lb1EEE@Base 0.3.1
+ (optional=templinst|subst)_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE21_M_insert_unique_nodeE{size_t}{size_t}PNSA_10_Hash_nodeIS8_Lb1EEE@Base 0.3.1
  (optional=templinst)_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE5clearEv@Base 0.3.1
  (optional=templinst)_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE9_M_assignIZNSL_C4ERKSL_EUlPKNSA_10_Hash_nodeIS8_Lb1EEEE_EEvSO_RKT_@Base 0.3.1
  (optional=templinst)_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE9_M_assignIZNSL_aSERKSL_EUlPKNSA_10_Hash_nodeIS8_Lb1EEEE0_EEvSO_RKT_@Base 0.3.1
- (optional=templinst)_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE9_M_rehashEmRKm@Base 0.3.1
+ (optional=templinst|subst)_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE9_M_rehashE{size_t}RK{size_t}@Base 0.3.1
  (optional=templinst)_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEEaSERKSL_@Base 0.3.1
  (optional=templinst)_ZNSt11_Deque_baseINSt8__detail9_StateSeqINSt7__cxx1112regex_traitsIcEEEESaIS5_EED1Ev@Base 0.3.1
  (optional=templinst)_ZNSt11_Deque_baseINSt8__detail9_StateSeqINSt7__cxx1112regex_traitsIcEEEESaIS5_EED2Ev@Base 0.3.1
- (optional=templinst)_ZNSt11_Deque_baseIlSaIlEE17_M_initialize_mapEm@Base 0.3.1
+ (optional=templinst|subst)_ZNSt11_Deque_baseIlSaIlEE17_M_initialize_mapE{size_t}@Base 0.3.1
  (optional=templinst)_ZNSt11_Deque_baseIlSaIlEED1Ev@Base 0.3.1
  (optional=templinst)_ZNSt11_Deque_baseIlSaIlEED2Ev@Base 0.3.1
  (optional=templinst)_ZNSt14_Function_base13_Base_managerINSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb0EEEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation@Base 0.3.1
@@ -496,7 +497,7 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  (optional=templinst)_ZNSt23_Sp_counted_ptr_inplaceINSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEEESaIS5_ELN9__gnu_cxx12_Lock_policyE2EED2Ev@Base 0.3.1
  (optional=templinst)_ZNSt5dequeINSt8__detail9_StateSeqINSt7__cxx1112regex_traitsIcEEEESaIS5_EE12emplace_backIJS5_EEEvDpOT_@Base 0.3.1
  (optional=templinst)_ZNSt5dequeINSt8__detail9_StateSeqINSt7__cxx1112regex_traitsIcEEEESaIS5_EE16_M_push_back_auxIJRKS5_EEEvDpOT_@Base 0.3.1
- (optional=templinst)_ZNSt5dequeINSt8__detail9_StateSeqINSt7__cxx1112regex_traitsIcEEEESaIS5_EE17_M_reallocate_mapEmb@Base 0.3.1
+ (optional=templinst|subst)_ZNSt5dequeINSt8__detail9_StateSeqINSt7__cxx1112regex_traitsIcEEEESaIS5_EE17_M_reallocate_mapE{size_t}b@Base 0.3.1
  (optional=templinst)_ZNSt5dequeINSt8__detail9_StateSeqINSt7__cxx1112regex_traitsIcEEEESaIS5_EE9push_backERKS5_@Base 0.3.1
  (optional=templinst)_ZNSt5dequeIlSaIlEE16_M_push_back_auxIJRKlEEEvDpOT_@Base 0.3.1
  (optional=templinst)_ZNSt6vectorIN4deep4core2v08argumentESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_@Base 0.3.1
@@ -507,7 +508,7 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  (optional=templinst)_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED1Ev@Base 0.3.1
  (optional=templinst)_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev@Base 0.3.1
  (optional=templinst)_ZNSt6vectorINSt7__cxx1112regex_traitsIcE10_RegexMaskESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_@Base 0.3.1
- (optional=templinst)_ZNSt6vectorINSt7__cxx119sub_matchIPKcEESaIS4_EE17_M_default_appendEm@Base 0.3.1
+ (optional=templinst|subst)_ZNSt6vectorINSt7__cxx119sub_matchIPKcEESaIS4_EE17_M_default_appendE{size_t}@Base 0.3.1
  (optional=templinst)_ZNSt6vectorINSt7__cxx119sub_matchIPKcEESaIS4_EEaSERKS6_@Base 0.3.1
  (optional=templinst)_ZNSt6vectorINSt8__detail6_StateIcEESaIS2_EE17_M_realloc_insertIJS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_@Base 0.3.1
  (optional=templinst)_ZNSt6vectorISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_ESaIS7_EE12emplace_backIJS7_EEEvDpOT_@Base 0.3.1
@@ -522,18 +523,19 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  (optional=templinst)_ZNSt6vectorISt4pairIlS_INSt7__cxx119sub_matchIPKcEESaIS5_EEESaIS8_EED2Ev@Base 0.3.1
  (optional=templinst)_ZNSt6vectorIcSaIcEE12emplace_backIJcEEEvDpOT_@Base 0.3.1
  (optional=templinst)_ZNSt6vectorIcSaIcEE8_M_eraseEN9__gnu_cxx17__normal_iteratorIPcS1_EES5_@Base 0.3.1
- (optional=templinst)_ZNSt6vectorImSaImEE17_M_realloc_insertIJRKmEEEvN9__gnu_cxx17__normal_iteratorIPmS1_EEDpOT_@Base 0.3.1
+ (optional=templinst|subst)_ZNSt6vectorI{size_t}SaI{size_t}EE17_M_realloc_insertIJRK{size_t}EEEvN9__gnu_cxx17__normal_iteratorIP{size_t}S1_EEDpOT_@Base 0.3.1
  (optional=templinst)_ZNSt7__cxx1111basic_regexIcNS_12regex_traitsIcEEED1Ev@Base 0.3.1
  (optional=templinst)_ZNSt7__cxx1111basic_regexIcNS_12regex_traitsIcEEED2Ev@Base 0.3.1
  (optional=templinst)_ZNSt7__cxx1114regex_iteratorIPKccNS_12regex_traitsIcEEEppEv@Base 0.3.1
  (optional=templinst)_ZNSt8_Rb_treeIlSt4pairIKllESt10_Select1stIS2_ESt4lessIlESaIS2_EE24_M_get_insert_unique_posERS1_@Base 0.3.1
- (optional=templinst)_ZNSt8_Rb_treeIlSt4pairIKllESt10_Select1stIS2_ESt4lessIlESaIS2_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS2_ERS1_@Base 0.3.1
+ (optional=templinst|arch=amd64)_ZNSt8_Rb_treeIlSt4pairIKllESt10_Select1stIS2_ESt4lessIlESaIS2_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS2_ERS1_@Base 0.3.1
  (optional=templinst)_ZNSt8_Rb_treeIlSt4pairIKllESt10_Select1stIS2_ESt4lessIlESaIS2_EE8_M_eraseEPSt13_Rb_tree_nodeIS2_E@Base 0.3.1
  (optional=templinst)_ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0EE22_M_add_character_classERKNS1_12basic_stringIcSt11char_traitsIcESaIcEEEb@Base 0.3.1
  (optional=templinst)_ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EE13_M_make_rangeEcc@Base 0.3.1
  (optional=templinst)_ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EE22_M_add_character_classERKNS1_12basic_stringIcSt11char_traitsIcESaIcEEEb@Base 0.3.1
  (optional=templinst)_ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EE8_M_readyEv@Base 0.3.1
  (optional=templinst)_ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0EE22_M_add_character_classERKNS1_12basic_stringIcSt11char_traitsIcESaIcEEEb@Base 0.3.1
+ (optional=templinst|arch=i386)_ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0EE8_M_readyEv@Base 0.4.0~alpha1
  (optional=templinst)_ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EE13_M_make_rangeEcc@Base 0.3.1
  (optional=templinst)_ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EE22_M_add_character_classERKNS1_12basic_stringIcSt11char_traitsIcESaIcEEEb@Base 0.3.1
  (optional=templinst)_ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EE8_M_readyEv@Base 0.3.1
@@ -542,7 +544,7 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  (optional=templinst)_ZNSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEE15_M_insert_dummyEv@Base 0.3.1
  (optional=templinst)_ZNSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEE15_M_insert_stateENS_6_StateIcEE@Base 0.3.1
  (optional=templinst)_ZNSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEE16_M_insert_repeatEllb@Base 0.3.1
- (optional=templinst)_ZNSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEE17_M_insert_backrefEm@Base 0.3.1
+ (optional=templinst|subst)_ZNSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEE17_M_insert_backrefE{size_t}@Base 0.3.1
  (optional=templinst)_ZNSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEE17_M_insert_matcherESt8functionIFbcEE@Base 0.3.1
  (optional=templinst)_ZNSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEE21_M_insert_subexpr_endEv@Base 0.3.1
  (optional=templinst)_ZNSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEE23_M_insert_subexpr_beginEv@Base 0.3.1
@@ -615,7 +617,7 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  (optional=templinst)_ZNSt8functionIFbcEEC2INSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EEEvvEET_@Base 0.3.1
  (optional=templinst)_ZNSt8functionIFbcEEC2INSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0EEEvvEET_@Base 0.3.1
  (optional=templinst)_ZNSt8functionIFbcEEC2INSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EEEvvEET_@Base 0.3.1
- (optional=templinst)_ZSteqIcEN9__gnu_cxx11__enable_ifIXsrSt9__is_charIT_E7__valueEbE6__typeERKNSt7__cxx1112basic_stringIS3_St11char_traitsIS3_ESaIS3_EEESE_@Base 0.3.1
+ (optional=templinst|arch=amd64)_ZSteqIcEN9__gnu_cxx11__enable_ifIXsrSt9__is_charIT_E7__valueEbE6__typeERKNSt7__cxx1112basic_stringIS3_St11char_traitsIS3_ESaIS3_EEESE_@Base 0.3.1
  _ZTIN4deep4core2v014error_datetimeE@Base 0.3.1
  _ZTIN4deep4core2v025converter_result_categoryE@Base 0.3.1
  _ZTIN4deep4core2v025integral_conversion_errorE@Base 0.3.1
