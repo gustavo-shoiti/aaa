@@ -1,4 +1,4 @@
-# SymbolsHelper-Confirmed: 0.3.1 amd64
+# SymbolsHelper-Confirmed: 0.3.4 amd64 i386
 libdeep-json.so.0 libdeep-json0 #MINVER#
 * Build-Depends-Package: deep-base-dev
  _ZN4deep4json2v014array_iteratorC1EONS2_4dataE@Base 0.3.1
@@ -107,7 +107,7 @@ libdeep-json.so.0 libdeep-json0 #MINVER#
  _ZN4deep4json2v05arrayD2Ev@Base 0.3.1
  _ZN4deep4json2v05arrayaSEOS2_@Base 0.3.1
  _ZN4deep4json2v05arrayaSERKS2_@Base 0.3.1
- _ZN4deep4json2v05arrayixEm@Base 0.3.1
+ (subst)_ZN4deep4json2v05arrayixE{size_t}@Base 0.3.1
  _ZN4deep4json2v05valueC1EOS2_@Base 0.3.1
  _ZN4deep4json2v05valueC1ERKNS1_4nullE@Base 0.3.1
  _ZN4deep4json2v05valueC1ERKNS1_5arrayE@Base 0.3.1
@@ -225,7 +225,8 @@ libdeep-json.so.0 libdeep-json0 #MINVER#
  _ZN4deep4json2v08documentD2Ev@Base 0.3.1
  _ZN4deep4json2v08documentaSEOS2_@Base 0.3.1
  _ZN4deep4json2v08documentaSERKS2_@Base 0.3.1
- (optional=templinst)_ZN9__gnu_cxx12__to_xstringINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEET_PFiPT0_mPKS8_P13__va_list_tagEmSB_z@Base 0.3.1
+ (optional=templinst|arch=i386)_ZN9__gnu_cxx12__to_xstringINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEET_PFiPT0_jPKS8_PcEjSB_z@Base 0.3.4
+ (optional=templinst|arch=amd64)_ZN9__gnu_cxx12__to_xstringINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEET_PFiPT0_mPKS8_P13__va_list_tagEmSB_z@Base 0.3.1
  _ZNK4deep4json2v014array_iteratordeEv@Base 0.3.1
  _ZNK4deep4json2v014array_iteratorptEv@Base 0.3.1
  _ZNK4deep4json2v015object_iteratordeEv@Base 0.3.1
@@ -253,7 +254,7 @@ libdeep-json.so.0 libdeep-json0 #MINVER#
  _ZNK4deep4json2v05array6cbeginEv@Base 0.3.1
  _ZNK4deep4json2v05array6rbeginEv@Base 0.3.1
  _ZNK4deep4json2v05array7crbeginEv@Base 0.3.1
- _ZNK4deep4json2v05arrayixEm@Base 0.3.1
+ (subst)_ZNK4deep4json2v05arrayixE{size_t}@Base 0.3.1
  _ZNK4deep4json2v05value10get_numberERNS_4core2v06result5stackE@Base 0.3.1
  _ZNK4deep4json2v05value10get_objectERNS_4core2v06result5stackE@Base 0.3.1
  _ZNK4deep4json2v05value10get_stringERNS_4core2v06result5stackE@Base 0.3.1

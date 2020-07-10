@@ -18,7 +18,9 @@ public:
     date();
     date(unsigned int d, unsigned int m, int y);
     date(const date &other);
+#if !defined(DEEP_PROCESSOR_IA32)
     date(date &&other) noexcept;
+#endif
     ~date();
 
     void set_day(unsigned int d);
@@ -42,7 +44,9 @@ public:
     bool operator!=(const deep::core::date &other) const;
 
     date &operator=(const date &other);
+#if !defined(DEEP_PROCESSOR_IA32)
     date &operator=(date &&other) noexcept;
+#endif
 
 private:
     struct data;
