@@ -5,6 +5,7 @@
 #include "deep/core/visibility.h"
 #include "deep/core/system_detection.h"
 #include "deep/core/compiler_detection.h"
+#include "deep/core/processor_detection.h"
 
 #if defined(__ELF__)
     #define DEEP_OBJECTFORMAT_ELF
