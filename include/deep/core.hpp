@@ -18,6 +18,7 @@
 #include "deep/core/result/stack.hpp"
 #include "deep/core/show_message_and_exit.hpp"
 #include "deep/core/stopwatch.hpp"
+#include "deep/core/tag_invoke.hpp"
 #include "deep/core/time.hpp"
 #include "deep/core/type_traits.hpp"
 #include "deep/core/utility.hpp"

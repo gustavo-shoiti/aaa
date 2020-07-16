@@ -1,6 +1,7 @@
 include(sgbsys-autotest)
 
 sgbsys_autotest_add("deep_core" TARGET_VAR _target SOURCES "main.cpp"
+                                                           "tag_invoke.cpp"
 
                                                            "byte_array/byte_array.cpp"
 
