@@ -162,6 +162,17 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZN4deep4core2v04timeD2Ev@Base 0.3.1
  _ZN4deep4core2v04timeaSEOS2_@Base 0.3.1
  _ZN4deep4core2v04timeaSERKS2_@Base 0.3.1
+ _ZN4deep4core2v05error4swapERS2_@Base 0.3.4
+ _ZN4deep4core2v05errorC1EOS2_@Base 0.3.4
+ _ZN4deep4core2v05errorC1ERKS2_@Base 0.3.4
+ _ZN4deep4core2v05errorC1Ev@Base 0.3.4
+ _ZN4deep4core2v05errorC2EOS2_@Base 0.3.4
+ _ZN4deep4core2v05errorC2ERKS2_@Base 0.3.4
+ _ZN4deep4core2v05errorC2Ev@Base 0.3.4
+ _ZN4deep4core2v05errorD1Ev@Base 0.3.4
+ _ZN4deep4core2v05errorD2Ev@Base 0.3.4
+ _ZN4deep4core2v05erroraSEOS2_@Base 0.3.4
+ _ZN4deep4core2v05erroraSERKS2_@Base 0.3.4
  _ZN4deep4core2v06result13argument_list12set_argumentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESB_@Base 0.3.1
  _ZN4deep4core2v06result13argument_list14const_iterator4swapERS4_@Base 0.3.1
  _ZN4deep4core2v06result13argument_list14const_iteratorC1EOS4_@Base 0.3.1
@@ -375,6 +386,7 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZNK4deep4core2v04timeleERKS2_@Base 0.3.1
  _ZNK4deep4core2v04timeltERKS2_@Base 0.3.1
  _ZNK4deep4core2v04timeneERKS2_@Base 0.3.1
+ _ZNK4deep4core2v05error11get_messageB5cxx11Ev@Base 0.3.4
  _ZNK4deep4core2v06result13argument_list14const_iteratordeEv@Base 0.3.1
  _ZNK4deep4core2v06result13argument_list14const_iteratoreqERKS4_@Base 0.3.1
  _ZNK4deep4core2v06result13argument_list14const_iteratorneERKS4_@Base 0.3.1
