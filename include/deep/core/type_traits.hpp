@@ -16,7 +16,7 @@
 * mais isso não é recomendável porque pode gerar incompatibilidade binária entre libs compiladas
 * no C++17 (ou superior) e no C++14 (ou inferior).
 */
-//#define DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE 1
+//#define DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE
 
 namespace deep {
 namespace core {
@@ -374,6 +374,10 @@ private:
 
     template <typename Result, typename Func, typename... Args> struct is_nothrow_invocable_impl : private invoke_impl::is_invocable_impl<Result, Func, Args...>
     {
+#if !defined(DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE)
+        static_assert(std::is_class<deep::core::remove_cvref_t<Func>>::value, "You can use this trait only with class types");
+#endif
+
     private:
         using base_type = invoke_impl::is_invocable_impl<Result, Func, Args...>;
 
@@ -386,13 +390,8 @@ public:
     template <typename Result, typename Func, typename... Args>
     struct is_invocable : invoke_impl::is_invocable_impl<Result, Func, Args...> {};
 
-#if defined(DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE)
-#if DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE
     template <typename Result, typename Func, typename... Args>
     struct is_nothrow_invocable : invoke_impl::is_nothrow_invocable_impl<Result, Func, Args...> {};
-#endif
-#endif
-
 };
 
 template <bool IsInvocable, typename Func, typename... Args> struct invoke_result_impl;
@@ -470,9 +469,6 @@ struct is_invocable : std::integral_constant<bool, deep::core::detail::invoke_im
 template <typename Result, typename Func, typename... Args>
 struct is_invocable_r : std::integral_constant<bool, deep::core::detail::invoke_impl::is_invocable<Result, Func, Args...>::value> {};
 
-#if defined(DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE)
-#if DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE
-
 /* [C++17]: std::is_nothrow_invocable */
 template <typename Func, typename... Args>
 struct is_nothrow_invocable : std::integral_constant<bool, deep::core::detail::invoke_impl::is_nothrow_invocable<void, Func, Args...>::value> {};
@@ -480,9 +476,6 @@ struct is_nothrow_invocable : std::integral_constant<bool, deep::core::detail::i
 /* [C++17]: std::is_nothrow_invocable_r */
 template <typename Result, typename Func, typename... Args>
 struct is_nothrow_invocable_r : std::integral_constant<bool, deep::core::detail::invoke_impl::is_nothrow_invocable<Result, Func, Args...>::value> {};
-
-#endif
-#endif
 
 /* [C++17]: std::invoke_result */
 template <typename Func, typename... Args>
