@@ -6,6 +6,7 @@
 
 #include <type_traits>
 #include <iterator>
+#include <string>
 #include <cstring>
 
 #if __cplusplus >= 201703L
