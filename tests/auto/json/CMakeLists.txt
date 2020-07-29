@@ -13,7 +13,10 @@ add_executable("autotest.deep.json" "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp"
 set_target_properties("autotest.deep.json" PROPERTIES OUTPUT_NAME "autotest-deep-json")
 
 if(MSVC)
+    target_compile_options("autotest.deep.json" PRIVATE "/W4" "/WX")
     target_compile_definitions("autotest.deep.json" PRIVATE NOMINMAX)
+else()
+    target_compile_options("autotest.deep.json" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
 endif()
 
 gtest_discover_tests("autotest.deep.json")

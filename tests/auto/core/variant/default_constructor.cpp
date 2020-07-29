@@ -44,7 +44,7 @@ TEST(VariantTest, DefaultConstructorHasTheCorrectExceptionSpecification) {
 }
 
 TEST(VariantTest, DefaultConstructorThrowsTheCorrectException) {
-    EXPECT_THROW(({
+    EXPECT_THROW(__extension__({
         deep::core::variant<throwing_default_constructible_t, int> v;
     }), test_exception_t);
 }

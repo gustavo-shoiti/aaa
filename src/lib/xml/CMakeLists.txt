@@ -76,7 +76,10 @@ target_compile_definitions("library.deep.xml" PRIVATE "DEEPBASE_XML_BEING_BUILD"
 target_compile_definitions("library.deep.xml" PUBLIC "DEEPBASE_XML_DYNAMIC_LIBRARY")
 
 if(MSVC)
+    target_compile_options("library.deep.xml" PRIVATE "/W4" "/WX")
     target_compile_definitions("library.deep.xml" PRIVATE NOMINMAX)
+else()
+    target_compile_options("library.deep.xml" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
 endif()
 
 target_include_directories("library.deep.xml" PUBLIC $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)

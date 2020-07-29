@@ -58,17 +58,7 @@ public:
                 return nullptr;
         } while(!this->set_index_used_flag(unused_index, true));
 
-        T *ptr = nullptr;
-
-        try {
-            ptr = new (this->get_pointer_from_index(unused_index)) T(std::forward<Args>(arguments_to_constructor)...);
-        } catch(...) {
-            this->set_index_used_flag(unused_index, false);
-            ptr = nullptr;
-            throw;
-        }
-
-        return ptr;
+        return this->construct_impl(std::integral_constant<bool, std::is_nothrow_constructible<T, Args...>::value>{}, unused_index, std::forward<Args>(arguments_to_constructor)...);
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS void destruct(T *pointer) noexcept(std::is_nothrow_destructible<T>::value)
@@ -90,6 +80,28 @@ public:
     static_storage &operator=(const static_storage &) = delete;
 
 private:
+    template <typename... Args>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE T *construct_impl(std::true_type, std::size_t idx, Args &&... a) noexcept
+    {
+        return new (this->get_pointer_from_index(idx)) T(std::forward<Args>(a)...);
+    }
+
+    template <typename... Args>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE T *construct_impl(std::false_type, std::size_t idx, Args &&... a)
+    {
+        T *ptr;
+
+        try {
+            ptr = new (this->get_pointer_from_index(idx)) T(std::forward<Args>(a)...);
+        } catch(...) {
+            this->set_index_used_flag(idx, false);
+            ptr = nullptr;
+            throw;
+        }
+
+        return ptr;
+    }
+
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS bool get_unused_index(std::size_t &idx) const {
         std::size_t total_bits_used = 0;
 

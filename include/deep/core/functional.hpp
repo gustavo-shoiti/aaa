@@ -10,7 +10,7 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 
 /* [C++17]: std::invoke */
 template <typename Func, typename... Args>
-DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE deep::core::invoke_result_t<Func, Args...> invoke(Func &&f, Args&&... a)
+DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline deep::core::invoke_result_t<Func, Args...> invoke(Func &&f, Args&&... a)
 #if defined(DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE)
 #if DEEPBASE_CORE_ENABLE_NOTHROW_INVOCABLE
 noexcept(deep::core::is_nothrow_invocable<Func, Args...>::value)

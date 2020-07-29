@@ -42,7 +42,10 @@ target_compile_definitions("library.deep.launcher" PRIVATE "DEEPBASE_LAUNCHER_BE
 target_compile_definitions("library.deep.launcher" PUBLIC "DEEPBASE_LAUNCHER_DYNAMIC_LIBRARY")
 
 if(MSVC)
+    target_compile_options("library.deep.launcher" PRIVATE "/W4" "/WX")
     target_compile_definitions("library.deep.launcher" PRIVATE NOMINMAX)
+else()
+    target_compile_options("library.deep.launcher" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
 endif()
 
 target_include_directories("library.deep.launcher" PUBLIC $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)

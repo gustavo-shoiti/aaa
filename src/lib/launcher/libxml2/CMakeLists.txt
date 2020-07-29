@@ -57,7 +57,10 @@ target_compile_definitions("library.deep.launcher.libxml2" PRIVATE "DEEPBASE_LAU
 target_compile_definitions("library.deep.launcher.libxml2" PUBLIC "DEEPBASE_LAUNCHERLIBXML2_DYNAMIC_LIBRARY")
 
 if(MSVC)
+    target_compile_options("library.deep.launcher.libxml2" PRIVATE "/W4" "/WX")
     target_compile_definitions("library.deep.launcher.libxml2" PRIVATE NOMINMAX)
+else()
+    target_compile_options("library.deep.launcher.libxml2" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
 endif()
 
 target_include_directories("library.deep.launcher.libxml2" PUBLIC $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)

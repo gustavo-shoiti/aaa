@@ -62,7 +62,10 @@ target_compile_definitions("library.deep.json" PRIVATE "DEEPBASE_JSON_BEING_BUIL
 target_compile_definitions("library.deep.json" PUBLIC "DEEPBASE_JSON_DYNAMIC_LIBRARY")
 
 if(MSVC)
+    target_compile_options("library.deep.json" PRIVATE "/W4" "/WX")
     target_compile_definitions("library.deep.json" PRIVATE NOMINMAX)
+else()
+    target_compile_options("library.deep.json" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
 endif()
 
 target_include_directories("library.deep.json" PUBLIC $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
@@ -137,3 +140,17 @@ set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${SGBSYS_ROOT_DI
 
 target_link_libraries("library.deep.json" PUBLIC deep::core)
 target_include_directories("library.deep.json" PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/bundled/rapidjson/include")
+
+#
+# A rapidjson utiliza a memcpy() em 'non-trivial' classes e isso gera um warning nas compilações
+# quando ela for atualizada existe a possibilidade de que esse flag possa ser removido
+#
+if(NOT MSVC)
+    include(CheckCXXCompilerFlag)
+
+    check_cxx_compiler_flag("-Wno-error=class-memaccess" DEEPJSON_SUPPORTS_MEMACCESS_FLAG)
+
+    if(DEEPJSON_SUPPORTS_MEMACCESS_FLAG)
+        target_compile_options("library.deep.json" PRIVATE "-Wno-error=class-memaccess")
+    endif()
+endif()

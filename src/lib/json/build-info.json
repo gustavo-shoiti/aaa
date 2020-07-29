@@ -34,6 +34,20 @@
     ],
     "cmake_append": [
         "target_link_libraries(\"@SGBSYS_TARGET_NAME@\" PUBLIC deep::core)",
-        "target_include_directories(\"@SGBSYS_TARGET_NAME@\" PRIVATE \"${CMAKE_CURRENT_SOURCE_DIR}/bundled/rapidjson/include\")"
+        "target_include_directories(\"@SGBSYS_TARGET_NAME@\" PRIVATE \"${CMAKE_CURRENT_SOURCE_DIR}/bundled/rapidjson/include\")",
+        "",
+        "#",
+        "# A rapidjson utiliza a memcpy() em 'non-trivial' classes e isso gera um warning nas compilações",
+        "# quando ela for atualizada existe a possibilidade de que esse flag possa ser removido",
+        "#",
+        "if(NOT MSVC)",
+        "    include(CheckCXXCompilerFlag)",
+        "",
+        "    check_cxx_compiler_flag(\"-Wno-error=class-memaccess\" DEEPJSON_SUPPORTS_MEMACCESS_FLAG)",
+        "",
+        "    if(DEEPJSON_SUPPORTS_MEMACCESS_FLAG)",
+        "        target_compile_options(\"@SGBSYS_TARGET_NAME@\" PRIVATE \"-Wno-error=class-memaccess\")",
+        "    endif()",
+        "endif()"
     ]
 }

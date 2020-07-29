@@ -40,7 +40,10 @@ target_compile_definitions("library.deep.network" PRIVATE "DEEPBASE_NETWORK_BEIN
 target_compile_definitions("library.deep.network" PUBLIC "DEEPBASE_NETWORK_DYNAMIC_LIBRARY")
 
 if(MSVC)
+    target_compile_options("library.deep.network" PRIVATE "/W4" "/WX")
     target_compile_definitions("library.deep.network" PRIVATE NOMINMAX)
+else()
+    target_compile_options("library.deep.network" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
 endif()
 
 target_include_directories("library.deep.network" PUBLIC $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
