@@ -20,6 +20,7 @@ stages:
     expire_in: 1 day
     paths:
       - result/*
+    when: always
   tags:
     - linux
 
