@@ -21,6 +21,7 @@ sgbsys_autotest_add("deep_core" TARGET_VAR _target SOURCES "main.cpp"
                                                            "text_formatter/format.cpp"
 
                                                            "type_traits/is_invocable.cpp"
+                                                           "type_traits/is_nothrow_convertible.cpp"
                                                            "type_traits/is_swappable.cpp"
 
                                                            "variant/assignment.cpp"

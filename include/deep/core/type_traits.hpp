@@ -542,6 +542,42 @@ struct type_identity {
 template <typename T>
 using type_identity_t = typename deep::core::type_identity<T>::type;
 
+/* [C++20]: std::is_nothrow_convertible */
+namespace detail {
+
+template <typename To, typename From>
+void nothrow_convertible_test(From) noexcept;
+
+template <
+    typename From,
+    typename To,
+    bool IsVoid = std::is_void<From>::value && std::is_void<To>::value,
+    bool IsConvertible = std::is_convertible<From, To>::value
+> struct is_nothrow_convertible_impl;
+
+template <typename From, typename To, bool IsVoid>
+struct is_nothrow_convertible_impl<From, To, IsVoid, false> : std::false_type
+{
+};
+
+template <typename From, typename To>
+struct is_nothrow_convertible_impl<From, To, true, true> : std::true_type
+{
+};
+
+template <typename From, typename To>
+struct is_nothrow_convertible_impl<From, To, false, true>
+    : std::integral_constant<bool, noexcept(deep::core::detail::nothrow_convertible_test<To>(std::declval<From>()))>
+{
+};
+
+} /* detail */
+
+template <typename From, typename To>
+struct is_nothrow_convertible : deep::core::detail::is_nothrow_convertible_impl<From, To>
+{
+};
+
 /*
 * A partir desse ponto estão as definições dos 'traits' adicionais que (ao menos no
 * momento da implementação) não estão implementados no C++ std.
