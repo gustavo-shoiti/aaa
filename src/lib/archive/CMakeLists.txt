@@ -51,7 +51,10 @@ target_compile_definitions("library.deep.archive" PRIVATE "DEEPBASE_ARCHIVE_BEIN
 target_compile_definitions("library.deep.archive" PUBLIC "DEEPBASE_ARCHIVE_DYNAMIC_LIBRARY")
 
 if(MSVC)
+    target_compile_options("library.deep.archive" PRIVATE "/W4" "/WX")
     target_compile_definitions("library.deep.archive" PRIVATE NOMINMAX)
+else()
+    target_compile_options("library.deep.archive" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
 endif()
 
 target_include_directories("library.deep.archive" PUBLIC $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)

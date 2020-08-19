@@ -25,17 +25,19 @@ deep::core::date::date(unsigned int d, unsigned int m, int y)
     deep::core::pimpl::get(this).set_dmy(d, m, y);
 }
 
-deep::core::date::date(deep::core::date &&other) noexcept
-    : date()
-{
-    this->swap(other);
-}
-
 deep::core::date::date(const deep::core::date &other)
     : date()
 {
     deep::core::pimpl::get(this) = deep::core::pimpl::get(&other);
 }
+
+#if !defined(DEEP_PROCESSOR_IA32)
+deep::core::date::date(deep::core::date &&other) noexcept
+    : date()
+{
+    this->swap(other);
+}
+#endif
 
 deep::core::date::~date()
 {
@@ -103,18 +105,6 @@ bool deep::core::date::operator>(const deep::core::date &other) const
     return this->to_julian_day() > other.to_julian_day();
 }
 
-deep::core::date &deep::core::date::operator=(deep::core::date &&other) noexcept
-{
-    deep::core::date(std::move(other)).swap(*this);
-    return *this;
-}
-
-deep::core::date &deep::core::date::operator=(const deep::core::date &other)
-{
-    deep::core::date(other).swap(*this);
-    return *this;
-}
-
 bool deep::core::date::operator<=(const deep::core::date &other) const
 {
     return this->to_julian_day() <= other.to_julian_day();
@@ -134,6 +124,20 @@ bool deep::core::date::operator!=(const deep::core::date &other) const
 {
     return this->to_julian_day() != other.to_julian_day();
 }
+
+deep::core::date &deep::core::date::operator=(const deep::core::date &other)
+{
+    deep::core::date(other).swap(*this);
+    return *this;
+}
+
+#if !defined(DEEP_PROCESSOR_IA32)
+deep::core::date &deep::core::date::operator=(deep::core::date &&other) noexcept
+{
+    deep::core::date(std::move(other)).swap(*this);
+    return *this;
+}
+#endif
 
 namespace {
 

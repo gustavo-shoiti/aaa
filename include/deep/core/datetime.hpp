@@ -17,8 +17,10 @@ public:
 
     datetime() noexcept;
     datetime(const deep::core::date &d, const deep::core::time &t, int offset);
-    datetime(datetime &&other) noexcept;
     datetime(const datetime &other);
+#if !defined(DEEP_PROCESSOR_IA32)
+    datetime(datetime &&other) noexcept;
+#endif
     ~datetime();
 
     void swap(datetime &other) noexcept;
@@ -38,14 +40,17 @@ public:
     static datetime from_msecs_since_epoch(long long int msecs_since_epoch);
     static datetime now();
 
-    datetime &operator=(datetime &&other) noexcept;
-    datetime &operator=(const datetime &other);
     bool operator>(const datetime &other) const;
     bool operator<(const datetime &other) const;
     bool operator>=(const datetime &other) const;
     bool operator<=(const datetime &other) const;
     bool operator==(const datetime &other) const;
     bool operator!=(const datetime &other) const;
+
+    datetime &operator=(const datetime &other);
+#if !defined(DEEP_PROCESSOR_IA32)
+    datetime &operator=(datetime &&other) noexcept;
+#endif
 
 private:
     deep::core::pimpl::storage<datetime> impl_;

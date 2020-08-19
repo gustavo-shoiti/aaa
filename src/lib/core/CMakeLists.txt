@@ -43,6 +43,7 @@ add_library("library.deep.core" SHARED "${SGBSYS_ROOT_SOURCE_DIRECTORY}/lib/core
                                        "${SGBSYS_ROOT_INCLUDE_DIRECTORY}/deep/core/old_pimpl.hpp"
                                        "${SGBSYS_ROOT_INCLUDE_DIRECTORY}/deep/core/optional.hpp"
                                        "${SGBSYS_ROOT_INCLUDE_DIRECTORY}/deep/core/pimpl.hpp"
+                                       "${SGBSYS_ROOT_INCLUDE_DIRECTORY}/deep/core/processor_detection.h"
                                        "${SGBSYS_ROOT_INCLUDE_DIRECTORY}/deep/core/propagate_const.hpp"
                                        "${SGBSYS_ROOT_INCLUDE_DIRECTORY}/deep/core/show_message_and_exit.hpp"
                                        "${SGBSYS_ROOT_INCLUDE_DIRECTORY}/deep/core/static_storage.hpp"
@@ -97,7 +98,10 @@ target_compile_definitions("library.deep.core" PRIVATE "DEEPBASE_CORE_BEING_BUIL
 target_compile_definitions("library.deep.core" PUBLIC "DEEPBASE_CORE_DYNAMIC_LIBRARY")
 
 if(MSVC)
+    target_compile_options("library.deep.core" PRIVATE "/W4" "/WX")
     target_compile_definitions("library.deep.core" PRIVATE NOMINMAX)
+else()
+    target_compile_options("library.deep.core" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
 endif()
 
 target_include_directories("library.deep.core" PUBLIC $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
@@ -174,6 +178,7 @@ install(FILES "${SGBSYS_ROOT_INCLUDE_DIRECTORY}/deep/core/adjust_integral.hpp"
               "${SGBSYS_ROOT_INCLUDE_DIRECTORY}/deep/core/old_pimpl.hpp"
               "${SGBSYS_ROOT_INCLUDE_DIRECTORY}/deep/core/optional.hpp"
               "${SGBSYS_ROOT_INCLUDE_DIRECTORY}/deep/core/pimpl.hpp"
+              "${SGBSYS_ROOT_INCLUDE_DIRECTORY}/deep/core/processor_detection.h"
               "${SGBSYS_ROOT_INCLUDE_DIRECTORY}/deep/core/propagate_const.hpp"
               "${SGBSYS_ROOT_INCLUDE_DIRECTORY}/deep/core/show_message_and_exit.hpp"
               "${SGBSYS_ROOT_INCLUDE_DIRECTORY}/deep/core/static_storage.hpp"

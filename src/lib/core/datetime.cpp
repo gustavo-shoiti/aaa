@@ -39,17 +39,19 @@ deep::core::datetime::datetime(const deep::core::date &d, const deep::core::time
     ts.set_offset(offset);
 }
 
-deep::core::datetime::datetime(deep::core::datetime &&other) noexcept
-    : datetime()
-{
-    this->swap(other);
-}
-
 deep::core::datetime::datetime(const deep::core::datetime &other)
     : datetime()
 {
     deep::core::pimpl::get(this) = deep::core::pimpl::get(&other);
 }
+
+#if !defined(DEEP_PROCESSOR_IA32)
+deep::core::datetime::datetime(deep::core::datetime &&other) noexcept
+    : datetime()
+{
+    this->swap(other);
+}
+#endif
 
 deep::core::datetime::~datetime()
 {
@@ -144,18 +146,6 @@ deep::core::datetime deep::core::datetime::now()
     return deep::core::datetime{d, t, 0};
 }
 
-deep::core::datetime &deep::core::datetime::operator=(deep::core::datetime &&other) noexcept
-{
-    deep::core::datetime(std::move(other)).swap(*this);
-    return *this;
-}
-
-deep::core::datetime &deep::core::datetime::operator=(const deep::core::datetime &other)
-{
-    deep::core::datetime(other).swap(*this);
-    return *this;
-}
-
 bool deep::core::datetime::operator>(const deep::core::datetime &other) const
 {
     return this->to_msecs_since_epoch() > other.to_msecs_since_epoch();
@@ -186,36 +176,19 @@ bool deep::core::datetime::operator!=(const deep::core::datetime &other) const
     return this->to_msecs_since_epoch() != other.to_msecs_since_epoch();
 }
 
-deep::core::error_datetime::~error_datetime()
+deep::core::datetime &deep::core::datetime::operator=(const deep::core::datetime &other)
 {
+    deep::core::datetime(other).swap(*this);
+    return *this;
 }
 
-const deep::core::error_datetime &deep::core::error_datetime::instance() noexcept
+#if !defined(DEEP_PROCESSOR_IA32)
+deep::core::datetime &deep::core::datetime::operator=(deep::core::datetime &&other) noexcept
 {
-    static deep::core::error_datetime p;
-    return p;
+    deep::core::datetime(std::move(other)).swap(*this);
+    return *this;
 }
-
-const char *deep::core::error_datetime::get_name() const noexcept
-{
-    return "deep-core-error-date";
-}
-
-const char *deep::core::error_datetime::get_message(int value) const noexcept
-{
-    switch(value) {
-    case deep::core::error_datetime::invalid_format_t::get_value():
-        return "O formato informado está fora do esperado";
-    }
-
-    this->show_invalid_value_message_and_exit(value);
-}
-
-void deep::core::error_datetime::create(deep::core::result::stack::item &i, deep::core::error_datetime::invalid_format_t, const std::string &received_value) const
-{
-    i.set_argument("expected-format", "YYYY-mm-ddTHH:MM:SS[.sssss](Z|(+|-)HH:MM)");
-    i.set_argument("received-value", received_value);
-}
+#endif
 
 namespace {
 

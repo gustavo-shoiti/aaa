@@ -82,7 +82,10 @@ target_compile_definitions("library.deep.log" PRIVATE "DEEPBASE_LOG_BEING_BUILD"
 target_compile_definitions("library.deep.log" PUBLIC "DEEPBASE_LOG_DYNAMIC_LIBRARY")
 
 if(MSVC)
+    target_compile_options("library.deep.log" PRIVATE "/W4" "/WX")
     target_compile_definitions("library.deep.log" PRIVATE NOMINMAX)
+else()
+    target_compile_options("library.deep.log" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
 endif()
 
 target_include_directories("library.deep.log" PUBLIC $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)

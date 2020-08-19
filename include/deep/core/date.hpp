@@ -17,8 +17,10 @@ public:
 
     date() noexcept;
     date(unsigned int d, unsigned int m, int y);
-    date(date &&other) noexcept;
     date(const date &other);
+#if !defined(DEEP_PROCESSOR_IA32)
+    date(date &&other) noexcept;
+#endif
     ~date();
 
     void swap(date &other) noexcept;
@@ -36,14 +38,17 @@ public:
 
     static date from_julian_day(long long int julian_day);
 
-    date &operator=(date &&other) noexcept;
-    date &operator=(const date &other);
     bool operator<(const deep::core::date &other) const;
     bool operator>(const deep::core::date &other) const;
     bool operator<=(const deep::core::date &other) const;
     bool operator>=(const deep::core::date &other) const;
     bool operator==(const deep::core::date &other) const;
     bool operator!=(const deep::core::date &other) const;
+
+    date &operator=(const date &other);
+#if !defined(DEEP_PROCESSOR_IA32)
+    date &operator=(date &&other) noexcept;
+#endif
 
 private:
     deep::core::pimpl::storage<date> impl_;
