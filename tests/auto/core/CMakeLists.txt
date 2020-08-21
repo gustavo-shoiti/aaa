@@ -1,43 +1,36 @@
-#
-# This file was generated automatically. Any changes made WILL BE LOST!!1!
-#
-enable_testing()
+include(sgbsys-autotest)
 
-include(sgbsys-googletest)
+sgbsys_autotest_add("deep_core" TARGET_VAR _target SOURCES "main.cpp"
 
-add_executable("autotest.deep.core" "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/byte_array/byte_array.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/functional/invoke.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/math/absolute_number.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/optional/optional.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/propagate_const/propagate_const.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/result_status/result_status.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/string_converter/string_converter.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/string_view/string_view.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/text_formatter/format.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/type_traits/is_invocable.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/type_traits/is_swappable.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/variant/assignment.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/variant/comparsion_operators.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/variant/default_constructor.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/variant/get.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/variant/get_if.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/variant/holds_alternative.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/variant/monostate.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/variant/variant_alternative.cpp"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/variant/variant_size.cpp")
+                                                           "byte_array/byte_array.cpp"
 
-set_target_properties("autotest.deep.core" PROPERTIES OUTPUT_NAME "autotest-deep-core")
+                                                           "functional/invoke.cpp"
 
-if(MSVC)
-    target_compile_options("autotest.deep.core" PRIVATE "/W4" "/WX")
-    target_compile_definitions("autotest.deep.core" PRIVATE NOMINMAX)
-else()
-    target_compile_options("autotest.deep.core" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
-endif()
+                                                           "math/absolute_number.cpp"
 
-gtest_discover_tests("autotest.deep.core")
+                                                           "optional/optional.cpp"
 
-target_link_libraries("autotest.deep.core" gtest)
+                                                           "propagate_const/propagate_const.cpp"
 
-target_link_libraries("autotest.deep.core" deep::core)
+                                                           "result_status/result_status.cpp"
+
+                                                           "string_converter/string_converter.cpp"
+
+                                                           "string_view/string_view.cpp"
+
+                                                           "text_formatter/format.cpp"
+
+                                                           "type_traits/is_invocable.cpp"
+                                                           "type_traits/is_swappable.cpp"
+
+                                                           "variant/assignment.cpp"
+                                                           "variant/comparsion_operators.cpp"
+                                                           "variant/default_constructor.cpp"
+                                                           "variant/get.cpp"
+                                                           "variant/get_if.cpp"
+                                                           "variant/holds_alternative.cpp"
+                                                           "variant/monostate.cpp"
+                                                           "variant/variant_alternative.cpp"
+                                                           "variant/variant_size.cpp")
+
+target_link_libraries("${_target}" deep::core)

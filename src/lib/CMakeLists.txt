@@ -1,7 +1,3 @@
-#
-# This file was generated automatically. Any changes made WILL BE LOST!!1!
-#
-
 if(NOT WIN32)
     add_subdirectory("archive")
     add_subdirectory("log")
