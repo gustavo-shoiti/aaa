@@ -44,14 +44,6 @@ package-ubuntu-20.04-amd64:
   <<: *package-linux-base
   image: 192.168.1.246:62104/deep/ci/images/ubuntu:focal-amd64
 
-package-ubuntu-16.04-i386:
-  <<: *package-linux-base
-  image: 192.168.1.246:62104/deep/ci/images/ubuntu:xenial-i386
-
-package-ubuntu-18.04-i386:
-  <<: *package-linux-base
-  image: 192.168.1.246:62104/deep/ci/images/ubuntu:bionic-i386
-
 upload-release-packages:
   <<: *upload-packages-base
   only:
