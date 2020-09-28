@@ -43,8 +43,8 @@ set_target_properties("library.deep.launcher.libxml2" PROPERTIES VISIBILITY_INLI
 
 if(WIN32)
     set_target_properties("library.deep.launcher.libxml2" PROPERTIES VERSION "${_major_version}.${_minor_version}.${_patch_version}")
-    set_target_properties("library.deep.launcher.libxml2" PROPERTIES OUTPUT_NAME "deep-launcher-libxml2${_major_version}")
-    set_target_properties("library.deep.launcher.libxml2" PROPERTIES OUTPUT_NAME_DEBUG "deep-launcher-libxml2${_major_version}d")
+    set_target_properties("library.deep.launcher.libxml2" PROPERTIES OUTPUT_NAME "deep-launcher-libxml2-${_major_version}")
+    set_target_properties("library.deep.launcher.libxml2" PROPERTIES OUTPUT_NAME_DEBUG "deep-launcher-libxml2-${_major_version}d")
     set_target_properties("library.deep.launcher.libxml2" PROPERTIES ARCHIVE_OUTPUT_NAME "deep-launcher-libxml2")
     set_target_properties("library.deep.launcher.libxml2" PROPERTIES ARCHIVE_OUTPUT_NAME_DEBUG "deep-launcher-libxml2d")
 else()
@@ -57,10 +57,7 @@ target_compile_definitions("library.deep.launcher.libxml2" PRIVATE "DEEPBASE_LAU
 target_compile_definitions("library.deep.launcher.libxml2" PUBLIC "DEEPBASE_LAUNCHERLIBXML2_DYNAMIC_LIBRARY")
 
 if(MSVC)
-    target_compile_options("library.deep.launcher.libxml2" PRIVATE "/W4" "/WX")
     target_compile_definitions("library.deep.launcher.libxml2" PRIVATE NOMINMAX)
-else()
-    target_compile_options("library.deep.launcher.libxml2" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
 endif()
 
 target_include_directories("library.deep.launcher.libxml2" PUBLIC $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
@@ -124,4 +121,9 @@ unset(_cmake_scripts_install_path)
 
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${SGBSYS_ROOT_DIRECTORY}/VERSION")
 
-target_link_libraries("library.deep.launcher.libxml2" PUBLIC deep::core deep::launcher LibXml2::LibXml2)
+target_link_libraries("library.deep.launcher.libxml2" PUBLIC deep::core deep::launcher)
+if(WIN32)
+    target_link_libraries("library.deep.launcher.libxml2" PUBLIC libxml2)
+else()
+    target_link_libraries("library.deep.launcher.libxml2" PUBLIC LibXml2::Libxml2)
+endif()
