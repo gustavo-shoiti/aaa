@@ -12,10 +12,7 @@ add_executable("autotest.deep.cryptography" "${CMAKE_CURRENT_SOURCE_DIR}/main.cp
 set_target_properties("autotest.deep.cryptography" PROPERTIES OUTPUT_NAME "autotest-deep-cryptography")
 
 if(MSVC)
-    target_compile_options("autotest.deep.cryptography" PRIVATE "/W4" "/WX")
     target_compile_definitions("autotest.deep.cryptography" PRIVATE NOMINMAX)
-else()
-    target_compile_options("autotest.deep.cryptography" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
 endif()
 
 gtest_discover_tests("autotest.deep.cryptography")

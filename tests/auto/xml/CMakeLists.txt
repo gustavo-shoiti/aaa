@@ -11,10 +11,7 @@ add_executable("autotest.deep.xml" "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp"
 set_target_properties("autotest.deep.xml" PROPERTIES OUTPUT_NAME "autotest-deep-xml")
 
 if(MSVC)
-    target_compile_options("autotest.deep.xml" PRIVATE "/W4" "/WX")
     target_compile_definitions("autotest.deep.xml" PRIVATE NOMINMAX)
-else()
-    target_compile_options("autotest.deep.xml" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
 endif()
 
 gtest_discover_tests("autotest.deep.xml")

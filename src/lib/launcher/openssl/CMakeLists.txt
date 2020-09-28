@@ -45,10 +45,7 @@ target_compile_definitions("library.deep.launcher.openssl" PRIVATE "DEEPBASE_LAU
 target_compile_definitions("library.deep.launcher.openssl" PUBLIC "DEEPBASE_LAUNCHEROPENSSL_DYNAMIC_LIBRARY")
 
 if(MSVC)
-    target_compile_options("library.deep.launcher.openssl" PRIVATE "/W4" "/WX")
     target_compile_definitions("library.deep.launcher.openssl" PRIVATE NOMINMAX)
-else()
-    target_compile_options("library.deep.launcher.openssl" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
 endif()
 
 target_include_directories("library.deep.launcher.openssl" PUBLIC $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)

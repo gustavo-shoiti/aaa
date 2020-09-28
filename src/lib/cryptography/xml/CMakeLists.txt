@@ -60,10 +60,7 @@ target_compile_definitions("library.deep.cryptography.xml" PRIVATE "DEEPBASE_CRY
 target_compile_definitions("library.deep.cryptography.xml" PUBLIC "DEEPBASE_CRYPTOGRAPHYXML_DYNAMIC_LIBRARY")
 
 if(MSVC)
-    target_compile_options("library.deep.cryptography.xml" PRIVATE "/W4" "/WX")
     target_compile_definitions("library.deep.cryptography.xml" PRIVATE NOMINMAX)
-else()
-    target_compile_options("library.deep.cryptography.xml" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
 endif()
 
 target_include_directories("library.deep.cryptography.xml" PUBLIC $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)

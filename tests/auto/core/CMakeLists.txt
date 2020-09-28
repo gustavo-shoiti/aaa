@@ -30,10 +30,7 @@ add_executable("autotest.deep.core" "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp"
 set_target_properties("autotest.deep.core" PROPERTIES OUTPUT_NAME "autotest-deep-core")
 
 if(MSVC)
-    target_compile_options("autotest.deep.core" PRIVATE "/W4" "/WX")
     target_compile_definitions("autotest.deep.core" PRIVATE NOMINMAX)
-else()
-    target_compile_options("autotest.deep.core" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
 endif()
 
 gtest_discover_tests("autotest.deep.core")

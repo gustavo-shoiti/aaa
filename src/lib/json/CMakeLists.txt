@@ -62,10 +62,7 @@ target_compile_definitions("library.deep.json" PRIVATE "DEEPBASE_JSON_BEING_BUIL
 target_compile_definitions("library.deep.json" PUBLIC "DEEPBASE_JSON_DYNAMIC_LIBRARY")
 
 if(MSVC)
-    target_compile_options("library.deep.json" PRIVATE "/W4" "/WX")
     target_compile_definitions("library.deep.json" PRIVATE NOMINMAX)
-else()
-    target_compile_options("library.deep.json" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
 endif()
 
 target_include_directories("library.deep.json" PUBLIC $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)

@@ -98,10 +98,7 @@ target_compile_definitions("library.deep.core" PRIVATE "DEEPBASE_CORE_BEING_BUIL
 target_compile_definitions("library.deep.core" PUBLIC "DEEPBASE_CORE_DYNAMIC_LIBRARY")
 
 if(MSVC)
-    target_compile_options("library.deep.core" PRIVATE "/W4" "/WX")
     target_compile_definitions("library.deep.core" PRIVATE NOMINMAX)
-else()
-    target_compile_options("library.deep.core" PRIVATE "-Wall" "-Wextra" "-Werror" "-pedantic" "-pedantic-errors")
 endif()
 
 target_include_directories("library.deep.core" PUBLIC $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
