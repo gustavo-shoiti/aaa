@@ -1,7 +1,3 @@
-#
-# This file was generated automatically. Any changes made WILL BE LOST!!1!
-#
-
 if(TARGET deep::archive)
     add_subdirectory("archive")
 endif()
