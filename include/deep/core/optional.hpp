@@ -165,7 +165,9 @@ struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE optional_copy_constructible_base<T
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS optional_copy_constructible_base() = default;
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS optional_copy_constructible_base(optional_copy_constructible_base &&) = default;
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS optional_copy_constructible_base(const optional_copy_constructible_base &other) noexcept(noexcept(std::declval<optional_copy_constructible_base>().construct_from_other(other))) {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS optional_copy_constructible_base(const optional_copy_constructible_base &other) noexcept(noexcept(std::declval<optional_copy_constructible_base>().construct_from_other(other)))
+        : deep::core::detail::optional_base_impl<T>()
+    {
         this->construct_from_other(other.as_base_impl());
     }
 
@@ -246,7 +248,9 @@ struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE optional_move_constructible_base<T
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS optional_move_constructible_base() = default;
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS optional_move_constructible_base(optional_move_constructible_base &&other) noexcept(noexcept(std::declval<optional_move_constructible_base>().construct_from_other(std::move(other)))) {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS optional_move_constructible_base(optional_move_constructible_base &&other) noexcept(noexcept(std::declval<optional_move_constructible_base>().construct_from_other(std::move(other))))
+        : deep::core::detail::optional_copy_assignable_base<T>()
+    {
         this->construct_from_other(std::move(other).as_base_impl());
     }
 

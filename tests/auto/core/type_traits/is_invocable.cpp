@@ -104,3 +104,54 @@ TEST(IsInvocableTest, DetectsTheResultTypeCorrectly) {
     EXPECT_TRUE((std::is_same<double &&, deep::core::invoke_result_t<double S::*, S &&>>::value));
     EXPECT_TRUE((std::is_same<float, deep::core::invoke_result_t<float(S::*)(int, int), S, int, int>>::value));
 }
+
+TEST(IsInvocableTest, NothrowWorksForCallableObjects)
+{
+    struct C1 {
+        void operator()() & noexcept(true);
+        void operator()() && noexcept(false);
+        void operator()() const & noexcept(false);
+        void operator()() const && noexcept(false);
+    };
+
+    struct C2 {
+        void operator()() & noexcept(false);
+        void operator()() && noexcept(true);
+        void operator()() const & noexcept(false);
+        void operator()() const && noexcept(false);
+    };
+
+    struct C3 {
+        void operator()() & noexcept(false);
+        void operator()() && noexcept(false);
+        void operator()() const & noexcept(true);
+        void operator()() const && noexcept(false);
+    };
+
+    struct C4 {
+        void operator()() & noexcept(false);
+        void operator()() && noexcept(false);
+        void operator()() const & noexcept(false);
+        void operator()() const && noexcept(true);
+    };
+
+    EXPECT_TRUE(deep::core::is_nothrow_invocable<C1 &>::value);
+    EXPECT_FALSE(deep::core::is_nothrow_invocable<C1 &&>::value);
+    EXPECT_FALSE(deep::core::is_nothrow_invocable<const C1 &>::value);
+    EXPECT_FALSE(deep::core::is_nothrow_invocable<const C1 &&>::value);
+
+    EXPECT_FALSE(deep::core::is_nothrow_invocable<C2 &>::value);
+    EXPECT_TRUE(deep::core::is_nothrow_invocable<C2 &&>::value);
+    EXPECT_FALSE(deep::core::is_nothrow_invocable<const C2 &>::value);
+    EXPECT_FALSE(deep::core::is_nothrow_invocable<const C2 &&>::value);
+
+    EXPECT_FALSE(deep::core::is_nothrow_invocable<C3 &>::value);
+    EXPECT_FALSE(deep::core::is_nothrow_invocable<C3 &&>::value);
+    EXPECT_TRUE(deep::core::is_nothrow_invocable<const C3 &>::value);
+    EXPECT_FALSE(deep::core::is_nothrow_invocable<const C3 &&>::value);
+
+    EXPECT_FALSE(deep::core::is_nothrow_invocable<C4 &>::value);
+    EXPECT_FALSE(deep::core::is_nothrow_invocable<C4 &&>::value);
+    EXPECT_FALSE(deep::core::is_nothrow_invocable<const C4 &>::value);
+    EXPECT_TRUE(deep::core::is_nothrow_invocable<const C4 &&>::value);
+}

@@ -54,6 +54,22 @@ class dynamic_buffer
         return &this->ptr_[index];
     }
 
+    std::size_t copy_upper(char *ptr, deep::core::string_view str) const
+    {
+        std::size_t bytes_written = 0;
+
+        for (std::size_t i = 0; i < str.size(); i++) {
+            if (str[i] >= 'a' && str[i] <= 'z')
+                ptr[i] = str[i] - 32;
+            else
+                ptr[i] = str[i];
+
+            bytes_written++;
+        }
+
+        return bytes_written;
+    }
+
 public:
     dynamic_buffer() : array_{}, array_size_{0}, ptr_{nullptr}, ptr_size_{0}, allocated_size_{0} {}
     dynamic_buffer(const dynamic_buffer &) = delete;
@@ -69,22 +85,12 @@ public:
 
     iovec append(deep::core::string_view name, deep::core::string_view value)
     {
-        char tmp_name[name.size()];
-        for (std::size_t i = 0; i < name.size(); i++) {
-            if (name[i] >= 'a' && name[i] <= 'z')
-                tmp_name[i] = name[i] - 32;
-            else
-                tmp_name[i] = name[i];
-        }
-
         std::size_t index = 0;
-
         std::size_t required_size = name.size() + value.size() + 1;
 
         char *ptr = this->get_pointer(required_size);
 
-        std::memcpy(ptr, tmp_name, name.size());
-        index += name.size();
+        index += this->copy_upper(ptr, name);
 
         std::memcpy(&ptr[index], "=", 1);
         index++;
@@ -100,22 +106,12 @@ public:
 
     iovec append(deep::core::string_view cat, deep::core::string_view name, deep::core::string_view value)
     {
-        char tmp_name[name.size()];
-        for (std::size_t i = 0; i < name.size(); i++) {
-            if (name[i] >= 'a' && name[i] <= 'z')
-                tmp_name[i] = name[i] - 32;
-            else
-                tmp_name[i] = name[i];
-        }
-
         std::size_t index = 0;
-
         std::size_t required_size = cat.size() + name.size() + value.size() + 3;
 
         char *ptr = this->get_pointer(required_size);
 
-        std::memcpy(ptr, tmp_name, name.size());
-        index += name.size();
+        index += this->copy_upper(ptr, name);
 
         std::memcpy(&ptr[index], "=", 1);
         index++;

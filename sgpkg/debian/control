@@ -27,17 +27,6 @@ Description: deep core library
  Esta lib faz parte do modulo 'base' e disponibiliza as funcionalidades
  mais básicas para qualquer software.
 
-Package: libdeep-json0
-Architecture: any
-Multi-Arch: same
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Description: deep json library
- O framework deep é desenvolvido pela SG Sistemas e utilizado
- no desenvolvimento de vários produtos.
- .
- Esta lib faz parte do modulo 'base' e disponibiliza uma API
- para serialização/deserialização no formato JSON.
-
 Package: libdeep-archive0
 Architecture: any
 Multi-Arch: same
@@ -154,7 +143,6 @@ Multi-Arch: same
 Section: non-free/libdevel
 Depends:
  libdeep-core0 (= ${binary:Version}),
- libdeep-json0 (= ${binary:Version}),
  libdeep-archive0 (= ${binary:Version}),
  libdeep-network0 (= ${binary:Version}),
  libdeep-cryptography0 (= ${binary:Version}),
