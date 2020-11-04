@@ -249,7 +249,7 @@ template <typename ...Args, std::size_t... I>
 DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline void format_impl(text_formatter &fmt, std::index_sequence<I...>, Args &&...args)
 {
     int dummy[] = {
-        (format_arg<I>(fmt, std::forward<Args>(args)), 0)...
+        (format_arg<I>(fmt, std::forward<Args>(args)), 0)..., 0
     };
 
     (void) dummy;
