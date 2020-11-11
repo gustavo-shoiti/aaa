@@ -54,12 +54,12 @@ std::string deep_xml_save_text(const deep::xml::text &t)
     std::string tmp = t.get_contents();
 
     /* FIXME: melhorar este codigo */
-    for(auto it = tmp.begin(); it != tmp.end(); ++it) {
-        auto escape_it = xml_escape.find(*it);
-        if(escape_it != xml_escape.end()) {
-            it = tmp.insert(tmp.erase(it), escape_it->second.begin(), escape_it->second.end());
-            std::advance(it, escape_it->second.length() - 1);
-        }
+    auto index = tmp.size();
+    while (index-- > 0) {
+        auto escape_it = xml_escape.find(tmp[index]);
+
+        if (escape_it != xml_escape.end())
+            tmp.replace(index, 1, escape_it->second.c_str(), escape_it->second.length());
     }
 
     return tmp;
