@@ -137,6 +137,17 @@ Description: deep launcher-openssl library
  Esta lib faz parte do modulo 'base' e contém os procedimentos
  para a inicialização correta da lib openssl.
 
+Package: libdeep-posix0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: deep launcher-openssl library
+ O framework deep é desenvolvido pela SG Sistemas e utilizado
+ no desenvolvimento de vários produtos.
+ .
+ Esta lib faz parte do modulo 'base' e disbonibiliza uma API
+ para utilizar os recurso posix.
+
 Package: deep-base-dev
 Architecture: any
 Multi-Arch: same
@@ -153,6 +164,7 @@ Depends:
  libdeep-launcher-curl0 (= ${binary:Version}),
  libdeep-launcher-libxml2-0 (= ${binary:Version}),
  libdeep-launcher-openssl0 (= ${binary:Version}),
+ libdeep-posix0 (= ${binary:Version}),
  libcurl4-openssl-dev,
  libssl-dev,
  libxml2-dev,
