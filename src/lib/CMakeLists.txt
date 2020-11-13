@@ -1,6 +1,7 @@
 if(NOT WIN32)
     add_subdirectory("archive")
     add_subdirectory("log")
+    add_subdirectory("posix")
 endif()
 
 add_subdirectory("core")

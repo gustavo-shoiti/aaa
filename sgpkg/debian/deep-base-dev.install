@@ -8,6 +8,7 @@ opt/sgsistemas/lib/*/libdeep-launcher.so
 opt/sgsistemas/lib/*/libdeep-launcher-curl.so
 opt/sgsistemas/lib/*/libdeep-launcher-libxml2.so
 opt/sgsistemas/lib/*/libdeep-launcher-openssl.so
+opt/sgsistemas/lib/*/libdeep-posix.so
 
 opt/sgsistemas/lib/*/cmake/deep-core/*.cmake
 opt/sgsistemas/lib/*/cmake/deep-archive/*.cmake
@@ -19,6 +20,7 @@ opt/sgsistemas/lib/*/cmake/deep-launcher/*.cmake
 opt/sgsistemas/lib/*/cmake/deep-launcher-curl/*.cmake
 opt/sgsistemas/lib/*/cmake/deep-launcher-libxml2/*.cmake
 opt/sgsistemas/lib/*/cmake/deep-launcher-openssl/*.cmake
+opt/sgsistemas/lib/*/cmake/deep-posix/*.cmake
 
 opt/sgsistemas/include/*/deep/core.h
 opt/sgsistemas/include/*/deep/core.hpp
@@ -38,3 +40,6 @@ opt/sgsistemas/include/*/deep/log/*
 opt/sgsistemas/include/*/deep/launcher.h
 opt/sgsistemas/include/*/deep/launcher.hpp
 opt/sgsistemas/include/*/deep/launcher/*
+opt/sgsistemas/include/*/deep/posix.h
+opt/sgsistemas/include/*/deep/posix.hpp
+opt/sgsistemas/include/*/deep/posix/*
