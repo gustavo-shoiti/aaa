@@ -1,7 +1,8 @@
 include:
   - project: 'gustavo/ci-templates' 
-    ref: '4a321a4d7e39c733aa4369b9411a5120ab90b310'
+    ref: '2ac62ed8ed2a43c8ed0f51be1c7deea5d3d3ff0f'
     file: 'package.yml'
 
 variables:
   GIT_SUBMODULE_STRATEGY: recursive
+  DEEP_PKG_DEPENDENCIES: "debhelper pkg-kde-tools  pkg-config cmake libcurl4-openssl-dev libssl-dev libxml2-dev libarchive-dev libsystemd-dev"
