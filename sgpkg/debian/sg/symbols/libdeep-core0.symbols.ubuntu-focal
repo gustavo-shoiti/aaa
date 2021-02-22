@@ -4,6 +4,7 @@ libdeep-core.so.0 libdeep-core0 #MINVER#
  _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb1EEclEcE5__nul@Base 0.3.3
  _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1ELb0EEclEcE5__nul@Base 0.3.3
  _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1ELb1EEclEcE5__nul@Base 0.3.3
+ _ZN4deep4core11vector_impl23get_new_vector_capacityEm@Base 0.4.0~alpha1
  _ZN4deep4core2v010byte_array2atEm@Base 0.3.3
  _ZN4deep4core2v010byte_array3endEv@Base 0.3.3
  _ZN4deep4core2v010byte_array4backEv@Base 0.3.3
