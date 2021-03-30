@@ -7,6 +7,7 @@
 #include <type_traits>
 #include <iterator>
 #include <cstring>
+#include <string>
 
 #if __cplusplus >= 201703L
 #define CONSTEXPR_AFTER_CXX14 constexpr

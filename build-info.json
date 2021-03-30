@@ -6,7 +6,7 @@
     "main_library": "core",
     "subdirectories": [
         "src",
-        "tests",
+        //"tests",
         { "directory": "third_party", "raw": true }
     ],
     "cpp_version": {

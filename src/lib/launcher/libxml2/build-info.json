@@ -28,6 +28,6 @@
         "library_specification.cpp"
     ],
     "cmake_append": [
-        "target_link_libraries(\"@SGBSYS_TARGET_NAME@\" PUBLIC deep::core deep::launcher LibXml2::LibXml2)"
+        "target_link_libraries(\"@SGBSYS_TARGET_NAME@\" PUBLIC deep::core deep::launcher libxml2)"
     ]
 }

@@ -6,6 +6,7 @@
 #include "deep/core/adjust_integral.hpp"
 
 #include <cstring>
+#include <array>
 
 namespace {
 
@@ -131,7 +132,7 @@ void deep_xml_number_to_hex(unsigned int value, dynamic_buffer &buffer, deep::co
         value >>= 4;
     } while (value > 0);
 
-    buffer.append(it.base(), rs);
+    buffer.append(*it.base(), rs);
 }
 
 template <typename T>
