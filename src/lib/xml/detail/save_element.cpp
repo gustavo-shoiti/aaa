@@ -125,14 +125,14 @@ void deep_xml_number_to_hex(unsigned int value, dynamic_buffer &buffer, deep::co
     std::array<char, 9> array;
     array.fill('\0');
 
-    auto it = array.rbegin() + 1;
+    auto it = array.data() + array.size() - 2;
 
     do {
-        *it++ = hex_digits[value & 0x0F];
+        *it-- = hex_digits[value & 0x0F];
         value >>= 4;
     } while (value > 0);
 
-    buffer.append(it.base(), rs);
+    buffer.append(it + 1, rs);
 }
 
 template <typename T>
