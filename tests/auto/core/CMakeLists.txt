@@ -16,6 +16,8 @@ sgbsys_autotest_add("deep_core" TARGET_VAR _target SOURCES "main.cpp"
 
                                                            "propagate_const/propagate_const.cpp"
 
+                                                           "range/vector.cpp"
+
                                                            "result_status/result_status.cpp"
 
                                                            "string_converter/string_converter.cpp"

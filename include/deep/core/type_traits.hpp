@@ -622,6 +622,38 @@ using copy_cvref_t = typename deep::core::copy_cvref<To, From>::type;
 
 /*** por favor, faça backport dos type_traits antes deste bloco ***/
 
+/* [???]: não está disponível em nenhuma versão c++ */
+/* antes de dar merge, descidir onde isso deve ficar */
+template <typename...>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE type_pack
+{
+};
+
+namespace detail {
+
+template <typename TypePack, typename OptionPack>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE is_available_impl;
+
+template <typename TypePack>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE is_available_impl<TypePack, type_pack<>> : std::false_type
+{
+};
+
+template <typename TypePack, typename FirstOption, typename... AvailableTypes>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE is_available_impl<TypePack, type_pack<FirstOption, AvailableTypes...>> : is_available_impl<TypePack, type_pack<AvailableTypes...>>
+{
+};
+
+template <typename TypePack, typename... AvailableOption>
+struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE is_available_impl<TypePack, type_pack<TypePack, AvailableOption...>> : std::true_type
+{
+};
+
+} /* detail */
+
+template <typename TypePack, typename... AvailableTypes>
+using is_available = detail::is_available_impl<TypePack, AvailableTypes...>;
+
 DEEPBASE_VERSIONNAMESPACE_END
 } /* core */
 } /* deep */

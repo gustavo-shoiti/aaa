@@ -1,10 +1,10 @@
 if(NOT WIN32)
     add_subdirectory("archive")
     add_subdirectory("log")
+    add_subdirectory("posix")
 endif()
 
 add_subdirectory("core")
 add_subdirectory("cryptography")
 add_subdirectory("launcher")
-add_subdirectory("network")
 add_subdirectory("xml")
