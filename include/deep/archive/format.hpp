@@ -11,7 +11,8 @@ enum class DEEPBASE_ARCHIVE_VISIBILITY_ENUM format : int {
     cpio,
     gnutar,
     seven_zip,
-    zip
+    zip,
+    raw
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

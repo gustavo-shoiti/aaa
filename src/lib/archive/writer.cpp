@@ -282,6 +282,10 @@ void deep::archive::writer::set_format(deep::archive::format fmt, deep::core::re
     case deep::archive::format::zip:
         set_format_func = &::archive_write_set_format_zip;
         break;
+
+    case deep::archive::format::raw:
+        set_format_func = &::archive_write_set_format_raw;
+        break;
     }
 
     if(set_format_func == nullptr) {
