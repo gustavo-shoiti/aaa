@@ -745,7 +745,7 @@ protected:
         if (pos + count > this->size_)
             deep::core::show_message_and_exit("deep::core::vector_impl::copy_object_t<T>::do_remove_object(pos, count): 'pos + count' must be less than size", 1);
 
-        base_type::do_copy_memory_block(this->data_ + pos, this->data_ + pos + count, this->size_ - pos - count);
+        std::memmove(this->data_ + pos, this->data_ + pos + count, sizeof(typename base_type::value_type) * (this->size_ - pos - count));
         this->size_ -= count;
     }
 };
