@@ -761,9 +761,7 @@ using remove_object = deep::core::vector_impl::remove_object_t<deep::core::vecto
 template <typename T>
 class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE vector_view
 {
-    static_assert (!std::is_reference<T>::value,                                    "deep::core::vector_view<T &> is not allowed");
-    static_assert (std::is_copy_constructible<T>::value,                            "copy constructor is required");
-    static_assert (std::is_copy_assignable<T>::value ^ std::is_const<T>::value,     "copy assignment is required");
+    static_assert (!std::is_reference<T>::value, "deep::core::vector_view<T &> is not allowed");
 
 public:
     using value_type        = T;
