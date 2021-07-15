@@ -267,9 +267,9 @@ public:
 
 
     template <typename... Args> DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
-    static void do_construct_object(typename base_type::mutable_pointer dst, Args... args) noexcept(std::is_nothrow_constructible<typename base_type::value_type, Args...>::value)
+    static void do_construct_object(typename base_type::mutable_pointer dst, Args &&... args) noexcept(std::is_nothrow_constructible<typename base_type::value_type, Args...>::value)
     {
-        new (dst) typename base_type::value_type(args...);
+        new (dst) typename base_type::value_type(std::forward<Args>(args)...);
     }
 
 };
@@ -930,10 +930,10 @@ public:
     template <typename... Args>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
     std::enable_if_t<std::is_constructible<typename base_type::value_type, Args...>::value, void>
-    emplace(typename base_type::size_type pos, Args... args)
+    emplace(typename base_type::size_type pos, Args &&... args)
     {
         this->private__forward_move(pos, 1);
-        base_type::do_construct_object(this->data_ + pos, args...);
+        base_type::do_construct_object(this->data_ + pos, std::forward<Args>(args)...);
         ++this->size_;
     }
 
@@ -950,17 +950,17 @@ public:
     template <typename... Args>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
     std::enable_if_t<std::is_constructible<typename base_type::value_type, Args...>::value, void>
-    emplace_back(Args... args)
+    emplace_back(Args &&... args)
     {
-        this->emplace(this->size_, args...);
+        this->emplace(this->size_, std::forward<Args>(args)...);
     }
 
     template <typename... Args>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
     std::enable_if_t<std::is_constructible<typename base_type::value_type, Args...>::value, void>
-    emplace_front(Args... args)
+    emplace_front(Args &&... args)
     {
-        this->emplace(0, args...);
+        this->emplace(0, std::forward<Args>(args)...);
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS void append(typename base_type::const_reference value)
