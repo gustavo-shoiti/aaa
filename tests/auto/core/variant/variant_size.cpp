@@ -18,7 +18,7 @@ const std::size_t deep_test::variant_size_test_helper<V, S>::size = S;
 template <typename T>
 class VariantSizeTest : public ::testing::Test {};
 
-TYPED_TEST_CASE_P(VariantSizeTest);
+TYPED_TEST_SUITE_P(VariantSizeTest);
 
 TYPED_TEST_P(VariantSizeTest, ReturnsCorrectValuesForAllSpecializations) {
     EXPECT_EQ(TypeParam::size, deep::core::variant_size<typename TypeParam::type>::value);
@@ -29,11 +29,11 @@ TYPED_TEST_P(VariantSizeTest, ReturnsCorrectValuesForAllSpecializations) {
     EXPECT_TRUE((std::is_base_of<std::integral_constant<std::size_t, TypeParam::size>, deep::core::variant_size<typename TypeParam::type>>::value));
 }
 
-REGISTER_TYPED_TEST_CASE_P(VariantSizeTest, ReturnsCorrectValuesForAllSpecializations);
+REGISTER_TYPED_TEST_SUITE_P(VariantSizeTest, ReturnsCorrectValuesForAllSpecializations);
 
 using TestTypes = ::testing::Types<
                       deep_test::variant_size_test_helper<deep::core::variant<void *>, 1>,
                       deep_test::variant_size_test_helper<deep::core::variant<long, long, void *, double>, 4>
                   >;
 
-INSTANTIATE_TYPED_TEST_CASE_P(VSTPrefix, VariantSizeTest, TestTypes);
+INSTANTIATE_TYPED_TEST_SUITE_P(VSTPrefix, VariantSizeTest, TestTypes);

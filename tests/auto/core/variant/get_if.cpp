@@ -3,20 +3,20 @@
 #include "gtest/gtest.h"
 
 TEST(VariantTest, GetIfHasCorrectExceptionSpecification) {
-    deep::core::variant<int, const long> *p;
-    const deep::core::variant<int, const long> *cp;
+    using VPtr = deep::core::variant<int, const long> *;
+    using CVPtr = const deep::core::variant<int, const long> *;
 
     // index
-    EXPECT_TRUE(noexcept(deep::core::get_if<0>(p)));
-    EXPECT_TRUE(noexcept(deep::core::get_if<1>(p)));
-    EXPECT_TRUE(noexcept(deep::core::get_if<0>(cp)));
-    EXPECT_TRUE(noexcept(deep::core::get_if<1>(cp)));
+    EXPECT_TRUE(noexcept(deep::core::get_if<0>(std::declval<VPtr>())));
+    EXPECT_TRUE(noexcept(deep::core::get_if<1>(std::declval<VPtr>())));
+    EXPECT_TRUE(noexcept(deep::core::get_if<0>(std::declval<CVPtr>())));
+    EXPECT_TRUE(noexcept(deep::core::get_if<1>(std::declval<CVPtr>())));
 
     // type
-    EXPECT_TRUE(noexcept(deep::core::get_if<int>(p)));
-    EXPECT_TRUE(noexcept(deep::core::get_if<const long>(p)));
-    EXPECT_TRUE(noexcept(deep::core::get_if<int>(cp)));
-    EXPECT_TRUE(noexcept(deep::core::get_if<const long>(cp)));
+    EXPECT_TRUE(noexcept(deep::core::get_if<int>(std::declval<VPtr>())));
+    EXPECT_TRUE(noexcept(deep::core::get_if<const long>(std::declval<VPtr>())));
+    EXPECT_TRUE(noexcept(deep::core::get_if<int>(std::declval<CVPtr>())));
+    EXPECT_TRUE(noexcept(deep::core::get_if<const long>(std::declval<CVPtr>())));
 }
 
 TEST(VariantTest, GetIfHasTheCorrectReturnType) {
