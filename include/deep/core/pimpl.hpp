@@ -44,6 +44,26 @@ struct is_default_pimpl_storage_impl<deep::core::pimpl::storage<T>> : std::true_
 template <typename T>
 struct is_default_pimpl_storage : deep::core::pimpl::detail::is_default_pimpl_storage_impl<std::remove_cv_t<T>> {};
 
+template <typename PublicType, typename Allocator>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE allocator_traits_common
+{
+protected:
+    using public_type    = PublicType;
+    using allocator_type = Allocator;
+
+public:
+    template <typename... Args>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static decltype(auto) make(Args &&... a) noexcept(noexcept(allocator_traits_common::allocator_type::make(std::forward<Args>(a)...)))
+    {
+        static_assert(std::is_same<
+                          allocator_traits_common::public_type,
+                          deep::core::remove_cvref_t<decltype(allocator_traits_common::allocator_type::make(std::forward<Args>(a)...))>
+                      >::value, "The 'make' function shall return an object of the \"public type\"");
+
+        return allocator_traits_common::allocator_type::make(std::forward<Args>(a)...);
+    }
+};
+
 template <
     typename PublicType,
     typename Allocator,
@@ -53,12 +73,13 @@ template <
 
 template <typename PublicType, typename Allocator>
 class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE allocator_traits<PublicType, Allocator, true, true>
+    : public deep::core::pimpl::detail::allocator_traits_common<PublicType, Allocator>
 {
-
-    using public_type        = PublicType;
-    using private_type       = typename Allocator::private_type;
-    using allocator_type     = Allocator;
-    using storage_type       = deep::core::detected_t<deep::core::pimpl::detail::has_get_storage_member_function_t, Allocator, PublicType *>;
+    using base_type      = deep::core::pimpl::detail::allocator_traits_common<PublicType, Allocator>;
+    using public_type    = typename base_type::public_type;
+    using allocator_type = typename base_type::allocator_type;
+    using private_type   = typename Allocator::private_type;
+    using storage_type   = deep::core::detected_t<deep::core::pimpl::detail::has_get_storage_member_function_t, Allocator, PublicType *>;
 
     static_assert(deep::core::pimpl::detail::is_default_pimpl_storage<
                       std::remove_reference_t<allocator_traits::storage_type>
@@ -99,9 +120,11 @@ public:
 
 template <typename PublicType, typename Allocator>
 class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE allocator_traits<PublicType, Allocator, false, false>
+    : public deep::core::pimpl::detail::allocator_traits_common<PublicType, Allocator>
 {
-    using public_type = PublicType;
-    using allocator_type = Allocator;
+    using base_type      = deep::core::pimpl::detail::allocator_traits_common<PublicType, Allocator>;
+    using public_type    = typename base_type::public_type;
+    using allocator_type = typename base_type::allocator_type;
 
 public:
     template <typename... Args>
@@ -163,6 +186,16 @@ template <
 > DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline decltype(auto) get(const PublicType *p) noexcept(noexcept(AllocatorTraits::get(p)))
 {
     return AllocatorTraits::get(p);
+}
+
+template <
+    typename PublicType,
+    typename... Args,
+    typename Allocator = typename PublicType::pimpl_allocator_type,
+    typename AllocatorTraits = deep::core::pimpl::detail::allocator_traits<PublicType, Allocator>
+> DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline decltype(auto) make(Args &&... a) noexcept(noexcept(AllocatorTraits::make(std::forward<Args>(a)...)))
+{
+    return AllocatorTraits::make(std::forward<Args>(a)...);
 }
 
 } /* pimpl */
