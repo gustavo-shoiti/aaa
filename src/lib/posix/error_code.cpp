@@ -1,6 +1,7 @@
 #include "deep/posix/error_code.hpp"
 #include "deep/core/vector.hpp"
 
+#include <cerrno>
 #include <cstring>
 
 namespace {

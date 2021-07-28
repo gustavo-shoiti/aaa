@@ -364,3 +364,9 @@ TEST(ContainerVector, ReferenceType)
 
     ASSERT_TRUE(executed);
 }
+
+TEST(ContainerVector, CopyEmptyVector)
+{
+    deep::core::vector<int> empty_vector;
+    deep::core::vector<int> another_empty_vector(empty_vector);
+}

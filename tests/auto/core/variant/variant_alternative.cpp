@@ -16,7 +16,7 @@ struct variant_alternative_test_helper {
 template <typename T>
 class VariantAlternativeTest : public ::testing::Test {};
 
-TYPED_TEST_CASE_P(VariantAlternativeTest);
+TYPED_TEST_SUITE_P(VariantAlternativeTest);
 
 TYPED_TEST_P(VariantAlternativeTest, DetectsTheCorrectAlternative) {
     using variant_type = typename TypeParam::variant_type;
@@ -33,7 +33,7 @@ TYPED_TEST_P(VariantAlternativeTest, DetectsTheCorrectAlternative) {
     EXPECT_TRUE((std::is_same<deep::core::variant_alternative_t<TypeParam::index, const volatile variant_type>, const volatile expected_type>::value));
 }
 
-REGISTER_TYPED_TEST_CASE_P(VariantAlternativeTest, DetectsTheCorrectAlternative);
+REGISTER_TYPED_TEST_SUITE_P(VariantAlternativeTest, DetectsTheCorrectAlternative);
 
 using TestTypes = ::testing::Types<
                       deep_test::variant_alternative_test_helper<deep::core::variant<int, void *, const void *, double>, 0, int>,
@@ -42,4 +42,4 @@ using TestTypes = ::testing::Types<
                       deep_test::variant_alternative_test_helper<deep::core::variant<int, void *, const void *, double>, 3, double>
                   >;
 
-INSTANTIATE_TYPED_TEST_CASE_P(VATPrefix, VariantAlternativeTest, TestTypes);
+INSTANTIATE_TYPED_TEST_SUITE_P(VATPrefix, VariantAlternativeTest, TestTypes);

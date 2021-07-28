@@ -5,6 +5,7 @@
 #include "deep/core/show_message_and_exit.hpp"
 #include "deep/core/adjust_integral.hpp"
 
+#include <array>
 #include <cstring>
 
 namespace {

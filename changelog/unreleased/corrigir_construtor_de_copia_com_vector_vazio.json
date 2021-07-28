@@ -1,0 +1,5 @@
+{
+    "message": "Corrigido bug no construtor de c\u00f3pia da deep::core::vector quando recebe um objeto sem elementos",
+    "tasks": [],
+    "type": 1
+}
