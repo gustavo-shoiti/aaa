@@ -267,9 +267,9 @@ public:
 
 
     template <typename... Args> DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
-    static void do_construct_object(typename base_type::mutable_pointer dst, Args... args) noexcept(std::is_nothrow_constructible<typename base_type::value_type, Args...>::value)
+    static void do_construct_object(typename base_type::mutable_pointer dst, Args &&... args) noexcept(std::is_nothrow_constructible<typename base_type::value_type, Args...>::value)
     {
-        new (dst) typename base_type::value_type(args...);
+        new (dst) typename base_type::value_type(std::forward<Args>(args)...);
     }
 
 };
@@ -532,6 +532,9 @@ protected:
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS void do_copy_construct(const copy_constructor_t &other) noexcept(deep::core::vector_impl::is_nothrow_memcpy())
     {
+        if (other.size_ == 0)
+            return;
+
         this->data_ = base_type::allocate(other.size_);
         if (this->data_ == nullptr)
             deep::core::show_message_and_exit("deep::core::vector_impl::copy_constructor_t<trivially_available, T>::do_copy_construct(): Não foi possível alocar um bloco com o tamanho a ser copiado", 1);
@@ -758,9 +761,7 @@ using remove_object = deep::core::vector_impl::remove_object_t<deep::core::vecto
 template <typename T>
 class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE vector_view
 {
-    static_assert (!std::is_reference<T>::value,                                    "deep::core::vector_view<T &> is not allowed");
-    static_assert (std::is_copy_constructible<T>::value,                            "copy constructor is required");
-    static_assert (std::is_copy_assignable<T>::value ^ std::is_const<T>::value,     "copy assignment is required");
+    static_assert (!std::is_reference<T>::value, "deep::core::vector_view<T &> is not allowed");
 
 public:
     using value_type        = T;
@@ -927,10 +928,10 @@ public:
     template <typename... Args>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
     std::enable_if_t<std::is_constructible<typename base_type::value_type, Args...>::value, void>
-    emplace(typename base_type::size_type pos, Args... args)
+    emplace(typename base_type::size_type pos, Args &&... args)
     {
         this->private__forward_move(pos, 1);
-        base_type::do_construct_object(this->data_ + pos, args...);
+        base_type::do_construct_object(this->data_ + pos, std::forward<Args>(args)...);
         ++this->size_;
     }
 
@@ -947,17 +948,17 @@ public:
     template <typename... Args>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
     std::enable_if_t<std::is_constructible<typename base_type::value_type, Args...>::value, void>
-    emplace_back(Args... args)
+    emplace_back(Args &&... args)
     {
-        this->emplace(this->size_, args...);
+        this->emplace(this->size_, std::forward<Args>(args)...);
     }
 
     template <typename... Args>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE
     std::enable_if_t<std::is_constructible<typename base_type::value_type, Args...>::value, void>
-    emplace_front(Args... args)
+    emplace_front(Args &&... args)
     {
-        this->emplace(0, args...);
+        this->emplace(0, std::forward<Args>(args)...);
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS void append(typename base_type::const_reference value)
