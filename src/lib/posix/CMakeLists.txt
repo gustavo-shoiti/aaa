@@ -2,6 +2,7 @@ include(sgbsys-library)
 
 set(DEEP_POSIX_HEADERS "config.h"
                        "descriptor.hpp"
+                       "descriptor_p.hpp"
                        "error_code.hpp")
 
 set(DEEP_POSIX_SOURCES "descriptor.cpp"
