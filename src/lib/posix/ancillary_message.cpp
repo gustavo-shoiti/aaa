@@ -237,7 +237,7 @@ const unsigned char * deep::posix::control_message::get_data() const
         return nullptr;
     }
 
-    return CMSG_DATA(d);
+    return CMSG_DATA(d.get());
 }
 
 std::size_t deep::posix::control_message::get_data_size()
@@ -382,7 +382,33 @@ deep::core::expected<deep::posix::control_message, deep::core::error> deep::posi
     auto &message_d = deep::core::pimpl::get(&message);
     message_d = CMSG_FIRSTHDR(msg);
 
+    /*
+    * Autor: Raphael Gozzo
+    *
+    * Existia um bug [3] que foi corrigido na definição do C++ relacionado à possibilidade de mover o valor de retorno
+    * automaticamente. O GCC tentou implementar [4][5] uma correção para o bug do C++ na versão 5.1.0, porém, a
+    * implementação possuía um bug [6] que foi corrigido posteriormente [7] na versão 8.1.0.
+    *
+    * Como consequência disso não é possível retornar um objeto do tipo 'deep::posix::control_message' daqui no GCC < 8.1.0 sem
+    * utilizar o 'std::move()'.
+    *
+    * O problema em sempre retornar utilizando 'std::move()' aqui é que na versão 9.1.0 do GCC [1] foi implementado [2]
+    * o warning 'redundant-move' que está sendo emitido em casos que não deveria (este é um deles), então, para manter
+    * compatibilidade com várias versões do GCC o 'std::move()' será utilizando somente nas versões anteriores à 8.1.0.
+    *
+    * [1] -> https://gcc.gnu.org/gcc-9/changes.html
+    * [2] -> https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=b5be6d0c166ff1fd3cf90eb846fa24453ee0fc10
+    * [3] -> https://wg21.cmeerw.net/cwg/issue1579
+    * [4] -> https://gcc.gnu.org/bugzilla/show_bug.cgi?id=58051
+    * [5] -> https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=fb682f9458c6cf421e11380f5d8b97393feb0bc0
+    * [6] -> https://gcc.gnu.org/bugzilla/show_bug.cgi?id=80452
+    * [7] -> https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=4ce8c5dea53d80736b9c0ba6faa7430ed65ed365
+    */
+#if defined(DEEP_COMPILER_GCC) && DEEP_COMPILER_VERSION < DEEP_COMPILER_MAKEVERSION(8, 1, 0)
+    return std::move(message);
+#else
     return message;
+#endif
 }
 
 deep::core::expected<deep::posix::control_message, deep::core::error> deep::posix::ancillary_message::get_next_control_message(control_message &message)
@@ -399,7 +425,33 @@ deep::core::expected<deep::posix::control_message, deep::core::error> deep::posi
     auto &next_message_d = deep::core::pimpl::get(&next_message);
     next_message_d = CMSG_NXTHDR(msg, message_d);
 
+    /*
+    * Autor: Raphael Gozzo
+    *
+    * Existia um bug [3] que foi corrigido na definição do C++ relacionado à possibilidade de mover o valor de retorno
+    * automaticamente. O GCC tentou implementar [4][5] uma correção para o bug do C++ na versão 5.1.0, porém, a
+    * implementação possuía um bug [6] que foi corrigido posteriormente [7] na versão 8.1.0.
+    *
+    * Como consequência disso não é possível retornar um objeto do tipo 'deep::posix::control_message' daqui no GCC < 8.1.0 sem
+    * utilizar o 'std::move()'.
+    *
+    * O problema em sempre retornar utilizando 'std::move()' aqui é que na versão 9.1.0 do GCC [1] foi implementado [2]
+    * o warning 'redundant-move' que está sendo emitido em casos que não deveria (este é um deles), então, para manter
+    * compatibilidade com várias versões do GCC o 'std::move()' será utilizando somente nas versões anteriores à 8.1.0.
+    *
+    * [1] -> https://gcc.gnu.org/gcc-9/changes.html
+    * [2] -> https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=b5be6d0c166ff1fd3cf90eb846fa24453ee0fc10
+    * [3] -> https://wg21.cmeerw.net/cwg/issue1579
+    * [4] -> https://gcc.gnu.org/bugzilla/show_bug.cgi?id=58051
+    * [5] -> https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=fb682f9458c6cf421e11380f5d8b97393feb0bc0
+    * [6] -> https://gcc.gnu.org/bugzilla/show_bug.cgi?id=80452
+    * [7] -> https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=4ce8c5dea53d80736b9c0ba6faa7430ed65ed365
+    */
+#if defined(DEEP_COMPILER_GCC) && DEEP_COMPILER_VERSION < DEEP_COMPILER_MAKEVERSION(8, 1, 0)
+    return std::move(next_message);
+#else
     return next_message;
+#endif
 }
 
 deep::core::vector<deep::posix::control_message> deep::posix::ancillary_message::get_control_messages()
