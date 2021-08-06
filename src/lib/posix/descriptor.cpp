@@ -7,10 +7,24 @@
 #include <cstring>
 
 #include <sys/socket.h>
+#include <sys/un.h>
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <unistd.h>
 #include <fcntl.h>
+
+struct DEEPBASE_POSIX_VISIBILITY_HIDDEN deep::posix::unix_socket_address::pimpl_allocator_type
+{
+    using private_type = deep::core::propagate_const<::sockaddr_un *>;
+
+    static auto &get_storage(deep::posix::unix_socket_address *i) noexcept {
+        return i->impl_;
+    }
+
+    static const auto &get_storage(const deep::posix::unix_socket_address *i) noexcept {
+        return i->impl_;
+    }
+};
 
 struct DEEPBASE_POSIX_VISIBILITY_HIDDEN deep::posix::ipv4_socket_address::pimpl_allocator_type
 {
@@ -30,26 +44,38 @@ namespace {
 struct socket_address_data
 {
     enum type {
-        v4,
-        v6
+        local, // unix
+        ipv4,
+        ipv6
     };
 
     socket_address_data(const deep::posix::socket_address::ipv4_type &ipv4)
-        : type_(type::v4)
+        : type_(type::ipv4)
     {
         auto &d_ipv4 = deep::core::pimpl::get(&ipv4);
         std::memcpy(&this->addr_v4, d_ipv4.get(), sizeof(deep::posix::socket_address::ipv4_type::pimpl_allocator_type::private_type::element_type));
+    }
+
+    socket_address_data(const deep::posix::socket_address::unix_type &local)
+        : type_(type::local)
+    {
+        auto &d_unix = deep::core::pimpl::get(&local);
+        std::memcpy(&this->addr_unix, d_unix.get(), sizeof(deep::posix::socket_address::unix_type::pimpl_allocator_type::private_type::element_type));
     }
 
     socket_address_data(const socket_address_data &other)
         : type_(other.type_)
     {
         switch(this->type_) {
-        case type::v4:
+        case type::local:
+            this->addr_unix = other.addr_unix;
+            break;
+
+        case type::ipv4:
             this->addr_v4 = other.addr_v4;
             break;
 
-        case type::v6:
+        case type::ipv6:
             this->addr_v6 = other.addr_v6;
             break;
         }
@@ -58,10 +84,13 @@ struct socket_address_data
     ::sockaddr * get_sock_addr_pointer()
     {
         switch (this->type_) {
-        case type::v4:
+        case type::local:
+            return reinterpret_cast<::sockaddr *>(&this->addr_unix);
+
+        case type::ipv4:
             return reinterpret_cast<::sockaddr *>(&this->addr_v4);
 
-        case type::v6:
+        case type::ipv6:
             return reinterpret_cast<::sockaddr *>(&this->addr_v6);
         }
 
@@ -71,10 +100,13 @@ struct socket_address_data
     const ::sockaddr * get_sock_addr_pointer() const
     {
         switch (this->type_) {
-        case type::v4:
+        case type::local:
+            return reinterpret_cast<const ::sockaddr *>(&this->addr_unix);
+
+        case type::ipv4:
             return reinterpret_cast<const ::sockaddr *>(&this->addr_v4);
 
-        case type::v6:
+        case type::ipv6:
             return reinterpret_cast<const ::sockaddr *>(&this->addr_v6);
         }
 
@@ -84,10 +116,13 @@ struct socket_address_data
     ::socklen_t get_addr_size() const
     {
         switch (this->type_) {
-        case type::v4:
+        case type::local:
+            return sizeof(this->addr_unix);
+
+        case type::ipv4:
             return sizeof(this->addr_v4);
 
-        case type::v6:
+        case type::ipv6:
             return sizeof(this->addr_v6);
         }
 
@@ -96,6 +131,7 @@ struct socket_address_data
 
     type type_;
     union {
+        ::sockaddr_un addr_unix;
         ::sockaddr_in addr_v4;
         ::sockaddr_in6 addr_v6;
     };
@@ -155,6 +191,66 @@ deep::posix::descriptor &deep::posix::descriptor::operator=(descriptor &&other) 
 deep::posix::descriptor::value_type deep::posix::descriptor::get_value() const
 {
     return deep::core::pimpl::get(this);
+}
+
+deep::posix::unix_socket_address::unix_socket_address()
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+}
+
+deep::posix::unix_socket_address::unix_socket_address(address_type addr)
+    : unix_socket_address()
+{
+    auto &d = deep::core::pimpl::get(this);
+    d = new ::sockaddr_un;
+
+    d->sun_family = AF_UNIX;
+    std::size_t size = std::min(addr.size(), sizeof(d->sun_path) / sizeof(char) - 1);
+    std::memcpy(d->sun_path, addr.data(), size);
+    d->sun_path[size] = '\0';
+}
+
+deep::posix::unix_socket_address::unix_socket_address(unix_socket_address &&other) noexcept
+    : unix_socket_address()
+{
+    this->swap(other);
+}
+
+deep::posix::unix_socket_address::unix_socket_address(const unix_socket_address &other)
+    : unix_socket_address()
+{
+    auto &d = deep::core::pimpl::get(this);
+    d = new ::sockaddr_un;
+
+    auto &d_other = deep::core::pimpl::get(&other);
+
+    std::memcpy(d.get(), d_other.get(), sizeof(pimpl_allocator_type::private_type::element_type));
+}
+
+deep::posix::unix_socket_address::~unix_socket_address()
+{
+    auto &d = deep::core::pimpl::get(this);
+    if (d != nullptr) {
+        delete d.get();
+        d = nullptr;
+    }
+
+    deep::core::pimpl::destruct_on(this);
+}
+
+deep::posix::unix_socket_address::address_type deep::posix::unix_socket_address::get_address() const
+{
+    auto &d = deep::core::pimpl::get(this);
+    if (d == nullptr)
+        return {};
+
+    return std::string(d->sun_path);
+}
+
+void deep::posix::unix_socket_address::swap(unix_socket_address &other) noexcept
+{
+    using std::swap;
+    swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
 }
 
 deep::posix::ipv4_socket_address::ipv4_socket_address()
@@ -228,6 +324,11 @@ void deep::posix::ipv4_socket_address::swap(ipv4_socket_address &other) noexcept
 deep::posix::socket_address::socket_address(const ipv4_type &ipv4)
 {
     deep::core::pimpl::construct_on(this, new socket_address_data(ipv4));
+}
+
+deep::posix::socket_address::socket_address(const unix_type &local)
+{
+    deep::core::pimpl::construct_on(this, new socket_address_data(local));
 }
 
 deep::posix::socket_address::socket_address(socket_address &&other) noexcept

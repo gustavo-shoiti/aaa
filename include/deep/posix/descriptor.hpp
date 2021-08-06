@@ -37,6 +37,28 @@ private:
     deep::core::pimpl::storage<descriptor> impl_;
 };
 
+class DEEPBASE_POSIX_VISIBILITY_CLASS unix_socket_address
+{
+public:
+    struct pimpl_allocator_type;
+
+    using address_type  = std::string;
+
+    unix_socket_address(address_type addr);
+    unix_socket_address(unix_socket_address &&) noexcept;
+    unix_socket_address(const unix_socket_address &);
+    ~unix_socket_address();
+
+    address_type get_address() const;
+
+    void swap(unix_socket_address &other) noexcept;
+
+private:
+    unix_socket_address();
+
+    deep::core::pimpl::storage<unix_socket_address> impl_;
+};
+
 class DEEPBASE_POSIX_VISIBILITY_CLASS ipv4_socket_address
 {
 public:
@@ -69,8 +91,10 @@ public:
     struct pimpl_allocator_type;
 
     using ipv4_type = ipv4_socket_address;
+    using unix_type = unix_socket_address;
 
     socket_address(const ipv4_type &ipv4);
+    socket_address(const unix_type &local);
     socket_address(socket_address &&) noexcept;
     socket_address(const socket_address &);
     ~socket_address();
