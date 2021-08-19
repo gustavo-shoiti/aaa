@@ -586,13 +586,13 @@ public:
 
     template <typename U, std::enable_if_t<converting_move_assignment_properties<U>::is_enabled(), int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE optional &operator=(optional<U> &&other) {
-        this->assign_from_other(std::move(other));
+        this->assign_from_other(std::move(other).as_base_impl());
         return *this;
     }
 
     template <typename U, std::enable_if_t<converting_copy_assignment_properties<U>::is_enabled(), int> = 0>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE optional &operator=(const optional<U> &other) {
-        this->assign_from_other(other);
+        this->assign_from_other(other.as_base_impl());
         return *this;
     }
 
