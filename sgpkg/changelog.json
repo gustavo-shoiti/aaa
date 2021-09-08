@@ -2,6 +2,13 @@
     "source-package-name": "deep-base-src",
     "releases": [
         {
+            "version": "1.0.2",
+            "date": 1631110178,
+            "changes": [
+                "Corrigido bug no construtor de c\u00f3pia da deep::core::vector quando recebe um objeto sem elementos"
+            ]
+        },
+        {
             "version": "1.0.1",
             "date": 1625244120,
             "changes": [
