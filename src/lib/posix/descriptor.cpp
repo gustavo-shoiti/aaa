@@ -388,6 +388,28 @@ deep::core::expected<ssize_t, deep::posix::error_code> deep::posix::read(const d
     return received;
 }
 
+deep::core::expected<ssize_t, deep::posix::error_code> deep::posix::pwrite(const descriptor &descriptor, const void * data, std::size_t size, ::off_t offset)
+{
+    auto d = deep::core::pimpl::get(&descriptor);
+
+    ::ssize_t written = ::pwrite(d, data, size, offset);
+    if (-1 == written)
+        return deep::core::make_unexpected(deep::posix::get_current_error_code());
+
+    return written;
+}
+
+deep::core::expected<ssize_t, deep::posix::error_code> deep::posix::pread(const descriptor &descriptor, void * data, std::size_t size, ::off_t offset)
+{
+    auto d = deep::core::pimpl::get(&descriptor);
+
+    ::ssize_t read = ::pread(d, data, size, offset);
+    if (-1 == read)
+        return deep::core::make_unexpected(deep::posix::get_current_error_code());
+
+    return read;
+}
+
 deep::core::expected<void, deep::posix::error_code> deep::posix::shutdown(const descriptor &descriptor, shutdown_flag flag)
 {
     auto d = deep::core::pimpl::get(&descriptor);
