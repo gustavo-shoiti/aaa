@@ -42,4 +42,5 @@ sgbsys_autotest_add("deep_core" TARGET_VAR _target SOURCES "main.cpp"
                                                            "variant/variant_size.cpp")
 
 target_link_libraries("${_target}" deep::core)
+sgbsys_warning_set_property("${_target}" CHECK GCC_NAME "deprecated-copy" PROPERTY TREAT_AS_WARNING)
 sgbsys_warning_set_property("${_target}" CHECK GCC_NAME "gnu-zero-variadic-macro-arguments" PROPERTY TREAT_AS_WARNING)
