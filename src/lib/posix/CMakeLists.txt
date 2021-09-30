@@ -3,6 +3,7 @@ include(sgbsys-library)
 set(DEEP_POSIX_HEADERS "allocation.hpp"
                        "config.h"
                        "descriptor.hpp"
+                       "directory.hpp"
                        "error_code.hpp"
                        "open.hpp")
 
@@ -11,6 +12,7 @@ set(DEEP_POSIX_PRIVATE_HEADERS "descriptor_p.hpp"
 
 set(DEEP_POSIX_SOURCES "allocation.cpp"
                        "descriptor.cpp"
+                       "directory.cpp"
                        "error_code.cpp"
                        "open_p.cpp")
 
