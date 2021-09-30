@@ -1,10 +1,12 @@
 include(sgbsys-library)
 
-set(DEEP_POSIX_HEADERS "config.h"
+set(DEEP_POSIX_HEADERS "allocation.hpp"
+                       "config.h"
                        "descriptor.hpp"
                        "error_code.hpp")
 
-set(DEEP_POSIX_SOURCES "descriptor.cpp"
+set(DEEP_POSIX_SOURCES "allocation.cpp"
+                       "descriptor.cpp"
                        "error_code.cpp")
 
 sgbsys_library_add("posix" SHARED TARGET_VAR _target HEADERS ${DEEP_POSIX_HEADERS} SOURCES ${DEEP_POSIX_SOURCES})
