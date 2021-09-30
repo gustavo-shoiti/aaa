@@ -108,6 +108,8 @@ DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<int, deep::posix::error_
 DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<void, deep::posix::error_code> set_descriptor_flags(const descriptor &descriptor, int flags); //fcntl with set
 DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<int, deep::posix::error_code> get_status_flags(const descriptor &d); // fcntl with get
 DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<void, deep::posix::error_code> set_status_flags(const descriptor &descriptor, int flags); //fcntl with set
+DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<void, deep::posix::error_code> truncate(const char * path, std::size_t size);
+DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<void, deep::posix::error_code> ftruncate(const descriptor &descriptor, std::size_t size);
 
 
 DEEPBASE_VERSIONNAMESPACE_END

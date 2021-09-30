@@ -518,3 +518,23 @@ deep::core::expected<void, deep::posix::error_code> deep::posix::set_status_flag
 
 // end TODO
 
+deep::core::expected<void, deep::posix::error_code> deep::posix::truncate(const char * path, std::size_t size)
+{
+    int ret = ::truncate(path, size);
+    if (-1 == ret)
+        return deep::core::make_unexpected(deep::posix::get_current_error_code());
+
+    return {};
+}
+
+deep::core::expected<void, deep::posix::error_code> deep::posix::ftruncate(const descriptor &descriptor, std::size_t size)
+{
+    const auto &d = deep::core::pimpl::get(&descriptor);
+
+    int ret = ::ftruncate(d, size);
+    if (-1 == ret)
+        return deep::core::make_unexpected(deep::posix::get_current_error_code());
+
+    return {};
+}
+
