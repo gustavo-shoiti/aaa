@@ -2,8 +2,9 @@
 #define DEEP_POSIX_DESCRIPTOR_HPP_INCLUDED
 
 #include "deep/posix/error_code.hpp"
-#include "deep/core/pimpl.hpp"
+#include "deep/posix/open.hpp"
 
+#include "deep/core/pimpl.hpp"
 #include "deep/core/expected.hpp"
 
 namespace deep {
@@ -85,6 +86,9 @@ private:
 
 DEEPBASE_POSIX_VISIBILITY_FUNCTION bool is_null(const descriptor &descriptor);
 
+DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<descriptor, deep::posix::error_code> open(const char * pathname, deep::core::flags<deep::posix::open_flag> flags);
+DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<descriptor, deep::posix::error_code> open(const char * pathname, deep::core::flags<deep::posix::open_flag> flags, deep::core::flags<deep::posix::open_mode> mode);
+DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<descriptor, deep::posix::error_code> create(const char * pathname, deep::core::flags<deep::posix::open_mode> mode);
 DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<descriptor, deep::posix::error_code> create_socket(int domain, int family, int protocol);
 DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<void, deep::posix::error_code> bind(const descriptor &descriptor, const socket_address &addr);
 DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<void, deep::posix::error_code> listen(const descriptor &descriptor, int backlog);

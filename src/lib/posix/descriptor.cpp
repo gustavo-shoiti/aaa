@@ -1,6 +1,8 @@
 #include "deep/posix/descriptor.hpp"
 #include "deep/posix/descriptor_p.hpp"
 
+#include "deep/posix/open_p.hpp"
+
 #include "deep/core/propagate_const.hpp"
 #include "deep/core/variant.hpp"
 
@@ -274,6 +276,33 @@ void deep::posix::socket_address::swap(socket_address &other) noexcept
 bool deep::posix::is_null(const descriptor &descriptor)
 {
     return invalid_descriptor_value == deep::core::pimpl::get(&descriptor);
+}
+
+deep::core::expected<deep::posix::descriptor, deep::posix::error_code> deep::posix::open(const char * pathname, deep::core::flags<deep::posix::open_flag> flags)
+{
+    int value = ::open(pathname, deep::posix::detail::get_integer_posix_open_flags(flags));
+    if (invalid_descriptor_value == value)
+        return deep::core::make_unexpected(deep::posix::get_current_error_code());
+
+    return descriptor{value};
+}
+
+deep::core::expected<deep::posix::descriptor, deep::posix::error_code> deep::posix::open(const char * pathname, deep::core::flags<deep::posix::open_flag> flags, deep::core::flags<deep::posix::open_mode> mode)
+{
+    int value = ::open(pathname, deep::posix::detail::get_integer_posix_open_flags(flags), deep::posix::detail::get_integer_posix_mode(mode));
+    if (invalid_descriptor_value == value)
+        return deep::core::make_unexpected(deep::posix::get_current_error_code());
+
+    return descriptor{value};
+}
+
+deep::core::expected<deep::posix::descriptor, deep::posix::error_code> deep::posix::create(const char * pathname, deep::core::flags<deep::posix::open_mode> mode)
+{
+    int value = ::creat(pathname, deep::posix::detail::get_integer_posix_mode(mode));
+    if (invalid_descriptor_value == value)
+        return deep::core::make_unexpected(deep::posix::get_current_error_code());
+
+    return descriptor{value};
 }
 
 deep::core::expected<deep::posix::descriptor, deep::posix::error_code> deep::posix::create_socket(int domain, int family, int protocol)
