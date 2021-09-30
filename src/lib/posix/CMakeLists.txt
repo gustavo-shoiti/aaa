@@ -6,18 +6,28 @@ set(DEEP_POSIX_HEADERS "allocation.hpp"
                        "descriptor.hpp"
                        "directory.hpp"
                        "error_code.hpp"
+                       "group.hpp"
                        "memory_map.hpp"
-                       "open.hpp")
+                       "open.hpp"
+                       "remove.hpp"
+                       "stat.hpp"
+                       "user.hpp")
 
 set(DEEP_POSIX_PRIVATE_HEADERS "descriptor_p.hpp"
-                               "open_p.hpp")
+                               "group_p.hpp"
+                               "open_p.hpp"
+                               "user_p.hpp")
 
 set(DEEP_POSIX_SOURCES "allocation.cpp"
                        "descriptor.cpp"
                        "directory.cpp"
                        "error_code.cpp"
+                       "group.cpp"
                        "memory_map.cpp"
-                       "open_p.cpp")
+                       "open_p.cpp"
+                       "remove.cpp"
+                       "stat.cpp"
+                       "user.cpp")
 
 sgbsys_library_add("posix" SHARED TARGET_VAR _target HEADERS ${DEEP_POSIX_HEADERS}
                                                      PRIVATE_HEADERS ${DEEP_POSIX_PRIVATE_HEADERS}
