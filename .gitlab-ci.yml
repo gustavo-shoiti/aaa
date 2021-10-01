@@ -26,7 +26,7 @@ stages:
 
 .upload-packages-base: &upload-packages-base
   extends: .linux-package-generation-before-script
-  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-bionic:amd64-1.0.1
+  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-bionic:amd64-1.0.3
   stage: upload
   script:
     - ${DEEP_PACKAGEHELPER_SCRIPT} upload
@@ -35,23 +35,23 @@ stages:
 
 package-ubuntu-16.04-amd64:
   <<: *package-linux-base
-  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-xenial:amd64-1.0.1
+  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-xenial:amd64-1.0.3
 
 package-ubuntu-18.04-amd64:
   <<: *package-linux-base
-  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-bionic:amd64-1.0.1
+  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-bionic:amd64-1.0.3
 
 package-ubuntu-20.04-amd64:
   <<: *package-linux-base
-  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-focal:amd64-1.0.1
+  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-focal:amd64-1.0.3
 
 package-ubuntu-16.04-i386:
   <<: *package-linux-base
-  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-xenial:i386-1.0.1
+  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-xenial:i386-1.0.3
 
 package-ubuntu-18.04-i386:
   <<: *package-linux-base
-  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-bionic:i386-1.0.1
+  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-bionic:i386-1.0.3
 
 upload-release-packages:
   <<: *upload-packages-base
