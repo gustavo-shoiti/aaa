@@ -1,7 +1,8 @@
 include(sgbsys-library)
 include(CheckCSourceCompiles)
 
-set(DEEP_POSIX_HEADERS "allocation.hpp"
+set(DEEP_POSIX_HEADERS "access.hpp"
+                       "allocation.hpp"
                        "config.h"
                        "descriptor.hpp"
                        "directory.hpp"
@@ -18,7 +19,8 @@ set(DEEP_POSIX_PRIVATE_HEADERS "descriptor_p.hpp"
                                "open_p.hpp"
                                "user_p.hpp")
 
-set(DEEP_POSIX_SOURCES "allocation.cpp"
+set(DEEP_POSIX_SOURCES "access.cpp"
+                       "allocation.cpp"
                        "descriptor.cpp"
                        "directory.cpp"
                        "error_code.cpp"
