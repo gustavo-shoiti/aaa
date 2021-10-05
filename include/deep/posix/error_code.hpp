@@ -71,6 +71,7 @@ enum class DEEPBASE_POSIX_VISIBILITY_ENUM error_code
 };
 
 DEEPBASE_POSIX_VISIBILITY_FUNCTION error_code get_current_error_code();
+DEEPBASE_POSIX_VISIBILITY_FUNCTION error_code get_error_code_from_errno_value(int value);
 DEEPBASE_POSIX_VISIBILITY_FUNCTION std::string get_error_code_message(error_code);
 
 DEEPBASE_VERSIONNAMESPACE_END

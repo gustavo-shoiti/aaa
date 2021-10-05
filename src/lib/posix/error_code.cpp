@@ -184,9 +184,13 @@ const deep::core::vector<associated_error> errors_impl =
 deep::posix::error_code deep::posix::get_current_error_code()
 {
     int errno_value = errno;
+    return get_error_code_from_errno_value(errno_value);
+}
 
+deep::posix::error_code deep::posix::get_error_code_from_errno_value(int value)
+{
     for (decltype(auto) e : errors_impl)
-        if (e.posix_code_ == errno_value)
+        if (e.posix_code_ == value)
             return e.error_code_;
 
     return deep::posix::error_code::unexpected;
