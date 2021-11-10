@@ -7,7 +7,7 @@
 #include "deep/core/result/stack.hpp"
 #include "deep/core/string_converter.hpp"
 
-#include <atomic>
+#include <set>
 
 namespace deep {
 namespace log {
@@ -21,7 +21,8 @@ enum class DEEPBASE_LOG_VISIBILITY_ENUM backend : int
 };
 
 DEEPBASE_LOG_VISIBILITY_FUNCTION bool set_backend(deep::log::backend bke, bool active, deep::core::result::stack &rs);
-DEEPBASE_LOG_VISIBILITY_FUNCTION bool set_backend(const std::vector<deep::log::backend> &bke, bool active, deep::core::result::stack &rs);
+[[deprecated]] DEEPBASE_LOG_VISIBILITY_FUNCTION bool set_backend(const std::vector<deep::log::backend> &bke, bool active, deep::core::result::stack &rs);
+DEEPBASE_LOG_VISIBILITY_FUNCTION bool set_backend(const std::set<deep::log::backend> &bke, bool active, deep::core::result::stack &rs);
 DEEPBASE_LOG_VISIBILITY_FUNCTION void set_rules(const std::string &name, const deep::log::rules &r);
 
 DEEPBASE_VERSIONNAMESPACE_END
