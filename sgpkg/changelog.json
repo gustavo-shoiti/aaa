@@ -2,6 +2,13 @@
     "source-package-name": "deep-base-src",
     "releases": [
         {
+            "version": "1.0.5",
+            "date": 1637688281,
+            "changes": [
+                "Corrigir o remove do deep::core::vector"
+            ]
+        },
+        {
             "version": "1.0.4",
             "date": 1637158508,
             "changes": [
