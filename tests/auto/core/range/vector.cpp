@@ -376,7 +376,7 @@ TEST(ContainerVector, RemoveAllElements)
     deep::core::vector<std::string> vector{"1", "2", "3", "4", "5", "6", "7", "8"};
 
     while (true) {
-        vector.remove(vector.size_ - 1);
+        vector.remove(vector.get_size() - 1);
         if (vector.is_empty())
             break;
     }
@@ -388,11 +388,11 @@ TEST(ContainerVector, RemoveMiddle)
 {
     deep::core::vector<std::string> vector{"1", "2", "3", "4", "5", "6", "7", "8"};
 
-    auto old_size = vector.size_;
+    auto old_size = vector.get_size();
     unsigned int pos = 1;
     unsigned int count = 5;
 
     vector.remove(pos, count);
 
-    ASSERT_EQ(vector.size_, old_size - count);
+    ASSERT_EQ(vector.get_size(), old_size - count);
 }
