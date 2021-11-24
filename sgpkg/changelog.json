@@ -2,6 +2,27 @@
     "source-package-name": "deep-base-src",
     "releases": [
         {
+            "version": "1.0.5",
+            "date": 1637688281,
+            "changes": [
+                "Corrigir o remove do deep::core::vector"
+            ]
+        },
+        {
+            "version": "1.0.4",
+            "date": 1637158508,
+            "changes": [
+                "Adicionado libera\u00e7\u00e3o de vers\u00e3o para o Ubuntu Focal"
+            ]
+        },
+        {
+            "version": "1.0.3",
+            "date": 1632156767,
+            "changes": [
+                "Corre\u00e7\u00e3o de bug nos logs"
+            ]
+        },
+        {
             "version": "1.0.2",
             "date": 1631110178,
             "changes": [

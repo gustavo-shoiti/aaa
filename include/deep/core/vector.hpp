@@ -724,11 +724,14 @@ protected:
         if (pos + count > this->size_)
             deep::core::show_message_and_exit("deep::core::vector_impl::copy_object_t<T>::do_remove_object(pos, count): 'pos + count' must be less than size", 1);
 
-        for (typename base_type::size_type index = pos; index < pos + count; ++index) {
+        auto old_size = this->size_;
+        for (typename base_type::size_type index = pos; index < old_size; ++index) {
             base_type::do_destruct_object(this->data_ + index);
-            base_type::do_copy_object(this->data_ + index, this->data_ + index + count);
-            base_type::do_destruct_object(this->data_ + index + count);
-            --this->size_;
+
+            if (index + count < old_size)
+                base_type::do_copy_object(this->data_ + index, this->data_ + index + count);
+            else
+                --this->size_;
         }
     }
 };
