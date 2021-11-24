@@ -105,6 +105,7 @@ DEEPBASE_CORE_VISIBILITY_HIDDEN constexpr bool is_nothrow_realloc() { return noe
 template <typename T>
 struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE vector_data
 {
+public:
     typedef T                           value_type;
     typedef const std::decay_t<T>       const_type;
     typedef value_type *                pointer;
@@ -114,6 +115,7 @@ struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE vector_data
     typedef const_type &                const_reference;
     typedef std::size_t                 size_type;
 
+protected:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static mutable_pointer allocate(size_type size) noexcept(deep::core::vector_impl::is_nothrow_malloc()) {
         if (size < 1)
             return nullptr;
