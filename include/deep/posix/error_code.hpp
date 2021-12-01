@@ -67,7 +67,18 @@ enum class DEEPBASE_POSIX_VISIBILITY_ENUM error_code
 
     device_busy,
     resource_deadlock,
-    unavailable_record_locks
+    unavailable_record_locks,
+
+    pathname_already_exists,
+    pathname_refers_to_a_directory,
+    no_process_has_the_fifo,
+    overflow,
+    pathname_is_busy,
+
+    link_max_exceeded,
+    not_supported,
+    range_error,
+    limit_of_open_file_has_been_reached
 };
 
 DEEPBASE_POSIX_VISIBILITY_FUNCTION error_code get_current_error_code();
