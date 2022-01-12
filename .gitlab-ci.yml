@@ -6,6 +6,7 @@ include:
 variables:
   DEEP_CITEMPLATES_PACKAGINGREF: 'dd8117e7725761a010de33419c0ececa39f3f8eb'
   GIT_SUBMODULE_STRATEGY: recursive
+  DEB_BUILD_MAINT_OPTIONS: 'sanitize=+all'
 
 stages:
   - build
