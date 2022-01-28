@@ -507,9 +507,9 @@ public:
         : base_type(deep::core::detail::expected_impl::null_t{})
     {
         if(other.index_ == 1) {
-            this->construct_value(other->value_);
+            this->construct_value(other.value_);
         } else if(other.index_ == 2) {
-            this->construct_error(other->error_);
+            this->construct_error(other.error_);
         }
     }
 

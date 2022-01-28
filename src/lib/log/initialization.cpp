@@ -46,7 +46,7 @@ deep::core::converter_status deep::core::chars_converter<deep::log::backend>::ma
 
     switch(b) {
     case deep::log::backend::console:
-        buffer_size = 5;
+        buffer_size = 7;
         std::memcpy(buffer, "console", buffer_size);
         break;
     case deep::log::backend::journald:

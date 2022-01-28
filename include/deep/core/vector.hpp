@@ -105,6 +105,7 @@ DEEPBASE_CORE_VISIBILITY_HIDDEN constexpr bool is_nothrow_realloc() { return noe
 template <typename T>
 struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE vector_data
 {
+public:
     typedef T                           value_type;
     typedef const std::decay_t<T>       const_type;
     typedef value_type *                pointer;
@@ -114,6 +115,7 @@ struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE vector_data
     typedef const_type &                const_reference;
     typedef std::size_t                 size_type;
 
+protected:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS static mutable_pointer allocate(size_type size) noexcept(deep::core::vector_impl::is_nothrow_malloc()) {
         if (size < 1)
             return nullptr;
@@ -724,11 +726,14 @@ protected:
         if (pos + count > this->size_)
             deep::core::show_message_and_exit("deep::core::vector_impl::copy_object_t<T>::do_remove_object(pos, count): 'pos + count' must be less than size", 1);
 
-        for (typename base_type::size_type index = pos; index < pos + count; ++index) {
+        auto old_size = this->size_;
+        for (typename base_type::size_type index = pos; index < old_size; ++index) {
             base_type::do_destruct_object(this->data_ + index);
-            base_type::do_copy_object(this->data_ + index, this->data_ + index + count);
-            base_type::do_destruct_object(this->data_ + index + count);
-            --this->size_;
+
+            if (index + count < old_size)
+                base_type::do_copy_object(this->data_ + index, this->data_ + index + count);
+            else
+                --this->size_;
         }
     }
 };
