@@ -18,6 +18,14 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN byte_array_data
     byte_array_data &operator=(byte_array_data &&) = delete;
     byte_array_data &operator=(const byte_array_data &) = delete;
 
+    explicit byte_array_data(deep::core::byte_array::size_type size,
+                             deep::core::byte_array::size_type allocated,
+                             deep::core::byte_array::size_type data_offset)
+        : size_(size),
+          allocated_(allocated),
+          data_offset_(data_offset)
+    {}
+
     deep::core::byte_array::size_type size_;
     deep::core::byte_array::size_type allocated_;
     deep::core::byte_array::size_type data_offset_;
