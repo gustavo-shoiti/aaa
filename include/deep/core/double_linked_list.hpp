@@ -121,11 +121,11 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS double_linked_list_iterator &operator=(double_linked_list_iterator &&) noexcept = default;
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS double_linked_list_iterator &operator=(const double_linked_list_iterator &) noexcept = default;
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS bool operator==(const double_linked_list_iterator &other) noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS bool operator==(const double_linked_list_iterator &other) const noexcept {
         return this->node_ == other.node_;
     }
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS bool operator!=(const double_linked_list_iterator &other) noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS bool operator!=(const double_linked_list_iterator &other) const noexcept {
         return !(*this == other);
     }
 
@@ -198,11 +198,11 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS double_linked_list_const_iterator &operator=(double_linked_list_const_iterator &&) noexcept = default;
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS double_linked_list_const_iterator &operator=(const double_linked_list_const_iterator &) noexcept = default;
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS bool operator==(const double_linked_list_const_iterator &other) noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS bool operator==(const double_linked_list_const_iterator &other) const noexcept {
         return this->node_ == other.node_;
     }
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS bool operator!=(const double_linked_list_const_iterator &other) noexcept {
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS bool operator!=(const double_linked_list_const_iterator &other) const noexcept {
         return !(*this == other);
     }
 
