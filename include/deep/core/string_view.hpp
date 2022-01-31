@@ -37,7 +37,7 @@ public:
     constexpr string_view() noexcept : data_{nullptr}, size_{0} {}
     string_view(const std::string &str) noexcept : data_{str.data()}, size_{str.size()} {}
     constexpr string_view(const char *str, string_view::size_type size) noexcept : data_{str}, size_{size} {}
-    CONSTEXPR_AFTER_CXX14 string_view(const char *str) noexcept : data_{str}, size_{std::strlen(str)} {}
+    string_view(const char * str) noexcept : data_{str}, size_{std::strlen(str)} {}
     constexpr string_view(const string_view &other) noexcept = default;
     ~string_view() = default;
 
@@ -200,7 +200,7 @@ public:
         return this->substr(pos1, count1).compare(other.substr(pos2, count2));
     }
 
-    CONSTEXPR_AFTER_CXX14 int compare(const char *s) const noexcept
+    int compare(const char *s) const noexcept
     {
         return this->compare(string_view(s));
     }
@@ -225,7 +225,7 @@ public:
         return (this->front() == c);
     }
 
-    CONSTEXPR_AFTER_CXX14 bool starts_with(const char *s) const noexcept
+    bool starts_with(const char *s) const noexcept
     {
         deep::core::string_view v(s);
         return this->starts_with(v);
@@ -241,7 +241,7 @@ public:
         return (this->back() == c);
     }
 
-    CONSTEXPR_AFTER_CXX14 bool ends_with(const char *s) const noexcept
+    bool ends_with(const char *s) const noexcept
     {
         deep::core::string_view v(s);
         return this->ends_with(v);
