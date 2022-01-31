@@ -154,7 +154,7 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN argument_list_data
 
 }
 
-argument_data argument_data::dummy_out_of_memory_{};
+argument_data argument_data::dummy_out_of_memory_;
 
 /*** argument ***/
 const char *deep::core::result::argument::get_name() const noexcept
