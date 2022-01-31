@@ -11,7 +11,7 @@ include(CTest)
 
 sgbsys_module_register("deep" "base" WITHOUT_SCOPE MAIN_LIBRARY "core")
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_EXTENSIONS FALSE)
 set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
 
