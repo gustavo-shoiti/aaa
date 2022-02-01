@@ -3,6 +3,7 @@ libdeep-log.so.1 libdeep-log1 #MINVER#
 * Build-Depends-Package: deep-base-dev
  _ZN4deep3log2v111informationERKNS1_8categoryENS_4core11string_viewE@Base 1.0.0
  _ZN4deep3log2v111set_backendENS1_7backendEbRNS_4core2v16result5stackE@Base 1.0.0
+ _ZN4deep3log2v111set_backendERKSt3setINS1_7backendESt4lessIS3_ESaIS3_EEbRNS_4core2v16result5stackE@Base 1.1.0~alpha1
  _ZN4deep3log2v111set_backendERKSt6vectorINS1_7backendESaIS3_EEbRNS_4core2v16result5stackE@Base 1.0.0
  _ZN4deep3log2v115result_category8instanceEv@Base 1.0.0
  _ZN4deep3log2v115result_categoryD0Ev@Base 1.0.0
@@ -47,7 +48,9 @@ libdeep-log.so.1 libdeep-log1 #MINVER#
  _ZN4deep3log2v18categoryaSERKS2_@Base 1.0.0
  _ZN4deep3log2v18criticalERKNS1_8categoryENS_4core11string_viewE@Base 1.0.0
  _ZN4deep3log2v19set_rulesERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS1_5rulesE@Base 1.0.0
+ (optional=templinst|subst)_ZN4deep4core2v115chars_converterINS_3log2v15levelEE10make_charsEPcR{size_t}S5_@Base 1.1.0~alpha1
  (optional=templinst|subst)_ZN4deep4core2v115chars_converterINS_3log2v17backendEE10make_charsEPcR{size_t}S5_@Base 1.0.0
+ (optional=templinst|subst)_ZN4deep4core2v115value_converterINS_3log2v15levelEE10make_valueERS5_PKc{size_t}@Base 1.1.0~alpha1
  (optional=templinst|subst)_ZN4deep4core2v115value_converterINS_3log2v17backendEE10make_valueERS5_PKc{size_t}@Base 1.0.0
  (optional=templinst|arch=i386)_ZN9__gnu_cxx12__to_xstringINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEET_PFiPT0_jPKS8_PcEjSB_z@Base 0.4.0~alpha1
  (optional=templinst|arch=amd64)_ZN9__gnu_cxx12__to_xstringINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEET_PFiPT0_mPKS8_P13__va_list_tagEmSB_z@Base 0.3.1
