@@ -176,7 +176,22 @@ const deep::core::vector<associated_error> errors_impl =
     // fcntl
     {EBUSY, deep::posix::error_code::device_busy},
     {EDEADLK, deep::posix::error_code::resource_deadlock},
-    {ENOLCK, deep::posix::error_code::unavailable_record_locks}
+    {ENOLCK, deep::posix::error_code::unavailable_record_locks},
+
+    // open
+    {EEXIST, deep::posix::error_code::pathname_already_exists},
+    {EISDIR, deep::posix::error_code::pathname_refers_to_a_directory},
+    {ENXIO, deep::posix::error_code::no_process_has_the_fifo},
+    {EOVERFLOW, deep::posix::error_code::overflow},
+    {ETXTBSY, deep::posix::error_code::pathname_is_busy},
+
+    // directories
+    {EMLINK, deep::posix::error_code::link_max_exceeded},
+    {ENOTSUP, deep::posix::error_code::not_supported},
+    {ERANGE, deep::posix::error_code::range_error},
+
+    // mapped memory
+    {ENFILE, deep::posix::error_code::limit_of_open_file_has_been_reached},
 };
 
 }
@@ -184,9 +199,13 @@ const deep::core::vector<associated_error> errors_impl =
 deep::posix::error_code deep::posix::get_current_error_code()
 {
     int errno_value = errno;
+    return get_error_code_from_errno_value(errno_value);
+}
 
+deep::posix::error_code deep::posix::get_error_code_from_errno_value(int value)
+{
     for (decltype(auto) e : errors_impl)
-        if (e.posix_code_ == errno_value)
+        if (e.posix_code_ == value)
             return e.error_code_;
 
     return deep::posix::error_code::unexpected;

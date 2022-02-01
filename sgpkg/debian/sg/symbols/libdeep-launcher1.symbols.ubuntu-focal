@@ -1,0 +1,14 @@
+# SymbolsHelper-Confirmed: 1.1.0~alpha1 amd64
+libdeep-launcher.so.1 libdeep-launcher1 #MINVER#
+ _ZN4deep8launcher2v115global_finalizeEv@Base 1.0.0
+ _ZN4deep8launcher2v115thread_finalizeEv@Base 1.0.0
+ _ZN4deep8launcher2v117global_initializeERNS_4core2v16result5stackE@Base 1.0.0
+ _ZN4deep8launcher2v117thread_initializeERNS_4core2v16result5stackE@Base 1.0.0
+ _ZN4deep8launcher2v127abstract_library_dependencyC1Ev@Base 1.0.0
+ _ZN4deep8launcher2v127abstract_library_dependencyC2Ev@Base 1.0.0
+ _ZN4deep8launcher2v127abstract_library_dependencyD0Ev@Base 1.0.0
+ _ZN4deep8launcher2v127abstract_library_dependencyD1Ev@Base 1.0.0
+ _ZN4deep8launcher2v127abstract_library_dependencyD2Ev@Base 1.0.0
+ _ZTIN4deep8launcher2v127abstract_library_dependencyE@Base 1.0.0
+ _ZTSN4deep8launcher2v127abstract_library_dependencyE@Base 1.0.0
+ _ZTVN4deep8launcher2v127abstract_library_dependencyE@Base 1.0.0

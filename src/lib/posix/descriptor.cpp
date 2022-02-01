@@ -1,4 +1,7 @@
 #include "deep/posix/descriptor.hpp"
+#include "deep/posix/descriptor_p.hpp"
+
+#include "deep/posix/open_p.hpp"
 
 #include "deep/core/propagate_const.hpp"
 #include "deep/core/variant.hpp"
@@ -10,19 +13,6 @@
 #include <netinet/in.h>
 #include <unistd.h>
 #include <fcntl.h>
-
-struct DEEPBASE_POSIX_VISIBILITY_HIDDEN deep::posix::descriptor::pimpl_allocator_type
-{
-    using private_type = int;
-
-    static auto &get_storage(deep::posix::descriptor *i) noexcept {
-        return i->impl_;
-    }
-
-    static const auto &get_storage(const deep::posix::descriptor *i) noexcept {
-        return i->impl_;
-    }
-};
 
 struct DEEPBASE_POSIX_VISIBILITY_HIDDEN deep::posix::ipv4_socket_address::pimpl_allocator_type
 {
@@ -288,6 +278,33 @@ bool deep::posix::is_null(const descriptor &descriptor)
     return invalid_descriptor_value == deep::core::pimpl::get(&descriptor);
 }
 
+deep::core::expected<deep::posix::descriptor, deep::posix::error_code> deep::posix::open(const char * pathname, deep::core::flags<deep::posix::open_flag> flags)
+{
+    int value = ::open(pathname, deep::posix::detail::get_integer_posix_open_flags(flags));
+    if (invalid_descriptor_value == value)
+        return deep::core::make_unexpected(deep::posix::get_current_error_code());
+
+    return descriptor{value};
+}
+
+deep::core::expected<deep::posix::descriptor, deep::posix::error_code> deep::posix::open(const char * pathname, deep::core::flags<deep::posix::open_flag> flags, deep::core::flags<deep::posix::open_mode> mode)
+{
+    int value = ::open(pathname, deep::posix::detail::get_integer_posix_open_flags(flags), deep::posix::detail::get_integer_posix_mode(mode));
+    if (invalid_descriptor_value == value)
+        return deep::core::make_unexpected(deep::posix::get_current_error_code());
+
+    return descriptor{value};
+}
+
+deep::core::expected<deep::posix::descriptor, deep::posix::error_code> deep::posix::create(const char * pathname, deep::core::flags<deep::posix::open_mode> mode)
+{
+    int value = ::creat(pathname, deep::posix::detail::get_integer_posix_mode(mode));
+    if (invalid_descriptor_value == value)
+        return deep::core::make_unexpected(deep::posix::get_current_error_code());
+
+    return descriptor{value};
+}
+
 deep::core::expected<deep::posix::descriptor, deep::posix::error_code> deep::posix::create_socket(int domain, int family, int protocol)
 {
     int value = ::socket(domain, family, protocol);
@@ -388,6 +405,28 @@ deep::core::expected<ssize_t, deep::posix::error_code> deep::posix::read(const d
     return received;
 }
 
+deep::core::expected<ssize_t, deep::posix::error_code> deep::posix::pwrite(const descriptor &descriptor, const void * data, std::size_t size, ::off_t offset)
+{
+    auto d = deep::core::pimpl::get(&descriptor);
+
+    ::ssize_t written = ::pwrite(d, data, size, offset);
+    if (-1 == written)
+        return deep::core::make_unexpected(deep::posix::get_current_error_code());
+
+    return written;
+}
+
+deep::core::expected<ssize_t, deep::posix::error_code> deep::posix::pread(const descriptor &descriptor, void * data, std::size_t size, ::off_t offset)
+{
+    auto d = deep::core::pimpl::get(&descriptor);
+
+    ::ssize_t read = ::pread(d, data, size, offset);
+    if (-1 == read)
+        return deep::core::make_unexpected(deep::posix::get_current_error_code());
+
+    return read;
+}
+
 deep::core::expected<void, deep::posix::error_code> deep::posix::shutdown(const descriptor &descriptor, shutdown_flag flag)
 {
     auto d = deep::core::pimpl::get(&descriptor);
@@ -478,4 +517,24 @@ deep::core::expected<void, deep::posix::error_code> deep::posix::set_status_flag
 }
 
 // end TODO
+
+deep::core::expected<void, deep::posix::error_code> deep::posix::truncate(const char * path, std::size_t size)
+{
+    int ret = ::truncate(path, size);
+    if (-1 == ret)
+        return deep::core::make_unexpected(deep::posix::get_current_error_code());
+
+    return {};
+}
+
+deep::core::expected<void, deep::posix::error_code> deep::posix::ftruncate(const descriptor &descriptor, std::size_t size)
+{
+    const auto &d = deep::core::pimpl::get(&descriptor);
+
+    int ret = ::ftruncate(d, size);
+    if (-1 == ret)
+        return deep::core::make_unexpected(deep::posix::get_current_error_code());
+
+    return {};
+}
 
