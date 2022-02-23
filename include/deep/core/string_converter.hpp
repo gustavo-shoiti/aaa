@@ -299,6 +299,12 @@ template <typename T>
 struct DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE value_converter;
 
 template <>
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN value_converter<signed char> : deep::core::detail::to_integer<signed char> {};
+
+template <>
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN value_converter<unsigned char> : deep::core::detail::to_integer<unsigned char> {};
+
+template <>
 struct DEEPBASE_CORE_VISIBILITY_HIDDEN value_converter<short> : deep::core::detail::to_integer<short> {};
 
 template <>
