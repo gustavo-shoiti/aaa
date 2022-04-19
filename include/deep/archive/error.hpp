@@ -24,6 +24,7 @@ using unsupported_filter_t    = deep::core::result::code<deep::archive::result_c
 using device_not_set_t        = deep::core::result::code<deep::archive::result_category, 7>;
 using out_of_memory_t         = deep::core::result::code<deep::archive::result_category, 8>;
 using generic_error_t         = deep::core::result::code<deep::archive::result_category, 9>;
+using archive_not_open_t      = deep::core::result::code<deep::archive::result_category, 10>;
 
 } /* result_code */
 
@@ -44,6 +45,7 @@ public:
     void create(deep::core::result::stack::item &i, deep::archive::result_code::device_not_set_t) const;
     void create(deep::core::result::stack::item &i, deep::archive::result_code::out_of_memory_t) const;
     void create(deep::core::result::stack::item &i, deep::archive::result_code::generic_error_t, int return_value, int error_code, const std::string &message) const;
+    void create(deep::core::result::stack::item &i, deep::archive::result_code::archive_not_open_t) const;
 
     static const result_category &instance();
 };

@@ -336,6 +336,23 @@ void deep::archive::writer::add_filter(deep::archive::filter f, deep::core::resu
     deep::archive::detail::execute_archive_function(rs, add_filter_func, this->impl_->ptr_);
 }
 
+void deep::archive::writer::open(deep::core::result::stack &rs)
+{
+    if (!this->impl_->is_open_) {
+        if(this->impl_->device_ == nullptr) {
+            rs.assign(deep::archive::result_code::device_not_set_t());
+            return;
+        }
+
+        deep::archive::detail::execute_archive_function(rs, &::archive_write_open, this->impl_->ptr_, this->impl_->device_, &deep_open_callback, &deep_write_callback, &deep_close_callback);
+
+        if(rs.has_failed())
+            return;
+
+        this->impl_->is_open_ = true;
+    }
+}
+
 deep::archive::entry_writer deep::archive::writer::add_entry(const deep::archive::entry &e, deep::core::result::stack &rs)
 {
     deep_ensure_created_archive_ptr(this->impl_->ptr_, rs);
@@ -344,17 +361,8 @@ deep::archive::entry_writer deep::archive::writer::add_entry(const deep::archive
         return {};
 
     if(!this->impl_->is_open_) {
-        if(this->impl_->device_ == nullptr) {
-            rs.assign(deep::archive::result_code::device_not_set_t());
-            return {};
-        }
-
-        deep::archive::detail::execute_archive_function(rs, &::archive_write_open, this->impl_->ptr_, this->impl_->device_, &deep_open_callback, &deep_write_callback, &deep_close_callback);
-
-        if(rs.has_failed())
-            return {};
-
-        this->impl_->is_open_ = true;
+        rs.assign(deep::archive::result_code::archive_not_open_t());
+        return {};
     }
 
     if(this->impl_->current_entry_ != nullptr) {

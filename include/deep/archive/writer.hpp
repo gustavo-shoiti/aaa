@@ -30,6 +30,7 @@ public:
     void swap(writer &other) noexcept;
     void set_format(deep::archive::format fmt, deep::core::result::stack &rs);
     void add_filter(deep::archive::filter f, deep::core::result::stack &rs);
+    void open(deep::core::result::stack &rs);
     deep::archive::entry_writer add_entry(const deep::archive::entry &e, deep::core::result::stack &rs);
     void finish(deep::core::result::stack &rs);
 

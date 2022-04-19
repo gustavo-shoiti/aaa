@@ -90,6 +90,10 @@ TEST(ArchiveWriterTest, WriteZipFile)
 
     EXPECT_FALSE(rs.has_failed());
 
+    writer.open(rs);
+
+    EXPECT_FALSE(rs.has_failed());
+
     int seq = 1;
     for(auto fakefile : fakefiles) {
         deep::archive::entry e;
