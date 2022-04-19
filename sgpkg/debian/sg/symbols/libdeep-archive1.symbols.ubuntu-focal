@@ -34,6 +34,7 @@ libdeep-archive.so.1 libdeep-archive1 #MINVER#
  _ZN4deep7archive2v15entryaSERKS2_@Base 1.0.0
  _ZN4deep7archive2v16writer10add_filterENS1_6filterERNS_4core2v16result5stackE@Base 1.0.0
  _ZN4deep7archive2v16writer10set_formatENS1_6formatERNS_4core2v16result5stackE@Base 1.0.0
+ _ZN4deep7archive2v16writer4openERNS_4core2v16result5stackE@Base 1.1.0~alpha1
  _ZN4deep7archive2v16writer4swapERS2_@Base 1.0.0
  _ZN4deep7archive2v16writer6finishERNS_4core2v16result5stackE@Base 1.0.0
  _ZN4deep7archive2v16writer9add_entryERKNS1_5entryERNS_4core2v16result5stackE@Base 1.0.0
@@ -56,6 +57,7 @@ libdeep-archive.so.1 libdeep-archive1 #MINVER#
  _ZN4deep7archive2v19io_deviceaSEOS2_@Base 1.0.0
  (optional=templinst)_ZN9__gnu_cxx12__to_xstringINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEET_PFiPT0_mPKS8_P13__va_list_tagEmSB_z@Base 0.3.3
  _ZNK4deep7archive2v115result_category11get_messageEi@Base 1.0.0
+ _ZNK4deep7archive2v115result_category6createERNS_4core2v16result5stack4itemENS5_4codeIS2_Li10EEE@Base 1.1.0~alpha1
  _ZNK4deep7archive2v115result_category6createERNS_4core2v16result5stack4itemENS5_4codeIS2_Li1EEE@Base 1.0.0
  _ZNK4deep7archive2v115result_category6createERNS_4core2v16result5stack4itemENS5_4codeIS2_Li2EEE@Base 1.0.0
  _ZNK4deep7archive2v115result_category6createERNS_4core2v16result5stack4itemENS5_4codeIS2_Li3EEE@Base 1.0.0
