@@ -492,6 +492,9 @@ protected:
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS void do_copy_construct(const copy_constructor_t &other) noexcept (std::is_nothrow_copy_constructible<T>::value)
     {
+        if (other.size_ == 0)
+            return;
+
         this->data_ = base_type::allocate(other.size_);
         if (this->data_ == nullptr)
             deep::core::show_message_and_exit("deep::core::vector_impl::copy_constructor_t<available, T>::do_copy_construct(): Não foi possível alocar um bloco com o tamanho a ser copiado", 1);
