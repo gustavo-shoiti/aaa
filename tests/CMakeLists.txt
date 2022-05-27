@@ -1,3 +1,1 @@
-if(BUILD_TESTING)
-    add_subdirectory("auto")
-endif()
+add_subdirectory("auto")
