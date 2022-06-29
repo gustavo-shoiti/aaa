@@ -5,6 +5,7 @@ sgbsys_autotest_add("deep_core" TARGET_VAR _target SOURCES "main.cpp"
                                                            "date.cpp"
                                                            "error.cpp"
                                                            "expected.cpp"
+                                                           "scope_guard.cpp"
                                                            "tag_invoke.cpp"
 
                                                            "byte_array/byte_array.cpp"
