@@ -14,8 +14,17 @@ class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE scope_guard
     static_assert(deep::core::is_invocable<F>::value, "deep::core::is_invocable<F>::value != true");
 
 public:
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS explicit scope_guard(F &&f) noexcept(std::is_nothrow_constructible<F, F &&>::value)
-        : func_(std::forward<F>(f)),
+    template <
+        typename Func,
+        std::enable_if_t<
+            deep::core::conjunction<
+                std::is_constructible<F, Func>,
+                deep::core::negation<deep::core::is_specialization_of<Func, deep::core::scope_guard>>
+            >::value,
+            int
+        > = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE explicit scope_guard(Func &&f) noexcept(std::is_nothrow_constructible<F, Func>::value)
+        : func_(std::forward<Func>(f)),
           active_(true)
     {
     }
@@ -48,11 +57,11 @@ private:
 
 template <typename F, std::enable_if_t<deep::core::is_invocable<F>::value, int> = 0>
 DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE inline auto make_scope_guard(F &&f) noexcept(std::is_nothrow_constructible<
-                                                                                           deep::core::scope_guard<F>,
+                                                                                           deep::core::scope_guard<deep::core::remove_cvref_t<F>>,
                                                                                            F &&
                                                                                        >::value)
 {
-    return deep::core::scope_guard<F>(std::forward<F>(f));
+    return deep::core::scope_guard<deep::core::remove_cvref_t<F>>(std::forward<F>(f));
 }
 
 DEEPBASE_VERSIONNAMESPACE_END

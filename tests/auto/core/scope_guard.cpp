@@ -109,3 +109,14 @@ TEST(ScopeGuardTest, NoexceptSpecificationsAreCorrect)
     EXPECT_FALSE(std::is_nothrow_destructible<SG8>::value);
     EXPECT_FALSE(deep::core::is_nothrow_invocable<SG8>::value);
 }
+
+TEST(ScopeGuardTest, MakeScopeGuardRemovesReference)
+{
+    struct F { void operator()() const noexcept {}; };
+
+    EXPECT_TRUE((std::is_same<decltype(deep::core::make_scope_guard(std::declval<F>())), deep::core::scope_guard<F>>::value));
+    EXPECT_TRUE((std::is_same<decltype(deep::core::make_scope_guard(std::declval<F &>())), deep::core::scope_guard<F>>::value));
+    EXPECT_TRUE((std::is_same<decltype(deep::core::make_scope_guard(std::declval<const F &>())), deep::core::scope_guard<F>>::value));
+    EXPECT_TRUE((std::is_same<decltype(deep::core::make_scope_guard(std::declval<F &&>())), deep::core::scope_guard<F>>::value));
+    EXPECT_TRUE((std::is_same<decltype(deep::core::make_scope_guard(std::declval<const F &&>())), deep::core::scope_guard<F>>::value));
+}
