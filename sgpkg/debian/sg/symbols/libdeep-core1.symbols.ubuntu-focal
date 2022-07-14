@@ -119,6 +119,17 @@ libdeep-core.so.1 libdeep-core1 #MINVER#
  (optional=templinst)_ZN4deep4core2v115value_converterINS1_8datetimeEE10make_valueERS3_PKcm@Base 1.0.0
  _ZN4deep4core2v118get_version_numberEv@Base 1.0.0
  _ZN4deep4core2v118get_version_stringEv@Base 1.0.0
+ _ZN4deep4core2v119bad_expected_accessIvEC1EOS3_@Base 1.1.0~alpha1
+ _ZN4deep4core2v119bad_expected_accessIvEC1ERKS3_@Base 1.1.0~alpha1
+ _ZN4deep4core2v119bad_expected_accessIvEC1Ev@Base 1.1.0~alpha1
+ _ZN4deep4core2v119bad_expected_accessIvEC2EOS3_@Base 1.1.0~alpha1
+ _ZN4deep4core2v119bad_expected_accessIvEC2ERKS3_@Base 1.1.0~alpha1
+ _ZN4deep4core2v119bad_expected_accessIvEC2Ev@Base 1.1.0~alpha1
+ _ZN4deep4core2v119bad_expected_accessIvED0Ev@Base 1.1.0~alpha1
+ _ZN4deep4core2v119bad_expected_accessIvED1Ev@Base 1.1.0~alpha1
+ _ZN4deep4core2v119bad_expected_accessIvED2Ev@Base 1.1.0~alpha1
+ _ZN4deep4core2v119bad_expected_accessIvEaSEOS3_@Base 1.1.0~alpha1
+ _ZN4deep4core2v119bad_expected_accessIvEaSERKS3_@Base 1.1.0~alpha1
  _ZN4deep4core2v125converter_result_category8instanceEv@Base 1.0.0
  _ZN4deep4core2v125converter_result_categoryD0Ev@Base 1.0.0
  _ZN4deep4core2v125converter_result_categoryD1Ev@Base 1.0.0
@@ -358,6 +369,7 @@ libdeep-core.so.1 libdeep-core1 #MINVER#
  _ZNK4deep4core2v114error_datetime11get_messageEi@Base 1.0.0
  _ZNK4deep4core2v114error_datetime6createERNS1_6result5stack4itemENS3_4codeIS2_Li1EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 1.0.0
  _ZNK4deep4core2v114error_datetime8get_nameEv@Base 1.0.0
+ _ZNK4deep4core2v119bad_expected_accessIvE4whatEv@Base 1.1.0~alpha1
  _ZNK4deep4core2v125converter_result_category11get_messageEi@Base 1.0.0
  _ZNK4deep4core2v125converter_result_category6createERNS1_6result5stack4itemENS3_4codeIS2_Li1EEE@Base 1.0.0
  _ZNK4deep4core2v125converter_result_category6createERNS1_6result5stack4itemENS3_4codeIS2_Li2EEE@Base 1.0.0
@@ -618,6 +630,7 @@ libdeep-core.so.1 libdeep-core1 #MINVER#
  (optional=templinst)_ZNSt8functionIFbcEEC2INSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EEEvvEET_@Base 0.3.3
  (optional=templinst)_ZSt13binary_searchIN9__gnu_cxx17__normal_iteratorIPKcSt6vectorIcSaIcEEEEcEbT_S8_RKT0_@Base 0.3.3
  _ZTIN4deep4core2v114error_datetimeE@Base 1.0.0
+ _ZTIN4deep4core2v119bad_expected_accessIvEE@Base 1.1.0~alpha1
  _ZTIN4deep4core2v125converter_result_categoryE@Base 1.0.0
  _ZTIN4deep4core2v125integral_conversion_errorE@Base 1.0.0
  _ZTIN4deep4core2v16result8categoryE@Base 1.0.0
@@ -641,6 +654,7 @@ libdeep-core.so.1 libdeep-core1 #MINVER#
  _ZTISt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE@Base 0.3.3
  _ZTISt23_Sp_counted_ptr_inplaceINSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEEESaIS5_ELN9__gnu_cxx12_Lock_policyE2EE@Base 0.3.3
  _ZTSN4deep4core2v114error_datetimeE@Base 1.0.0
+ _ZTSN4deep4core2v119bad_expected_accessIvEE@Base 1.1.0~alpha1
  _ZTSN4deep4core2v125converter_result_categoryE@Base 1.0.0
  _ZTSN4deep4core2v125integral_conversion_errorE@Base 1.0.0
  _ZTSN4deep4core2v16result8categoryE@Base 1.0.0
@@ -665,6 +679,7 @@ libdeep-core.so.1 libdeep-core1 #MINVER#
  _ZTSSt19_Sp_make_shared_tag@Base 0.3.3
  _ZTSSt23_Sp_counted_ptr_inplaceINSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEEESaIS5_ELN9__gnu_cxx12_Lock_policyE2EE@Base 0.3.3
  _ZTVN4deep4core2v114error_datetimeE@Base 1.0.0
+ _ZTVN4deep4core2v119bad_expected_accessIvEE@Base 1.1.0~alpha1
  _ZTVN4deep4core2v125converter_result_categoryE@Base 1.0.0
  _ZTVN4deep4core2v125integral_conversion_errorE@Base 1.0.0
  _ZTVN4deep4core2v16result8categoryE@Base 1.0.0

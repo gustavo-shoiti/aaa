@@ -2,8 +2,13 @@
 #define DEEP_CORE_EXPECTED_HPP_INCLUDED
 
 #include "deep/core/config.h"
-#include "deep/core/utility.hpp"
+#include "deep/core/scope_guard.hpp"
 #include "deep/core/type_traits.hpp"
+#include "deep/core/utility.hpp"
+
+#include <exception>
+#include <initializer_list>
+#include <new>
 
 namespace deep {
 namespace core {
@@ -14,6 +19,8 @@ struct unexpect_t {
 };
 
 template <typename E> class unexpected;
+template <typename T, typename E> class expected;
+template <typename E> class bad_expected_access;
 
 namespace detail {
 namespace expected_impl {
@@ -29,43 +36,37 @@ using type_can_be_used_as_error = deep::core::negation<
                                       >
                                   >;
 
+template <typename T, typename... Args>
+static constexpr inline std::enable_if_t<
+                            std::is_void<
+                                deep::core::void_t<decltype(::new (std::declval<void *>()) T(std::declval<Args>()...))>
+                            >::value,
+                            T *
+                        > construct_at(T *p, Args &&... a)
+{
+    return ::new (const_cast<void *>(static_cast<const volatile void *>(p))) T(std::forward<Args>(a)...);
+}
+
+template <typename T>
+static constexpr inline std::enable_if_t<!std::is_array<T>::value> destroy_at(T *p) noexcept
+{
+    p->~T();
+}
+
+template <typename T>
+static constexpr inline std::enable_if_t<std::is_array<T>::value> destroy_at(T *p) noexcept
+{
+    for(auto &e : *p)
+        deep::core::detail::expected_impl::destroy_at(std::addressof(e));
+}
+
 } /* expected_impl */
 } /* detail */
-
 
 template <typename E>
 class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE unexpected
 {
     static_assert(deep::core::detail::expected_impl::type_can_be_used_as_error<E>::value, "The type E cannot be used as an error type");
-
-    template <typename U, typename Q>
-    struct converting_constructor_properties_impl {
-        static constexpr bool is_enabled() noexcept {
-            return std::is_constructible<E, Q>::value &&
-                   !std::is_constructible<E, deep::core::unexpected<U> &>::value &&
-                   !std::is_constructible<E, const deep::core::unexpected<U> &>::value &&
-                   !std::is_constructible<E, deep::core::unexpected<U> &&>::value &&
-                   !std::is_constructible<E, const deep::core::unexpected<U> &&>::value &&
-                   !std::is_convertible<deep::core::unexpected<U> &, E>::value &&
-                   !std::is_convertible<const deep::core::unexpected<U> &, E>::value &&
-                   !std::is_convertible<deep::core::unexpected<U> &&, E>::value &&
-                   !std::is_convertible<const deep::core::unexpected<U> &&, E>::value;
-        }
-
-        static constexpr bool must_be_explicit() noexcept {
-            return converting_constructor_properties_impl::is_enabled() && !std::is_convertible<Q, E>::value;
-        }
-
-        static constexpr bool must_be_implicit() noexcept {
-            return converting_constructor_properties_impl::is_enabled() && std::is_convertible<Q, E>::value;
-        }
-    };
-
-    template <typename U>
-    struct converting_move_constructor_properties : converting_constructor_properties_impl<U, U &&> {};
-
-    template <typename U>
-    struct converting_copy_constructor_properties : converting_constructor_properties_impl<U, const U &> {};
 
 public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS unexpected(unexpected &&) = default;
@@ -89,41 +90,17 @@ public:
     }
 
     template <
-        typename G = E,
+        typename Err = E,
         std::enable_if_t<
             deep::core::conjunction<
-                deep::core::negation<std::is_same<deep::core::remove_cvref_t<G>, deep::core::in_place_t>>,
-                deep::core::negation<std::is_same<deep::core::remove_cvref_t<G>, unexpected>>,
-                std::is_constructible<E, G>
+                deep::core::negation<std::is_same<deep::core::remove_cvref_t<Err>, deep::core::in_place_t>>,
+                deep::core::negation<std::is_same<deep::core::remove_cvref_t<Err>, unexpected>>,
+                std::is_constructible<E, Err>
             >::value,
             int
         > = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit unexpected(G &&e) noexcept(std::is_nothrow_constructible<E, G>::value)
-        : value_(std::forward<G>(e))
-    {
-    }
-
-    template <typename G, std::enable_if_t<unexpected::converting_move_constructor_properties<G>::must_be_implicit(), int> = 0>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr unexpected(deep::core::unexpected<G> &&u) noexcept(std::is_nothrow_constructible<E, G &&>::value)
-        : value_(std::move(u).value())
-    {
-    }
-
-    template <typename G, std::enable_if_t<unexpected::converting_move_constructor_properties<G>::must_be_explicit(), int> = 0>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit unexpected(deep::core::unexpected<G> &&u) noexcept(std::is_nothrow_constructible<E, G &&>::value)
-        : value_(std::move(u).value())
-    {
-    }
-
-    template <typename G, std::enable_if_t<unexpected::converting_copy_constructor_properties<G>::must_be_implicit(), int> = 0>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr unexpected(const deep::core::unexpected<G> &u) noexcept(std::is_nothrow_constructible<E, const G &>::value)
-        : value_(u.value())
-    {
-    }
-
-    template <typename G, std::enable_if_t<unexpected::converting_copy_constructor_properties<G>::must_be_explicit(), int> = 0>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit unexpected(const deep::core::unexpected<G> &u) noexcept(std::is_nothrow_constructible<E, const G &>::value)
-        : value_(u.value())
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit unexpected(Err &&e) noexcept(std::is_nothrow_constructible<E, Err>::value)
+        : value_(std::forward<Err>(e))
     {
     }
 
@@ -152,28 +129,49 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS unexpected &operator=(unexpected &&) = default;
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS unexpected &operator=(const unexpected &) = default;
 
-    template <typename G = E>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
-                                                          std::is_assignable<E &, G &&>::value,
-                                                          unexpected &
-                                                      > operator=(deep::core::unexpected<G> &&u) noexcept(std::is_nothrow_assignable<E &, G &&>::value)
-    {
-        this->value_ = std::move(u).value();
-        return *this;
-    }
+    /* FIXME: é possível suportar o friend void swap() sem 'requires'??? */
 
-    template <typename G = E>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
-                                                          std::is_assignable<E &, const G &>::value,
-                                                          unexpected &
-                                                      > operator=(const deep::core::unexpected<G> &u) noexcept(std::is_nothrow_assignable<E &, const G &>::value)
-    {
-        this->value_ = u.value();
-        return *this;
+    template <typename E2>
+    DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE friend constexpr bool operator==(const unexpected &x, const unexpected<E2> &y) {
+        return x.value_ == y.value();
     }
 
 private:
     E value_;
+};
+
+template <>
+class DEEPBASE_CORE_VISIBILITY_CLASS bad_expected_access<void> : public std::exception
+{
+public:
+    const char *what() const noexcept override;
+
+protected:
+    bad_expected_access() noexcept;
+    bad_expected_access(bad_expected_access &&);
+    bad_expected_access(const bad_expected_access &);
+    ~bad_expected_access() override;
+
+    bad_expected_access &operator=(bad_expected_access &&);
+    bad_expected_access &operator=(const bad_expected_access &);
+};
+
+template <typename E>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE bad_expected_access : public deep::core::bad_expected_access<void>
+{
+public:
+    explicit bad_expected_access(E e) noexcept(std::is_nothrow_move_constructible<E>::value)
+        : e_(std::move(e))
+    {
+    }
+
+    E &error() & noexcept { return this->e_; }
+    const E &error() const & noexcept { return this->e_; }
+    E &&error() && noexcept { return std::move(this->e_); }
+    const E &&error() const && noexcept { return std::move(this->e_); }
+
+private:
+    E e_;
 };
 
 namespace detail {
@@ -191,7 +189,8 @@ using type_can_be_used_as_value = deep::core::negation<
                                   >;
 
 struct void_type {};
-struct null_t {};
+struct copy_construct_t {};
+struct move_construct_t {};
 
 static_assert(std::is_trivially_default_constructible<deep::core::detail::expected_impl::void_type>::value &&
               std::is_trivially_copy_constructible<deep::core::detail::expected_impl::void_type>::value &&
@@ -207,63 +206,180 @@ using value_t = std::conditional_t<
                     T
                 >;
 
+template <typename T, typename U, typename... Args>
+static inline std::enable_if_t<
+                  std::is_nothrow_constructible<T, Args...>::value
+              > reinit_expected(T &new_value, U &old_value, Args &&... a) noexcept(std::is_nothrow_destructible<U>::value)
+{
+    deep::core::detail::expected_impl::destroy_at(std::addressof(old_value));
+    deep::core::detail::expected_impl::construct_at(std::addressof(new_value), std::forward<Args>(a)...);
+}
+
+template <typename T, typename U, typename... Args>
+static inline std::enable_if_t<
+                  !std::is_nothrow_constructible<T, Args...>::value && std::is_nothrow_move_constructible<T>::value
+              > reinit_expected(T &new_value, U &old_value, Args &&... a)
+{
+    T tmp(std::forward<Args>(a)...);
+
+    deep::core::detail::expected_impl::destroy_at(std::addressof(old_value));
+    deep::core::detail::expected_impl::construct_at(std::addressof(new_value), std::move(tmp));
+}
+
+template <typename T, typename U, typename... Args>
+static inline std::enable_if_t<
+                  !std::is_nothrow_constructible<T, Args...>::value && !std::is_nothrow_move_constructible<T>::value
+              > reinit_expected(T &new_value, U &old_value, Args &&... a)
+{
+    U tmp(std::move(old_value));
+
+    deep::core::detail::expected_impl::destroy_at(std::addressof(old_value));
+
+    bool succeeded = false;
+    auto guard = deep::core::make_scope_guard([&]() {
+        if(!succeeded)
+            deep::core::detail::expected_impl::construct_at(std::addressof(old_value), std::move(tmp));
+    });
+
+    deep::core::detail::expected_impl::construct_at(std::addressof(new_value), std::forward<Args>(a)...);
+    succeeded = true;
+}
+
+/*
+* Este tipo serve somente para manter compatibilidade binária com a remoção do index 0
+* enquanto permite considerar que o atributo é um bool
+*/
+class DEEPBASE_CORE_VISIBILITY_HIDDEN index_type
+{
+public:
+    explicit constexpr index_type(bool has_value) noexcept
+        : v_(has_value ? 1 : 2)
+    {
+    }
+
+    constexpr index_type(index_type &&) noexcept = default;
+    constexpr index_type(const index_type &) noexcept = default;
+    ~index_type() noexcept = default;
+
+    explicit constexpr operator bool() const noexcept {
+        return this->v_ == 1;
+    }
+
+    constexpr index_type &operator=(bool has_value) noexcept {
+        this->v_ = has_value ? 1 : 2;
+        return *this;
+    }
+
+    constexpr index_type &operator=(index_type &&) noexcept = default;
+    constexpr index_type &operator=(const index_type &) noexcept = default;
+
+private:
+    constexpr friend bool operator==(const index_type &a, const index_type &b) noexcept {
+        return a.v_ == b.v_;
+    }
+
+    constexpr friend bool operator!=(const index_type &a, const index_type &b) noexcept {
+        return a.v_ != b.v_;
+    }
+
+    unsigned char v_;
+};
+
 template <bool IsTriviallyDestructible, typename T, typename E>
 class base;
 
-template <typename T, typename E>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE base<true, T, E>
-{
-public:
-    base() = delete;
-    base(base &&) = delete;
-    base(const base &) = delete;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~base() = default;
-
-    base &operator=(base &&) = delete;
-    base &operator=(const base &) = delete;
-
-protected:
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr explicit base(deep::core::detail::expected_impl::null_t) noexcept
-        : null_(), index_(0)
-    {
+#define DEEPBASE_CORE_EXPECTED_DEFINE_BASE(_m_IsTrivial, _m_DestructorBody) \
+    template <typename T, typename E> \
+    class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE base<_m_IsTrivial, T, E> \
+    { \
+    public: \
+        base() = delete; \
+        DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS base(base &&) = default; \
+        DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS base(const base &) = default; \
+        DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~base() _m_DestructorBody \
+     \
+        base &operator=(base &&) = delete; \
+        base &operator=(const base &) = delete; \
+     \
+    protected: \
+        template <bool B, typename U, typename G> \
+        friend class deep::core::detail::expected_impl::base; \
+     \
+        template <bool B, typename U, typename G> \
+        DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit base(deep::core::detail::expected_impl::move_construct_t, \
+                                                                        deep::core::detail::expected_impl::base<B, U, G> &&other) noexcept(deep::core::conjunction< \
+                                                                                                                                               std::is_nothrow_constructible<T, U &&>, \
+                                                                                                                                               std::is_nothrow_constructible<E, G &&> \
+                                                                                                                                           >::value) \
+            : has_value_(other.has_value_) \
+        { \
+            if(other.has_value_) \
+                deep::core::detail::expected_impl::construct_at(std::addressof(this->value_), std::move(other.value_)); \
+            else \
+                deep::core::detail::expected_impl::construct_at(std::addressof(this->error_), std::move(other.error_)); \
+        } \
+     \
+        template <bool B, typename U, typename G> \
+        DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit base(deep::core::detail::expected_impl::copy_construct_t, \
+                                                                        const deep::core::detail::expected_impl::base<B, U, G> &other) noexcept(deep::core::conjunction< \
+                                                                                                                                                    std::is_nothrow_constructible<T, const U &>, \
+                                                                                                                                                    std::is_nothrow_constructible<E, const G &> \
+                                                                                                                                                >::value) \
+            : has_value_(other.has_value_) \
+        { \
+            if(other.has_value_) \
+                deep::core::detail::expected_impl::construct_at(std::addressof(this->value_), other.value_); \
+            else \
+                deep::core::detail::expected_impl::construct_at(std::addressof(this->error_), other.error_); \
+        } \
+     \
+        template < \
+            typename... Args, \
+            std::enable_if_t<std::is_constructible<T, Args...>::value, int> = 0 \
+        > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit base(deep::core::in_place_t, Args &&... a) noexcept(std::is_nothrow_constructible<T, Args...>::value) \
+            : value_(std::forward<Args>(a)...), \
+              has_value_(true) \
+        { \
+        } \
+     \
+        template < \
+            typename... Args, \
+            std::enable_if_t<std::is_constructible<E, Args...>::value, int> = 0 \
+        > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit base(deep::core::unexpect_t, Args &&... a) noexcept(std::is_nothrow_constructible<E, Args...>::value) \
+            : error_(std::forward<Args>(a)...), \
+              has_value_(false) \
+        { \
+        } \
+     \
+        DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS void destruct_impl() noexcept(deep::core::conjunction< \
+                                                                                        std::is_nothrow_destructible<T>, \
+                                                                                        std::is_nothrow_destructible<E> \
+                                                                                    >::value) \
+        { \
+            if(this->has_value_) \
+                deep::core::detail::expected_impl::destroy_at(std::addressof(this->value_)); \
+            else \
+                deep::core::detail::expected_impl::destroy_at(std::addressof(this->error_)); \
+        } \
+     \
+        union { \
+            T value_; \
+            E error_; \
+        }; \
+        deep::core::detail::expected_impl::index_type has_value_; \
     }
 
-    union {
-        char null_;
-        T value_;
-        E error_;
-    };
-    unsigned char index_;
-};
+DEEPBASE_CORE_EXPECTED_DEFINE_BASE(true, = default;);
+DEEPBASE_CORE_EXPECTED_DEFINE_BASE(false, {});
+
+#undef DEEPBASE_CORE_EXPECTED_DEFINE_BASE
 
 template <typename T, typename E>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE base<false, T, E>
-{
-public:
-    base() = delete;
-    base(base &&) = delete;
-    base(const base &) = delete;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~base() noexcept {}
-
-    base &operator=(base &&) = delete;
-    base &operator=(const base &) = delete;
-
-protected:
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr explicit base(deep::core::detail::expected_impl::null_t) noexcept
-        : null_(), index_(0)
-    {
-    }
-
-    union {
-        char null_;
-        T value_;
-        E error_;
-    };
-    unsigned char index_;
-};
-
-template <typename T, typename E>
-using base_t = deep::core::detail::expected_impl::base<std::is_trivially_destructible<T>::value && std::is_trivially_destructible<E>::value, T, E>;
+using base_t = deep::core::detail::expected_impl::base<
+                   std::is_trivially_destructible<T>::value && std::is_trivially_destructible<E>::value,
+                   T,
+                   E
+               >;
 
 template <bool IsTriviallyDestructible, typename T, typename E>
 class destructor;
@@ -284,11 +400,6 @@ public:
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS destructor &operator=(destructor &&) = default;
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS destructor &operator=(const destructor &) = default;
-
-protected:
-    constexpr void destruct() noexcept {
-        this->index_ = 0;
-    }
 };
 
 template <typename T, typename E>
@@ -304,99 +415,28 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS destructor(destructor &&) = default;
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS destructor(const destructor &) = default;
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~destructor() noexcept(std::is_nothrow_destructible<T>::value && std::is_nothrow_destructible<E>::value) {
-        this->destruct();
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~destructor() noexcept(deep::core::conjunction<
+                                                                             std::is_nothrow_destructible<T>,
+                                                                             std::is_nothrow_destructible<E>
+                                                                         >::value)
+    {
+        this->destruct_impl();
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS destructor &operator=(destructor &&) = default;
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS destructor &operator=(const destructor &) = default;
-
-protected:
-    constexpr void destruct() noexcept(std::is_nothrow_destructible<T>::value && std::is_nothrow_destructible<E>::value)
-    {
-        if(this->index_ == 1) {
-            this->value_.~T();
-        } else if(this->index_ == 2) {
-            this->error_.~E();
-        }
-
-        this->index_ = 0;
-    }
 };
 
 template <typename T, typename E>
 using destructor_t = deep::core::detail::expected_impl::destructor<std::is_trivially_destructible<T>::value && std::is_trivially_destructible<E>::value, T, E>;
 
-template <typename T, typename E>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE constructor_t : public deep::core::detail::expected_impl::destructor_t<T, E>
-{
-    using base_type = deep::core::detail::expected_impl::destructor_t<T, E>;
-
-public:
-    using base_type::base_type;
-    using base_type::operator=;
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constructor_t() = default;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constructor_t(constructor_t &&) = default;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constructor_t(const constructor_t &) = default;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~constructor_t() = default;
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constructor_t &operator=(constructor_t &&) = default;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constructor_t &operator=(const constructor_t &) = default;
-
-protected:
-    template <
-        typename... Args,
-        std::enable_if_t<std::is_constructible<T, Args...>::value, int> = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit constructor_t(deep::core::in_place_t, Args &&... a) noexcept(std::is_nothrow_constructible<T, Args...>::value)
-        : base_type(deep::core::detail::expected_impl::null_t{})
-    {
-        this->construct_value(std::forward<Args>(a)...);
-    }
-
-    template <
-        typename... Args,
-        std::enable_if_t<std::is_constructible<E, Args...>::value, int> = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit constructor_t(deep::core::unexpect_t, Args &&... a) noexcept(std::is_nothrow_constructible<E, Args...>::value)
-        : base_type(deep::core::detail::expected_impl::null_t{})
-    {
-        this->construct_error(std::forward<Args>(a)...);
-    }
-
-    template <typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
-                                                          std::is_constructible<T, Args...>::value
-                                                      > construct_value(Args &&... a) noexcept(std::is_nothrow_constructible<T, Args...>::value)
-    {
-        if(this->index_ != 0) {
-            /* TODO: Show message when build in debug mode? */
-        }
-
-        new (&this->value_) T(std::forward<Args>(a)...);
-        this->index_ = 1;
-    }
-
-    template <typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
-                                                          std::is_constructible<E, Args...>::value
-                                                      > construct_error(Args &&... a) noexcept(std::is_nothrow_constructible<E, Args...>::value)
-    {
-        if(this->index_ != 0) {
-            /* TODO: Show message when build in debug mode? */
-        }
-
-        new (&this->error_) E(std::forward<Args>(a)...);
-        this->index_ = 2;
-    }
-};
-
 template <bool ValueIsDefaultConstructible, typename T, typename E>
 class default_constructor;
 
 template <typename T, typename E>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE default_constructor<true, T, E> : public deep::core::detail::expected_impl::constructor_t<T, E>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE default_constructor<true, T, E> : public deep::core::detail::expected_impl::destructor_t<T, E>
 {
-    using base_type = deep::core::detail::expected_impl::constructor_t<T, E>;
+    using base_type = deep::core::detail::expected_impl::destructor_t<T, E>;
 
 public:
     using base_type::base_type;
@@ -416,9 +456,9 @@ public:
 };
 
 template <typename T, typename E>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE default_constructor<false, T, E> : public deep::core::detail::expected_impl::constructor_t<T, E>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE default_constructor<false, T, E> : public deep::core::detail::expected_impl::destructor_t<T, E>
 {
-    using base_type = deep::core::detail::expected_impl::constructor_t<T, E>;
+    using base_type = deep::core::detail::expected_impl::destructor_t<T, E>;
 
 public:
     using base_type::base_type;
@@ -436,11 +476,11 @@ public:
 template <typename T, typename E>
 using default_constructor_t = deep::core::detail::expected_impl::default_constructor<std::is_default_constructible<T>::value, T, E>;
 
-template <bool IsMoveConstructible, typename T, typename E>
+template <bool IsMoveConstructible, bool IsTriviallyMoveConstructible, typename T, typename E>
 class move_constructor;
 
 template <typename T, typename E>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE move_constructor<true, T, E> : public deep::core::detail::expected_impl::default_constructor_t<T, E>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE move_constructor<true, false, T, E> : public deep::core::detail::expected_impl::default_constructor_t<T, E>
 {
     using base_type = deep::core::detail::expected_impl::default_constructor_t<T, E>;
 
@@ -450,14 +490,12 @@ public:
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS move_constructor() = default;
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr move_constructor(move_constructor &&other) noexcept(std::is_nothrow_move_constructible<T>::value && std::is_nothrow_move_constructible<E>::value)
-        : base_type(deep::core::detail::expected_impl::null_t{})
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr move_constructor(move_constructor &&other) noexcept(deep::core::conjunction<
+                                                                                                                    std::is_nothrow_move_constructible<T>,
+                                                                                                                    std::is_nothrow_move_constructible<E>
+                                                                                                                >::value)
+        : base_type(deep::core::detail::expected_impl::move_construct_t{}, std::move(other))
     {
-        if(other.index_ == 1) {
-            this->construct_value(std::move(other.value_));
-        } else if(other.index_ == 2) {
-            this->construct_error(std::move(other.error_));
-        }
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS move_constructor(const move_constructor &) = default;
@@ -468,7 +506,25 @@ public:
 };
 
 template <typename T, typename E>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE move_constructor<false, T, E> : public deep::core::detail::expected_impl::default_constructor_t<T, E>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE move_constructor<true, true, T, E> : public deep::core::detail::expected_impl::default_constructor_t<T, E>
+{
+    using base_type = deep::core::detail::expected_impl::default_constructor_t<T, E>;
+
+public:
+    using base_type::base_type;
+    using base_type::operator=;
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS move_constructor() = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS move_constructor(move_constructor &&) = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS move_constructor(const move_constructor &) = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~move_constructor() = default;
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS move_constructor &operator=(move_constructor &&) = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS move_constructor &operator=(const move_constructor &) = default;
+};
+
+template <typename T, typename E>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE move_constructor<false, false, T, E> : public deep::core::detail::expected_impl::default_constructor_t<T, E>
 {
     using base_type = deep::core::detail::expected_impl::default_constructor_t<T, E>;
 
@@ -486,13 +542,18 @@ public:
 };
 
 template <typename T, typename E>
-using move_constructor_t = deep::core::detail::expected_impl::move_constructor<std::is_move_constructible<T>::value && std::is_move_constructible<E>::value, T, E>;
+using move_constructor_t = deep::core::detail::expected_impl::move_constructor<
+                               std::is_move_constructible<T>::value && std::is_move_constructible<E>::value,
+                               std::is_trivially_move_constructible<T>::value && std::is_trivially_move_constructible<E>::value,
+                               T,
+                               E
+                           >;
 
-template <bool IsCopyConstructible, typename T, typename E>
+template <bool IsCopyConstructible, bool IsTriviallyCopyConstructible, typename T, typename E>
 class copy_constructor;
 
 template <typename T, typename E>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE copy_constructor<true, T, E> : public deep::core::detail::expected_impl::move_constructor_t<T, E>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE copy_constructor<true, false, T, E> : public deep::core::detail::expected_impl::move_constructor_t<T, E>
 {
     using base_type = deep::core::detail::expected_impl::move_constructor_t<T, E>;
 
@@ -503,14 +564,12 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS copy_constructor() = default;
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS copy_constructor(copy_constructor &&) = default;
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr copy_constructor(const copy_constructor &other) noexcept(std::is_nothrow_copy_constructible<T>::value && std::is_nothrow_copy_constructible<E>::value)
-        : base_type(deep::core::detail::expected_impl::null_t{})
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr copy_constructor(const copy_constructor &other) noexcept(deep::core::conjunction<
+                                                                                                                         std::is_nothrow_copy_constructible<T>,
+                                                                                                                         std::is_nothrow_copy_constructible<E>
+                                                                                                                     >::value)
+        : base_type(deep::core::detail::expected_impl::copy_construct_t{}, other)
     {
-        if(other.index_ == 1) {
-            this->construct_value(other.value_);
-        } else if(other.index_ == 2) {
-            this->construct_error(other.error_);
-        }
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~copy_constructor() = default;
@@ -520,7 +579,25 @@ public:
 };
 
 template <typename T, typename E>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE copy_constructor<false, T, E> : public deep::core::detail::expected_impl::move_constructor_t<T, E>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE copy_constructor<true, true, T, E> : public deep::core::detail::expected_impl::move_constructor_t<T, E>
+{
+    using base_type = deep::core::detail::expected_impl::move_constructor_t<T, E>;
+
+public:
+    using base_type::base_type;
+    using base_type::operator=;
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS copy_constructor() = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS copy_constructor(copy_constructor &&) = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS copy_constructor(const copy_constructor &) = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~copy_constructor() = default;
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS copy_constructor &operator=(copy_constructor &&) = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS copy_constructor &operator=(const copy_constructor &) = default;
+};
+
+template <typename T, typename E>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE copy_constructor<false, false, T, E> : public deep::core::detail::expected_impl::move_constructor_t<T, E>
 {
     using base_type = deep::core::detail::expected_impl::move_constructor_t<T, E>;
 
@@ -538,218 +615,20 @@ public:
 };
 
 template <typename T, typename E>
-using copy_constructor_t = deep::core::detail::expected_impl::copy_constructor<std::is_copy_constructible<T>::value && std::is_copy_constructible<E>::value, T, E>;
-
-template <typename T, typename E>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE assignment_t : public deep::core::detail::expected_impl::copy_constructor_t<T, E>
-{
-    using base_type = deep::core::detail::expected_impl::copy_constructor_t<T, E>;
-
-public:
-    using base_type::base_type;
-    using base_type::operator=;
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS assignment_t() = default;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS assignment_t(assignment_t &&) = default;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS assignment_t(const assignment_t &) = default;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~assignment_t() = default;
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS assignment_t &operator=(assignment_t &&) = default;
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS assignment_t &operator=(const assignment_t &) = default;
-
-protected:
-    template <typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
-                                                          deep::core::conjunction<
-                                                            std::is_move_assignable<T>,
-                                                            std::is_constructible<T, Args...>,
-                                                            deep::core::disjunction<
-                                                                std::is_nothrow_constructible<T, Args...>,
-                                                                std::is_nothrow_move_constructible<T>,
-                                                                std::is_nothrow_move_constructible<E>
-                                                            >
-                                                          >::value
-                                                      > emplace_value(Args &&... a) noexcept(std::is_nothrow_move_assignable<T>::value && std::is_nothrow_constructible<T, Args...>::value)
-    {
-        if(this->index_ == 1) {
-            this->value_ = T(std::forward<Args>(a)...);
-        } else if(this->index_ == 2) {
-            this->emplace_value_impl(std::forward<Args>(a)...);
-        }
-    }
-
-    template <typename U>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
-                                                          deep::core::conjunction<
-                                                              std::is_assignable<T &, U &&>,
-                                                              std::is_constructible<T, U &&>,
-                                                              deep::core::disjunction<
-                                                                  std::is_nothrow_constructible<T, U &&>,
-                                                                  std::is_nothrow_move_constructible<E>
-                                                              >
-                                                          >::value
-                                                      > assign_value(U &&v) noexcept(deep::core::conjunction<
-                                                                                         std::is_nothrow_assignable<T &, U &&>,
-                                                                                         std::is_nothrow_constructible<T, U &&>,
-                                                                                         std::is_nothrow_move_constructible<E>
-                                                                                     >::value)
-    {
-        if(this->index_ == 1) {
-            this->value_ = std::forward<U>(v);
-        } else if(this->index_ == 2) {
-            this->assign_value_impl(std::forward<U>(v));
-        }
-    }
-
-    template <typename U>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
-                                                          deep::core::conjunction<
-                                                              std::is_assignable<E &, U &&>,
-                                                              std::is_constructible<E, U &&>,
-                                                              deep::core::disjunction<
-                                                                  std::is_nothrow_constructible<E, U &&>,
-                                                                  std::is_nothrow_move_constructible<T>
-                                                              >
-                                                          >::value
-                                                      > assign_error(U &&e) noexcept(deep::core::conjunction<
-                                                                                         std::is_nothrow_assignable<E &, U &&>,
-                                                                                         std::is_nothrow_constructible<E, U &&>,
-                                                                                         std::is_nothrow_move_constructible<T>
-                                                                                     >::value)
-    {
-        if(this->index_ == 1) {
-            this->assign_error_impl(std::forward<U>(e));
-        } else if(this->index_ == 2) {
-            this->error_ = std::forward<U>(e);
-        }
-    }
-
-private:
-    template <typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<std::is_nothrow_constructible<T, Args...>::value> emplace_value_impl(Args &&... a) noexcept
-    {
-        this->destruct();
-        this->construct_value(std::forward<Args>(a)...);
-    }
-
-    template <typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
-                                                          !std::is_nothrow_constructible<T, Args...>::value &&
-                                                          std::is_nothrow_move_constructible<T>::value
-                                                      > emplace_value_impl(Args &&... a)
-    {
-        T tmp(std::forward<Args>(a)...);
-
-        this->destruct();
-        this->construct_value(std::move(tmp));
-    }
-
-    /* TODO: constexpr when >= C++20 */
-    template <typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<
-                                                !std::is_nothrow_constructible<T, Args...>::value &&
-                                                !std::is_nothrow_move_constructible<T>::value &&
-                                                std::is_nothrow_move_constructible<E>::value
-                                            > emplace_value_impl(Args &&... a)
-    {
-        E tmp(std::move(this->error_));
-
-        this->destruct();
-
-        try {
-            this->construct_value(std::forward<Args>(a)...);
-        } catch(...) {
-            this->construct_error(std::move(tmp));
-            throw;
-        }
-    }
-
-    template <typename U>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<std::is_nothrow_constructible<T, U &&>::value> assign_value_impl(U &&v) noexcept
-    {
-        this->destruct();
-        this->construct_value(std::forward<U>(v));
-    }
-
-    template <typename U>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
-                                                          !std::is_nothrow_constructible<T, U &&>::value &&
-                                                          std::is_nothrow_constructible<T, deep::core::remove_cvref_t<U> &&>::value
-                                                      > assign_value_impl(U &&v)
-    {
-        deep::core::remove_cvref_t<U> tmp(std::forward<U>(v));
-
-        this->destruct();
-        this->construct_value(std::move(tmp));
-    }
-
-    /* TODO: constexpr when >= C++20 */
-    template <typename U>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<
-                                                !std::is_nothrow_constructible<T, U &&>::value &&
-                                                !std::is_nothrow_constructible<T, deep::core::remove_cvref_t<U> &&>::value &&
-                                                std::is_nothrow_move_constructible<E>::value
-                                            > assign_value_impl(U &&v)
-    {
-        E tmp(std::move(this->error_));
-
-        this->destruct();
-
-        try {
-            this->construct_value(std::forward<U>(v));
-        } catch(...) {
-            this->construct_error(std::move(tmp));
-            throw;
-        }
-    }
-
-    template <typename U>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<std::is_nothrow_constructible<E, U &&>::value> assign_error_impl(U &&e) noexcept
-    {
-        this->destruct();
-        this->construct_error(std::forward<U>(e));
-    }
-
-    template <typename U>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
-                                                          !std::is_nothrow_constructible<E, U &&>::value &&
-                                                          std::is_nothrow_constructible<E, deep::core::remove_cvref_t<U> &&>::value
-                                                      > assign_error_impl(U &&e) noexcept
-    {
-        deep::core::remove_cvref_t<U> tmp(std::forward<U>(e));
-
-        this->destruct();
-        this->construct_error(std::move(tmp));
-    }
-
-    /* TODO: constexpr when >= C++20 */
-    template <typename U>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE std::enable_if_t<
-                                                !std::is_nothrow_constructible<E, U &&>::value &&
-                                                !std::is_nothrow_constructible<E, deep::core::remove_cvref_t<U> &&>::value &&
-                                                std::is_nothrow_move_constructible<T>::value
-                                            > assign_error_impl(U &&e)
-    {
-        T tmp(std::move(this->value_));
-
-        this->destruct();
-
-        try {
-            this->construct_error(std::forward<U>(e));
-        } catch(...) {
-            this->construct_value(std::move(tmp));
-            throw;
-        }
-    }
-};
+using copy_constructor_t = deep::core::detail::expected_impl::copy_constructor<
+                               std::is_copy_constructible<T>::value && std::is_copy_constructible<E>::value,
+                               std::is_trivially_copy_constructible<T>::value && std::is_trivially_copy_constructible<E>::value,
+                               T,
+                               E
+                           >;
 
 template <bool EnableMoveAssignment, typename T, typename E>
 class move_assign;
 
 template <typename T, typename E>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE move_assign<true, T, E> : public deep::core::detail::expected_impl::assignment_t<T, E>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE move_assign<true, T, E> : public deep::core::detail::expected_impl::copy_constructor_t<T, E>
 {
-    using base_type = deep::core::detail::expected_impl::assignment_t<T, E>;
+    using base_type = deep::core::detail::expected_impl::copy_constructor_t<T, E>;
 
 public:
     using base_type::base_type;
@@ -760,17 +639,24 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS move_assign(const move_assign &) = default;
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~move_assign() = default;
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr move_assign &operator=(move_assign &&other) noexcept(std::is_nothrow_move_constructible<T>::value &&
-                                                                                                                 std::is_nothrow_move_constructible<E>::value &&
-                                                                                                                 std::is_nothrow_move_assignable<T>::value &&
-                                                                                                                 std::is_nothrow_move_assignable<E>::value)
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr move_assign &operator=(move_assign &&other) noexcept(deep::core::conjunction<
+                                                                                                                     std::is_nothrow_move_constructible<T>,
+                                                                                                                     std::is_nothrow_move_constructible<E>,
+                                                                                                                     std::is_nothrow_move_assignable<T>,
+                                                                                                                     std::is_nothrow_move_assignable<E>
+                                                                                                                 >::value)
     {
-        if(other.index_ == 1) {
-            this->assign_value(std::move(other.value_));
-        } else if(other.index_ == 2) {
-            this->assign_error(std::move(other.error_));
+        if(this->has_value_ && other.has_value_) {
+            this->value_ = std::move(other.value_);
+        } else if(this->has_value_) {
+            deep::core::detail::expected_impl::reinit_expected(this->error_, this->value_, std::move(other.error_));
+        } else if(other.has_value_) {
+            deep::core::detail::expected_impl::reinit_expected(this->value_, this->error_, std::move(other.value_));
+        } else {
+            this->error_ = std::move(other.error_);
         }
 
+        this->has_value_ = other.has_value_;
         return *this;
     }
 
@@ -778,9 +664,9 @@ public:
 };
 
 template <typename T, typename E>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE move_assign<false, T, E> : public deep::core::detail::expected_impl::assignment_t<T, E>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE move_assign<false, T, E> : public deep::core::detail::expected_impl::copy_constructor_t<T, E>
 {
-    using base_type = deep::core::detail::expected_impl::assignment_t<T, E>;
+    using base_type = deep::core::detail::expected_impl::copy_constructor_t<T, E>;
 
 public:
     using base_type::base_type;
@@ -830,17 +716,19 @@ public:
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS copy_assign &operator=(copy_assign &&) = default;
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr copy_assign &operator=(const copy_assign &other) noexcept(std::is_nothrow_copy_assignable<T>::value &&
-                                                                                                                      std::is_nothrow_copy_assignable<E>::value &&
-                                                                                                                      std::is_nothrow_copy_constructible<T>::value &&
-                                                                                                                      std::is_nothrow_copy_constructible<E>::value)
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr copy_assign &operator=(const copy_assign &other)
     {
-        if(other.index_ == 1) {
-            this->assign_value(other.value_);
-        } else if(other.index_ == 2) {
-            this->assign_error(other.error_);
+        if(this->has_value_ && other.has_value_) {
+            this->value_ = other.value_;
+        } else if(this->has_value_) {
+            deep::core::detail::expected_impl::reinit_expected(this->error_, this->value_, other.error_);
+        } else if(other.has_value_) {
+            deep::core::detail::expected_impl::reinit_expected(this->value_, this->error_, other.value_);
+        } else {
+            this->error_ = other.error_;
         }
 
+        this->has_value_ = other.has_value_;
         return *this;
     }
 };
@@ -887,9 +775,6 @@ class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE swap_impl<true, T, E> : public deep
 {
     using base_type = deep::core::detail::expected_impl::copy_assign_t<T, E>;
 
-    template <bool ValueIsNothrowMoveConstructible, bool ErrorIsNothrowMoveConstructible>
-    struct complex_swap_tag {};
-
 public:
     using base_type::base_type;
     using base_type::operator=;
@@ -900,24 +785,23 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~swap_impl() = default;
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr void swap(swap_impl &other) noexcept(deep::core::conjunction<
-                                                                                                     deep::core::is_nothrow_swappable<T>,
-                                                                                                     deep::core::is_nothrow_swappable<E>,
                                                                                                      std::is_nothrow_move_constructible<T>,
-                                                                                                     std::is_nothrow_move_constructible<E>
+                                                                                                     std::is_nothrow_move_constructible<E>,
+                                                                                                     deep::core::is_nothrow_swappable<T>,
+                                                                                                     deep::core::is_nothrow_swappable<E>
                                                                                                  >::value)
     {
-        using std::swap;
-
-        if(this->index_ == 1 && other.index_ == 1) {
+        if(this->has_value_ && other.has_value_) {
+            using std::swap;
             swap(this->value_, other.value_);
-        } else if(this->index_ == 1 && other.index_ == 2) {
-            this->complex_swap(swap_impl::complex_swap_tag<
-                                   std::is_nothrow_move_constructible<T>::value,
-                                   std::is_nothrow_move_constructible<E>::value
-                               >{}, other);
-        } else if(this->index_ == 2 && other.index_ == 1) {
+        } else if(this->has_value_) {
+            this->complex_swap<T, E>(other);
+            this->has_value_ = false;
+            other.has_value_ = true;
+        } else if(other.has_value_) {
             other.swap(*this);
-        } else if(this->index_ == 2 && other.index_ == 2) {
+        } else {
+            using std::swap;
             swap(this->error_, other.error_);
         }
     }
@@ -926,51 +810,48 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS swap_impl &operator=(const swap_impl &) = default;
 
 private:
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr void complex_swap(swap_impl::complex_swap_tag<true, true>, swap_impl &other) noexcept
+    template <typename U, typename G>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
+                                                          std::is_nothrow_move_constructible<G>::value
+                                                      > complex_swap(swap_impl &other)
     {
         E tmp(std::move(other.error_));
 
-        other.destruct();
-        other.construct_value(std::move(this->value_));
+        deep::core::detail::expected_impl::destroy_at(std::addressof(other.error_));
 
-        this->destruct();
-        this->construct_error(std::move(tmp));
+        bool succeeded = false;
+        auto guard = deep::core::make_scope_guard([&]() {
+            if(!succeeded)
+                deep::core::detail::expected_impl::construct_at(std::addressof(other.error_), std::move(tmp));
+        });
+
+        deep::core::detail::expected_impl::construct_at(std::addressof(other.value_), std::move(this->value_));
+        deep::core::detail::expected_impl::destroy_at(std::addressof(this->value_));
+        deep::core::detail::expected_impl::construct_at(std::addressof(this->error_), std::move(tmp));
+
+        succeeded = true;
     }
 
-    /* TODO: constexpr when >= C++20 */
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS void complex_swap(swap_impl::complex_swap_tag<false, true>, swap_impl &other)
-    {
-        E tmp(std::move(other.error_));
-
-        other.destruct();
-
-        try {
-            other.construct_value(std::move(this->value_));
-        } catch(...) {
-            other.construct_error(std::move(tmp));
-            throw;
-        }
-
-        this->destruct();
-        this->construct_error(std::move(tmp));
-    }
-
-    /* TODO: constexpr when >= C++20 */
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS void complex_swap(swap_impl::complex_swap_tag<true, false>, swap_impl &other)
+    template <typename U, typename G>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
+                                                          !std::is_nothrow_move_constructible<G>::value
+                                                      > complex_swap(swap_impl &other)
     {
         T tmp(std::move(this->value_));
 
-        this->destruct();
+        deep::core::detail::expected_impl::destroy_at(std::addressof(this->value_));
 
-        try {
-            this->construct_error(std::move(other.error_));
-        } catch(...) {
-            this->construct_value(std::move(tmp));
-            throw;
-        }
+        bool succeeded = false;
+        auto guard = deep::core::make_scope_guard([&]() {
+            if(!succeeded)
+                deep::core::detail::expected_impl::construct_at(std::addressof(this->value_), std::move(tmp));
+        });
 
-        other.destruct();
-        other.construct_value(std::move(tmp));
+        deep::core::detail::expected_impl::construct_at(std::addressof(this->error_), std::move(other.error_));
+        deep::core::detail::expected_impl::destroy_at(std::addressof(other.error_));
+        deep::core::detail::expected_impl::construct_at(std::addressof(other.value_), std::move(tmp));
+
+        succeeded = true;
     }
 };
 
@@ -997,9 +878,13 @@ using swap_t = deep::core::detail::expected_impl::swap_impl<
                    deep::core::conjunction<
                        deep::core::is_swappable<T>,
                        deep::core::is_swappable<E>,
-                       deep::core::disjunction<
+                       deep::core::conjunction<
                            std::is_move_constructible<T>,
                            std::is_move_constructible<E>
+                       >,
+                       deep::core::disjunction<
+                           std::is_nothrow_move_constructible<T>,
+                           std::is_nothrow_move_constructible<E>
                        >
                    >::value,
                    T,
@@ -1023,56 +908,50 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS value_observer(const value_observer &) = default;
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~value_observer() = default;
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr bool has_value() const noexcept {
-        return this->index_ == 1;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr T &value() & {
+        if(this->has_value_)
+            return this->value_;
+
+        throw deep::core::bad_expected_access<E>(this->error_);
     }
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr T *operator->() { return std::addressof(this->value_); }
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const T *operator->() const { return std::addressof(this->value_); }
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr T &operator*() & { return this->value_; }
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const T &operator*() const & { return this->value_; }
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr T &&operator*() && { return std::move(this->value_); }
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const T &&operator*() const && { return std::move(this->value_); }
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const T &value() const & {
+        if(this->has_value_)
+            return this->value_;
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr explicit operator bool() const noexcept {
-        return this->has_value();
+        throw deep::core::bad_expected_access<E>(this->error_);
     }
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr T &value() &
-    {
-        //if(this->has_value())
-        //    return this->value_;
-        //
-        ///* FIXME: throw? */
-        return this->value_;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr T &&value() && {
+        if(this->has_value_)
+            return std::move(this->value_);
+
+        throw deep::core::bad_expected_access<E>(std::move(this->error_));
     }
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const T &value() const &
-    {
-        //if(this->has_value())
-        //    return this->value_;
-        //
-        ///* FIXME: throw? */
-        return this->value_;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const T &&value() const && {
+        if(this->has_value_)
+            return std::move(this->value_);
+
+        throw deep::core::bad_expected_access<E>(std::move(this->error_));
     }
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr T &&value() &&
-    {
-        //if(this->has_value())
-        //    return std::move(this->value_);
-        //
-        ///* FIXME: throw? */
-        return std::move(this->value_);
+    template <typename U>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr T value_or(U &&v) && {
+        return this->has_value_ ? std::move(this->value_) : static_cast<T>(std::forward<U>(v));
     }
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const T &&value() const &&
-    {
-        //if(this->has_value())
-        //    return std::move(this->value_);
-        //
-        ///* FIXME: throw? */
-        return std::move(this->value_);
+    template <typename U>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr T value_or(U &&v) const & {
+        return this->has_value_ ? this->value_ : static_cast<T>(std::forward<U>(v));
     }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr T *operator->() noexcept { return std::addressof(this->value_); }
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const T *operator->() const noexcept { return std::addressof(this->value_); }
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr T &operator*() & noexcept { return this->value_; }
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const T &operator*() const & noexcept { return this->value_; }
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr T &&operator*() && noexcept { return std::move(this->value_); }
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const T &&operator*() const && noexcept { return std::move(this->value_); }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS value_observer &operator=(value_observer &&) = default;
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS value_observer &operator=(const value_observer &) = default;
@@ -1092,13 +971,17 @@ public:
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS value_observer(const value_observer &) = default;
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~value_observer() = default;
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr bool has_value() const noexcept {
-        return this->index_ == 1;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr void value() && {
+        if(!this->has_value_)
+            throw deep::core::bad_expected_access<E>(std::move(this->error_));
     }
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr explicit operator bool() const noexcept {
-        return this->has_value();
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr void value() const & {
+        if(!this->has_value_)
+            throw deep::core::bad_expected_access<E>(this->error_);
     }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS void operator*() const noexcept {}
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS value_observer &operator=(value_observer &&) = default;
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS value_observer &operator=(const value_observer &) = default;
@@ -1106,6 +989,154 @@ public:
 
 template <typename T, typename E>
 using value_observer_t = deep::core::detail::expected_impl::value_observer<!std::is_same<T, deep::core::detail::expected_impl::void_type>::value, T, E>;
+
+template <typename T, typename E, typename U, typename G, typename UF, typename GF, bool TIsVoid = std::is_void<T>::value>
+struct non_void_converting_constructor_properties;
+
+template <typename T, typename E, typename U, typename G, typename UF, typename GF>
+struct non_void_converting_constructor_properties<T, E, U, G, UF, GF, true> {
+    static constexpr bool is_enabled() noexcept { return false; }
+    static constexpr bool is_explicit() noexcept { return false; }
+    static constexpr bool is_implicit() noexcept { return false; }
+    static constexpr bool is_noexcept() noexcept { return false; }
+};
+
+template <typename T, typename E, typename U, typename G, typename UF, typename GF>
+struct non_void_converting_constructor_properties<T, E, U, G, UF, GF, false> {
+    static constexpr bool is_enabled() noexcept {
+        return deep::core::conjunction<
+                   std::is_constructible<T, UF>,
+                   std::is_constructible<E, GF>,
+                   deep::core::negation<std::is_constructible<T, deep::core::expected<U, G> &>>,
+                   deep::core::negation<std::is_constructible<T, deep::core::expected<U, G>>>,
+                   deep::core::negation<std::is_constructible<T, const deep::core::expected<U, G> &>>,
+                   deep::core::negation<std::is_constructible<T, const deep::core::expected<U, G>>>,
+                   deep::core::negation<std::is_convertible<deep::core::expected<U, G> &, T>>,
+                   deep::core::negation<std::is_convertible<deep::core::expected<U, G> &&, T>>,
+                   deep::core::negation<std::is_convertible<const deep::core::expected<U, G> &, T>>,
+                   deep::core::negation<std::is_convertible<const deep::core::expected<U, G> &&, T>>,
+                   deep::core::negation<std::is_constructible<deep::core::unexpected<E>, deep::core::expected<U, G> &>>,
+                   deep::core::negation<std::is_constructible<deep::core::unexpected<E>, deep::core::expected<U, G>>>,
+                   deep::core::negation<std::is_constructible<deep::core::unexpected<E>, const deep::core::expected<U, G> &>>,
+                   deep::core::negation<std::is_constructible<deep::core::unexpected<E>, const deep::core::expected<U, G>>>
+               >::value;
+    }
+
+    static constexpr bool is_explicit() noexcept {
+        return non_void_converting_constructor_properties::is_enabled() && (!std::is_convertible<UF, T>::value || !std::is_convertible<GF, E>::value);
+    }
+
+    static constexpr bool is_implicit() noexcept {
+        return non_void_converting_constructor_properties::is_enabled() && !non_void_converting_constructor_properties::is_explicit();
+    }
+
+    static constexpr UF &&forward_value(std::remove_reference_t<UF> &v) noexcept {
+        return static_cast<UF &&>(v);
+    }
+
+    static constexpr GF &&forward_error(std::remove_reference_t<GF> &v) noexcept {
+        return static_cast<GF &&>(v);
+    }
+
+    static constexpr bool is_noexcept() noexcept {
+        return std::is_nothrow_constructible<T, UF &&>::value && std::is_nothrow_constructible<E, GF &&>::value;
+    }
+};
+
+template <typename T, typename E, typename U, typename G, typename GF, bool TIsVoid = std::is_void<T>::value>
+struct void_converting_constructor_properties;
+
+template <typename T, typename E, typename U, typename G, typename GF>
+struct void_converting_constructor_properties<T, E, U, G, GF, false> {
+    static constexpr bool is_enabled() noexcept { return false; }
+    static constexpr bool is_explicit() noexcept { return false; }
+    static constexpr bool is_implicit() noexcept { return false; }
+    static constexpr bool is_noexcept() noexcept { return false; }
+};
+
+template <typename T, typename E, typename U, typename G, typename GF>
+struct void_converting_constructor_properties<T, E, U, G, GF, true> {
+    static constexpr bool is_enabled() noexcept {
+        return deep::core::conjunction<
+                   std::is_void<U>,
+                   std::is_convertible<E, GF>,
+                   deep::core::negation<std::is_constructible<deep::core::unexpected<E>, deep::core::expected<U, G> &>>,
+                   deep::core::negation<std::is_constructible<deep::core::unexpected<E>, deep::core::expected<U, G>>>,
+                   deep::core::negation<std::is_constructible<deep::core::unexpected<E>, const deep::core::expected<U, G> &>>,
+                   deep::core::negation<std::is_constructible<deep::core::unexpected<E>, const deep::core::expected<U, G>>>
+               >::value;
+    }
+
+    static constexpr bool is_explicit() noexcept {
+        return void_converting_constructor_properties::is_enabled() && !std::is_convertible<GF, E>::value;
+    }
+
+    static constexpr bool is_implicit() noexcept {
+        return void_converting_constructor_properties::is_enabled() && !void_converting_constructor_properties::is_explicit();
+    }
+
+    static constexpr GF &&forward_error(std::remove_reference_t<GF> &v) noexcept {
+        return static_cast<GF &&>(v);
+    }
+
+    static constexpr bool is_noexcept() noexcept {
+        return std::is_nothrow_constructible<E, GF &&>::value;
+    }
+};
+
+template <typename T, typename E, typename U, bool TIsVoid = std::is_void<T>::value>
+struct value_constructor_properties_impl;
+
+template <typename T, typename E, typename U>
+struct value_constructor_properties_impl<T, E, U, true> {
+    static constexpr bool is_enabled() noexcept { return false; }
+    static constexpr bool is_explicit() noexcept { return false; }
+    static constexpr bool is_implicit() noexcept { return false; }
+};
+
+template <typename T, typename E, typename U>
+struct value_constructor_properties_impl<T, E, U, false> {
+    static constexpr bool is_enabled() noexcept {
+        using UF = deep::core::remove_cvref_t<U>;
+        return deep::core::conjunction<
+                   deep::core::negation<std::is_same<UF, deep::core::in_place_t>>,
+                   deep::core::negation<std::is_same<deep::core::expected<T, E>, UF>>,
+                   deep::core::negation<deep::core::is_specialization_of<UF, deep::core::unexpected>>,
+                   std::is_constructible<T, U>
+               >::value;
+    }
+
+    static constexpr bool is_explicit() noexcept {
+        return value_constructor_properties_impl::is_enabled() && !std::is_convertible<U, T>::value;
+    }
+
+    static constexpr bool is_implicit() noexcept {
+        return value_constructor_properties_impl::is_enabled() && !value_constructor_properties_impl::is_explicit();
+    }
+};
+
+template <typename E, typename G, typename GF>
+struct unexpected_converting_constructor_properties_impl {
+    static constexpr bool is_enabled() noexcept {
+        return std::is_constructible<E, GF>::value;
+    }
+
+    static constexpr bool is_explicit() noexcept {
+        return unexpected_converting_constructor_properties_impl::is_enabled() && !std::is_convertible<GF, E>::value;
+    }
+
+    static constexpr bool is_implicit() noexcept {
+        return unexpected_converting_constructor_properties_impl::is_enabled() && !unexpected_converting_constructor_properties_impl::is_explicit();
+    }
+
+    static constexpr GF &&forward(std::remove_reference_t<GF> &v) noexcept {
+        return static_cast<GF &&>(v);
+    }
+
+    static constexpr bool is_noexcept() noexcept {
+        return std::is_nothrow_constructible<E, GF &&>::value;
+    }
+};
 
 } /* expected_impl */
 } /* detail */
@@ -1118,77 +1149,38 @@ class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected : public deep::core::detai
 
     using base_type = deep::core::detail::expected_impl::value_observer_t<deep::core::detail::expected_impl::value_t<T>, E>;
 
-    template <typename U, typename G, typename UQ, typename GQ>
-    struct converting_constructor_properties_impl {
-        static constexpr bool is_enabled() noexcept {
-            return deep::core::disjunction<
-                       deep::core::conjunction<
-                           std::is_void<T>,
-                           std::is_void<U>
-                       >,
-                       deep::core::conjunction<
-                           std::is_constructible<T, UQ>,
-                           deep::core::negation<std::is_constructible<T, deep::core::expected<U, G> &>>,
-                           deep::core::negation<std::is_constructible<T, const deep::core::expected<U, G> &>>,
-                           deep::core::negation<std::is_constructible<T, deep::core::expected<U, G> &&>>,
-                           deep::core::negation<std::is_constructible<T, const deep::core::expected<U, G> &&>>,
-                           deep::core::negation<std::is_convertible<deep::core::expected<U, G> &, T>>,
-                           deep::core::negation<std::is_convertible<const deep::core::expected<U, G> &, T>>,
-                           deep::core::negation<std::is_convertible<deep::core::expected<U, G> &&, T>>,
-                           deep::core::negation<std::is_convertible<const deep::core::expected<U, G> &&, T>>,
-                           std::is_constructible<E, GQ>,
-                           deep::core::negation<std::is_constructible<deep::core::unexpected<E>, deep::core::expected<U, G> &>>,
-                           deep::core::negation<std::is_constructible<deep::core::unexpected<E>, const deep::core::expected<U, G> &>>,
-                           deep::core::negation<std::is_constructible<deep::core::unexpected<E>, deep::core::expected<U, G> &&>>,
-                           deep::core::negation<std::is_constructible<deep::core::unexpected<E>, const deep::core::expected<U, G> &&>>,
-                           deep::core::negation<std::is_convertible<deep::core::expected<U, G> &, deep::core::unexpected<E>>>,
-                           deep::core::negation<std::is_convertible<const deep::core::expected<U, G> &, deep::core::unexpected<E>>>,
-                           deep::core::negation<std::is_convertible<deep::core::expected<U, G> &&, deep::core::unexpected<E>>>,
-                           deep::core::negation<std::is_convertible<const deep::core::expected<U, G> &&, deep::core::unexpected<E>>>
-                       >
-                   >::value;
-        }
-
-        static constexpr bool must_be_explicit() noexcept {
-            return converting_constructor_properties_impl::is_enabled() && deep::core::disjunction<
-                                                                               deep::core::conjunction<
-                                                                                   deep::core::negation<std::is_void<T>>,
-                                                                                   deep::core::negation<std::is_void<U>>,
-                                                                                   deep::core::negation<std::is_convertible<UQ, T>>
-                                                                               >,
-                                                                               deep::core::negation<std::is_convertible<GQ, E>>
-                                                                           >::value;
-        }
-
-        static constexpr bool must_be_implicit() noexcept {
-            return converting_constructor_properties_impl::is_enabled() && !converting_constructor_properties_impl::must_be_explicit();
-        }
-    };
+    template <typename U, typename G>
+    using non_void_converting_move_constructor_properties = deep::core::detail::expected_impl::non_void_converting_constructor_properties<
+                                                                T, E, U, G, U, G
+                                                            >;
 
     template <typename U, typename G>
-    using converting_move_constructor_properties = expected::converting_constructor_properties_impl<U, G, std::add_rvalue_reference_t<U>, std::add_rvalue_reference_t<G>>;
+    using non_void_converting_copy_constructor_properties = deep::core::detail::expected_impl::non_void_converting_constructor_properties<
+                                                                T, E, U, G, const U &, const G &
+                                                            >;
 
     template <typename U, typename G>
-    using converting_copy_constructor_properties = expected::converting_constructor_properties_impl<U, G, std::add_lvalue_reference_t<U>, std::add_lvalue_reference_t<G>>;
+    using void_converting_move_constructor_properties = deep::core::detail::expected_impl::void_converting_constructor_properties<
+                                                            T, E, U, G, G
+                                                        >;
+
+    template <typename U, typename G>
+    using void_converting_copy_constructor_properties = deep::core::detail::expected_impl::void_converting_constructor_properties<
+                                                            T, E, U, G, const G &
+                                                        >;
 
     template <typename U>
-    struct value_constructor_properties {
-        static constexpr bool is_enabled() noexcept {
-            return !std::is_void<T>::value &&
-                   std::is_constructible<T, U &&>::value &&
-                   !std::is_same<deep::core::remove_cvref_t<U>, deep::core::in_place_t>::value &&
-                   !std::is_same<deep::core::remove_cvref_t<U>, expected>::value &&
-                   !std::is_same<deep::core::remove_cvref_t<U>, deep::core::unexpected<E>>::value;
-        }
+    using value_constructor_properties = deep::core::detail::expected_impl::value_constructor_properties_impl<T, E, U>;
 
-        static constexpr bool must_be_explicit() noexcept {
-            return value_constructor_properties::is_enabled() && !std::is_convertible<U &&, T>::value;
-        }
+    template <typename G>
+    using unexpected_converting_move_constructor_properties = deep::core::detail::expected_impl::unexpected_converting_constructor_properties_impl<
+                                                                  E, G, G
+                                                              >;
 
-        static constexpr bool must_be_implicit() noexcept {
-            return value_constructor_properties::is_enabled() && !value_constructor_properties::must_be_explicit();
-        }
-    };
+    template <typename G>
+    using unexpected_converting_copy_constructor_properties = deep::core::detail::expected_impl::unexpected_converting_constructor_properties_impl<
+                                                                  E, G, const G &
+                                                              >;
 
 public:
     using value_type = T;
@@ -1196,7 +1188,7 @@ public:
     using unexpected_type = deep::core::unexpected<E>;
 
     template <typename U>
-    using rebind = deep::core::expected<U, E>;
+    using rebind = deep::core::expected<U, expected::error_type>;
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS expected() = default;
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS expected(expected &&) = default;
@@ -1206,229 +1198,161 @@ public:
         typename U,
         typename G,
         std::enable_if_t<
-            deep::core::conjunction<
-                deep::core::negation<std::is_void<T>>,
-                deep::core::negation<std::is_void<U>>
-            >::value && expected::converting_move_constructor_properties<U, G>::must_be_implicit(),
+            expected::non_void_converting_move_constructor_properties<U, G>::is_implicit(),
             int
         > = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr expected(deep::core::expected<U, G> &&other) noexcept(deep::core::conjunction<
-                                                                                                                  std::is_nothrow_constructible<T, U &&>,
-                                                                                                                  std::is_nothrow_constructible<E, G &&>
-                                                                                                              >::value)
-        : base_type(deep::core::detail::expected_impl::null_t{})
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr expected(deep::core::expected<U, G> &&other) noexcept(expected::non_void_converting_move_constructor_properties<U, G>::is_noexcept())
+        : base_type(deep::core::detail::expected_impl::move_construct_t{}, std::move(other))
     {
-        if(other.has_value())
-            this->construct_value(*std::move(other));
-        else
-            this->construct_error(std::move(other).error());
     }
 
     template <
         typename U,
         typename G,
         std::enable_if_t<
-            deep::core::conjunction<
-                std::is_void<T>,
-                std::is_void<U>
-            >::value && expected::converting_move_constructor_properties<U, G>::must_be_implicit(),
+            expected::non_void_converting_move_constructor_properties<U, G>::is_explicit(),
             int
         > = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr expected(deep::core::expected<U, G> &&other) noexcept(std::is_nothrow_constructible<E, G &&>::value)
-        : base_type(deep::core::detail::expected_impl::null_t{})
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit expected(deep::core::expected<U, G> &&other) noexcept(expected::non_void_converting_move_constructor_properties<U, G>::is_noexcept())
+        : base_type(deep::core::detail::expected_impl::move_construct_t{}, std::move(other))
     {
-        if(other.has_value())
-            this->construct_value();
-        else
-            this->construct_error(std::move(other).error());
     }
 
     template <
         typename U,
         typename G,
         std::enable_if_t<
-            deep::core::conjunction<
-                deep::core::negation<std::is_void<T>>,
-                deep::core::negation<std::is_void<U>>
-            >::value && expected::converting_move_constructor_properties<U, G>::must_be_explicit(),
+            expected::non_void_converting_copy_constructor_properties<U, G>::is_implicit(),
             int
         > = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit expected(deep::core::expected<U, G> &&other) noexcept(deep::core::conjunction<
-                                                                                                                           std::is_nothrow_constructible<T, U &&>,
-                                                                                                                           std::is_nothrow_constructible<E, G &&>
-                                                                                                                       >::value)
-        : base_type(deep::core::detail::expected_impl::null_t{})
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr expected(const deep::core::expected<U, G> &other) noexcept(expected::non_void_converting_copy_constructor_properties<U, G>::is_noexcept())
+        : base_type(deep::core::detail::expected_impl::copy_construct_t{}, other)
     {
-        if(other.has_value())
-            this->construct_value(*std::move(other));
-        else
-            this->construct_error(std::move(other).error());
     }
 
     template <
         typename U,
         typename G,
         std::enable_if_t<
-            deep::core::conjunction<
-                std::is_void<T>,
-                std::is_void<U>
-            >::value && expected::converting_move_constructor_properties<U, G>::must_be_explicit(),
+            expected::non_void_converting_copy_constructor_properties<U, G>::is_explicit(),
             int
         > = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit expected(deep::core::expected<U, G> &&other) noexcept(std::is_nothrow_constructible<E, G &&>::value)
-        : base_type(deep::core::detail::expected_impl::null_t{})
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit expected(const deep::core::expected<U, G> &other) noexcept(expected::non_void_converting_copy_constructor_properties<U, G>::is_noexcept())
+        : base_type(deep::core::detail::expected_impl::copy_construct_t{}, other)
     {
-        if(other.has_value())
-            this->construct_value();
-        else
-            this->construct_error(std::move(other).error());
     }
 
     template <
         typename U,
         typename G,
         std::enable_if_t<
-            deep::core::conjunction<
-                deep::core::negation<std::is_void<T>>,
-                deep::core::negation<std::is_void<U>>
-            >::value && expected::converting_copy_constructor_properties<U, G>::must_be_implicit(),
+            expected::void_converting_move_constructor_properties<U, G>::is_implicit(),
             int
         > = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr expected(const deep::core::expected<U, G> &other) noexcept(deep::core::conjunction<
-                                                                                                                       std::is_nothrow_constructible<T, const U &>,
-                                                                                                                       std::is_nothrow_constructible<E, const G &>
-                                                                                                                   >::value)
-        : base_type(deep::core::detail::expected_impl::null_t{})
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr expected(deep::core::expected<U, G> &&other) noexcept(expected::void_converting_move_constructor_properties<U, G>::is_noexcept())
+        : base_type(deep::core::detail::expected_impl::move_construct_t{}, std::move(other))
     {
-        if(other.has_value())
-            this->construct_value(*other);
-        else
-            this->construct_error(other.error());
     }
 
     template <
         typename U,
         typename G,
         std::enable_if_t<
-            deep::core::conjunction<
-                std::is_void<T>,
-                std::is_void<U>
-            >::value && expected::converting_copy_constructor_properties<U, G>::must_be_implicit(),
+            expected::void_converting_move_constructor_properties<U, G>::is_explicit(),
             int
         > = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr expected(const deep::core::expected<U, G> &other) noexcept(std::is_nothrow_constructible<E, const G &>::value)
-        : base_type(deep::core::detail::expected_impl::null_t{})
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit expected(deep::core::expected<U, G> &&other) noexcept(expected::void_converting_move_constructor_properties<U, G>::is_noexcept())
+        : base_type(deep::core::detail::expected_impl::move_construct_t{}, std::move(other))
     {
-        if(other.has_value())
-            this->construct_value();
-        else
-            this->construct_error(other.error());
     }
 
     template <
         typename U,
         typename G,
         std::enable_if_t<
-            deep::core::conjunction<
-                deep::core::negation<std::is_void<T>>,
-                deep::core::negation<std::is_void<U>>
-            >::value && expected::converting_copy_constructor_properties<U, G>::must_be_explicit(),
+            expected::void_converting_copy_constructor_properties<U, G>::is_implicit(),
             int
         > = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit expected(const deep::core::expected<U, G> &other) noexcept(deep::core::conjunction<
-                                                                                                                                std::is_nothrow_constructible<T, const U &>,
-                                                                                                                                std::is_nothrow_constructible<E, const G &>
-                                                                                                                            >::value)
-        : base_type(deep::core::detail::expected_impl::null_t{})
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr expected(const deep::core::expected<U, G> &other) noexcept(expected::void_converting_copy_constructor_properties<U, G>::is_noexcept())
+        : base_type(deep::core::detail::expected_impl::copy_construct_t{}, other)
     {
-        if(other.has_value())
-            this->construct_value(*other);
-        else
-            this->construct_error(other.error());
     }
 
     template <
         typename U,
         typename G,
         std::enable_if_t<
-            deep::core::conjunction<
-                std::is_void<T>,
-                std::is_void<U>
-            >::value && expected::converting_copy_constructor_properties<U, G>::must_be_explicit(),
+            expected::void_converting_copy_constructor_properties<U, G>::is_explicit(),
             int
         > = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit expected(const deep::core::expected<U, G> &other) noexcept(std::is_nothrow_constructible<E, const G &>::value)
-        : base_type(deep::core::detail::expected_impl::null_t{})
-    {
-        if(other.has_value())
-            this->construct_value();
-        else
-            this->construct_error(other.error());
-    }
-
-    template <
-        typename U = T,
-        std::enable_if_t<
-            expected::value_constructor_properties<U>::must_be_implicit(),
-            int
-        > = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr expected(U &&v) noexcept(std::is_nothrow_constructible<T, U &&>::value)
-        : expected(deep::core::in_place_t{}, std::forward<U>(v))
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit expected(const deep::core::expected<U, G> &other) noexcept(expected::void_converting_copy_constructor_properties<U, G>::is_noexcept())
+        : base_type(deep::core::detail::expected_impl::copy_construct_t{}, other)
     {
     }
 
     template <
         typename U = T,
         std::enable_if_t<
-            expected::value_constructor_properties<U>::must_be_explicit(),
+            expected::value_constructor_properties<U>::is_implicit(),
             int
         > = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit expected(U &&v) noexcept(std::is_nothrow_constructible<T, U &&>::value)
-        : expected(deep::core::in_place_t{}, std::forward<U>(v))
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr expected(U &&v) noexcept(std::is_nothrow_constructible<T, U>::value)
+        : base_type(deep::core::in_place_t{}, std::forward<U>(v))
     {
     }
 
     template <
-        typename G = E,
+        typename U = T,
         std::enable_if_t<
-            std::is_constructible<E, G &&>::value && std::is_convertible<G &&, E>::value,
+            expected::value_constructor_properties<U>::is_explicit(),
             int
         > = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr expected(deep::core::unexpected<G> &&u) noexcept(std::is_nothrow_constructible<E, G &&>::value)
-        : expected(deep::core::unexpect_t{}, std::move(u).value())
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit expected(U &&v) noexcept(std::is_nothrow_constructible<T, U>::value)
+        : base_type(deep::core::in_place_t{}, std::forward<U>(v))
     {
     }
 
     template <
-        typename G = E,
+        typename G,
         std::enable_if_t<
-            std::is_constructible<E, G &&>::value && !std::is_convertible<G &&, E>::value,
+            expected::unexpected_converting_move_constructor_properties<G>::is_implicit(),
             int
         > = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit expected(deep::core::unexpected<G> &&u) noexcept(std::is_nothrow_constructible<E, G &&>::value)
-        : expected(deep::core::unexpect_t{}, std::move(u).value())
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr expected(deep::core::unexpected<G> &&e) noexcept(expected::unexpected_converting_move_constructor_properties<G>::is_noexcept())
+        : base_type(deep::core::unexpect_t{}, expected::unexpected_converting_move_constructor_properties<G>::forward(e.value()))
     {
     }
 
     template <
-        typename G = E,
+        typename G,
         std::enable_if_t<
-            std::is_constructible<E, const G &>::value && std::is_convertible<const G &, E>::value,
+            expected::unexpected_converting_move_constructor_properties<G>::is_explicit(),
             int
         > = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr expected(const deep::core::unexpected<G> &u) noexcept(std::is_nothrow_constructible<E, const G &>::value)
-        : expected(deep::core::unexpect_t{}, u.value())
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit expected(deep::core::unexpected<G> &&e) noexcept(expected::unexpected_converting_move_constructor_properties<G>::is_noexcept())
+        : base_type(deep::core::unexpect_t{}, expected::unexpected_converting_move_constructor_properties<G>::forward(e.value()))
     {
     }
 
     template <
-        typename G = E,
+        typename G,
         std::enable_if_t<
-            std::is_constructible<E, const G &>::value && !std::is_convertible<const G &, E>::value,
+            expected::unexpected_converting_copy_constructor_properties<G>::is_implicit(),
             int
         > = 0
-    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit expected(const deep::core::unexpected<G> &u) noexcept(std::is_nothrow_constructible<E, const G &>::value)
-        : expected(deep::core::unexpect_t{}, u.value())
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr expected(const deep::core::unexpected<G> &e) noexcept(expected::unexpected_converting_copy_constructor_properties<G>::is_noexcept())
+        : base_type(deep::core::unexpect_t{}, expected::unexpected_converting_copy_constructor_properties<G>::forward(e.value()))
+    {
+    }
+
+    template <
+        typename G,
+        std::enable_if_t<
+            expected::unexpected_converting_copy_constructor_properties<G>::is_explicit(),
+            int
+        > = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr explicit expected(const deep::core::unexpected<G> &e) noexcept(expected::unexpected_converting_copy_constructor_properties<G>::is_noexcept())
+        : base_type(deep::core::unexpect_t{}, expected::unexpected_converting_copy_constructor_properties<G>::forward(e.value()))
     {
     }
 
@@ -1490,104 +1414,54 @@ public:
 
     template <typename... Args>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
-                                                          std::is_void<T>::value && (sizeof...(Args) == 0)
-                                                      > emplace() noexcept
+                                                          std::is_nothrow_constructible<T, Args...>::value || (std::is_void<T>::value && (sizeof...(Args) == 0)),
+                                                          std::add_lvalue_reference<T>
+                                                      > emplace(Args &&... a) noexcept
     {
-        this->emplace_value();
-    }
+        if(this->has_value_) {
+            deep::core::detail::expected_impl::destroy_at(std::addressof(this->value_));
+        } else {
+            deep::core::detail::expected_impl::destroy_at(std::addressof(this->error_));
+            this->has_value_ = true;
+        }
 
-    template <typename... Args>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
-                                                          deep::core::conjunction<
-                                                            deep::core::negation<std::is_void<T>>,
-                                                            std::is_move_assignable<T>,
-                                                            std::is_constructible<T, Args...>
-                                                          >::value,
-                                                          std::add_lvalue_reference_t<T>
-                                                      > emplace(Args &&... a) noexcept(deep::core::conjunction<
-                                                                                           std::is_nothrow_move_assignable<T>,
-                                                                                           std::is_nothrow_constructible<T, Args...>
-                                                                                       >::value)
-    {
-        this->emplace_value(std::forward<Args>(a)...);
-        return **this;
+        return *deep::core::detail::expected_impl::construct_at(std::addressof(this->value_), std::forward<Args>(a)...);
     }
 
     template <typename U, typename... Args>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
-                                                          deep::core::conjunction<
-                                                              deep::core::negation<std::is_void<T>>,
-                                                              std::is_move_assignable<T>,
-                                                              std::is_constructible<T, std::initializer_list<U> &, Args...>
-                                                          >::value,
-                                                          std::add_lvalue_reference_t<T>
-                                                      > emplace(std::initializer_list<U> ilist, Args &&... a) noexcept(deep::core::conjunction<
-                                                                                                                           std::is_nothrow_move_assignable<T>,
-                                                                                                                           std::is_nothrow_constructible<T, std::initializer_list<U> &, Args...>
-                                                                                                                       >::value)
+                                                          std::is_nothrow_constructible<T, std::initializer_list<U> &, Args...>::value,
+                                                          std::add_lvalue_reference<T>
+                                                      > emplace(std::initializer_list<U> il, Args &&... a) noexcept
     {
-        this->emplace_value(ilist, std::forward<Args>(a)...);
-        return **this;
+        if(this->has_value_) {
+            deep::core::detail::expected_impl::destroy_at(std::addressof(this->value_));
+        } else {
+            deep::core::detail::expected_impl::destroy_at(std::addressof(this->error_));
+            this->has_value_ = true;
+        }
+
+        return *deep::core::detail::expected_impl::construct_at(std::addressof(this->value_), il, std::forward<Args>(a)...);
     }
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr E &error() &
-    {
-        //if(!this->has_value())
-        //    return this->error_;
-        //
-        ///* FIXME: throw? */
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr bool has_value() const noexcept {
+        return static_cast<bool>(this->has_value_);
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr E &error() & noexcept {
         return this->error_;
     }
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const E &error() const &
-    {
-        //if(!this->has_value())
-        //    return this->error_;
-        //
-        ///* FIXME: throw? */
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const E &error() const & noexcept {
         return this->error_;
     }
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr E &&error() &&
-    {
-        //if(!this->has_value())
-        //    return std::move(this->error_);
-        //
-        ///* FIXME: throw? */
-        return std::move(this->error_);
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr E &&error() && noexcept {
+        return this->error_;
     }
 
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const E &&error() const &&
-    {
-        //if(!this->has_value())
-        //    return std::move(this->error_);
-        //
-        ///* FIXME: throw? */
-        return std::move(this->error_);
-    }
-
-    template <typename U>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
-                                                          std::is_move_constructible<T>::value && std::is_convertible<U &&, T>::value,
-                                                          T
-                                                      > value_or(U &&v) && noexcept(std::is_nothrow_move_constructible<T>::value && deep::core::is_nothrow_convertible<U &&, T>::value)
-    {
-        if(this->has_value())
-            return std::move(**this);
-
-        return static_cast<T>(std::forward<U>(v));
-    }
-
-    template <typename U>
-    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
-                                                          std::is_copy_constructible<T>::value && std::is_convertible<U &&, T>::value,
-                                                          T
-                                                      > value_or(U &&v) const & noexcept(std::is_nothrow_copy_constructible<T>::value && deep::core::is_nothrow_convertible<U &&, T>::value)
-    {
-        if(this->has_value())
-            return **this;
-
-        return static_cast<T>(std::forward<U>(v));
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const E &&error() const && noexcept {
+        return this->error_;
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS expected &operator=(expected &&) = default;
@@ -1596,73 +1470,165 @@ public:
     template <typename U = T>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
                                                           deep::core::conjunction<
-                                                              deep::core::negation<std::is_void<T>>,
                                                               deep::core::negation<std::is_same<expected, deep::core::remove_cvref_t<U>>>,
-                                                              deep::core::negation<std::is_same<deep::core::unexpected<E>, deep::core::remove_cvref_t<U>>>,
-                                                              deep::core::negation<
-                                                                  deep::core::conjunction<
-                                                                      std::is_scalar<T>,
-                                                                      std::is_same<T, std::decay_t<U>>
-                                                                  >
-                                                              >,
-                                                              std::is_assignable<std::add_lvalue_reference_t<T>, U>,
+                                                              deep::core::negation<deep::core::is_specialization_of<deep::core::remove_cvref_t<U>, deep::core::unexpected>>,
                                                               std::is_constructible<T, U>,
+                                                              std::is_assignable<std::add_lvalue_reference<T>, U>,
                                                               deep::core::disjunction<
                                                                   std::is_nothrow_constructible<T, U>,
+                                                                  std::is_nothrow_move_constructible<T>,
                                                                   std::is_nothrow_move_constructible<E>
                                                               >
                                                           >::value,
                                                           expected &
-                                                      > operator=(U &&v) noexcept(deep::core::conjunction<
-                                                                                      std::is_nothrow_assignable<std::add_lvalue_reference_t<T>, U>,
-                                                                                      std::is_nothrow_constructible<T, U>,
-                                                                                      std::is_nothrow_move_constructible<E>
-                                                                                  >::value)
+                                                      > operator=(U &&v)
     {
-        this->assign_value(std::forward<U>(v));
+        if(this->has_value_) {
+            this->value_ = std::forward<U>(v);
+        } else {
+            deep::core::detail::expected_impl::reinit_expected(this->value_, this->error_, std::forward<U>(v));
+            this->has_value_ = true;
+        }
+
         return *this;
     }
 
-    template <typename G = E>
+    template <typename G>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
                                                           deep::core::conjunction<
-                                                              std::is_assignable<E &, G &&>,
-                                                              std::is_constructible<E, G &&>,
+                                                              std::is_constructible<E, G>,
+                                                              std::is_assignable<E &, G>,
                                                               deep::core::disjunction<
-                                                                  std::is_nothrow_constructible<E, G &&>,
-                                                                  std::is_nothrow_move_constructible<T>
+                                                                  std::is_void<T>,
+                                                                  std::is_nothrow_constructible<E, G>,
+                                                                  std::is_nothrow_move_constructible<T>,
+                                                                  std::is_nothrow_move_constructible<E>
                                                               >
                                                           >::value,
                                                           expected &
-                                                      > operator=(deep::core::unexpected<G> &&u) noexcept(deep::core::conjunction<
-                                                                                                              std::is_nothrow_assignable<E &, G &&>,
-                                                                                                              std::is_nothrow_constructible<E, G &&>,
-                                                                                                              std::is_nothrow_move_constructible<T>
-                                                                                                          >::value)
+                                                      > operator=(deep::core::unexpected<G> &&e)
     {
-        this->assign_error(std::move(u).value());
+        if(this->has_value_) {
+            deep::core::detail::expected_impl::reinit_expected(this->error_, this->value_, std::move(e.value()));
+            this->has_value_ = false;
+        } else {
+            this->error_ = std::move(e.value());
+        }
+
         return *this;
     }
 
-    template <typename G = E>
+    template <typename G>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr std::enable_if_t<
                                                           deep::core::conjunction<
-                                                              std::is_assignable<E &, const G &>,
                                                               std::is_constructible<E, const G &>,
+                                                              std::is_assignable<E &, const G &>,
                                                               deep::core::disjunction<
                                                                   std::is_nothrow_constructible<E, const G &>,
-                                                                  std::is_nothrow_move_constructible<T>
+                                                                  std::is_nothrow_move_constructible<T>,
+                                                                  std::is_nothrow_move_constructible<E>
                                                               >
                                                           >::value,
                                                           expected &
-                                                      > operator=(const deep::core::unexpected<G> &u) noexcept(deep::core::conjunction<
-                                                                                                                   std::is_nothrow_assignable<E &, const G &>,
-                                                                                                                   std::is_nothrow_constructible<E, const G &>,
-                                                                                                                   std::is_nothrow_move_constructible<T>
-                                                                                                               >::value)
+                                                      > operator=(const deep::core::unexpected<G> &e)
     {
-        this->assign_error(u.value());
+        if(this->has_value_) {
+            deep::core::detail::expected_impl::reinit_expected(this->error_, this->value_, e.value());
+            this->has_value_ = false;
+        } else {
+            this->error_ = e.value();
+        }
+
         return *this;
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr explicit operator bool() const noexcept {
+        return this->has_value();
+    }
+
+private:
+    DEEPBASE_CORE_VISIBILITY_HIDDEN friend inline void swap(expected &a, expected &b) noexcept(noexcept(a.swap(b))) {
+        a.swap(b);
+    }
+
+    template <typename T2, typename E2>
+    DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE friend constexpr inline std::enable_if_t<
+                                                                          !std::is_void<T>::value && !std::is_void<T2>::value,
+                                                                          bool
+                                                                      > operator==(const expected &x, const deep::core::expected<T2, E2> &y)
+    {
+        if(x.has_value() != y.has_value())
+            return false;
+
+        if(x.has_value())
+            return *x == *y;
+
+        return x.error() == y.error();
+    }
+
+    template <typename T2, typename E2>
+    DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE friend constexpr inline std::enable_if_t<
+                                                                          std::is_void<T>::value && std::is_void<T2>::value,
+                                                                          bool
+                                                                      > operator==(const expected &x, const deep::core::expected<T2, E2> &y)
+    {
+        if(x.has_value() != y.has_value())
+            return false;
+
+        return x.has_value() || static_cast<bool>(x.error() == y.error());
+    }
+
+    template <typename T2>
+    DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE friend constexpr inline std::enable_if_t<
+                                                                          !std::is_void<T>::value && !std::is_void<T2>::value,
+                                                                          bool
+                                                                      > operator==(const expected &x, const T2 &v)
+    {
+        return x.has_value() && static_cast<bool>(*x == v);
+    }
+
+    template <typename E2>
+    DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE friend constexpr inline bool operator==(const expected &x, const deep::core::unexpected<E2> &e) {
+        return !x.has_value() && static_cast<bool>(x.error() == e.value());
+    }
+
+    template <typename T2, typename E2>
+    DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE friend constexpr inline std::enable_if_t<
+                                                                          std::is_void<
+                                                                              deep::core::void_t<
+                                                                                  decltype(std::declval<const expected &>() == std::declval<const deep::core::expected<T2, E2> &>())
+                                                                              >
+                                                                          >::value,
+                                                                          bool
+                                                                      > operator!=(const expected &x, const deep::core::expected<T2, E2> &y)
+    {
+        return !(x == y);
+    }
+
+    template <typename T2>
+    DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE friend constexpr inline std::enable_if_t<
+                                                                          std::is_void<
+                                                                              deep::core::void_t<
+                                                                                  decltype(std::declval<const expected &>() == std::declval<const T2 &>())
+                                                                              >
+                                                                          >::value,
+                                                                          bool
+                                                                      > operator!=(const expected &x, const T2 &v)
+    {
+        return !(x == v);
+    }
+
+    template <typename E2>
+    DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE friend constexpr inline std::enable_if_t<
+                                                                          std::is_void<
+                                                                              deep::core::void_t<
+                                                                                  decltype(std::declval<const expected &>() == std::declval<const deep::core::unexpected<E2> &>())
+                                                                              >
+                                                                          >::value,
+                                                                          bool
+                                                                      > operator!=(const expected &x, const deep::core::unexpected<E2> &e)
+    {
+        return !(x == e);
     }
 };
 
