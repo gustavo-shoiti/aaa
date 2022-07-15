@@ -3,6 +3,8 @@
 
 #include "gtest/gtest.h"
 
+#include <string>
+
 /* FIXME: test default constructor */
 /* FIXME: test copy constructor (specially if it is trivial) */
 /* FIXME: test move constructor (specially if it is trivial) */
@@ -20,6 +22,8 @@
 /* FIXME: test swap */
 /* FIXME: test all observers */
 /* FIXME: test comparison operators */
+/* FIXME: test or_else */
+/* FIXME: test transform_error */
 
 namespace {
 namespace expected_test {
@@ -238,4 +242,159 @@ TEST(ExpectedTest, DestructorIsCorrectlyDefined)
     EXPECT_FALSE((std::is_trivially_destructible<deep::core::expected<value01_t, error02_t>>::value));
     EXPECT_FALSE((std::is_trivially_destructible<deep::core::expected<value02_t, error01_t>>::value));
     EXPECT_TRUE((std::is_trivially_destructible<deep::core::expected<value02_t, error02_t>>::value));
+}
+
+TEST(ExpectedTest, MonadicAndThenWithValueStored)
+{
+    deep::core::expected<const char *, int> e1{"abcdef"};
+
+    auto e2 = e1.and_then([](const char *str) {
+        return deep::core::expected<std::string, int>(str);
+    });
+
+    EXPECT_TRUE(e2.has_value());
+    EXPECT_EQ(e2.value(), e1.value());
+
+    deep::core::expected<void, int> e3;
+
+    auto e4 = e3.and_then([]() {
+        return deep::core::expected<std::string, int>();
+    });
+
+    EXPECT_TRUE(e4.has_value());
+    EXPECT_TRUE(e4.value().empty());
+}
+
+TEST(ExpectedTest, MonadicAndThenWithErrorStored)
+{
+    deep::core::expected<const char *, int> e1{deep::core::unexpect_t{}, -1};
+
+    auto e2 = e1.and_then([](const char *str) {
+        return deep::core::expected<std::string, int>(str);
+    });
+
+    EXPECT_FALSE(e2.has_value());
+    EXPECT_EQ(e2.error(), e1.error());
+
+    deep::core::expected<void, int> e3{deep::core::unexpect_t{}, -99};
+
+    auto e4 = e3.and_then([]() {
+        return deep::core::expected<std::string, int>();
+    });
+
+    EXPECT_FALSE(e4.has_value());
+    EXPECT_EQ(e4.error(), e3.error());
+}
+
+TEST(ExpectedTest, MonadicAndThenForwardsTheCorrectReferenceType)
+{
+    struct S {};
+    deep::core::expected<S, std::string> e1;
+    const deep::core::expected<S, std::string> e2;
+
+    e1.and_then([](S &){ return deep::core::expected<void, std::string>{}; });
+    e1.and_then([](auto &&v) {
+        EXPECT_TRUE((std::is_same<S &, decltype(v)>::value));
+        return deep::core::expected<void, std::string>{};
+    });
+
+    e2.and_then([](const S &) { return deep::core::expected<void, std::string>{}; });
+    e2.and_then([](auto &&v) {
+        EXPECT_TRUE((std::is_same<const S &, decltype(v)>::value));
+        return deep::core::expected<void, std::string>{};
+    });
+
+    static_cast<deep::core::expected<S, std::string> &&>(e1).and_then([](S &&) { return deep::core::expected<void, std::string>{}; });
+    static_cast<deep::core::expected<S, std::string> &&>(e1).and_then([](auto &&v) {
+        EXPECT_TRUE((std::is_same<S &&, decltype(v)>::value));
+        return deep::core::expected<void, std::string>{};
+    });
+
+    static_cast<const deep::core::expected<S, std::string> &&>(e1).and_then([](const S &&) { return deep::core::expected<void, std::string>{}; });
+    static_cast<const deep::core::expected<S, std::string> &&>(e2).and_then([](auto &&v) {
+        EXPECT_TRUE((std::is_same<const S &&, decltype(v)>::value));
+        return deep::core::expected<void, std::string>{};
+    });
+}
+
+TEST(ExpectedTest, MonadicTransformWithValueStored)
+{
+    deep::core::expected<const char *, int> e1{"test"};
+
+    auto e2 = e1.transform([](const char *) {});
+    auto e3 = e1.transform([](const char *str) { return std::string(str) + " :D"; });
+
+    EXPECT_TRUE(e2.has_value());
+    EXPECT_TRUE((std::is_same<decltype(e2), deep::core::expected<void, int>>::value));
+
+    EXPECT_TRUE(e3.has_value());
+    EXPECT_TRUE((std::is_same<decltype(e3), deep::core::expected<std::string, int>>::value));
+    EXPECT_EQ(e3.value(), "test :D");
+
+    deep::core::expected<void, int> e4;
+
+    auto e5 = e4.transform([](){});
+    auto e6 = e4.transform([](){ return std::string(":D"); });
+
+    EXPECT_TRUE(e5.has_value());
+    EXPECT_TRUE((std::is_same<decltype(e5), deep::core::expected<void, int>>::value));
+
+    EXPECT_TRUE(e6.has_value());
+    EXPECT_TRUE((std::is_same<decltype(e6), deep::core::expected<std::string, int>>::value));
+    EXPECT_EQ(e6.value(), ":D");
+}
+
+TEST(ExpectedTest, MonadicTransformWithErrorStored)
+{
+    deep::core::expected<const char *, int> e1{deep::core::unexpect_t{}, -1};
+
+    auto e2 = e1.transform([](const char *) {});
+    auto e3 = e1.transform([](const char *str) { return std::string(str); });
+
+    EXPECT_FALSE(e2.has_value());
+    EXPECT_TRUE((std::is_same<decltype(e2), deep::core::expected<void, int>>::value));
+    EXPECT_EQ(e2.error(), e1.error());
+
+    EXPECT_FALSE(e3.has_value());
+    EXPECT_TRUE((std::is_same<decltype(e3), deep::core::expected<std::string, int>>::value));
+    EXPECT_EQ(e3.error(), e1.error());
+
+    deep::core::expected<void, int> e4{deep::core::unexpect_t{}, 42};
+
+    auto e5 = e4.transform([](){});
+    auto e6 = e4.transform([](){ return std::string(":D"); });
+
+    EXPECT_FALSE(e5.has_value());
+    EXPECT_TRUE((std::is_same<decltype(e5), deep::core::expected<void, int>>::value));
+
+    EXPECT_FALSE(e6.has_value());
+    EXPECT_TRUE((std::is_same<decltype(e6), deep::core::expected<std::string, int>>::value));
+    EXPECT_EQ(e6.error(), e4.error());
+}
+
+TEST(ExpectedTest, MonadicTransformForwardsTheCorrectReferenceType)
+{
+    struct S {};
+    deep::core::expected<S, std::string> e1;
+    const deep::core::expected<S, std::string> e2;
+
+    e1.transform([](S &) {});
+    e1.transform([](auto &&v) { EXPECT_TRUE((std::is_same<S &, decltype(v)>::value)); });
+    e1.transform([](S &) { return 0; });
+    e1.transform([](auto &&v) { EXPECT_TRUE((std::is_same<S &, decltype(v)>::value)); return 0; });
+
+    e2.transform([](const S &) {});
+    e2.transform([](auto &&v) { EXPECT_TRUE((std::is_same<const S &, decltype(v)>::value)); });
+    e2.transform([](const S &) { return 0; });
+    e2.transform([](auto &&v) { EXPECT_TRUE((std::is_same<const S &, decltype(v)>::value)); return 0; });
+
+    static_cast<deep::core::expected<S, std::string> &&>(e1).transform([](S &&) {});
+    static_cast<deep::core::expected<S, std::string> &&>(e1).transform([](auto &&v) { EXPECT_TRUE((std::is_same<S &&, decltype(v)>::value)); });
+    static_cast<deep::core::expected<S, std::string> &&>(e1).transform([](S &&) { return 0; });
+    static_cast<deep::core::expected<S, std::string> &&>(e1).transform([](auto &&v) { EXPECT_TRUE((std::is_same<S &&, decltype(v)>::value)); return 0; });
+
+    static_cast<const deep::core::expected<S, std::string> &&>(e1).transform([](const S &&) {});
+    static_cast<const deep::core::expected<S, std::string> &&>(e2).transform([](auto &&v) { EXPECT_TRUE((std::is_same<const S &&, decltype(v)>::value)); });
+    static_cast<const deep::core::expected<S, std::string> &&>(e1).transform([](const S &&) { return 0; });
+    static_cast<const deep::core::expected<S, std::string> &&>(e2).transform([](auto &&v) { EXPECT_TRUE((std::is_same<const S &&, decltype(v)>::value)); return 0; });
 }

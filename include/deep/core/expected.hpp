@@ -2,6 +2,7 @@
 #define DEEP_CORE_EXPECTED_HPP_INCLUDED
 
 #include "deep/core/config.h"
+#include "deep/core/functional.hpp"
 #include "deep/core/scope_guard.hpp"
 #include "deep/core/type_traits.hpp"
 #include "deep/core/utility.hpp"
@@ -24,6 +25,8 @@ template <typename E> class bad_expected_access;
 
 namespace detail {
 namespace expected_impl {
+
+template <typename T, typename> struct delay_evaluation : T {};
 
 template <typename T>
 using type_can_be_used_as_error = deep::core::negation<
@@ -990,6 +993,813 @@ public:
 template <typename T, typename E>
 using value_observer_t = deep::core::detail::expected_impl::value_observer<!std::is_same<T, deep::core::detail::expected_impl::void_type>::value, T, E>;
 
+template <typename T, typename E>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE error_observer_t : public deep::core::detail::expected_impl::value_observer_t<T, E>
+{
+    using base_type = deep::core::detail::expected_impl::value_observer_t<T, E>;
+
+public:
+    using base_type::base_type;
+    using base_type::operator=;
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS error_observer_t() = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS error_observer_t(error_observer_t &&) = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS error_observer_t(const error_observer_t &) = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~error_observer_t() = default;
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr E &error() & noexcept {
+        return this->error_;
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const E &error() const & noexcept {
+        return this->error_;
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr E &&error() && noexcept {
+        return this->error_;
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const E &&error() const && noexcept {
+        return this->error_;
+    }
+
+    template <typename G = E>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr E error_or(G &&e) &&
+    {
+        static_assert(std::is_move_constructible<E>::value && std::is_convertible<G ,E>::value, "");
+
+        if(this->has_value_)
+            return std::forward<G>(e);
+
+        return std::move(this->error_);
+    }
+
+    template <typename G = E>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr E error_or(G &&e) const &
+    {
+        static_assert(std::is_copy_constructible<E>::value && std::is_convertible<G ,E>::value, "");
+
+        if(this->has_value_)
+            return std::forward<G>(e);
+
+        return this->error_;
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS error_observer_t &operator=(error_observer_t &&) = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS error_observer_t &operator=(const error_observer_t &) = default;
+};
+
+/* based on http://wg21.link/p2505r4 */
+template <bool TypeIsVoid, typename T, typename E>
+class monadic_operations;
+
+template <typename T, typename E>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE monadic_operations<false, T, E> : public deep::core::detail::expected_impl::error_observer_t<T, E>
+{
+    using base_type = deep::core::detail::expected_impl::error_observer_t<T, E>;
+
+public:
+    using base_type::base_type;
+    using base_type::operator=;
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS monadic_operations() = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS monadic_operations(monadic_operations &&) = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS monadic_operations(const monadic_operations &) = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~monadic_operations() = default;
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_copy_constructible<E>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto and_then(F &&f) &
+    {
+        using U = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(this->value())>>;
+
+        static_assert(deep::core::is_specialization_of<U, deep::core::expected>::value, "");
+        static_assert(std::is_same<typename U::error_type, E>::value, "");
+
+        if(this->has_value_)
+            return deep::core::invoke(std::forward<F>(f), this->value());
+
+        return U(deep::core::unexpect_t{}, this->error());
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_copy_constructible<E>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto and_then(F &&f) const &
+    {
+        using U = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(this->value())>>;
+
+        static_assert(deep::core::is_specialization_of<U, deep::core::expected>::value, "");
+        static_assert(std::is_same<typename U::error_type, E>::value, "");
+
+        if(this->has_value_)
+            return deep::core::invoke(std::forward<F>(f), this->value());
+
+        return U(deep::core::unexpect_t{}, this->error());
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_move_constructible<E>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto and_then(F &&f) &&
+    {
+        using U = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(std::move(this->value()))>>;
+
+        static_assert(deep::core::is_specialization_of<U, deep::core::expected>::value, "");
+        static_assert(std::is_same<typename U::error_type, E>::value, "");
+
+        if(this->has_value_)
+            return deep::core::invoke(std::forward<F>(f), std::move(this->value()));
+
+        return U(deep::core::unexpect_t{}, std::move(this->error()));
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_move_constructible<E>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto and_then(F &&f) const &&
+    {
+        using U = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(std::move(this->value()))>>;
+
+        static_assert(deep::core::is_specialization_of<U, deep::core::expected>::value, "");
+        static_assert(std::is_same<typename U::error_type, E>::value, "");
+
+        if(this->has_value_)
+            return deep::core::invoke(std::forward<F>(f), std::move(this->value()));
+
+        return U(deep::core::unexpect_t{}, std::move(this->error()));
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_copy_constructible<T>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto or_else(F &&f) &
+    {
+        using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(this->error())>>;
+
+        static_assert(deep::core::is_specialization_of<G, deep::core::expected>::value, "");
+        static_assert(std::is_same<typename G::value_type, T>::value, "");
+
+        if(this->has_value_)
+            return G(deep::core::in_place_t{}, this->value());
+
+        return deep::core::invoke(std::forward<F>(f), this->error());
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_copy_constructible<T>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto or_else(F &&f) const &
+    {
+        using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(this->error())>>;
+
+        static_assert(deep::core::is_specialization_of<G, deep::core::expected>::value, "");
+        static_assert(std::is_same<typename G::value_type, T>::value, "");
+
+        if(this->has_value_)
+            return G(deep::core::in_place_t{}, this->value());
+
+        return deep::core::invoke(std::forward<F>(f), this->error());
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_move_constructible<T>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto or_else(F &&f) &&
+    {
+        using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>;
+
+        static_assert(deep::core::is_specialization_of<G, deep::core::expected>::value, "");
+        static_assert(std::is_same<typename G::value_type, T>::value, "");
+
+        if(this->has_value_)
+            return G(deep::core::in_place_t{}, std::move(this->value()));
+
+        return deep::core::invoke(std::forward<F>(f), std::move(this->error()));
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_move_constructible<T>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto or_else(F &&f) const &&
+    {
+        using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>;
+
+        static_assert(deep::core::is_specialization_of<G, deep::core::expected>::value, "");
+        static_assert(std::is_same<typename G::value_type, T>::value, "");
+
+        if(this->has_value_)
+            return G(deep::core::in_place_t{}, std::move(this->value()));
+
+        return deep::core::invoke(std::forward<F>(f), std::move(this->error()));
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_copy_constructible<E>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto transform(F &&f) &
+    {
+        using U = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(this->value())>>;
+
+        static_assert(deep::core::disjunction<
+                          std::is_void<U>,
+                          deep::core::conjunction<
+                              std::is_object<U>,
+                              deep::core::negation<std::is_array<U>>,
+                              deep::core::negation<std::is_same<U, deep::core::in_place_t>>,
+                              deep::core::negation<std::is_same<U, deep::core::unexpect_t>>,
+                              deep::core::negation<deep::core::is_specialization_of<U, deep::core::expected>>,
+                              std::is_constructible<U, deep::core::invoke_result_t<F, decltype(this->value())>>
+                          >
+                      >::value, "");
+
+        if(!this->has_value_)
+            return deep::core::expected<U, E>(deep::core::unexpect_t{}, this->error());
+
+        return monadic_operations::transform_impl<U>(std::forward<F>(f), this->value());
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_copy_constructible<E>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto transform(F &&f) const &
+    {
+        using U = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(this->value())>>;
+
+        static_assert(deep::core::disjunction<
+                          std::is_void<U>,
+                          deep::core::conjunction<
+                              std::is_object<U>,
+                              deep::core::negation<std::is_array<U>>,
+                              deep::core::negation<std::is_same<U, deep::core::in_place_t>>,
+                              deep::core::negation<std::is_same<U, deep::core::unexpect_t>>,
+                              deep::core::negation<deep::core::is_specialization_of<U, deep::core::expected>>,
+                              std::is_constructible<U, deep::core::invoke_result_t<F, decltype(this->value())>>
+                          >
+                      >::value, "");
+
+        if(!this->has_value_)
+            return deep::core::expected<U, E>(deep::core::unexpect_t{}, this->error());
+
+        return monadic_operations::transform_impl<U>(std::forward<F>(f), this->value());
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_move_constructible<E>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto transform(F &&f) &&
+    {
+        using U = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(std::move(this->value()))>>;
+
+        static_assert(deep::core::disjunction<
+                          std::is_void<U>,
+                          deep::core::conjunction<
+                              std::is_object<U>,
+                              deep::core::negation<std::is_array<U>>,
+                              deep::core::negation<std::is_same<U, deep::core::in_place_t>>,
+                              deep::core::negation<std::is_same<U, deep::core::unexpect_t>>,
+                              deep::core::negation<deep::core::is_specialization_of<U, deep::core::expected>>,
+                              std::is_constructible<U, deep::core::invoke_result_t<F, decltype(std::move(this->value()))>>
+                          >
+                      >::value, "");
+
+        if(!this->has_value_)
+            return deep::core::expected<U, E>(deep::core::unexpect_t{}, std::move(this->error()));
+
+        return monadic_operations::transform_impl<U>(std::forward<F>(f), std::move(this->value()));
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_move_constructible<E>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto transform(F &&f) const &&
+    {
+        using U = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(std::move(this->value()))>>;
+
+        static_assert(deep::core::disjunction<
+                          std::is_void<U>,
+                          deep::core::conjunction<
+                              std::is_object<U>,
+                              deep::core::negation<std::is_array<U>>,
+                              deep::core::negation<std::is_same<U, deep::core::in_place_t>>,
+                              deep::core::negation<std::is_same<U, deep::core::unexpect_t>>,
+                              deep::core::negation<deep::core::is_specialization_of<U, deep::core::expected>>,
+                              std::is_constructible<U, deep::core::invoke_result_t<F, decltype(std::move(this->value()))>>
+                          >
+                      >::value, "");
+
+        if(!this->has_value_)
+            return deep::core::expected<U, E>(deep::core::unexpect_t{}, std::move(this->error()));
+
+        return monadic_operations::transform_impl<U>(std::forward<F>(f), std::move(this->value()));
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_copy_constructible<T>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto transform_error(F &&f) &
+    {
+        using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(this->error())>>;
+
+        static_assert(std::is_object<G>::value && !std::is_array<G>::value, "");
+        static_assert(!std::is_same<G, deep::core::in_place_t>::value, "");
+        static_assert(!std::is_same<G, deep::core::unexpect_t>::value, "");
+        static_assert(!deep::core::is_specialization_of<G, deep::core::unexpected>::value, "");
+        static_assert(std::is_constructible<G, deep::core::invoke_result_t<F, decltype(this->error())>>::value, "");
+
+        if(this->has_value_)
+            return deep::core::expected<T, G>(deep::core::in_place_t{}, this->value());
+
+        return deep::core::expected<T, G>(deep::core::unexpect_t{}, deep::core::invoke(std::forward<F>(f), this->error()));
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_copy_constructible<T>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto transform_error(F &&f) const &
+    {
+        using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(this->error())>>;
+
+        static_assert(std::is_object<G>::value && !std::is_array<G>::value, "");
+        static_assert(!std::is_same<G, deep::core::in_place_t>::value, "");
+        static_assert(!std::is_same<G, deep::core::unexpect_t>::value, "");
+        static_assert(!deep::core::is_specialization_of<G, deep::core::unexpected>::value, "");
+        static_assert(std::is_constructible<G, deep::core::invoke_result_t<F, decltype(this->error())>>::value, "");
+
+        if(this->has_value_)
+            return deep::core::expected<T, G>(deep::core::in_place_t{}, this->value());
+
+        return deep::core::expected<T, G>(deep::core::unexpect_t{}, deep::core::invoke(std::forward<F>(f), this->error()));
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_move_constructible<T>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto transform_error(F &&f) &&
+    {
+        using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>;
+
+        static_assert(std::is_object<G>::value && !std::is_array<G>::value, "");
+        static_assert(!std::is_same<G, deep::core::in_place_t>::value, "");
+        static_assert(!std::is_same<G, deep::core::unexpect_t>::value, "");
+        static_assert(!deep::core::is_specialization_of<G, deep::core::unexpected>::value, "");
+        static_assert(std::is_constructible<G, deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>::value, "");
+
+        if(this->has_value_)
+            return deep::core::expected<T, G>(deep::core::in_place_t{}, std::move(this->value()));
+
+        return deep::core::expected<T, G>(deep::core::unexpect_t{}, deep::core::invoke(std::forward<F>(f), std::move(this->error())));
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_move_constructible<T>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto transform_error(F &&f) const &&
+    {
+        using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>;
+
+        static_assert(std::is_object<G>::value && !std::is_array<G>::value, "");
+        static_assert(!std::is_same<G, deep::core::in_place_t>::value, "");
+        static_assert(!std::is_same<G, deep::core::unexpect_t>::value, "");
+        static_assert(!deep::core::is_specialization_of<G, deep::core::unexpected>::value, "");
+        static_assert(std::is_constructible<G, deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>::value, "");
+
+        if(this->has_value_)
+            return deep::core::expected<T, G>(deep::core::in_place_t{}, std::move(this->value()));
+
+        return deep::core::expected<T, G>(deep::core::unexpect_t{}, deep::core::invoke(std::forward<F>(f), std::move(this->error())));
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS monadic_operations &operator=(monadic_operations &&) = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS monadic_operations &operator=(const monadic_operations &) = default;
+
+private:
+    template <typename U, typename F, typename V>
+    DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE static std::enable_if_t<
+                                                         std::is_void<U>::value,
+                                                         deep::core::expected<U, E>
+                                                     > transform_impl(F &&f, V &&v)
+    {
+        deep::core::invoke(std::forward<F>(f), std::forward<V>(v));
+        return {};
+    }
+
+    template <typename U, typename F, typename V>
+    DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE static std::enable_if_t<
+                                                         !std::is_void<U>::value,
+                                                         deep::core::expected<U, E>
+                                                     > transform_impl(F &&f, V &&v)
+    {
+        return deep::core::expected<U, E>(deep::core::in_place_t{}, deep::core::invoke(std::forward<F>(f), std::forward<V>(v)));
+    }
+};
+
+template <typename T, typename E>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE monadic_operations<true, T, E> : public deep::core::detail::expected_impl::error_observer_t<T, E>
+{
+    using base_type = deep::core::detail::expected_impl::error_observer_t<T, E>;
+
+public:
+    using base_type::base_type;
+    using base_type::operator=;
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS monadic_operations() = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS monadic_operations(monadic_operations &&) = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS monadic_operations(const monadic_operations &) = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS ~monadic_operations() = default;
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_copy_constructible<E>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto and_then(F &&f) &
+    {
+        using U = deep::core::remove_cvref_t<deep::core::invoke_result_t<F>>;
+
+        static_assert(deep::core::is_specialization_of<U, deep::core::expected>::value, "");
+        static_assert(std::is_same<typename U::error_type, E>::value, "");
+
+        if(this->has_value_)
+            return deep::core::invoke(std::forward<F>(f));
+
+        return U(deep::core::unexpect_t{}, this->error());
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_copy_constructible<E>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto and_then(F &&f) const &
+    {
+        using U = deep::core::remove_cvref_t<deep::core::invoke_result_t<F>>;
+
+        static_assert(deep::core::is_specialization_of<U, deep::core::expected>::value, "");
+        static_assert(std::is_same<typename U::error_type, E>::value, "");
+
+        if(this->has_value_)
+            return deep::core::invoke(std::forward<F>(f));
+
+        return U(deep::core::unexpect_t{}, this->error());
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_move_constructible<E>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto and_then(F &&f) &&
+    {
+        using U = deep::core::remove_cvref_t<deep::core::invoke_result_t<F>>;
+
+        static_assert(deep::core::is_specialization_of<U, deep::core::expected>::value, "");
+        static_assert(std::is_same<typename U::error_type, E>::value, "");
+
+        if(this->has_value_)
+            return deep::core::invoke(std::forward<F>(f));
+
+        return U(deep::core::unexpect_t{}, std::move(this->error()));
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_move_constructible<E>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto and_then(F &&f) const &&
+    {
+        using U = deep::core::remove_cvref_t<deep::core::invoke_result_t<F>>;
+
+        static_assert(deep::core::is_specialization_of<U, deep::core::expected>::value, "");
+        static_assert(std::is_same<typename U::error_type, E>::value, "");
+
+        if(this->has_value_)
+            return deep::core::invoke(std::forward<F>(f));
+
+        return U(deep::core::unexpect_t{}, std::move(this->error()));
+    }
+
+    template <typename F>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto or_else(F &&f) &
+    {
+        using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(this->error())>>;
+
+        static_assert(deep::core::is_specialization_of<G, deep::core::expected>::value, "");
+        static_assert(std::is_same<typename G::value_type, T>::value, "");
+
+        if(this->has_value_)
+            return G();
+
+        return deep::core::invoke(std::forward<F>(f), this->error());
+    }
+
+    template <typename F>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto or_else(F &&f) const &
+    {
+        using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(this->error())>>;
+
+        static_assert(deep::core::is_specialization_of<G, deep::core::expected>::value, "");
+        static_assert(std::is_same<typename G::value_type, T>::value, "");
+
+        if(this->has_value_)
+            return G();
+
+        return deep::core::invoke(std::forward<F>(f), this->error());
+    }
+
+    template <typename F>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto or_else(F &&f) &&
+    {
+        using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>;
+
+        static_assert(deep::core::is_specialization_of<G, deep::core::expected>::value, "");
+        static_assert(std::is_same<typename G::value_type, T>::value, "");
+
+        if(this->has_value_)
+            return G();
+
+        return deep::core::invoke(std::forward<F>(f), std::move(this->error()));
+    }
+
+    template <typename F>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto or_else(F &&f) const &&
+    {
+        using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>;
+
+        static_assert(deep::core::is_specialization_of<G, deep::core::expected>::value, "");
+        static_assert(std::is_same<typename G::value_type, T>::value, "");
+
+        if(this->has_value_)
+            return G();
+
+        return deep::core::invoke(std::forward<F>(f), std::move(this->error()));
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_copy_constructible<E>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto transform(F &&f) &
+    {
+        using U = deep::core::remove_cvref_t<deep::core::invoke_result_t<F>>;
+
+        static_assert(deep::core::disjunction<
+                          std::is_void<U>,
+                          deep::core::conjunction<
+                              std::is_object<U>,
+                              deep::core::negation<std::is_array<U>>,
+                              deep::core::negation<std::is_same<U, deep::core::in_place_t>>,
+                              deep::core::negation<std::is_same<U, deep::core::unexpect_t>>,
+                              deep::core::negation<deep::core::is_specialization_of<U, deep::core::unexpected>>,
+                              std::is_constructible<U, deep::core::invoke_result_t<F>>
+                          >
+                      >::value, "");
+
+        if(!this->has_value_)
+            return deep::core::expected<U, E>(deep::core::unexpect_t{}, this->error());
+
+        return monadic_operations::transform_impl<U>(std::forward<F>(f));
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_copy_constructible<E>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto transform(F &&f) const &
+    {
+        using U = deep::core::remove_cvref_t<deep::core::invoke_result_t<F>>;
+
+        static_assert(deep::core::disjunction<
+                          std::is_void<U>,
+                          deep::core::conjunction<
+                              std::is_object<U>,
+                              deep::core::negation<std::is_array<U>>,
+                              deep::core::negation<std::is_same<U, deep::core::in_place_t>>,
+                              deep::core::negation<std::is_same<U, deep::core::unexpect_t>>,
+                              deep::core::negation<deep::core::is_specialization_of<U, deep::core::unexpected>>,
+                              std::is_constructible<U, deep::core::invoke_result_t<F>>
+                          >
+                      >::value, "");
+
+        if(!this->has_value_)
+            return deep::core::expected<U, E>(deep::core::unexpect_t{}, this->error());
+
+        return monadic_operations::transform_impl<U>(std::forward<F>(f));
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_move_constructible<E>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto transform(F &&f) &&
+    {
+        using U = deep::core::remove_cvref_t<deep::core::invoke_result_t<F>>;
+
+        static_assert(deep::core::disjunction<
+                          std::is_void<U>,
+                          deep::core::conjunction<
+                              std::is_object<U>,
+                              deep::core::negation<std::is_array<U>>,
+                              deep::core::negation<std::is_same<U, deep::core::in_place_t>>,
+                              deep::core::negation<std::is_same<U, deep::core::unexpect_t>>,
+                              deep::core::negation<deep::core::is_specialization_of<U, deep::core::unexpected>>,
+                              std::is_constructible<U, deep::core::invoke_result_t<F>>
+                          >
+                      >::value, "");
+
+        if(!this->has_value_)
+            return deep::core::expected<U, E>(deep::core::unexpect_t{}, std::move(this->error()));
+
+        return monadic_operations::transform_impl<U>(std::forward<F>(f));
+    }
+
+    template <
+        typename F,
+        typename deep::core::detail::expected_impl::delay_evaluation<
+                     std::enable_if<std::is_move_constructible<E>::value, int>,
+                     F
+                 >::type = 0
+    > DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto transform(F &&f) const &&
+    {
+        using U = deep::core::remove_cvref_t<deep::core::invoke_result_t<F>>;
+
+        static_assert(deep::core::disjunction<
+                          std::is_void<U>,
+                          deep::core::conjunction<
+                              std::is_object<U>,
+                              deep::core::negation<std::is_array<U>>,
+                              deep::core::negation<std::is_same<U, deep::core::in_place_t>>,
+                              deep::core::negation<std::is_same<U, deep::core::unexpect_t>>,
+                              deep::core::negation<deep::core::is_specialization_of<U, deep::core::unexpected>>,
+                              std::is_constructible<U, deep::core::invoke_result_t<F>>
+                          >
+                      >::value, "");
+
+        if(!this->has_value_)
+            return deep::core::expected<U, E>(deep::core::unexpect_t{}, std::move(this->error()));
+
+        return monadic_operations::transform_impl<U>(std::forward<F>(f));
+    }
+
+    template <typename F>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto transform_error(F &&f) &
+    {
+        using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(this->error())>>;
+
+        static_assert(!std::is_array<G>::value && std::is_object<G>::value, "");
+        static_assert(!std::is_same<G, deep::core::in_place_t>::value, "");
+        static_assert(!std::is_same<G, deep::core::unexpect_t>::value, "");
+        static_assert(!deep::core::is_specialization_of<G, deep::core::unexpected>::value, "");
+        static_assert(std::is_constructible<G, deep::core::invoke_result_t<F, decltype(this->error())>>::value, "");
+
+        if(this->has_value_)
+            return deep::core::expected<T, G>();
+
+        return deep::core::expected<T, G>(deep::core::unexpect_t{}, deep::core::invoke(std::forward<F>(f), this->error()));
+    }
+
+    template <typename F>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto transform_error(F &&f) const &
+    {
+        using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(this->error())>>;
+
+        static_assert(!std::is_array<G>::value && std::is_object<G>::value, "");
+        static_assert(!std::is_same<G, deep::core::in_place_t>::value, "");
+        static_assert(!std::is_same<G, deep::core::unexpect_t>::value, "");
+        static_assert(!deep::core::is_specialization_of<G, deep::core::unexpected>::value, "");
+        static_assert(std::is_constructible<G, deep::core::invoke_result_t<F, decltype(this->error())>>::value, "");
+
+        if(this->has_value_)
+            return deep::core::expected<T, G>();
+
+        return deep::core::expected<T, G>(deep::core::unexpect_t{}, deep::core::invoke(std::forward<F>(f), this->error()));
+    }
+
+    template <typename F>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto transform_error(F &&f) &&
+    {
+        using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>;
+
+        static_assert(!std::is_array<G>::value && std::is_object<G>::value, "");
+        static_assert(!std::is_same<G, deep::core::in_place_t>::value, "");
+        static_assert(!std::is_same<G, deep::core::unexpect_t>::value, "");
+        static_assert(!deep::core::is_specialization_of<G, deep::core::unexpected>::value, "");
+        static_assert(std::is_constructible<G, deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>::value, "");
+
+        if(this->has_value_)
+            return deep::core::expected<T, G>();
+
+        return deep::core::expected<T, G>(deep::core::unexpect_t{}, deep::core::invoke(std::forward<F>(f), std::move(this->error())));
+    }
+
+    template <typename F>
+    DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE constexpr auto transform_error(F &&f) const &&
+    {
+        using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>;
+
+        static_assert(!std::is_array<G>::value && std::is_object<G>::value, "");
+        static_assert(!std::is_same<G, deep::core::in_place_t>::value, "");
+        static_assert(!std::is_same<G, deep::core::unexpect_t>::value, "");
+        static_assert(!deep::core::is_specialization_of<G, deep::core::unexpected>::value, "");
+        static_assert(std::is_constructible<G, deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>::value, "");
+
+        if(this->has_value_)
+            return deep::core::expected<T, G>();
+
+        return deep::core::expected<T, G>(deep::core::unexpect_t{}, deep::core::invoke(std::forward<F>(f), std::move(this->error())));
+    }
+
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS monadic_operations &operator=(monadic_operations &&) = default;
+    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS monadic_operations &operator=(const monadic_operations &) = default;
+
+private:
+    template <typename U, typename F>
+    DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE static std::enable_if_t<
+                                                         !std::is_void<U>::value,
+                                                         deep::core::expected<U, E>
+                                                     > transform_impl(F &&f)
+    {
+        return deep::core::expected<U, E>(deep::core::in_place_t{}, deep::core::invoke(std::forward<F>(f)));
+    }
+
+    template <typename U, typename F>
+    DEEPBASE_CORE_VISIBILITY_FUNCTIONTEMPLATE static std::enable_if_t<
+                                                         std::is_void<U>::value,
+                                                         deep::core::expected<U, E>
+                                                     > transform_impl(F &&f)
+    {
+        deep::core::invoke(std::forward<F>(f));
+        return {};
+    }
+};
+
+template <typename T, typename E>
+using monadic_operations_t = deep::core::detail::expected_impl::monadic_operations<
+                                 std::is_same<T, deep::core::detail::expected_impl::void_type>::value,
+                                 T,
+                                 E
+                             >;
+
 template <typename T, typename E, typename U, typename G, typename UF, typename GF, bool TIsVoid = std::is_void<T>::value>
 struct non_void_converting_constructor_properties;
 
@@ -1142,12 +1952,12 @@ struct unexpected_converting_constructor_properties_impl {
 } /* detail */
 
 template <typename T, typename E>
-class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected : public deep::core::detail::expected_impl::value_observer_t<deep::core::detail::expected_impl::value_t<T>, E>
+class DEEPBASE_CORE_VISIBILITY_CLASSTEMPLATE expected : public deep::core::detail::expected_impl::monadic_operations_t<deep::core::detail::expected_impl::value_t<T>, E>
 {
     static_assert(deep::core::detail::expected_impl::type_can_be_used_as_value<T>::value, "The type T cannot be used as a value type");
     static_assert(deep::core::detail::expected_impl::type_can_be_used_as_error<E>::value, "The type E cannot be used as an error type");
 
-    using base_type = deep::core::detail::expected_impl::value_observer_t<deep::core::detail::expected_impl::value_t<T>, E>;
+    using base_type = deep::core::detail::expected_impl::monadic_operations_t<deep::core::detail::expected_impl::value_t<T>, E>;
 
     template <typename U, typename G>
     using non_void_converting_move_constructor_properties = deep::core::detail::expected_impl::non_void_converting_constructor_properties<
@@ -1446,22 +2256,6 @@ public:
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr bool has_value() const noexcept {
         return static_cast<bool>(this->has_value_);
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr E &error() & noexcept {
-        return this->error_;
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const E &error() const & noexcept {
-        return this->error_;
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr E &&error() && noexcept {
-        return this->error_;
-    }
-
-    DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const E &&error() const && noexcept {
-        return this->error_;
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS expected &operator=(expected &&) = default;
