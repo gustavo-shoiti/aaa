@@ -1154,7 +1154,7 @@ public:
         using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(this->error())>>;
 
         static_assert(deep::core::is_specialization_of<G, deep::core::expected>::value, "");
-        static_assert(std::is_same<typename G::value_type, T>::value, "");
+        static_assert(std::is_same<deep::core::detail::expected_impl::value_t<typename G::value_type>, T>::value, "");
 
         if(this->has_value_)
             return G(deep::core::in_place_t{}, this->value());
@@ -1173,7 +1173,7 @@ public:
         using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(this->error())>>;
 
         static_assert(deep::core::is_specialization_of<G, deep::core::expected>::value, "");
-        static_assert(std::is_same<typename G::value_type, T>::value, "");
+        static_assert(std::is_same<deep::core::detail::expected_impl::value_t<typename G::value_type>, T>::value, "");
 
         if(this->has_value_)
             return G(deep::core::in_place_t{}, this->value());
@@ -1192,7 +1192,7 @@ public:
         using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>;
 
         static_assert(deep::core::is_specialization_of<G, deep::core::expected>::value, "");
-        static_assert(std::is_same<typename G::value_type, T>::value, "");
+        static_assert(std::is_same<deep::core::detail::expected_impl::value_t<typename G::value_type>, T>::value, "");
 
         if(this->has_value_)
             return G(deep::core::in_place_t{}, std::move(this->value()));
@@ -1211,7 +1211,7 @@ public:
         using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>;
 
         static_assert(deep::core::is_specialization_of<G, deep::core::expected>::value, "");
-        static_assert(std::is_same<typename G::value_type, T>::value, "");
+        static_assert(std::is_same<deep::core::detail::expected_impl::value_t<typename G::value_type>, T>::value, "");
 
         if(this->has_value_)
             return G(deep::core::in_place_t{}, std::move(this->value()));
@@ -1539,7 +1539,7 @@ public:
         using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(this->error())>>;
 
         static_assert(deep::core::is_specialization_of<G, deep::core::expected>::value, "");
-        static_assert(std::is_same<typename G::value_type, T>::value, "");
+        static_assert(std::is_same<deep::core::detail::expected_impl::value_t<typename G::value_type>, T>::value, "");
 
         if(this->has_value_)
             return G();
@@ -1553,7 +1553,7 @@ public:
         using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(this->error())>>;
 
         static_assert(deep::core::is_specialization_of<G, deep::core::expected>::value, "");
-        static_assert(std::is_same<typename G::value_type, T>::value, "");
+        static_assert(std::is_same<deep::core::detail::expected_impl::value_t<typename G::value_type>, T>::value, "");
 
         if(this->has_value_)
             return G();
@@ -1567,7 +1567,7 @@ public:
         using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>;
 
         static_assert(deep::core::is_specialization_of<G, deep::core::expected>::value, "");
-        static_assert(std::is_same<typename G::value_type, T>::value, "");
+        static_assert(std::is_same<deep::core::detail::expected_impl::value_t<typename G::value_type>, T>::value, "");
 
         if(this->has_value_)
             return G();
@@ -1581,7 +1581,7 @@ public:
         using G = deep::core::remove_cvref_t<deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>;
 
         static_assert(deep::core::is_specialization_of<G, deep::core::expected>::value, "");
-        static_assert(std::is_same<typename G::value_type, T>::value, "");
+        static_assert(std::is_same<deep::core::detail::expected_impl::value_t<typename G::value_type>, T>::value, "");
 
         if(this->has_value_)
             return G();
