@@ -7,6 +7,7 @@
 
 #include <openssl/evp.h>
 #include <openssl/x509.h>
+#include <openssl/x509v3.h>
 #include <openssl/pem.h>
 #include <openssl/pkcs12.h>
 #include <openssl/err.h>
@@ -202,6 +203,13 @@ public:
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_DigestSignInit)
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_DigestSignFinal)
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_MD_CTX_copy)
+
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(X509_get_ext_by_NID)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(X509_get_ext_d2i)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(GENERAL_NAME_get0_otherName)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(OBJ_obj2txt)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(ASN1_TYPE_get_octetstring)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(ASN1_STRING_to_UTF8)
 
     functions &operator=(const functions &) = delete;
 

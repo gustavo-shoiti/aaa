@@ -8,6 +8,7 @@
 
 #include "deep/launcher/openssl/functions.hpp"
 
+#include <map>
 #include <string>
 
 namespace deep {
@@ -27,6 +28,8 @@ public:
 
     deep::core::byte_array to_der(deep::core::result::stack &rs) const;
     deep::core::byte_array to_pem(deep::core::result::stack &rs) const;
+
+    std::map<std::string, std::string> parse_other_names(deep::core::result::stack &rs);
 
     const ASN1_TIME *get_not_after() const;
     const ASN1_TIME *get_not_before() const;
