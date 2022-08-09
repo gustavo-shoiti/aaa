@@ -248,46 +248,6 @@ static inline std::enable_if_t<
     succeeded = true;
 }
 
-/*
-* Este tipo serve somente para manter compatibilidade binária com a remoção do index 0
-* enquanto permite considerar que o atributo é um bool
-*/
-class DEEPBASE_CORE_VISIBILITY_HIDDEN index_type
-{
-public:
-    explicit constexpr index_type(bool has_value) noexcept
-        : v_(has_value ? 1 : 2)
-    {
-    }
-
-    constexpr index_type(index_type &&) noexcept = default;
-    constexpr index_type(const index_type &) noexcept = default;
-    ~index_type() noexcept = default;
-
-    explicit constexpr operator bool() const noexcept {
-        return this->v_ == 1;
-    }
-
-    constexpr index_type &operator=(bool has_value) noexcept {
-        this->v_ = has_value ? 1 : 2;
-        return *this;
-    }
-
-    constexpr index_type &operator=(index_type &&) noexcept = default;
-    constexpr index_type &operator=(const index_type &) noexcept = default;
-
-private:
-    constexpr friend bool operator==(const index_type &a, const index_type &b) noexcept {
-        return a.v_ == b.v_;
-    }
-
-    constexpr friend bool operator!=(const index_type &a, const index_type &b) noexcept {
-        return a.v_ != b.v_;
-    }
-
-    unsigned char v_;
-};
-
 template <bool IsTriviallyDestructible, typename T, typename E>
 class base;
 
@@ -369,7 +329,7 @@ class base;
             T value_; \
             E error_; \
         }; \
-        deep::core::detail::expected_impl::index_type has_value_; \
+        bool has_value_; \
     }
 
 DEEPBASE_CORE_EXPECTED_DEFINE_BASE(true, = default;);
@@ -2255,7 +2215,7 @@ public:
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr bool has_value() const noexcept {
-        return static_cast<bool>(this->has_value_);
+        return this->has_value_;
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS expected &operator=(expected &&) = default;
