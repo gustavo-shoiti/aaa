@@ -10,6 +10,7 @@
 #include <string>
 #include <cstring>
 #include <limits>
+#include <ostream>
 
 #if __cplusplus >= 201703L
 #define CONSTEXPR_AFTER_CXX14 constexpr

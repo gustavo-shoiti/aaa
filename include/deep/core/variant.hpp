@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <functional>
 #include <array>
+#include <limits>
 
 namespace deep {
 namespace core {
