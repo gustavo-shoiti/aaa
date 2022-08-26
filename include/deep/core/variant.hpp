@@ -275,7 +275,7 @@ private:
     template<std::size_t I, typename Func, typename... VariantBases>
     DEEPBASE_CORE_VISIBILITY_METHODTEMPLATE static constexpr auto make_functor_diagonal_impl() {
         /* O deep::core::detail::variant_impl::identity na linha abaixo é só para poder gerar uma sequencia de I */
-        return variant_base_visitor::make_dispatcher<Func, VariantBases...>(std::index_sequence<(deep::core::detail::variant_impl::identity<VariantBases>{}, I)...>{});
+        return variant_base_visitor::make_dispatcher<Func, VariantBases...>(std::index_sequence<((void) deep::core::detail::variant_impl::identity<VariantBases>{}, I)...>{});
     }
 
     template <typename Func, typename... VariantBases, std::size_t... VariantIndexes>
