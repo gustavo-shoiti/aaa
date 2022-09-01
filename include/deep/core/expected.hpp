@@ -1673,9 +1673,9 @@ public:
         static_assert(std::is_constructible<G, deep::core::invoke_result_t<F, decltype(this->error())>>::value, "");
 
         if(this->has_value_)
-            return deep::core::expected<T, G>();
+            return deep::core::expected<void, G>();
 
-        return deep::core::expected<T, G>(deep::core::unexpect_t{}, deep::core::invoke(std::forward<F>(f), this->error()));
+        return deep::core::expected<void, G>(deep::core::unexpect_t{}, deep::core::invoke(std::forward<F>(f), this->error()));
     }
 
     template <typename F>
@@ -1690,9 +1690,9 @@ public:
         static_assert(std::is_constructible<G, deep::core::invoke_result_t<F, decltype(this->error())>>::value, "");
 
         if(this->has_value_)
-            return deep::core::expected<T, G>();
+            return deep::core::expected<void, G>();
 
-        return deep::core::expected<T, G>(deep::core::unexpect_t{}, deep::core::invoke(std::forward<F>(f), this->error()));
+        return deep::core::expected<void, G>(deep::core::unexpect_t{}, deep::core::invoke(std::forward<F>(f), this->error()));
     }
 
     template <typename F>
@@ -1707,9 +1707,9 @@ public:
         static_assert(std::is_constructible<G, deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>::value, "");
 
         if(this->has_value_)
-            return deep::core::expected<T, G>();
+            return deep::core::expected<void, G>();
 
-        return deep::core::expected<T, G>(deep::core::unexpect_t{}, deep::core::invoke(std::forward<F>(f), std::move(this->error())));
+        return deep::core::expected<void, G>(deep::core::unexpect_t{}, deep::core::invoke(std::forward<F>(f), std::move(this->error())));
     }
 
     template <typename F>
@@ -1724,9 +1724,9 @@ public:
         static_assert(std::is_constructible<G, deep::core::invoke_result_t<F, decltype(std::move(this->error()))>>::value, "");
 
         if(this->has_value_)
-            return deep::core::expected<T, G>();
+            return deep::core::expected<void, G>();
 
-        return deep::core::expected<T, G>(deep::core::unexpect_t{}, deep::core::invoke(std::forward<F>(f), std::move(this->error())));
+        return deep::core::expected<void, G>(deep::core::unexpect_t{}, deep::core::invoke(std::forward<F>(f), std::move(this->error())));
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS monadic_operations &operator=(monadic_operations &&) = default;
