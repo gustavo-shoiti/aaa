@@ -10,33 +10,11 @@
 
 #include "deep/core/text_formatter.hpp"
 
-#include <openssl/evp.h>
+#include "cryptographic_hash_p.hpp"
 
 #include <algorithm>
 
 namespace {
-
-const EVP_MD * evp_md_from_algorithm(deep::cryptography::cryptographic_hash::algorithm algorithm)
-{
-    switch(algorithm) {
-    case deep::cryptography::cryptographic_hash::algorithm::sha1:
-        return deep::cryptography::detail::openssl::get_functions()->EVP_sha1();
-
-    case deep::cryptography::cryptographic_hash::algorithm::sha224:
-        return deep::cryptography::detail::openssl::get_functions()->EVP_sha224();
-
-    case deep::cryptography::cryptographic_hash::algorithm::sha256:
-        return deep::cryptography::detail::openssl::get_functions()->EVP_sha256();
-
-    case deep::cryptography::cryptographic_hash::algorithm::sha384:
-        return deep::cryptography::detail::openssl::get_functions()->EVP_sha384();
-
-    case deep::cryptography::cryptographic_hash::algorithm::sha512:
-        return deep::cryptography::detail::openssl::get_functions()->EVP_sha512();
-    }
-
-    return nullptr;
-}
 
 std::string cryptographic_system_algorithm_to_string(deep::cryptography::cryptographic_system::algorithm algorithm)
 {
@@ -116,7 +94,7 @@ struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::cryptographic
             return {};
 
         if(c.evp_md_ctx_.get() != nullptr) {
-            const EVP_MD * md = evp_md_from_algorithm(hash);
+            const EVP_MD * md = deep::cryptography::evp_md_from_algorithm(hash);
             if(md != nullptr) {
                 int res = 0;
                 if((res = deep::cryptography::detail::openssl::get_functions()->EVP_DigestInit_ex(c.evp_md_ctx_.get(), md, nullptr)) == 1) {

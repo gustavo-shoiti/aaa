@@ -4,31 +4,7 @@
 #include "deep/cryptography/detail/openssl/evp_md_ctx.hpp"
 #include "deep/cryptography/detail/openssl/errors.hpp"
 
-namespace  {
-
-const EVP_MD * evp_md_from_algorithm(deep::cryptography::cryptographic_hash::algorithm algorithm)
-{
-    switch(algorithm) {
-    case deep::cryptography::cryptographic_hash::algorithm::sha1:
-        return deep::cryptography::detail::openssl::get_functions()->EVP_sha1();
-
-    case deep::cryptography::cryptographic_hash::algorithm::sha224:
-        return deep::cryptography::detail::openssl::get_functions()->EVP_sha224();
-
-    case deep::cryptography::cryptographic_hash::algorithm::sha256:
-        return deep::cryptography::detail::openssl::get_functions()->EVP_sha256();
-
-    case deep::cryptography::cryptographic_hash::algorithm::sha384:
-        return deep::cryptography::detail::openssl::get_functions()->EVP_sha384();
-
-    case deep::cryptography::cryptographic_hash::algorithm::sha512:
-        return deep::cryptography::detail::openssl::get_functions()->EVP_sha512();
-    }
-
-    return nullptr;
-}
-
-}
+#include "cryptographic_hash_p.hpp"
 
 struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::cryptographic_hash::data
 {
@@ -55,7 +31,7 @@ struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::cryptographic
             return;
         }
 
-        deep::cryptography::detail::openssl::get_functions()->EVP_DigestInit_ex(this->ctx_.get(), evp_md_from_algorithm(alg), nullptr);
+        deep::cryptography::detail::openssl::get_functions()->EVP_DigestInit_ex(this->ctx_.get(), deep::cryptography::evp_md_from_algorithm(alg), nullptr);
     }
 
     void update(const unsigned char *data, std::size_t size) {
@@ -132,7 +108,7 @@ deep::cryptography::cryptographic_hash deep::cryptography::cryptographic_hash::f
         return {};
     }
 
-    deep::cryptography::detail::openssl::get_functions()->EVP_DigestInit_ex(ctx.get(), evp_md_from_algorithm(algorithm), nullptr);
+    deep::cryptography::detail::openssl::get_functions()->EVP_DigestInit_ex(ctx.get(), deep::cryptography::evp_md_from_algorithm(algorithm), nullptr);
 
     c.impl_->ctx_ = std::move(ctx);
     c.impl_->algorithm_ = algorithm;
