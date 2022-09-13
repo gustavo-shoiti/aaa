@@ -100,6 +100,7 @@ public:
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_MD_CTX_new)
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_MD_CTX_free)
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_base_id)
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_new_raw_private_key)
 #else
     ::EVP_MD_CTX *EVP_MD_CTX_new() const {
         return reinterpret_cast<std::add_pointer_t<decltype(::EVP_MD_CTX_create)>>(this->get_function_pointer("EVP_MD_CTX_create"))();
@@ -112,8 +113,9 @@ public:
     int EVP_PKEY_base_id(const ::EVP_PKEY *pkey) const {
         return this->EVP_PKEY_type(pkey->type);
     }
-#endif
 
+    DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_new_mac_key)
+#endif
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_free)
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_get1_DH)
     DEEP_LAUNCHER_DECLARE_3RDPARTY_FUNCTION(EVP_PKEY_get1_DSA)
