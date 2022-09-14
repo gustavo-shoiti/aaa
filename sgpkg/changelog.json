@@ -2,6 +2,14 @@
     "source-package-name": "deep-base-src",
     "releases": [
         {
+            "version": "2.0.0",
+            "date": 1663185677,
+            "changes": [
+                "Corrigida escrita de arquivos vazios",
+                "A classe deep::core::scope_guard foi adicionada para facilitar o uso de RAII"
+            ]
+        },
+        {
             "version": "1.0.5",
             "date": 1637688281,
             "changes": [
