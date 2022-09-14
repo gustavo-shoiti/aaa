@@ -1,5 +1,5 @@
 # SymbolsHelper-Confirmed: 2.0.0~alpha1 amd64 i386
-libdeep-launcher-libxml2.so.1 libdeep-launcher-libxml2-1 #MINVER#
+libdeep-launcher-libxml2.so.2 libdeep-launcher-libxml2-2 #MINVER#
 * Build-Depends-Package: deep-base-dev
  _ZN4deep8launcher2v17libxml221library_specification22create_static_instanceEv@Base 1.0.0
  _ZN4deep8launcher2v17libxml221library_specificationC1Ev@Base 1.0.0

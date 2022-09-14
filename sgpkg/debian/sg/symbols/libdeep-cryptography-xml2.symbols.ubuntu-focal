@@ -1,5 +1,5 @@
 # SymbolsHelper-Confirmed: 2.0.0~alpha1 amd64
-libdeep-cryptography-xml.so.1 libdeep-cryptography-xml1 #MINVER#
+libdeep-cryptography-xml.so.2 libdeep-cryptography-xml2 #MINVER#
  _ZN4deep12cryptography2v13xml11signed_info13add_referenceERKNS2_9referenceE@Base 1.0.0
  _ZN4deep12cryptography2v13xml11signed_info20set_signature_methodERKNS2_6method9signatureE@Base 1.0.0
  _ZN4deep12cryptography2v13xml11signed_info27set_canonicalization_methodERKNS2_6method16canonicalizationE@Base 1.0.0

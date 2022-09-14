@@ -1,5 +1,5 @@
 # SymbolsHelper-Confirmed: 2.0.0~alpha1 amd64 i386
-libdeep-cryptography.so.1 libdeep-cryptography1 #MINVER#
+libdeep-cryptography.so.2 libdeep-cryptography2 #MINVER#
 * Build-Depends-Package: deep-base-dev
  _ZN4deep12cryptography2v115evp_private_key15from_byte_arrayENS1_8encodingERKNS_4core2v110byte_arrayENS2_4typeERNS5_6result5stackE@Base 1.0.0
  _ZN4deep12cryptography2v115evp_private_keyC1EOS2_@Base 1.0.0

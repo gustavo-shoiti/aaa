@@ -1,5 +1,5 @@
 # SymbolsHelper-Confirmed: 2.0.0~alpha1 amd64 i386
-libdeep-launcher-openssl.so.1 libdeep-launcher-openssl1 #MINVER#
+libdeep-launcher-openssl.so.2 libdeep-launcher-openssl2 #MINVER#
 * Build-Depends-Package: deep-base-dev
  _ZN4deep8launcher2v17openssl21library_specification22create_static_instanceEv@Base 1.0.0
  _ZN4deep8launcher2v17openssl21library_specificationC1Ev@Base 1.0.0

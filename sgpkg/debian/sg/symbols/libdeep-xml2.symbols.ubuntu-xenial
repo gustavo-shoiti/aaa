@@ -1,5 +1,5 @@
 # SymbolsHelper-Confirmed: 2.0.0~alpha1 amd64 i386
-libdeep-xml.so.1 libdeep-xml1 #MINVER#
+libdeep-xml.so.2 libdeep-xml2 #MINVER#
 * Build-Depends-Package: deep-base-dev
  _ZN4deep3xml2v111tree_walker16traverse_elementERKNS1_7elementERNS_4core2v16result5stackE@Base 1.0.0
  _ZN4deep3xml2v111tree_walker17traverse_documentERKNS1_8documentERNS_4core2v16result5stackE@Base 1.0.0

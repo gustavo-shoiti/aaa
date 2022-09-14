@@ -1,5 +1,5 @@
 # SymbolsHelper-Confirmed: 2.0.0~alpha1 amd64
-libdeep-log.so.1 libdeep-log1 #MINVER#
+libdeep-log.so.2 libdeep-log2 #MINVER#
  _ZN4deep3log2v111informationERKNS1_8categoryENS_4core11string_viewE@Base 1.0.0
  _ZN4deep3log2v111set_backendENS1_7backendEbRNS_4core2v16result5stackE@Base 1.0.0
  _ZN4deep3log2v111set_backendERKSt3setINS1_7backendESt4lessIS3_ESaIS3_EEbRNS_4core2v16result5stackE@Base 1.1.0~alpha1
