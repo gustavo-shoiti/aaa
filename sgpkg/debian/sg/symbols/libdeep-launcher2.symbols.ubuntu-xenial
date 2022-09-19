@@ -1,4 +1,4 @@
-# SymbolsHelper-Confirmed: 2.0.0~alpha1 amd64 i386
+# SymbolsHelper-Confirmed: 2.1.0~alpha1 amd64 i386
 libdeep-launcher.so.2 libdeep-launcher2 #MINVER#
 * Build-Depends-Package: deep-base-dev
  _ZN4deep8launcher2v215global_finalizeEv@Base 2.0.0~alpha1

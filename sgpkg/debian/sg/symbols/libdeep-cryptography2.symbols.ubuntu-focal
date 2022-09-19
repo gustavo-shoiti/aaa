@@ -1,4 +1,4 @@
-# SymbolsHelper-Confirmed: 2.0.0~alpha1 amd64
+# SymbolsHelper-Confirmed: 2.1.0~alpha1 amd64
 libdeep-cryptography.so.2 libdeep-cryptography2 #MINVER#
  _ZN4deep12cryptography2v215evp_private_key15from_byte_arrayENS1_8encodingERKNS_4core2v210byte_arrayENS2_4typeERNS5_6result5stackE@Base 2.0.0~alpha1
  _ZN4deep12cryptography2v215evp_private_keyC1EOS2_@Base 2.0.0~alpha1

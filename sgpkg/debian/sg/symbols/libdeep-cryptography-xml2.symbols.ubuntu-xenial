@@ -1,4 +1,4 @@
-# SymbolsHelper-Confirmed: 2.0.0~alpha1 amd64 i386
+# SymbolsHelper-Confirmed: 2.1.0~alpha1 amd64 i386
 libdeep-cryptography-xml.so.2 libdeep-cryptography-xml2 #MINVER#
 * Build-Depends-Package: deep-base-dev
  _ZN4deep12cryptography2v23xml11signed_info13add_referenceERKNS2_9referenceE@Base 2.0.0~alpha1

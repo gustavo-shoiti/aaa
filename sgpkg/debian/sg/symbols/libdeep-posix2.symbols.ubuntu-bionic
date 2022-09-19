@@ -1,4 +1,4 @@
-# SymbolsHelper-Confirmed: 2.0.0~alpha1 amd64 i386
+# SymbolsHelper-Confirmed: 2.1.0~alpha1 amd64 i386
 libdeep-posix.so.2 libdeep-posix2 #MINVER#
 * Build-Depends-Package: deep-base-dev
  _ZN4deep5posix2v210descriptorC1EOS2_@Base 2.0.0~alpha1

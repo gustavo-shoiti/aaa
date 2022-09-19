@@ -1,4 +1,4 @@
-# SymbolsHelper-Confirmed: 2.0.0~alpha1 amd64 i386
+# SymbolsHelper-Confirmed: 2.1.0~alpha1 amd64 i386
 libdeep-archive.so.2 libdeep-archive2 #MINVER#
 * Build-Depends-Package: deep-base-dev
  (subst)_ZN4deep7archive2v212entry_writer10write_dataEPKv{size_t}RNS_4core2v26result5stackE@Base 2.0.0~alpha1
