@@ -1,0 +1,7 @@
+{
+    "message": "Implementado suporte ao HMAC na lib deep::cryptography",
+    "tasks": [
+        "SGPS-1236113"
+    ],
+    "type": 4
+}

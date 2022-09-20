@@ -32,6 +32,16 @@ bool deep::log::set_backend(const std::vector<deep::log::backend> &bke, bool act
     return true;
 }
 
+bool deep::log::set_backend(const std::set<deep::log::backend> &bke, bool active, deep::core::result::stack &rs)
+{
+    for (auto i : bke) {
+        if (!deep::log::set_backend(i, active, rs))
+            return false;
+    }
+
+    return true;
+}
+
 void deep::log::set_rules(const std::string &name, const deep::log::rules &r)
 {
     deep::log::detail::configuration::get_instance().set(name, r);

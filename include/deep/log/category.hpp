@@ -3,6 +3,8 @@
 
 #include "config.h"
 
+#include "deep/core/string_converter.hpp"
+
 #include <string>
 
 namespace deep {
@@ -64,6 +66,22 @@ private:
 
 DEEPBASE_VERSIONNAMESPACE_END
 } /* log */
+
+namespace core {
+DEEPBASE_VERSIONNAMESPACE_BEGIN
+
+template <> struct DEEPBASE_LOG_VISIBILITY_CLASS chars_converter<deep::log::level>
+{
+    deep::core::converter_status make_chars(char *buffer, std::size_t &buffer_size, deep::log::level l);
+};
+
+template <> struct DEEPBASE_LOG_VISIBILITY_CLASS value_converter<deep::log::level>
+{
+    deep::core::converter_status make_value(deep::log::level &l, const char *str, std::size_t size);
+};
+
+DEEPBASE_VERSIONNAMESPACE_END
+} /* core */
 } /* deep */
 
 #endif  /*DEEP_LOG_CATEGORY_HPP_INCLUDED*/

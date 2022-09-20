@@ -369,6 +369,27 @@ TEST(ContainerVector, CopyEmptyVector)
 {
     deep::core::vector<int> empty_vector;
     deep::core::vector<int> another_empty_vector(empty_vector);
+
+    struct non_pod_type {
+        non_pod_type(int &n) : n_(n) {
+            this->n_++;
+        }
+
+        non_pod_type(const non_pod_type &other) : n_(other.n_) {
+            this->n_++;
+        }
+
+        ~non_pod_type() {
+            this->n_ = 0;
+        }
+
+        int &n_;
+    };
+
+    ASSERT_FALSE(std::is_pod<non_pod_type>::value);
+
+    deep::core::vector<non_pod_type> empty_vector_npt;
+    deep::core::vector<non_pod_type> another_empty_vector_npt(empty_vector_npt);
 }
 
 TEST(ContainerVector, RemoveAllElements)

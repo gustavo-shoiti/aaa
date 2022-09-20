@@ -38,6 +38,9 @@ const char *deep::archive::result_category::get_message(int value) const noexcep
 
     case deep::archive::result_code::generic_error_t::get_value():
         return "Generic error";
+
+    case deep::archive::result_code::archive_not_open_t::get_value():
+        return "The archive is closed";
     }
 
     this->show_invalid_value_message_and_exit(value);
@@ -82,6 +85,10 @@ void deep::archive::result_category::create(deep::core::result::stack::item &i, 
     i.set_argument("return-value", std::to_string(return_value));
     i.set_argument("error-code", std::to_string(error_code));
     i.set_argument("message", message);
+}
+
+void deep::archive::result_category::create(deep::core::result::stack::item &, deep::archive::result_code::archive_not_open_t) const
+{
 }
 
 const deep::archive::result_category &deep::archive::result_category::instance()

@@ -5,6 +5,7 @@ set(DEEP_CRYPTOGRAPHY_HEADERS "config.h"
                               "cryptographic_system.hpp"
                               "encoding.hpp"
                               "evp_private_key.hpp"
+                              "hmac.hpp"
                               "pkcs12.hpp"
                               "result_category.hpp"
                               "x509_certificate.hpp"
@@ -18,9 +19,13 @@ set(DEEP_CRYPTOGRAPHY_HEADERS "config.h"
                               "detail/openssl/launcher_support.hpp"
                               "detail/openssl/x509.hpp")
 
+set(DEEP_CRYPTOGRAPHY_PRIVATE_HEADERS "cryptographic_hash_p.hpp")
+
 set(DEEP_CRYPTOGRAPHY_SOURCES "cryptographic_hash.cpp"
+                              "cryptographic_hash_p.cpp"
                               "cryptographic_system.cpp"
                               "evp_private_key.cpp"
+                              "hmac.cpp"
                               "pkcs12.cpp"
                               "result_category.cpp"
                               "x509_certificate.cpp"
@@ -34,7 +39,9 @@ set(DEEP_CRYPTOGRAPHY_SOURCES "cryptographic_hash.cpp"
                               "detail/openssl/launcher_support.cpp"
                               "detail/openssl/x509.cpp")
 
-sgbsys_library_add("cryptography" SHARED TARGET_VAR _target HEADERS ${DEEP_CRYPTOGRAPHY_HEADERS} SOURCES ${DEEP_CRYPTOGRAPHY_SOURCES})
+sgbsys_library_add("cryptography" SHARED TARGET_VAR _target HEADERS ${DEEP_CRYPTOGRAPHY_HEADERS}
+                                                            PRIVATE_HEADERS ${DEEP_CRYPTOGRAPHY_PRIVATE_HEADERS}
+                                                            SOURCES ${DEEP_CRYPTOGRAPHY_SOURCES})
 
 target_link_libraries("${_target}" PUBLIC deep::core)
 target_link_libraries("${_target}" PRIVATE deep::launcher::openssl)

@@ -2,12 +2,15 @@
 #define DEEP_CORE_STRINGVIEW_HPP_INCLUDED
 
 #include "deep/core/config.h"
+#include "deep/core/math.hpp"
 #include "deep/core/show_message_and_exit.hpp"
 
 #include <type_traits>
 #include <iterator>
 #include <string>
 #include <cstring>
+#include <limits>
+#include <ostream>
 
 #if __cplusplus >= 201703L
 #define CONSTEXPR_AFTER_CXX14 constexpr
@@ -328,6 +331,22 @@ public:
     }
 
 private:
+    DEEPBASE_CORE_VISIBILITY_HIDDEN friend inline std::ostream &operator<<(std::ostream &os, deep::core::string_view sv) {
+        while(sv.size_ > 0) {
+            std::streamsize block_size;
+
+            if(deep::core::add_overflow(&block_size, sv.size_, 0))
+                block_size = std::numeric_limits<decltype(block_size)>::max();
+
+            os.write(sv.data_, block_size);
+
+            sv.size_ -= block_size;
+            sv.data_ += block_size;
+        }
+
+        return os;
+    }
+
     string_view::const_pointer data_;
     string_view::size_type size_;
 };
