@@ -1,15 +1,15 @@
 # SymbolsHelper-Confirmed: 3.0.0~alpha1 amd64 i386
 libdeep-launcher.so.3 libdeep-launcher3 #MINVER#
 * Build-Depends-Package: deep-base-dev
- _ZN4deep8launcher2v215global_finalizeEv@Base 2.0.0~alpha1
- _ZN4deep8launcher2v215thread_finalizeEv@Base 2.0.0~alpha1
- _ZN4deep8launcher2v217global_initializeERNS_4core2v26result5stackE@Base 2.0.0~alpha1
- _ZN4deep8launcher2v217thread_initializeERNS_4core2v26result5stackE@Base 2.0.0~alpha1
- _ZN4deep8launcher2v227abstract_library_dependencyC1Ev@Base 2.0.0~alpha1
- _ZN4deep8launcher2v227abstract_library_dependencyC2Ev@Base 2.0.0~alpha1
- _ZN4deep8launcher2v227abstract_library_dependencyD0Ev@Base 2.0.0~alpha1
- _ZN4deep8launcher2v227abstract_library_dependencyD1Ev@Base 2.0.0~alpha1
- _ZN4deep8launcher2v227abstract_library_dependencyD2Ev@Base 2.0.0~alpha1
- _ZTIN4deep8launcher2v227abstract_library_dependencyE@Base 2.0.0~alpha1
- _ZTSN4deep8launcher2v227abstract_library_dependencyE@Base 2.0.0~alpha1
- _ZTVN4deep8launcher2v227abstract_library_dependencyE@Base 2.0.0~alpha1
+ _ZN4deep8launcher2v315global_finalizeEv@Base 3.0.0~alpha1
+ _ZN4deep8launcher2v315thread_finalizeEv@Base 3.0.0~alpha1
+ _ZN4deep8launcher2v317global_initializeERNS_4core2v36result5stackE@Base 3.0.0~alpha1
+ _ZN4deep8launcher2v317thread_initializeERNS_4core2v36result5stackE@Base 3.0.0~alpha1
+ _ZN4deep8launcher2v327abstract_library_dependencyC1Ev@Base 3.0.0~alpha1
+ _ZN4deep8launcher2v327abstract_library_dependencyC2Ev@Base 3.0.0~alpha1
+ _ZN4deep8launcher2v327abstract_library_dependencyD0Ev@Base 3.0.0~alpha1
+ _ZN4deep8launcher2v327abstract_library_dependencyD1Ev@Base 3.0.0~alpha1
+ _ZN4deep8launcher2v327abstract_library_dependencyD2Ev@Base 3.0.0~alpha1
+ _ZTIN4deep8launcher2v327abstract_library_dependencyE@Base 3.0.0~alpha1
+ _ZTSN4deep8launcher2v327abstract_library_dependencyE@Base 3.0.0~alpha1
+ _ZTVN4deep8launcher2v327abstract_library_dependencyE@Base 3.0.0~alpha1
