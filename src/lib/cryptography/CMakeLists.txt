@@ -1,6 +1,7 @@
 include(sgbsys-library)
 
-set(DEEP_CRYPTOGRAPHY_HEADERS "config.h"
+set(DEEP_CRYPTOGRAPHY_HEADERS "cipher.hpp"
+                              "config.h"
                               "cryptographic_hash.hpp"
                               "cryptographic_system.hpp"
                               "encoding.hpp"
@@ -12,6 +13,7 @@ set(DEEP_CRYPTOGRAPHY_HEADERS "config.h"
 
                               # detail/openssl
                               "detail/openssl/errors.hpp"
+                              "detail/openssl/evp_cipher_ctx.hpp"
                               "detail/openssl/evp_md_ctx.hpp"
                               "detail/openssl/evp_pkey.hpp"
                               "detail/openssl/evp_pkey_type.hpp"
@@ -21,7 +23,8 @@ set(DEEP_CRYPTOGRAPHY_HEADERS "config.h"
 
 set(DEEP_CRYPTOGRAPHY_PRIVATE_HEADERS "cryptographic_hash_p.hpp")
 
-set(DEEP_CRYPTOGRAPHY_SOURCES "cryptographic_hash.cpp"
+set(DEEP_CRYPTOGRAPHY_SOURCES "cipher.cpp"
+                              "cryptographic_hash.cpp"
                               "cryptographic_hash_p.cpp"
                               "cryptographic_system.cpp"
                               "evp_private_key.cpp"
@@ -32,6 +35,7 @@ set(DEEP_CRYPTOGRAPHY_SOURCES "cryptographic_hash.cpp"
 
                               # detail/openssl
                               "detail/openssl/errors.cpp"
+                              "detail/openssl/evp_cipher_ctx.cpp"
                               "detail/openssl/evp_md_ctx.cpp"
                               "detail/openssl/evp_pkey.cpp"
                               "detail/openssl/evp_pkey_type.cpp"
