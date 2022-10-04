@@ -7,9 +7,37 @@
 #include <regex>
 
 #if defined(DEEP_OS_WINDOWS)
+#include <mutex>
 #include <windows.h>
 #else
-#include <sys/time.h>
+#include <time.h>
+#endif
+
+#if defined(DEEP_OS_WINDOWS)
+namespace {
+
+std::once_flag flag;
+
+std::int32_t get_offset_from_st(const SYSTEMTIME &st_utc, const SYSTEMTIME &st_local)
+{
+    FILETIME filetime, filetime_local;
+    SystemTimeToFileTime(&st_utc, &filetime);
+    SystemTimeToFileTime(&st_local, &filetime_local);
+
+    ULARGE_INTEGER utc, local;
+    utc.HighPart = filetime.dwHighDateTime;
+    utc.LowPart = filetime.dwLowDateTime;  
+
+    local.HighPart = filetime_local.dwHighDateTime;
+    local.LowPart = filetime_local.dwLowDateTime;
+
+    long long offset = local.QuadPart - utc.QuadPart;
+    offset /= 10000000LL;
+
+    return offset;
+}
+
+}
 #endif
 
 struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::datetime::pimpl_allocator_type
@@ -120,27 +148,53 @@ deep::core::datetime deep::core::datetime::now()
     deep::core::detail::timestamp ts;
 
 #if defined(DEEP_OS_WINDOWS)
-    SYSTEMTIME st;
+    typedef WINBOOL (*FPTR_SYSTEMTIMETOTZSPECIFICLOCALTIMEEX)(CONST DYNAMIC_TIME_ZONE_INFORMATION *lpTimeZoneInformation, CONST SYSTEMTIME *lpUniversalTime, LPSYSTEMTIME lpLocalTime);
 
+    FPTR_SYSTEMTIMETOTZSPECIFICLOCALTIMEEX fptr_system_time_to_tz;
+
+    std::call_once(flag, [&] {
+        auto handle = GetModuleHandleA("kernel32.dll");
+
+        fptr_system_time_to_tz = (FPTR_SYSTEMTIMETOTZSPECIFICLOCALTIMEEX)GetProcAddress(handle, "SystemTimeToTzSpecificLocalTimeEx");
+    });
+
+    SYSTEMTIME st;
     std::memset(&st, 0, sizeof(SYSTEMTIME));
     GetSystemTime(&st);
 
-    deep::core::detail::julian_day_number jd;
+    SYSTEMTIME st_local;
+    if (fptr_system_time_to_tz != nullptr) {
+        if (!fptr_system_time_to_tz(nullptr, &st, &st_local))
+            st_local = st;
+    } else {
+        if (!SystemTimeToTzSpecificLocalTime(nullptr, &st, &st_local))
+            st_local = st;
+    }
 
-    jd.set_dmy(st.wDay, st.wMonth, st.wYear);
+    deep::core::detail::julian_day_number jd;
+    jd.set_dmy(st_local.wDay, st_local.wMonth, st_local.wYear);
 
     ts.set_julian_day(jd.get_value_in_julian_day_number());
-    ts.set_time_in_msecs(((st.wHour * 60 * 60) + (st.wMinute * 60) + st.wSecond) * 1000 + st.wMilliseconds);
+    ts.set_time_in_msecs(((st_local.wHour * 60 * 60) + (st_local.wMinute * 60) + st_local.wSecond) * 1000 + st_local.wMilliseconds);
+    ts.set_offset(get_offset_from_st(st, st_local));
 #else
-    timeval tv;
-    gettimeofday(&tv, 0);
-    ts.set_timestamp_in_msecs(tv.tv_sec * 1000); /* passa o argumento em millisegundos */
+    struct timespec now;
+    clock_gettime(CLOCK_REALTIME, &now);
+
+    struct tm local_now;
+    localtime_r(&now.tv_sec, &local_now);
+
+    auto local_now_in_sec = timegm(&local_now);
+    auto local_now_in_msec = (local_now_in_sec * 1000L) + (now.tv_nsec / 1000000L);
+
+    ts.set_timestamp_in_msecs(local_now_in_msec);
+    ts.set_offset(deep::core::adjust_integral<std::int32_t>(local_now_in_sec - now.tv_sec));
 #endif
 
     deep::core::date d = deep::core::date::from_julian_day(ts.get_julian_day());
     deep::core::time t = deep::core::time::from_milliseconds(ts.get_time_in_msecs());
 
-    return deep::core::datetime{d, t, 0};
+    return deep::core::datetime{d, t, ts.get_offset()};
 }
 
 deep::core::datetime &deep::core::datetime::operator=(deep::core::datetime &&other) noexcept
