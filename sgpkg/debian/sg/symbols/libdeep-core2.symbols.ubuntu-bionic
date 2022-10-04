@@ -319,8 +319,10 @@ libdeep-core.so.2 libdeep-core2 #MINVER#
  _ZN4deep4core2v28argumentaSERKS2_@Base 2.0.0~alpha1
  _ZN4deep4core2v28datetime10set_offsetEi@Base 2.0.0~alpha1
  _ZN4deep4core2v28datetime22from_msecs_since_epochEx@Base 2.0.0~alpha1
+ _ZN4deep4core2v28datetime3nowEi@Base 2.1.0~alpha1
  _ZN4deep4core2v28datetime3nowEv@Base 2.0.0~alpha1
  _ZN4deep4core2v28datetime4swapERS2_@Base 2.0.0~alpha1
+ _ZN4deep4core2v28datetime7utc_nowEv@Base 2.1.0~alpha1
  _ZN4deep4core2v28datetime8set_dateERKNS1_4dateE@Base 2.0.0~alpha1
  _ZN4deep4core2v28datetime8set_timeERKNS1_4timeE@Base 2.0.0~alpha1
  _ZN4deep4core2v28datetime9to_offsetEi@Base 2.0.0~alpha1
@@ -643,7 +645,7 @@ libdeep-core.so.2 libdeep-core2 #MINVER#
  (optional=templinst)_ZNSt8functionIFbcEEC2INSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EEEvvEET_@Base 0.3.1
  (optional=templinst)_ZNSt8functionIFbcEEC2INSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0EEEvvEET_@Base 0.3.1
  (optional=templinst)_ZNSt8functionIFbcEEC2INSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EEEvvEET_@Base 0.3.1
- (optional=templinst|arch=amd64)_ZSteqIcEN9__gnu_cxx11__enable_ifIXsrSt9__is_charIT_E7__valueEbE6__typeERKNSt7__cxx1112basic_stringIS3_St11char_traitsIS3_ESaIS3_EEESE_@Base 0.3.1
+ (optional=templinst|arch=i386)_ZSteqIcEN9__gnu_cxx11__enable_ifIXsrSt9__is_charIT_E7__valueEbE6__typeERKNSt7__cxx1112basic_stringIS3_St11char_traitsIS3_ESaIS3_EEESE_@Base 0.3.1
  _ZTIN4deep4core2v214error_datetimeE@Base 2.0.0~alpha1
  _ZTIN4deep4core2v219bad_expected_accessIvEE@Base 2.0.0~alpha1
  _ZTIN4deep4core2v225converter_result_categoryE@Base 2.0.0~alpha1

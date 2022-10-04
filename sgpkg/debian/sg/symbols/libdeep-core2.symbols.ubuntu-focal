@@ -317,8 +317,10 @@ libdeep-core.so.2 libdeep-core2 #MINVER#
  _ZN4deep4core2v28argumentaSERKS2_@Base 2.0.0~alpha1
  _ZN4deep4core2v28datetime10set_offsetEi@Base 2.0.0~alpha1
  _ZN4deep4core2v28datetime22from_msecs_since_epochEx@Base 2.0.0~alpha1
+ _ZN4deep4core2v28datetime3nowEi@Base 2.1.0~alpha1
  _ZN4deep4core2v28datetime3nowEv@Base 2.0.0~alpha1
  _ZN4deep4core2v28datetime4swapERS2_@Base 2.0.0~alpha1
+ _ZN4deep4core2v28datetime7utc_nowEv@Base 2.1.0~alpha1
  _ZN4deep4core2v28datetime8set_dateERKNS1_4dateE@Base 2.0.0~alpha1
  _ZN4deep4core2v28datetime8set_timeERKNS1_4timeE@Base 2.0.0~alpha1
  _ZN4deep4core2v28datetime9to_offsetEi@Base 2.0.0~alpha1
@@ -606,7 +608,6 @@ libdeep-core.so.2 libdeep-core2 #MINVER#
  (optional=templinst)_ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE33_M_insert_character_class_matcherILb0ELb1EEEvv@Base 0.3.3
  (optional=templinst)_ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE33_M_insert_character_class_matcherILb1ELb0EEEvv@Base 0.3.3
  (optional=templinst)_ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE33_M_insert_character_class_matcherILb1ELb1EEEvv@Base 0.3.3
- (optional=templinst)_ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE6_M_popEv@Base 0.4.0~alpha1
  (optional=templinst)_ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE7_M_atomEv@Base 0.3.3
  (optional=templinst)_ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEEC1EPKcS6_RKSt6localeNSt15regex_constants18syntax_option_typeE@Base 0.3.3
  (optional=templinst)_ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEEC2EPKcS6_RKSt6localeNSt15regex_constants18syntax_option_typeE@Base 0.3.3
