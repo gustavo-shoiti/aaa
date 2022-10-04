@@ -197,6 +197,33 @@ deep::core::datetime deep::core::datetime::now()
     return deep::core::datetime{d, t, ts.get_offset()};
 }
 
+deep::core::datetime deep::core::datetime::utc_now()
+{
+    deep::core::detail::timestamp ts;
+
+#if defined(DEEP_OS_WINDOWS)
+    SYSTEMTIME st;
+    std::memset(&st, 0, sizeof(SYSTEMTIME));
+    GetSystemTime(&st);
+
+    deep::core::detail::julian_day_number jd;
+
+    jd.set_dmy(st.wDay, st.wMonth, st.wYear);
+
+    ts.set_julian_day(jd.get_value_in_julian_day_number());
+    ts.set_time_in_msecs(((st.wHour * 60 * 60) + (st.wMinute * 60) + st.wSecond) * 1000 + st.wMilliseconds);
+#else
+    struct timespec now;
+    clock_gettime(CLOCK_REALTIME, &now);
+    ts.set_timestamp_in_msecs((now.tv_sec * 1000L) + (now.tv_nsec / 1000000L));
+#endif
+
+    deep::core::date d = deep::core::date::from_julian_day(ts.get_julian_day());
+    deep::core::time t = deep::core::time::from_milliseconds(ts.get_time_in_msecs());
+
+    return deep::core::datetime{d, t, 0};
+}
+
 deep::core::datetime &deep::core::datetime::operator=(deep::core::datetime &&other) noexcept
 {
     deep::core::datetime(std::move(other)).swap(*this);

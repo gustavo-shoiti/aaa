@@ -1,5 +1,7 @@
 {
     "message": "Alterado date_time::now para obter hor\u00e1rios com timezone local",
-    "tasks": [],
+    "tasks": [
+        "SGPS-1224824"
+    ],
     "type": 3
 }

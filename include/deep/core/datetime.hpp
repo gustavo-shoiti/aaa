@@ -37,6 +37,7 @@ public:
 
     static datetime from_msecs_since_epoch(long long int msecs_since_epoch);
     static datetime now();
+    static datetime utc_now();
 
     datetime &operator=(datetime &&other) noexcept;
     datetime &operator=(const datetime &other);
