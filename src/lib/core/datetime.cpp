@@ -100,8 +100,8 @@ long long int deep::core::datetime::to_msecs_since_epoch() const
 
 deep::core::datetime deep::core::datetime::to_offset(int secs_offset)
 {
-    deep::core::datetime dt = deep::core::datetime::from_msecs_since_epoch(deep::core::pimpl::get(this).get_msec_since_epoch() + (secs_offset * 1000));
-
+    deep::core::datetime dt;
+    deep::core::pimpl::get(&dt).set_timestamp_in_msecs(deep::core::pimpl::get(this).get_msec_since_epoch() + (secs_offset * 1000));
     dt.set_offset(secs_offset);
 
     return dt;
@@ -110,8 +110,7 @@ deep::core::datetime deep::core::datetime::to_offset(int secs_offset)
 deep::core::datetime deep::core::datetime::from_msecs_since_epoch(long long int msecs_since_epoch)
 {
     deep::core::datetime dt;
-
-    deep::core::pimpl::get(&dt).set_epoch_in_msecs(msecs_since_epoch);
+    deep::core::pimpl::get(&dt).set_timestamp_in_msecs(msecs_since_epoch);
 
     return dt;
 }
@@ -135,7 +134,7 @@ deep::core::datetime deep::core::datetime::now()
 #else
     timeval tv;
     gettimeofday(&tv, 0);
-    ts.set_epoch_in_msecs(tv.tv_sec * 1000); /* passa o argumento em millisegundos */
+    ts.set_timestamp_in_msecs(tv.tv_sec * 1000); /* passa o argumento em millisegundos */
 #endif
 
     deep::core::date d = deep::core::date::from_julian_day(ts.get_julian_day());
