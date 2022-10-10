@@ -976,11 +976,11 @@ public:
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr E &&error() && noexcept {
-        return this->error_;
+        return std::move(this->error_);
     }
 
     DEEPBASE_CORE_VISIBILITY_METHOD_TEMPLATECLASS constexpr const E &&error() const && noexcept {
-        return this->error_;
+        return std::move(this->error_);
     }
 
     template <typename G = E>
