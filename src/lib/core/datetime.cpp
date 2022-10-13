@@ -197,6 +197,15 @@ deep::core::datetime deep::core::datetime::now()
     return deep::core::datetime{d, t, ts.get_offset()};
 }
 
+deep::core::datetime deep::core::datetime::now(int offset)
+{
+    auto dt = deep::core::datetime::utc_now();
+    deep::core::pimpl::get(&dt).set_timestamp_in_msecs(deep::core::pimpl::get(&dt).get_msec_since_epoch() + (offset * 1000));
+    dt.set_offset(offset);
+
+    return dt;
+}
+
 deep::core::datetime deep::core::datetime::utc_now()
 {
     deep::core::detail::timestamp ts;

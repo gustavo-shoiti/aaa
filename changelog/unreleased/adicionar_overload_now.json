@@ -1,0 +1,7 @@
+{
+    "message": "Adicionado novo overload do datetime::now para receber o valor do Offset",
+    "tasks": [
+        "SGPS-1224824"
+    ],
+    "type": 4
+}
