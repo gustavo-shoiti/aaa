@@ -42,6 +42,7 @@ set(DEEP_CORE_HEADERS "adjust_integral.hpp"
                       "detail/byte_array_data.hpp"
                       "detail/datetime.hpp"
                       "detail/integral_traits.hpp"
+                      "detail/str_len.hpp"
 
                       # detail/binary_encoding_algorithms
                       "detail/binary_encoding_algorithms/base64.hpp"

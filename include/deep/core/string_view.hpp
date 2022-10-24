@@ -4,6 +4,7 @@
 #include "deep/core/config.h"
 #include "deep/core/math.hpp"
 #include "deep/core/show_message_and_exit.hpp"
+#include "deep/core/detail/str_len.hpp"
 
 #include <type_traits>
 #include <iterator>
@@ -20,6 +21,7 @@
 
 namespace deep {
 namespace core {
+DEEPBASE_VERSIONNAMESPACE_BEGIN
 
 class DEEPBASE_CORE_VISIBILITY_HIDDEN string_view
 {
@@ -40,7 +42,7 @@ public:
     constexpr string_view() noexcept : data_{nullptr}, size_{0} {}
     string_view(const std::string &str) noexcept : data_{str.data()}, size_{str.size()} {}
     constexpr string_view(const char *str, string_view::size_type size) noexcept : data_{str}, size_{size} {}
-    CONSTEXPR_AFTER_CXX14 string_view(const char *str) noexcept : data_{str}, size_{std::strlen(str)} {}
+    constexpr string_view(const char *str) noexcept : data_{str}, size_{deep::core::detail::str_len(str)} {}
     constexpr string_view(const string_view &other) noexcept = default;
     ~string_view() = default;
 
@@ -228,13 +230,13 @@ public:
         return (this->front() == c);
     }
 
-    CONSTEXPR_AFTER_CXX14 bool starts_with(const char *s) const noexcept
+    constexpr bool starts_with(const char *s) const noexcept
     {
         deep::core::string_view v(s);
         return this->starts_with(v);
     }
 
-    bool ends_with(string_view other) const noexcept
+    constexpr bool ends_with(string_view other) const noexcept
     {
         return (this->size() >= other.size() && (this->compare(this->size() - other.size(), other.size(), other) == 0));
     }
@@ -244,7 +246,7 @@ public:
         return (this->back() == c);
     }
 
-    CONSTEXPR_AFTER_CXX14 bool ends_with(const char *s) const noexcept
+    constexpr bool ends_with(const char *s) const noexcept
     {
         deep::core::string_view v(s);
         return this->ends_with(v);
@@ -441,6 +443,7 @@ DEEPBASE_CORE_VISIBILITY_HIDDEN inline bool operator<=(const char *c, deep::core
     return !(c > rhs);
 }
 
+DEEPBASE_VERSIONNAMESPACE_END
 } /* core */
 } /* deep */
 
