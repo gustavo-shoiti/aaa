@@ -11,22 +11,6 @@
 
 namespace  {
 
-std::string oid_to_string(deep::cryptography::x509_certificate::oid oid)
-{
-    switch (oid) {
-    case deep::cryptography::x509_certificate::oid::nome_pj:
-        return "2.16.76.1.3.2";
-    case deep::cryptography::x509_certificate::oid::cnpj:
-        return "2.16.76.1.3.3";
-    case deep::cryptography::x509_certificate::oid::dados_pj:
-        return "2.16.76.1.3.4";
-    case deep::cryptography::x509_certificate::oid::cei_pj:
-        return "2.16.76.1.3.7";
-    }
-
-    return "OID desconhecido";
-}
-
 inline deep::core::datetime asn1_to_datetime(const ASN1_TIME * asn1_time, deep::core::result::stack &rs)
 {
     /* para mais informações
@@ -146,7 +130,7 @@ struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::x509_certific
     deep::cryptography::detail::openssl::x509 x509_;
     deep::core::datetime not_after_;
     deep::core::datetime not_before_;
-    std::map<std::string, std::string> other_names_;
+    std::multimap<std::string, std::string> oids_;
 };
 
 deep::cryptography::x509_certificate deep::cryptography::x509_certificate::from_byte_array(deep::cryptography::encoding encoding, const deep::core::byte_array &bytes_x509_certificate, deep::core::result::stack &rs)
@@ -175,7 +159,7 @@ deep::cryptography::x509_certificate deep::cryptography::x509_certificate::from_
     if (rs.has_failed())
         return {};
 
-    x509_certificate.impl_->other_names_ = x509_certificate.impl_->x509_.parse_other_names(rs);
+    x509_certificate.impl_->oids_ = x509_certificate.impl_->x509_.parse_oids(rs);
     if (rs.has_failed())
         return {};
 
@@ -203,6 +187,29 @@ deep::cryptography::x509_certificate::x509_certificate(const deep::cryptography:
 //deep::cryptography::x509_certificate &deep::cryptography::x509_certificate::operator=(deep::cryptography::x509_certificate &&) noexcept = default;
 deep::cryptography::x509_certificate &deep::cryptography::x509_certificate::operator=(const deep::cryptography::x509_certificate &) = default;
 
+std::string deep::cryptography::x509_certificate::find_first_oid(const deep::cryptography::oid &oid) const
+{
+    auto result = this->impl_->oids_.lower_bound(oid.get_id());
+    if (result == this->impl_->oids_.end())
+        return {};
+
+    if (result->first != oid.get_id())
+        return {};
+
+    return result->second;
+}
+
+std::vector<std::string> deep::cryptography::x509_certificate::find_oid(const deep::cryptography::oid &oid) const
+{
+    auto result = this->impl_->oids_.equal_range(oid.get_id());
+
+    std::vector<std::string> oids;
+    for (auto it = result.first; it != result.second; ++it)
+        oids.emplace_back(it->second);
+
+    return oids;
+}
+
 deep::core::datetime deep::cryptography::x509_certificate::get_not_after() const
 {
     return this->impl_->not_after_;
@@ -211,13 +218,4 @@ deep::core::datetime deep::cryptography::x509_certificate::get_not_after() const
 deep::core::datetime deep::cryptography::x509_certificate::get_not_before() const
 {
     return this->impl_->not_before_;
-}
-
-deep::core::optional<std::string> deep::cryptography::x509_certificate::find_oid(x509_certificate::oid oid) const
-{
-    auto it = this->impl_->other_names_.find(oid_to_string(oid));
-    if (it == this->impl_->other_names_.end())
-        return {};
-
-    return it->second;
 }

@@ -6,6 +6,8 @@
 #include "deep/core/binary_encoding.hpp"
 #include "deep/core/scope_guard.hpp"
 
+#include <vector>
+
 namespace {
 
 /* Infelizmente ainda utilizamos o Xenial (27/07/2022) */
@@ -43,6 +45,165 @@ namespace {
     }
 
     return nullptr;
+}
+
+std::string deep_cryptography_detail_openssl_x509_get_octetstring(ASN1_TYPE *value, deep::core::result::stack &rs)
+{
+    std::vector<unsigned char> buffer(256);
+
+    do {
+        auto size = deep::cryptography::detail::openssl::get_functions()->ASN1_TYPE_get_octetstring(value, buffer.data(), buffer.size());
+        if (size == -1) {
+            rs = deep::cryptography::detail::openssl::get_result_stack();
+            return {};
+        } else if (buffer.size() < static_cast<std::size_t>(size)) {
+            buffer.resize(size + 1);
+            continue;
+        }
+
+        buffer.resize(size);
+        break;
+    } while (true);
+
+    return {reinterpret_cast<char *>(buffer.data()), buffer.size()};
+}
+
+std::string deep_cryptography_detail_openssl_x509_obj2txt(ASN1_OBJECT *obj, deep::core::result::stack &rs)
+{
+    std::vector<char> buffer(128);
+
+    do {
+        auto size = deep::cryptography::detail::openssl::get_functions()->OBJ_obj2txt(buffer.data(), buffer.size(), obj, 1);
+        if (size == -1) {
+            rs = deep::cryptography::detail::openssl::get_result_stack();
+            return {};
+        } else if (buffer.size() < static_cast<std::size_t>(size)) {
+            buffer.resize(size + 1);
+            continue;
+        }
+
+        buffer.resize(size);
+        break;
+    } while (true);
+
+    return {buffer.data(), buffer.size()};
+}
+
+std::multimap<std::string, std::string> deep_cryptography_detail_openssl_x509_parse_subject_name(X509 *x509, deep::core::result::stack &rs)
+{
+    X509_NAME *name = X509_get_subject_name(x509);
+    if (name == nullptr) {
+        rs = deep::cryptography::detail::openssl::get_result_stack();
+        return {};
+    }
+
+    std::multimap<std::string, std::string> oids;
+    auto entry_count = deep::cryptography::detail::openssl::get_functions()->X509_NAME_entry_count(name);
+    for (int i = 0; i < entry_count; i++) {
+        X509_NAME_ENTRY *entry = deep::cryptography::detail::openssl::get_functions()->X509_NAME_get_entry(name, i);
+        if (entry == nullptr) {
+            rs = deep::cryptography::detail::openssl::get_result_stack();
+            return {};
+        }
+
+        ASN1_OBJECT *object = deep::cryptography::detail::openssl::get_functions()->X509_NAME_ENTRY_get_object(entry);
+        if (object == nullptr) {
+            rs = deep::cryptography::detail::openssl::get_result_stack();
+            return {};
+        }
+
+        std::string key = deep_cryptography_detail_openssl_x509_obj2txt(object, rs);
+        if (rs.has_failed())
+            return {};
+
+        ASN1_STRING *data = deep::cryptography::detail::openssl::get_functions()->X509_NAME_ENTRY_get_data(entry);
+        if (data == nullptr) {
+            rs = deep::cryptography::detail::openssl::get_result_stack();
+            return {};
+        }
+
+        unsigned char *data_buffer = nullptr;
+        auto data_size = deep::cryptography::detail::openssl::get_functions()->ASN1_STRING_to_UTF8(&data_buffer, data);
+        if (data_size == -1) {
+            rs = deep::cryptography::detail::openssl::get_result_stack();
+            return {};
+        }
+
+        auto data_guard = deep::core::make_scope_guard([&]() {
+            deep::cryptography::detail::openssl::get_functions()->OPENSSL_free(data_buffer);
+        });
+
+        oids.insert({key, std::string(reinterpret_cast<const char *>(data_buffer), data_size)});
+    }
+
+    return oids;
+}
+
+std::multimap<std::string, std::string> deep_cryptography_detail_openssl_x509_parse_subject_alternative_name(X509 *x509, deep::core::result::stack &rs)
+{
+    if (deep::cryptography::detail::openssl::get_functions()->X509_get_ext_by_NID(x509, NID_subject_alt_name, -1) == -1)
+        return {};
+
+    auto *subject_alt_names = static_cast<STACK_OF(GENERAL_NAME) *>(deep::cryptography::detail::openssl::get_functions()->X509_get_ext_d2i(
+            x509, NID_subject_alt_name, nullptr, nullptr));
+    if (subject_alt_names == nullptr) {
+        rs = deep::cryptography::detail::openssl::get_result_stack();
+        return {};
+    }
+
+    auto general_name_guard = deep::core::make_scope_guard([&]() {
+        sk_GENERAL_NAME_pop_free(subject_alt_names, GENERAL_NAME_free);
+    });
+
+    std::multimap<std::string, std::string> oids;
+    int san_number = sk_GENERAL_NAME_num(subject_alt_names);
+    for (auto index = 0; index < san_number; ++index) {
+        GENERAL_NAME *subject_alt_name = sk_GENERAL_NAME_value(subject_alt_names, index);
+        if (subject_alt_name == nullptr) {
+            rs = deep::cryptography::detail::openssl::get_result_stack();
+            return {};
+        }
+
+        if (subject_alt_name->type == GEN_OTHERNAME) {
+            ASN1_OBJECT *id = nullptr;
+            ASN1_TYPE *value = nullptr;
+            if (!deep::cryptography::detail::openssl::get_functions()->GENERAL_NAME_get0_otherName(subject_alt_name, &id, &value)) {
+                rs = deep::cryptography::detail::openssl::get_result_stack();
+                return {};
+            }
+
+            std::string id_str = deep_cryptography_detail_openssl_x509_obj2txt(id, rs);
+            if (rs.has_failed())
+                return {};
+
+            if (value->type == V_ASN1_OCTET_STRING) {
+                std::string data = deep_cryptography_detail_openssl_x509_get_octetstring(value, rs);
+                if (rs.has_failed())
+                    return {};
+
+                oids.insert({id_str, data});
+            } else {
+                auto str_value = deep_cryptography_detail_openssl_x509_get_string_from_type(value);
+                if (str_value == nullptr)
+                    continue;
+
+                unsigned char *data = nullptr;
+                auto data_size = deep::cryptography::detail::openssl::get_functions()->ASN1_STRING_to_UTF8(&data, str_value);
+                if (data_size == -1) {
+                    rs = deep::cryptography::detail::openssl::get_result_stack();
+                    return {};
+                }
+
+                auto data_guard = deep::core::make_scope_guard([&]() {
+                    deep::cryptography::detail::openssl::get_functions()->OPENSSL_free(data);
+                });
+
+                oids.insert({id_str, std::string(reinterpret_cast<const char *>(data), data_size)});
+            }
+        }
+    }
+
+    return oids;
 }
     
 }
@@ -184,84 +345,24 @@ const ASN1_TIME * deep::cryptography::detail::openssl::x509::get_not_before() co
     return X509_get_notBefore(this->x509_ptr_);
 }
 
-std::map<std::string, std::string> deep::cryptography::detail::openssl::x509::parse_other_names(deep::core::result::stack &rs)
+std::multimap<std::string, std::string> deep::cryptography::detail::openssl::x509::parse_oids(deep::core::result::stack &rs) const
 {
-    if (deep::cryptography::detail::openssl::get_functions()->X509_get_ext_by_NID(this->x509_ptr_, NID_subject_alt_name, -1) == -1)
+    if (this->x509_ptr_ == nullptr)
         return {};
 
-    auto *subject_alt_names = static_cast<STACK_OF(GENERAL_NAME) *>(deep::cryptography::detail::openssl::get_functions()->X509_get_ext_d2i(
-            this->x509_ptr_, NID_subject_alt_name, nullptr, nullptr));
-    if (subject_alt_names == nullptr) {
-        rs = deep::cryptography::detail::openssl::get_result_stack();
+    std::multimap<std::string, std::string> oids;
+
+    auto sub_name = deep_cryptography_detail_openssl_x509_parse_subject_name(this->x509_ptr_, rs);
+    if (rs.has_failed())
         return {};
-    }
 
-    auto general_name_guard = deep::core::make_scope_guard([&]() {
-        sk_GENERAL_NAME_pop_free(subject_alt_names, GENERAL_NAME_free);
-    });
+    oids.insert(sub_name.begin(), sub_name.end());
 
-    std::map<std::string, std::string> other_names;
-    int san_number = sk_GENERAL_NAME_num(subject_alt_names);
-    for (auto index = 0; index < san_number; ++index) {
-        GENERAL_NAME *subject_alt_name = sk_GENERAL_NAME_value(subject_alt_names, index);
-        if (subject_alt_name == nullptr) {
-            rs = deep::cryptography::detail::openssl::get_result_stack();
-            return {};
-        }
+    auto alt_name = deep_cryptography_detail_openssl_x509_parse_subject_alternative_name(this->x509_ptr_, rs);
+    if (rs.has_failed())
+        return {};
 
-        if (subject_alt_name->type == GEN_OTHERNAME) {
-            ASN1_OBJECT *id = nullptr;
-            ASN1_TYPE *value = nullptr;
-            if (!deep::cryptography::detail::openssl::get_functions()->GENERAL_NAME_get0_otherName(subject_alt_name, &id, &value)) {
-                rs = deep::cryptography::detail::openssl::get_result_stack();
-                return {};
-            }
+    oids.insert(alt_name.begin(), alt_name.end());
 
-            char id_buffer[64]{};
-            int size = deep::cryptography::detail::openssl::get_functions()->OBJ_obj2txt(id_buffer, sizeof(id_buffer), id, 1);
-            if (size == -1) {
-                rs = deep::cryptography::detail::openssl::get_result_stack();
-                return {};
-            }
-
-            if (value->type == V_ASN1_OCTET_STRING) {
-                unsigned char data[512]{};
-                if (deep::cryptography::detail::openssl::get_functions()->ASN1_TYPE_get_octetstring(value, data, sizeof(data)) == -1) {
-                    rs = deep::cryptography::detail::openssl::get_result_stack();
-                    return {};
-                }
-
-                if (!other_names.insert({std::string(id_buffer, size), std::string(reinterpret_cast<const char *>(data))}).second) {
-                    rs.assign(deep::cryptography::detail::openssl::errors::generic_t(),
-                              std::unordered_map<std::string, std::string>{{"message", "Other Name duplicado"},
-                                                                           {"oid", id_buffer}});
-                    return {};
-                }
-
-            } else {
-                auto str_value = deep_cryptography_detail_openssl_x509_get_string_from_type(value);
-                if (str_value == nullptr)
-                    continue;
-
-                unsigned char *data = nullptr;
-                if (deep::cryptography::detail::openssl::get_functions()->ASN1_STRING_to_UTF8(&data, str_value) < 0) {
-                    rs = deep::cryptography::detail::openssl::get_result_stack();
-                    return {};
-                }
-
-                auto data_guard = deep::core::make_scope_guard([&]() {
-                    OPENSSL_free(data);
-                });
-
-                if (!other_names.insert({std::string(id_buffer, size), std::string(reinterpret_cast<const char *>(data))}).second) {
-                    rs.assign(deep::cryptography::detail::openssl::errors::generic_t(),
-                              std::unordered_map<std::string, std::string>{{"message", "Other Name duplicado"},
-                                                                           {"oid", id_buffer}});
-                    return {};
-                }
-            }
-        }
-    }
-
-    return other_names;
+    return oids;
 }

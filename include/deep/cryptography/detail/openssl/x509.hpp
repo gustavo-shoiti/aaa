@@ -2,6 +2,7 @@
 #define DEEP_CRYPTOGRAPHY_DETAIL_OPENSSL_X509_HPP_INCLUDED
 
 #include "deep/cryptography/config.h"
+
 #include "deep/core/result/stack.hpp"
 #include "deep/core/byte_array.hpp"
 #include "deep/core/pimpl.hpp"
@@ -29,7 +30,7 @@ public:
     deep::core::byte_array to_der(deep::core::result::stack &rs) const;
     deep::core::byte_array to_pem(deep::core::result::stack &rs) const;
 
-    std::map<std::string, std::string> parse_other_names(deep::core::result::stack &rs);
+    std::multimap<std::string, std::string> parse_oids(deep::core::result::stack &rs) const;
 
     const ASN1_TIME *get_not_after() const;
     const ASN1_TIME *get_not_before() const;
