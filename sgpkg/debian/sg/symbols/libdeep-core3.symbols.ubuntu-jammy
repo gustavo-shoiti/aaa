@@ -102,7 +102,7 @@ libdeep-core.so.3 libdeep-core3 #MINVER#
  _ZN4deep4core2v314text_formatter13get_argumentsEv@Base 3.0.0
  _ZN4deep4core2v314text_formatter14has_arg_escapeEm@Base 3.0.0
  _ZN4deep4core2v314text_formatter23replace_arg_escape_implERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_@Base 3.0.0
- _ZN4deep4core2v314text_formatter6parserENS0_11string_viewE@Base 3.0.0
+ _ZN4deep4core2v314text_formatter6parserENS1_11string_viewE@Base 3.0.0
  _ZN4deep4core2v314text_formatterC1EOS2_@Base 3.0.0
  _ZN4deep4core2v314text_formatterC1ERKS2_@Base 3.0.0
  _ZN4deep4core2v314text_formatterC1Ev@Base 3.0.0

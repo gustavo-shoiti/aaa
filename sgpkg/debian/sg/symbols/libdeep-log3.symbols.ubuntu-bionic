@@ -1,7 +1,7 @@
 # SymbolsHelper-Confirmed: 3.0.0~alpha1 amd64 i386
 libdeep-log.so.3 libdeep-log3 #MINVER#
 * Build-Depends-Package: deep-base-dev
- _ZN4deep3log2v311informationERKNS1_8categoryENS_4core11string_viewE@Base 3.0.0~alpha1
+ _ZN4deep3log2v311informationERKNS1_8categoryENS_4core2v311string_viewE@Base 3.0.0~alpha1
  _ZN4deep3log2v311set_backendENS1_7backendEbRNS_4core2v36result5stackE@Base 3.0.0~alpha1
  _ZN4deep3log2v311set_backendERKSt3setINS1_7backendESt4lessIS3_ESaIS3_EEbRNS_4core2v36result5stackE@Base 3.0.0~alpha1
  _ZN4deep3log2v311set_backendERKSt6vectorINS1_7backendESaIS3_EEbRNS_4core2v36result5stackE@Base 3.0.0~alpha1
@@ -9,8 +9,8 @@ libdeep-log.so.3 libdeep-log3 #MINVER#
  _ZN4deep3log2v315result_categoryD0Ev@Base 3.0.0~alpha1
  _ZN4deep3log2v315result_categoryD1Ev@Base 3.0.0~alpha1
  _ZN4deep3log2v315result_categoryD2Ev@Base 3.0.0~alpha1
- _ZN4deep3log2v35debugERKNS1_8categoryENS_4core11string_viewE@Base 3.0.0~alpha1
- _ZN4deep3log2v35errorERKNS1_8categoryENS_4core11string_viewE@Base 3.0.0~alpha1
+ _ZN4deep3log2v35debugERKNS1_8categoryENS_4core2v311string_viewE@Base 3.0.0~alpha1
+ _ZN4deep3log2v35errorERKNS1_8categoryENS_4core2v311string_viewE@Base 3.0.0~alpha1
  _ZN4deep3log2v35rules9set_levelENS1_5levelE@Base 3.0.0~alpha1
  _ZN4deep3log2v35rulesC1EOS2_@Base 3.0.0~alpha1
  _ZN4deep3log2v35rulesC1ERKS2_@Base 3.0.0~alpha1
@@ -22,18 +22,18 @@ libdeep-log.so.3 libdeep-log3 #MINVER#
  _ZN4deep3log2v35rulesD2Ev@Base 3.0.0~alpha1
  _ZN4deep3log2v35rulesaSEOS2_@Base 3.0.0~alpha1
  _ZN4deep3log2v35rulesaSERKS2_@Base 3.0.0~alpha1
- _ZN4deep3log2v36logger12add_argumentENS_4core11string_viewES4_@Base 3.0.0~alpha1
+ _ZN4deep3log2v36logger12add_argumentENS_4core2v311string_viewES5_@Base 3.0.0~alpha1
  _ZN4deep3log2v36loggerC1EOS2_@Base 3.0.0~alpha1
- _ZN4deep3log2v36loggerC1ERKNS1_8categoryERKNS1_5levelENS_4core11string_viewE@Base 3.0.0~alpha1
+ _ZN4deep3log2v36loggerC1ERKNS1_8categoryERKNS1_5levelENS_4core2v311string_viewE@Base 3.0.0~alpha1
  _ZN4deep3log2v36loggerC1Ev@Base 3.0.0~alpha1
  _ZN4deep3log2v36loggerC2EOS2_@Base 3.0.0~alpha1
- _ZN4deep3log2v36loggerC2ERKNS1_8categoryERKNS1_5levelENS_4core11string_viewE@Base 3.0.0~alpha1
+ _ZN4deep3log2v36loggerC2ERKNS1_8categoryERKNS1_5levelENS_4core2v311string_viewE@Base 3.0.0~alpha1
  _ZN4deep3log2v36loggerC2Ev@Base 3.0.0~alpha1
  _ZN4deep3log2v36loggerD1Ev@Base 3.0.0~alpha1
  _ZN4deep3log2v36loggerD2Ev@Base 3.0.0~alpha1
  _ZN4deep3log2v36loggeraSEOS2_@Base 3.0.0~alpha1
  _ZN4deep3log2v36loggerlsERKNS1_5flushE@Base 3.0.0~alpha1
- _ZN4deep3log2v37warningERKNS1_8categoryENS_4core11string_viewE@Base 3.0.0~alpha1
+ _ZN4deep3log2v37warningERKNS1_8categoryENS_4core2v311string_viewE@Base 3.0.0~alpha1
  _ZN4deep3log2v38categoryC1EOS2_@Base 3.0.0~alpha1
  _ZN4deep3log2v38categoryC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 3.0.0~alpha1
  _ZN4deep3log2v38categoryC1ERKS2_@Base 3.0.0~alpha1
@@ -46,7 +46,7 @@ libdeep-log.so.3 libdeep-log3 #MINVER#
  _ZN4deep3log2v38categoryD2Ev@Base 3.0.0~alpha1
  _ZN4deep3log2v38categoryaSEOS2_@Base 3.0.0~alpha1
  _ZN4deep3log2v38categoryaSERKS2_@Base 3.0.0~alpha1
- _ZN4deep3log2v38criticalERKNS1_8categoryENS_4core11string_viewE@Base 3.0.0~alpha1
+ _ZN4deep3log2v38criticalERKNS1_8categoryENS_4core2v311string_viewE@Base 3.0.0~alpha1
  _ZN4deep3log2v39set_rulesERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS1_5rulesE@Base 3.0.0~alpha1
  (optional=templinst|subst)_ZN4deep4core2v315chars_converterINS_3log2v35levelEE10make_charsEPcR{size_t}S5_@Base 3.0.0~alpha1
  (optional=templinst|subst)_ZN4deep4core2v315chars_converterINS_3log2v37backendEE10make_charsEPcR{size_t}S5_@Base 3.0.0~alpha1

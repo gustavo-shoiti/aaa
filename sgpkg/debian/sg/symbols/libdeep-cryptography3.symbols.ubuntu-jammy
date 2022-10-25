@@ -96,7 +96,9 @@ libdeep-cryptography.so.3 libdeep-cryptography3 #MINVER#
  _ZNK4deep12cryptography2v315evp_private_key8get_typeEv@Base 3.0.0
  _ZNK4deep12cryptography2v316x509_certificate13get_not_afterEv@Base 3.0.0
  _ZNK4deep12cryptography2v316x509_certificate13to_byte_arrayENS1_8encodingERNS_4core2v36result5stackE@Base 3.0.0
+ _ZNK4deep12cryptography2v316x509_certificate14find_first_oidB5cxx11ERKNS1_3oidE@Base 3.0.0
  _ZNK4deep12cryptography2v316x509_certificate14get_not_beforeEv@Base 3.0.0
+ _ZNK4deep12cryptography2v316x509_certificate8find_oidB5cxx11ERKNS1_3oidE@Base 3.0.0
  _ZNK4deep12cryptography2v318cryptographic_hash13get_algorithmEv@Base 3.0.0
  _ZNK4deep12cryptography2v318cryptographic_hash6finishERNS_4core2v36result5stackE@Base 3.0.0
  _ZNK4deep12cryptography2v320cryptographic_system6finishERNS_4core2v36result5stackE@Base 3.0.0
@@ -110,6 +112,10 @@ libdeep-cryptography.so.3 libdeep-cryptography3 #MINVER#
  _ZNK4deep12cryptography2v327certificate_result_category6createERNS_4core2v36result5stack4itemENS5_4codeIS2_Li2EEE@Base 3.0.0
  _ZNK4deep12cryptography2v327certificate_result_category6createERNS_4core2v36result5stack4itemENS5_4codeIS2_Li3EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 3.0.0
  _ZNK4deep12cryptography2v327certificate_result_category8get_nameEv@Base 3.0.0
+ _ZNK4deep12cryptography2v33oid6get_idEv@Base 3.0.0
+ _ZNK4deep12cryptography2v33oideqERKS2_@Base 3.0.0
+ _ZNK4deep12cryptography2v33oidltERKS2_@Base 3.0.0
+ _ZNK4deep12cryptography2v33oidneERKS2_@Base 3.0.0
  _ZNK4deep12cryptography2v34hmac13get_algorithmEv@Base 3.0.0
  _ZNK4deep12cryptography2v34hmac6finishERNS_4core2v36result5stackE@Base 3.0.0
  _ZNK4deep12cryptography2v36pkcs1215get_certificateEv@Base 3.0.0
