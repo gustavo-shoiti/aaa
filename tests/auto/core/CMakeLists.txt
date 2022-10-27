@@ -10,6 +10,8 @@ sgbsys_autotest_add("deep_core" TARGET_VAR _target SOURCES "main.cpp"
 
                                                            "byte_array/byte_array.cpp"
 
+                                                           "endian/endian.cpp"
+
                                                            "functional/invoke.cpp"
 
                                                            "math/absolute_number.cpp"

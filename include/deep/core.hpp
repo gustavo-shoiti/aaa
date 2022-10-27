@@ -9,6 +9,7 @@
 #include "deep/core/datetime.hpp"
 #include "deep/core/decimal.hpp"
 #include "deep/core/double_linked_list.hpp"
+#include "deep/core/endian.hpp"
 #include "deep/core/error.hpp"
 #include "deep/core/expected.hpp"
 #include "deep/core/flags.hpp"
