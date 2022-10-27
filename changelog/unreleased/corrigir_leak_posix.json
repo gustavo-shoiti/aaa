@@ -1,0 +1,5 @@
+{
+    "message": "Corrigido leak de mem\u00f3ria no tratamento de erro da posix",
+    "tasks": [],
+    "type": 1
+}
