@@ -6,6 +6,7 @@
 
 #include "deep/core/adjust_integral.hpp"
 #include "deep/core/binary_encoding.hpp"
+#include "deep/core/scope_guard.hpp"
 #include "deep/core/string_converter.hpp"
 
 namespace  {
@@ -90,7 +91,13 @@ inline X509 * X509_from_der(const deep::core::byte_array &byte_array, deep::core
 
 inline X509 * X509_from_pem(const deep::core::byte_array &byte_array, deep::core::result::stack &rs)
 {
-    BIO * bio = nullptr;
+    BIO * bio = deep::cryptography::detail::openssl::get_functions()->BIO_new(deep::cryptography::detail::openssl::get_functions()->BIO_s_mem());
+    if(bio == nullptr) {
+        rs = deep::cryptography::detail::openssl::get_result_stack();
+        return nullptr;
+    }
+    auto sg = deep::core::make_scope_guard([&bio]() { deep::cryptography::detail::openssl::get_functions()->BIO_free(bio); });
+
     if(deep::cryptography::detail::openssl::get_functions()->BIO_write(bio, byte_array.data(), deep::core::adjust_integral<int>(byte_array.size())) > 0) {
 
         X509 * x509 = nullptr;
@@ -98,8 +105,6 @@ inline X509 * X509_from_pem(const deep::core::byte_array &byte_array, deep::core
 
         if(x509 == nullptr)
             rs = deep::cryptography::detail::openssl::get_result_stack();
-
-        deep::cryptography::detail::openssl::get_functions()->BIO_free(bio);
 
         return x509;
 

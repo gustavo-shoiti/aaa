@@ -5,6 +5,7 @@
 #include "deep/cryptography/detail/openssl/evp_pkey_type.hpp"
 
 #include "deep/core/binary_encoding.hpp"
+#include "deep/core/scope_guard.hpp"
 
 namespace  {
 
@@ -168,11 +169,35 @@ deep::core::byte_array deep::cryptography::detail::openssl::evp_pkey::to_der(dee
 
 deep::core::byte_array deep::cryptography::detail::openssl::evp_pkey::to_pem(deep::core::result::stack &rs) const
 {
-    deep::core::byte_array der = this->to_der(rs);
-
-    if(rs.has_failed())
+    if(this->EVP_PKEY_ptr_ == nullptr)
         return {};
 
-    std::string str = deep::core::binary_encoder::encode(deep::core::binary_encoding::base64, der);
-    return deep::core::byte_array(str.begin(), str.end());
+    BIO * bio = deep::cryptography::detail::openssl::get_functions()->BIO_new(deep::cryptography::detail::openssl::get_functions()->BIO_s_mem());
+
+    if(bio == nullptr) {
+        rs = deep::cryptography::detail::openssl::get_result_stack();
+        return {};
+    }
+
+    auto bio_sg = deep::core::make_scope_guard([&bio]() { deep::cryptography::detail::openssl::get_functions()->BIO_free(bio); });
+
+    if(!deep::cryptography::detail::openssl::get_functions()->PEM_write_bio_PrivateKey(bio, this->EVP_PKEY_ptr_, nullptr, nullptr, 0, nullptr, nullptr)) {
+        rs = deep::cryptography::detail::openssl::get_result_stack();
+        return {};
+    }
+
+    deep::core::byte_array pem;
+
+    pem.assign(deep::cryptography::detail::openssl::get_functions()->BIO_number_written(bio), 0);
+
+    const int bytes_written = deep::cryptography::detail::openssl::get_functions()->BIO_read(bio, pem.data(), deep::core::adjust_integral<int>(pem.size()));
+
+    if(bytes_written < 1) {
+        rs = deep::cryptography::detail::openssl::get_result_stack();
+        return {};
+    }
+
+    pem.resize(deep::core::adjust_integral<std::size_t>(bytes_written));
+
+    return pem;
 }

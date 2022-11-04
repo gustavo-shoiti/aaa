@@ -35,7 +35,6 @@ inline EVP_PKEY * evp_pkey_from_pem(const deep::core::byte_array &byte_array, de
 
         EVP_PKEY * evp_pkey = nullptr;
         evp_pkey = deep::cryptography::detail::openssl::get_functions()->PEM_read_bio_PrivateKey(bio, &evp_pkey, nullptr, nullptr);
-
         if(evp_pkey == nullptr)
             rs = deep::cryptography::detail::openssl::get_result_stack();
 
