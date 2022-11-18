@@ -3,6 +3,7 @@
 include /usr/share/dpkg/architecture.mk
 
 export PATH := /opt/sgsistemas/bin:$(PATH)
+export DEB_BUILD_MAINT_OPTIONS := hardening=-fortify,$(DEB_BUILD_MAINT_OPTIONS)
 
 %:
 	dh $@ --with pkgkde_symbolshelper --parallel
