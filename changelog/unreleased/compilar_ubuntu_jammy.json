@@ -1,0 +1,7 @@
+{
+    "message": "Adicionada compila\u00e7\u00e3o da biblioteca para o Ubuntu Jammy",
+    "tasks": [
+        "SGPS-1251949"
+    ],
+    "type": 4
+}
