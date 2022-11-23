@@ -3,8 +3,14 @@
 
 #include "deep/launcher/abstract_library_dependency.hpp"
 
+
 #include <openssl/conf.h>
 #include <openssl/engine.h>
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L
+#include <openssl/provider.h>
+#include "deep/core/show_message_and_exit.hpp"
+#endif
+
 
 class DEEPBASE_LAUNCHEROPENSSL_VISIBILITY_HIDDEN deep::launcher::openssl::library_specification::data final : public deep::launcher::abstract_library_dependency
 {
@@ -17,6 +23,10 @@ public:
     void thread_finalize() noexcept override;
 
     deep::launcher::openssl::functions functions_;
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L
+    OSSL_PROVIDER *deflt_;
+    OSSL_PROVIDER *legacy_;
+#endif
 };
 
 deep::launcher::openssl::library_specification::~library_specification() = default;
@@ -55,9 +65,6 @@ void deep::launcher::openssl::library_specification::data::global_initialize(dee
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(BIO_s_mem);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(BIO_write);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(CRYPTO_free);
-    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(DH_free);
-    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(DSA_free);
-    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EC_KEY_free);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(ERR_error_string);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(ERR_get_error);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_DigestFinal_ex);
@@ -67,12 +74,34 @@ void deep::launcher::openssl::library_specification::data::global_initialize(dee
 
 #if OPENSSL_VERSION_NUMBER >= 0x30000000L
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_DigestSignUpdate);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_dup);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(ERR_get_error_all);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_get_base_id);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_get_size);
+#else
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(DH_free);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(DSA_free);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EC_KEY_free);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(ERR_get_error_line_data);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_get1_DH);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_get1_DSA);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_get1_EC_KEY);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_get1_RSA);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_set1_DH);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_set1_DSA);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_set1_EC_KEY);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_set1_RSA);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(RSA_free);
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_size);
+#endif
+
+#if OPENSSL_VERSION_NUMBER >= 0x10100000L && OPENSSL_VERSION_NUMBER < 0x30000000L
+    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_base_id);
 #endif
 
 #if OPENSSL_VERSION_NUMBER >= 0x10100000L
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_MD_CTX_new);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_MD_CTX_free);
-    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_base_id);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_new_raw_private_key);
 #else
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_MD_CTX_create);
@@ -81,15 +110,7 @@ void deep::launcher::openssl::library_specification::data::global_initialize(dee
 #endif
 
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_free);
-    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_get1_DH);
-    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_get1_DSA);
-    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_get1_EC_KEY);
-    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_get1_RSA);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_new);
-    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_set1_DH);
-    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_set1_DSA);
-    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_set1_EC_KEY);
-    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_set1_RSA);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_type);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_sha1);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_sha224);
@@ -101,7 +122,6 @@ void deep::launcher::openssl::library_specification::data::global_initialize(dee
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(PEM_write_bio_X509);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(PKCS12_free);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(PKCS12_parse);
-    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(RSA_free);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(SSL_CTX_use_PrivateKey);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(SSL_CTX_use_certificate);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(X509_dup);
@@ -112,16 +132,35 @@ void deep::launcher::openssl::library_specification::data::global_initialize(dee
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(i2d_PrivateKey);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(i2d_X509);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(ERR_error_string_n);
-    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(ERR_get_error_line_data);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_DigestSignInit);
-    DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_PKEY_size);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_DigestSignFinal);
     DEEPLAUNCHER_OPENSSL_ADD_FUNCTION(EVP_MD_CTX_copy);
 
 #undef DEEPLAUNCHER_OPENSSL_ADD_FUNCTION
 
     ::OPENSSL_load_builtin_modules();
+#if OPENSSL_VERSION_NUMBER < 0x30000000L
     ::ENGINE_load_builtin_engines();
+#else
+    /* https://wiki.openssl.org/index.php/OpenSSL_3.0#Programming_in_OpenSSL_3.0
+     * A OpenSSL 3.0 introduziu os conceitos de "library context" e "providers".
+     * Algumas funções utilizadas precisam de algoritmos que não são mais
+     * recomendados para uso e que são fornecidos pelo "legacy provider".
+     * Função           | Algoritmo
+     * PKCS12_parse()     RC4
+     * */
+
+    /* Load Multiple providers into the default (NULL) library context */
+    this->legacy_ = OSSL_PROVIDER_load(nullptr, "legacy");
+    if (this->legacy_ == nullptr) {
+        deep::core::show_message_and_exit("Falha ao carregar OpenSSL legacy provider", EXIT_FAILURE);
+    }
+    this->deflt_ = OSSL_PROVIDER_load(nullptr, "default");
+    if (this->deflt_ == nullptr) {
+        OSSL_PROVIDER_unload(this->legacy_);
+        deep::core::show_message_and_exit("Falha ao carregar OpenSSL default provider", EXIT_FAILURE);
+    }
+#endif
 
     ::CONF_modules_load_file(nullptr, nullptr, CONF_MFLAGS_DEFAULT_SECTION | CONF_MFLAGS_IGNORE_MISSING_FILE);
 
@@ -149,6 +188,14 @@ void deep::launcher::openssl::library_specification::data::global_finalize() noe
     ::ERR_free_strings();
 #endif
 
+#if OPENSSL_VERSION_NUMBER > 0x30000000L
+    if (this->legacy_)
+        OSSL_PROVIDER_unload(this->legacy_);
+
+    if (this->deflt_)
+        OSSL_PROVIDER_unload(this->deflt_);
+
+#endif
     deep::launcher::openssl::detail::functions_data::clear(this->functions_);
 }
 

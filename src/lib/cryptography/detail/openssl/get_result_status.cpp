@@ -58,7 +58,12 @@ deep::core::result::stack deep::cryptography::detail::openssl::get_result_stack(
     deep::core::result::stack rs;
     int flags, line;
     const char *data, *file;
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L
+    const char *function;
+    unsigned long error_code = deep::cryptography::detail::openssl::get_functions()->ERR_get_error_all(&file, &line, &function, &data, &flags);
+#else
     unsigned long error_code = deep::cryptography::detail::openssl::get_functions()->ERR_get_error_line_data(&file, &line, &data, &flags);
+#endif
 
     /* para visualizar os possiveis erros consulte: */
     /* x509:   https://github.com/openssl/openssl/blob/master/include/openssl/x509err.h */
@@ -92,12 +97,19 @@ deep::core::result::stack deep::cryptography::detail::openssl::get_result_stack(
 
             current_item.set_argument(deep::core::format("openssl-file#{0}", number), file);
             current_item.set_argument(deep::core::format("openssl-line#{0}", number), deep::core::format("{0}", line));
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L
+            current_item.set_argument(deep::core::format("openssl-function#{0}", number), deep::core::format("{0}", function));
+#endif
             current_item.set_argument(deep::core::format("openssl-string#{0}", number), buffer);
 
             if (data && (flags & ERR_TXT_STRING))
                 current_item.set_argument(deep::core::format("openssl-error-data#{0}", number), data);
 
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L
+            error_code = deep::cryptography::detail::openssl::get_functions()->ERR_get_error_all(&file, &line, &function, &data, &flags);
+#else
             error_code = deep::cryptography::detail::openssl::get_functions()->ERR_get_error_line_data(&file, &line, &data, &flags);
+#endif
             number++;
         }
     }
