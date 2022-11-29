@@ -1,0 +1,5 @@
+{
+    "message": "Corrigido leak de mem\u00f3ria na convers\u00e3o de bytes para PKCS12",
+    "tasks": [],
+    "type": 1
+}

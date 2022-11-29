@@ -83,6 +83,7 @@ deep::cryptography::pkcs12 deep::cryptography::pkcs12::from_byte_array(const dee
 
     if(p12 == nullptr) {
         rs = deep::cryptography::detail::openssl::get_result_stack();
+        deep::cryptography::detail::openssl::get_functions()->BIO_free(bio);
         return {};
     }
 
