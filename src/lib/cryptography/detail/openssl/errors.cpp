@@ -19,11 +19,13 @@ const char *deep::cryptography::detail::openssl::errors::get_message(int value) 
     this->show_invalid_value_message_and_exit(value);
 }
 
+void deep::cryptography::detail::openssl::errors::create(deep::core::result::stack::item &, errors::generic_t) const {}
 void deep::cryptography::detail::openssl::errors::create(deep::core::result::stack::item &i, deep::cryptography::detail::openssl::errors::generic_t, const std::unordered_map<std::string, std::string> &arguments) const
 {
     for(const auto &a : arguments)
         i.set_argument(a.first, a.second);
 }
+
 
 const deep::cryptography::detail::openssl::errors &deep::cryptography::detail::openssl::errors::instance() noexcept
 {

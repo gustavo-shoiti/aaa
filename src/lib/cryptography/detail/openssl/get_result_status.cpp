@@ -3,7 +3,6 @@
 
 #include "deep/cryptography/result_category.hpp"
 #include "deep/cryptography/detail/openssl/errors.hpp"
-#include "deep/core/adjust_integral.hpp"
 #include "deep/core/text_formatter.hpp"
 
 #include <algorithm>
@@ -112,6 +111,17 @@ deep::core::result::stack deep::cryptography::detail::openssl::get_result_stack(
 #endif
             number++;
         }
+    } else {
+        /* Ocorreu de uma função da OpenSSL falhar mas não carregar nenhum erro, de modo que 'error_code = 0'
+         * Criou-se este erro padrão para evitar que o problema aconteça
+         * Função chamada que falhou: d2i_PKCS12_bio() - passando um BIO vazio (length = 0)
+         *   https://github.com/openssl/openssl/blob/79c8dcf3985a7b75eac8e53eb8652728af6c5d3d/crypto/pkcs12/p12_utl.c
+         * Onde imagina-se que o erro o ocorreu aqui:
+         *   https://github.com/openssl/openssl/blob/openssl-3.0/crypto/asn1/tasn_dec.c
+         *   Função: asn1_item_embed_d2i()
+         *   Linha: 186
+         *   */
+        rs.assign(deep::cryptography::detail::openssl::errors::generic_t());
     }
 
     return rs;
