@@ -14,6 +14,13 @@ inline EVP_PKEY * env_pkey_dup(EVP_PKEY * evp_pkey)
     if(evp_pkey == nullptr)
         return nullptr;
 
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L
+    EVP_PKEY * evp_pkey_dup = deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_dup(evp_pkey);
+    if(evp_pkey_dup == nullptr) {
+        /* nao está sendo identificado o erro caso ocorra um erro, pois esta função é chamada dentro de um construtor apenas */
+        deep::core::show_message_and_exit("Ocorreu uma falha ao duplicar uma 'EVP_PKEY'", 1);
+    }
+#else
     EVP_PKEY * evp_pkey_dup = deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_new();
 
     if(deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_base_id(evp_pkey) == EVP_PKEY_RSA) {
@@ -44,6 +51,7 @@ inline EVP_PKEY * env_pkey_dup(EVP_PKEY * evp_pkey)
         /* nao está sendo identificado o erro caso ocorra um erro, pois esta função é chamada dentro de um construtor apenas */
         deep::core::show_message_and_exit("Nao foi possivel identificar o tipo de 'EVP_PKEY'", 1);
     }
+#endif
 
     return evp_pkey_dup;
 }

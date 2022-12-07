@@ -2,6 +2,24 @@
     "source-package-name": "deep-base-src",
     "releases": [
         {
+            "version": "2.1.1",
+            "date": 1670349480,
+            "changes": [
+                "Corrigido leak de mem\u00f3ria na convers\u00e3o de bytes para PKCS12",
+                "Corrigido leak de mem\u00f3ria no tratamento de erro da posix",
+                "Adicionada compila\u00e7\u00e3o da biblioteca para o Ubuntu Jammy (SGPS-1251949)"
+            ]
+        },
+        {
+            "version": "2.1.0",
+            "date": 1666033000,
+            "changes": [
+                "Alterado date_time::now para obter hor\u00e1rios com timezone local (SGPS-1224824)",
+                "Criado o date_time::utc_now para obter hor\u00e1rios com timezone UTC",
+                "Adicionado novo overload do datetime::now para receber o valor do Offset (SGPS-1224824)"
+            ]
+        },
+        {
             "version": "2.0.0",
             "date": 1663185677,
             "changes": [

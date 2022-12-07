@@ -4,7 +4,7 @@ include:
     file: 'packaging.yml'
 
 variables:
-  DEEP_CITEMPLATES_PACKAGINGREF: '451d9ce6fc90f87e5e0d13a4e51712ff0ffc3333'
+  DEEP_CITEMPLATES_PACKAGINGREF: 'dd8117e7725761a010de33419c0ececa39f3f8eb'
   GIT_SUBMODULE_STRATEGY: recursive
 
 stages:
@@ -44,6 +44,10 @@ package-ubuntu-18.04-amd64:
 package-ubuntu-20.04-amd64:
   <<: *package-linux-base
   image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-focal:amd64-1.0.3
+
+package-ubuntu-22.04-amd64:
+  <<: *package-linux-base
+  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-jammy:amd64-1.0.0
 
 package-ubuntu-16.04-i386:
   <<: *package-linux-base

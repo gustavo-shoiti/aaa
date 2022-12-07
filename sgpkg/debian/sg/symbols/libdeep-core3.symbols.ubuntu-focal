@@ -1,4 +1,4 @@
-# SymbolsHelper-Confirmed: 3.0.0~alpha1 amd64
+# SymbolsHelper-Confirmed: 3.0.0 amd64
 libdeep-core.so.3 libdeep-core3 #MINVER#
  _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb0EEclEcE5__nul@Base 0.3.3
  _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb1EEclEcE5__nul@Base 0.3.3
@@ -317,8 +317,10 @@ libdeep-core.so.3 libdeep-core3 #MINVER#
  _ZN4deep4core2v38argumentaSERKS2_@Base 3.0.0~alpha1
  _ZN4deep4core2v38datetime10set_offsetEi@Base 3.0.0~alpha1
  _ZN4deep4core2v38datetime22from_msecs_since_epochEx@Base 3.0.0~alpha1
+ _ZN4deep4core2v38datetime3nowEi@Base 3.0.0
  _ZN4deep4core2v38datetime3nowEv@Base 3.0.0~alpha1
  _ZN4deep4core2v38datetime4swapERS2_@Base 3.0.0~alpha1
+ _ZN4deep4core2v38datetime7utc_nowEv@Base 3.0.0
  _ZN4deep4core2v38datetime8set_dateERKNS1_4dateE@Base 3.0.0~alpha1
  _ZN4deep4core2v38datetime8set_timeERKNS1_4timeE@Base 3.0.0~alpha1
  _ZN4deep4core2v38datetime9to_offsetEi@Base 3.0.0~alpha1
@@ -606,7 +608,6 @@ libdeep-core.so.3 libdeep-core3 #MINVER#
  (optional=templinst)_ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE33_M_insert_character_class_matcherILb0ELb1EEEvv@Base 0.3.3
  (optional=templinst)_ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE33_M_insert_character_class_matcherILb1ELb0EEEvv@Base 0.3.3
  (optional=templinst)_ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE33_M_insert_character_class_matcherILb1ELb1EEEvv@Base 0.3.3
- (optional=templinst)_ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE6_M_popEv@Base 0.4.0~alpha1
  (optional=templinst)_ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE7_M_atomEv@Base 0.3.3
  (optional=templinst)_ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEEC1EPKcS6_RKSt6localeNSt15regex_constants18syntax_option_typeE@Base 0.3.3
  (optional=templinst)_ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEEC2EPKcS6_RKSt6localeNSt15regex_constants18syntax_option_typeE@Base 0.3.3

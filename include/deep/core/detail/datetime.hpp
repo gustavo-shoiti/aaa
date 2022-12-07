@@ -173,11 +173,11 @@ private:
 class DEEPBASE_CORE_VISIBILITY_HIDDEN timestamp
 {
 public:
-    timestamp() noexcept : epoch_in_msecs_(0), offset_(0) {}
+    timestamp() noexcept : millisekunden_(0), offset_(0) {}
 
     std::int64_t get_julian_day() const noexcept {
         std::int64_t jd = jd_for_epoch();
-        std::int64_t time = this->epoch_in_msecs_;
+        std::int64_t time = this->millisekunden_;
 
         if(deep::core::absolute_number(time) >= msecs_per_day()) {
             jd += (time / msecs_per_day());
@@ -192,7 +192,7 @@ public:
     }
 
     std::int32_t get_time_in_msecs() const noexcept {
-        std::int64_t time = this->epoch_in_msecs_;
+        std::int64_t time = this->millisekunden_;
 
         if(deep::core::absolute_number(time) >= msecs_per_day())
             time %= msecs_per_day();
@@ -211,31 +211,31 @@ public:
     }
 
     std::int64_t get_msec_since_epoch() const noexcept {
-        return this->epoch_in_msecs_ - (this->get_offset() * 1000);
+        return this->millisekunden_ - (this->offset_ * 1000);
     }
 
     void set_julian_day(std::int64_t jd) {
         std::int64_t days = jd - jd_for_epoch();
         std::int32_t time = this->get_time_in_msecs();
-        this->epoch_in_msecs_ = (days * msecs_per_day()) + time;
+        this->millisekunden_ = (days * msecs_per_day()) + time;
     }
 
     void set_time_in_msecs(std::int32_t time) {
         std::int64_t days = this->get_julian_day() - jd_for_epoch();
-        this->epoch_in_msecs_ = (days * msecs_per_day()) + time;
+        this->millisekunden_ = (days * msecs_per_day()) + time;
     }
 
     void set_offset(std::int32_t offset) {
         this->offset_ = offset;
     }
 
-    void set_epoch_in_msecs(std::int64_t epoch_in_msecs) {
-        this->epoch_in_msecs_ = epoch_in_msecs;
+    void set_timestamp_in_msecs(std::int64_t timestamp_in_msecs) {
+        this->millisekunden_ = timestamp_in_msecs;
     }
 
 private:
-    std::int64_t epoch_in_msecs_ : 47;
-    std::int64_t offset_ : 17;
+    std::int64_t millisekunden_ : 47;
+    std::int32_t offset_ : 17;
 };
 
 template <typename Derived, typename PublicType, typename PrivateType, bool CanUseTheDefaultStorage = (sizeof(PrivateType) <= sizeof(void *) && alignof(PrivateType) <= alignof(void *))>
@@ -269,8 +269,8 @@ private:
 
 public:
     /*
-    * Retornando 'void' aqui para que n„o seja necess·rio alocar no construtor padr„o.
-    * Se for necess·rio utilizar o valor utilize o deep::core::pimpl::get().
+    * Retornando 'void' aqui para que n√£o seja necess√°rio alocar no construtor padr√£o.
+    * Se for necess√°rio utilizar o valor utilize o deep::core::pimpl::get().
     */
     static void construct(PublicType *d) noexcept
     {

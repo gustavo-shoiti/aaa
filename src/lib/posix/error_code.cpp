@@ -30,7 +30,7 @@ std::string get_errno_message(int errno_value)
         char * new_buffer = reinterpret_cast<char *>(::realloc(buffer, sizeof(char) * size));
         if (new_buffer == nullptr) {
             if (buffer != nullptr)
-                ::free(buffer);
+                std::free(buffer);
 
             return {};
         }
@@ -42,7 +42,10 @@ std::string get_errno_message(int errno_value)
 
     } while (written == size);
 
-    return std::string(buffer); // ao construir o std::string o strlen(buffer) é pra funcionar
+    std::string value(buffer); // ao construir o std::string o strlen(buffer) é pra funcionar
+    std::free(buffer);
+
+    return value;
 }
 
 #else
@@ -59,7 +62,7 @@ std::string get_errno_message(int errno_value)
         char * new_buffer = reinterpret_cast<char *>(::realloc(buffer, sizeof(char) * size));
         if (new_buffer == nullptr) {
             if (buffer != nullptr)
-                ::free(buffer);
+                std::free(buffer);
 
             return {};
         }
