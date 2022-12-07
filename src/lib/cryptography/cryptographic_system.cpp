@@ -152,7 +152,11 @@ struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::cryptographic
 
 
     deep::core::byte_array finish(deep::core::result::stack &rs) const {
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L
+        std::size_t size_request = deep::core::adjust_integral<std::size_t>(deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_get_size(this->evp_pkey_.get()));
+#else
         std::size_t size_request = deep::core::adjust_integral<std::size_t>(deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_size(this->evp_pkey_.get()));
+#endif
 
         deep::core::byte_array ba;
         ba.resize(deep::core::adjust_integral<std::size_t>(size_request));

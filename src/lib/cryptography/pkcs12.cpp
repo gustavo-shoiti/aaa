@@ -83,6 +83,7 @@ deep::cryptography::pkcs12 deep::cryptography::pkcs12::from_byte_array(const dee
 
     if(p12 == nullptr) {
         rs = deep::cryptography::detail::openssl::get_result_stack();
+        deep::cryptography::detail::openssl::get_functions()->BIO_free(bio);
         return {};
     }
 
@@ -108,7 +109,11 @@ deep::cryptography::pkcs12 deep::cryptography::pkcs12::from_byte_array(const dee
     if (rs.has_failed())
         return {};
 
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L
+    deep::cryptography::evp_private_key::type type = deep::cryptography::detail::openssl::to_type(deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_get_base_id(pkey));
+#else
     deep::cryptography::evp_private_key::type type = deep::cryptography::detail::openssl::to_type(deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_base_id(pkey));
+#endif
 
     deep::core::byte_array bytes_evp_pkey = deep::cryptography::detail::openssl::evp_pkey(std::move(pkey)).to_der(rs);
 
