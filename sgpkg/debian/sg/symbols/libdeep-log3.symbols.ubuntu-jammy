@@ -1,8 +1,4 @@
 # SymbolsHelper-Confirmed: 3.0.0 amd64
-hash_policyENS_17_Hashtable_traitsILb1ELb0ELb1EEELb1EEixEOS6_@Base 2.0.0~alpha1
- _ZTIN4deep3log2v215result_categoryE@Base 2.0.0~alpha1
- _ZTSN4deep3log2v215result_categoryE@Base 2.0.0~alpha1
- _ZTVN4deep3log2v215result_categoryE@Base 2.0.0~alpha1
 libdeep-log.so.3 libdeep-log3 #MINVER#
 * Build-Depends-Package: deep-base-dev
  _ZN4deep3log2v311informationERKNS1_8categoryENS_4core11string_viewE@Base 3.0.0
