@@ -21,3 +21,6 @@ override_dh_makeshlibs:
 
 override_dh_strip:
 	dh_strip --dbg-package=deep-base-dbg
+
+override_dh_builddeb:
+	dh_builddeb -- -Zxz
