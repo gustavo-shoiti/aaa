@@ -2,6 +2,14 @@
     "source-package-name": "deep-base-src",
     "releases": [
         {
+            "version": "3.0.0",
+            "date": 1672839403,
+            "changes": [
+                "Adicionado parser de oid no certificado x509 (SGPS-1216574)",
+                "Adicionado tratamento de endianess"
+            ]
+        },
+        {
             "version": "2.1.2",
             "date": 1672063980,
             "changes": [

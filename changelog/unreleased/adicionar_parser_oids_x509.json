@@ -1,7 +1,0 @@
-{
-    "message": "Adicionado parser de oid no certificado x509",
-    "tasks": [
-        "SGPS-1216574"
-    ],
-    "type": 4
-}
