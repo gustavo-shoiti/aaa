@@ -2,6 +2,13 @@
     "source-package-name": "deep-base-src",
     "releases": [
         {
+            "version": "2.1.2",
+            "date": 1672063980,
+            "changes": [
+                "Adicionada gera\u00e7\u00e3o de pacotes para Ubuntu Jammy"
+            ]
+        },
+        {
             "version": "2.1.1",
             "date": 1670349480,
             "changes": [
