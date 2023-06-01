@@ -26,7 +26,9 @@ enum class DEEPBASE_POSIX_VISIBILITY_ENUM memory_map_flag
     map_shared_validate     = 0x01,
 #endif
     map_private             = 0x02,
+#ifdef DEEP_POSIX_MEMORY_MAP_32BIT
     map_32bit               = 0x04,
+#endif
     map_anonymous           = 0x08,
     map_denywrite           = 0x10,
     map_executable          = 0x20,
@@ -37,8 +39,12 @@ enum class DEEPBASE_POSIX_VISIBILITY_ENUM memory_map_flag
 #endif
     map_growsdown           = 0x200,
     map_hugetlb             = 0x400,
+#ifdef DEEP_POSIX_MEMORY_MAP_HUGE_2MB
     map_huge_2mb            = 0x800,
+#endif
+#ifdef DEEP_POSIX_MEMORY_MAP_HUGE_1GB
     map_huge_1gb            = 0x1000,
+#endif
     map_locked              = 0x2000,
     map_nonblock            = 0x4000,
     map_noreserve           = 0x8000,

@@ -1,4 +1,5 @@
 #include "deep/posix/open_p.hpp"
+#include "deep/posix/open_p_available.hpp"
 
 #include <sys/stat.h>
 #include <fcntl.h>
@@ -110,14 +111,18 @@ int deep::posix::detail::get_integer_posix_open_flags(const deep::core::flags<de
     if (flags & deep::posix::open_flag::ndelay)
         value |= O_NDELAY;
 
+#ifdef DEEP_POSIX_OPEN_FLAG_O_PATH
     if (flags & deep::posix::open_flag::path)
         value |= O_PATH;
+#endif
 
     if (flags & deep::posix::open_flag::sync)
         value |= O_SYNC;
 
+#ifdef DEEP_POSIX_OPEN_FLAG_O_TMPFILE
     if (flags & deep::posix::open_flag::temp_file)
         value |= O_TMPFILE;
+#endif
 
     if (flags & deep::posix::open_flag::truncate)
         value |= O_TRUNC;

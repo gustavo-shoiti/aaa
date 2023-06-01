@@ -57,6 +57,8 @@
         #endif
     #elif defined(__x86_64) || defined(__x86_64__) || defined(__amd64) || defined(__amd64__)
         #define DEEP_PROCESSOR_AMD64
+    #elif defined(__ARM_ARCH_6__)
+        #define DEEP_PROCESSOR_ARM6
     #else
         #error Unable to detect the target processor
     #endif

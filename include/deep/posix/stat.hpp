@@ -5,8 +5,10 @@
 #include "deep/posix/directory.hpp"
 #include "deep/posix/user.hpp"
 #include "deep/posix/group.hpp"
+#include "deep/posix/stat_available.hpp"
 
 #include "deep/core/datetime.hpp"
+
 
 namespace deep {
 namespace posix {
@@ -14,8 +16,12 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 
 enum class DEEPBASE_POSIX_VISIBILITY_ENUM statat_flags
 {
+#ifdef DEEP_POSIX_STAT_AT_EMPTY_PATH
     at_empty_path,
+#endif
+#ifdef DEEP_POSIX_STAT_AT_NO_AUTOMOUNT
     at_no_automount,
+#endif
     at_symlink_nofollow
 };
 

@@ -20,11 +20,15 @@ int get_statat_flags(const deep::core::flags<deep::posix::statat_flags> &flags)
 {
     int value = 0;
 
+#ifdef DEEP_POSIX_STAT_AT_EMPTY_PATH
     if (flags & deep::posix::statat_flags::at_empty_path)
         value = AT_EMPTY_PATH;
+#endif
 
+#ifdef DEEP_POSIX_STAT_AT_NO_AUTOMOUNT
     if (flags & deep::posix::statat_flags::at_no_automount)
         value = AT_NO_AUTOMOUNT;
+#endif
 
     if (flags & deep::posix::statat_flags::at_symlink_nofollow)
         value = AT_SYMLINK_NOFOLLOW;

@@ -2,7 +2,7 @@
 
 namespace {
 
-inline unsigned char get_hex_digit_value(char digit) noexcept
+inline unsigned char get_hex_digit_value(signed char digit) noexcept
 {
     static const unsigned char hex_mapping[] = {
              /* 0x?0, 0x?1, 0x?2, 0x?3, 0x?4, 0x?5, 0x?6, 0x?7, 0x?8, 0x?9, 0x?A, 0x?B, 0x?C, 0x?D, 0x?E, 0x?F */
