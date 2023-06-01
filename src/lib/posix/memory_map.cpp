@@ -42,8 +42,10 @@ int get_integer_value(const deep::core::flags<deep::posix::memory_map_flag> &fla
     if (flags & deep::posix::memory_map_flag::map_private)
         value |= MAP_PRIVATE;
 
+#ifdef DEEP_POSIX_MEMORY_MAP_32BIT
     if (flags & deep::posix::memory_map_flag::map_32bit)
         value |= MAP_32BIT;
+#endif
 
     if (flags & deep::posix::memory_map_flag::map_anonymous)
         value |= MAP_ANONYMOUS;
@@ -71,11 +73,15 @@ int get_integer_value(const deep::core::flags<deep::posix::memory_map_flag> &fla
     if (flags & deep::posix::memory_map_flag::map_hugetlb)
         value |= MAP_HUGETLB;
 
+#ifdef DEEP_POSIX_MEMORY_MAP_HUGE_2MB
     if (flags & deep::posix::memory_map_flag::map_huge_2mb)
         value |= MAP_HUGE_2MB;
+#endif
 
+#ifdef DEEP_POSIX_MEMORY_MAP_HUGE_1GB
     if (flags & deep::posix::memory_map_flag::map_huge_1gb)
         value |= MAP_HUGE_1GB;
+#endif
 
     if (flags & deep::posix::memory_map_flag::map_locked)
         value |= MAP_LOCKED;

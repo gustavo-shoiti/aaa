@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <array>
 
+#include <limits.h>
 namespace {
 
 const char base64_alphabet[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -22,7 +23,7 @@ const unsigned char base64_reverse_map[] = {
 /* 0x7? */  0x29, 0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F, 0x30, 0x31, 0x32, 0x33, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
 };
 
-inline unsigned char deep_base64enc_get_letter_value(char letter)
+inline unsigned char deep_base64enc_get_letter_value(signed char letter)
 {
     if(letter < 0)
         return 0xFF;

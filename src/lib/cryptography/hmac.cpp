@@ -160,9 +160,9 @@ deep::cryptography::hmac deep::cryptography::hmac::from_algorithm(deep::cryptogr
 
     /*
      * 15/07/2022 - Ainda precisamos distribuir nossas aplicações para Xenial
-     * EVP_PKEY_new_raw_private_key() não existe nas versões disponíveis da openssl para Xenial
+     * EVP_PKEY_new_raw_private_key() não existe nas versões disponíveis da openssl para Xenial e Raspbian Stretch
      */
-#if OPENSSL_VERSION_NUMBER >= 0x10100000L
+#if OPENSSL_VERSION_NUMBER >= 0x10101000L
     EVP_PKEY *evp_pkey = deep::cryptography::detail::openssl::get_functions()->EVP_PKEY_new_raw_private_key(EVP_PKEY_HMAC,
                                                                                                             nullptr,
                                                                                                             private_key.data(),

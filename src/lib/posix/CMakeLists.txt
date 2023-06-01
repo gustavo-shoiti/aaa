@@ -90,6 +90,57 @@ if (HAVE_MAP_SYNC)
     set(DEEP_POSIX_MEMORY_MAP_SYNC 1)
 endif()
 
+check_c_source_compiles(
+    "
+    #include <sys/mman.h>
+
+    #ifndef MAP_32BIT
+        #error MAP_32BIT not found
+    #endif
+
+    int main() { return 0; }
+    "
+    HAVE_MAP_32BIT)
+
+if (HAVE_MAP_32BIT)
+    message(-- " Enable MAP_32BIT")
+    set(DEEP_POSIX_MEMORY_MAP_32BIT 1)
+endif()
+
+check_c_source_compiles(
+    "
+    #include <linux/mman.h>
+
+    #ifndef MAP_HUGE_2MB
+        #error MAP_HUGE_2MB not found
+    #endif
+
+    int main() { return 0; }
+    "
+    HAVE_MAP_HUGE_2MB)
+
+if (HAVE_MAP_HUGE_2MB)
+    message(-- " Enable MAP_HUGE_2MB")
+    set(DEEP_POSIX_MEMORY_MAP_HUGE_2MB 1)
+endif()
+
+check_c_source_compiles(
+    "
+    #include <linux/mman.h>
+
+    #ifndef MAP_HUGE_1GB
+        #error MAP_HUGE_1GB not found
+    #endif
+
+    int main() { return 0; }
+    "
+    HAVE_MAP_HUGE_1GB)
+
+if (HAVE_MAP_HUGE_1GB)
+    message(-- " Enable MAP_HUGE_1GB")
+    set(DEEP_POSIX_MEMORY_MAP_HUGE_1GB 1)
+endif()
+
 sgbsys_library_get_absolute_header_path(_mmap_input_path "${_target}" "memory_map_available.hpp.in")
 
 sgbsys_library_get_include_directory_prefix(_mmap_output_path "${_target}")
