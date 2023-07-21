@@ -3,7 +3,6 @@
 #include "deep/xml/result_category.hpp"
 
 #include "deep/core/show_message_and_exit.hpp"
-#include "deep/core/adjust_integral.hpp"
 
 #include <array>
 #include <cstring>
@@ -132,7 +131,7 @@ void deep_xml_number_to_hex(unsigned int value, dynamic_buffer &buffer, deep::co
         value >>= 4;
     } while (value > 0);
 
-    buffer.append(it.base(), rs);
+    buffer.append(*it.base(), rs);
 }
 
 template <typename T>

@@ -148,7 +148,7 @@ deep::core::datetime deep::core::datetime::now()
     deep::core::detail::timestamp ts;
 
 #if defined(DEEP_OS_WINDOWS)
-    typedef WINBOOL (*FPTR_SYSTEMTIMETOTZSPECIFICLOCALTIMEEX)(CONST DYNAMIC_TIME_ZONE_INFORMATION *lpTimeZoneInformation, CONST SYSTEMTIME *lpUniversalTime, LPSYSTEMTIME lpLocalTime);
+    typedef BOOL (*FPTR_SYSTEMTIMETOTZSPECIFICLOCALTIMEEX)(CONST DYNAMIC_TIME_ZONE_INFORMATION *lpTimeZoneInformation, CONST SYSTEMTIME *lpUniversalTime, LPSYSTEMTIME lpLocalTime);
 
     FPTR_SYSTEMTIMETOTZSPECIFICLOCALTIMEEX fptr_system_time_to_tz;
 
