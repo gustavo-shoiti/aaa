@@ -2,6 +2,7 @@
 #include "deep/cryptography/xml/result_category.hpp"
 
 #include "deep/cryptography/cryptographic_hash.hpp"
+#include "deep/core/propagate_const.hpp"
 
 #include <map>
 #include <algorithm>
@@ -17,22 +18,73 @@ static const std::map<deep::cryptography::cryptographic_hash::algorithm, std::st
     {deep::cryptography::cryptographic_hash::algorithm::sha512, "http://www.w3.org/2001/04/xmlenc#sha512"}
 };
 
-}
-
-struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN deep::cryptography::xml::method::digest::data
+struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN digest_data
 {
+    digest_data() = default;
+    digest_data(const digest_data &) = default;
+    digest_data(digest_data &&) noexcept = default;
+    ~digest_data() = default;
+    digest_data& operator=(const digest_data &other) = default;
+    digest_data& operator=(digest_data &&other) noexcept = default;
+
     deep::cryptography::cryptographic_hash::algorithm algorithm_;
 };
 
-deep::cryptography::xml::method::digest::digest() = default;
-deep::cryptography::xml::method::digest::digest(const digest &) = default;
-deep::cryptography::xml::method::digest::digest(digest &&) noexcept = default;
-deep::cryptography::xml::method::digest::~digest() = default;
+}
+
+struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN deep::cryptography::xml::method::digest::pimpl_allocator_type
+{
+    using private_type = deep::core::propagate_const<digest_data *>;
+
+    static auto &get_storage(deep::cryptography::xml::method::digest *i) noexcept {
+        return i->impl_;
+    }
+
+    static const auto &get_storage(const deep::cryptography::xml::method::digest *i) noexcept {
+        return i->impl_;
+    }
+};
+
+deep::cryptography::xml::method::digest::digest()
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+}
+
+deep::cryptography::xml::method::digest::digest(const cryptography::xml::method::digest &other)
+    : digest()
+{
+    auto &p_other = deep::core::pimpl::get(&other);
+    if (p_other != nullptr) {
+        auto &p = deep::core::pimpl::get(this);
+        p = new digest_data(*p_other.get());
+    }
+}
+
+deep::cryptography::xml::method::digest::digest(deep::cryptography::xml::method::digest &&other) noexcept
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+    this->swap(other);
+}
+
+deep::cryptography::xml::method::digest::~digest()
+{
+    auto &p = deep::core::pimpl::get(this);
+    if (p != nullptr) {
+        delete p.get();
+        p = nullptr;
+    }
+
+    deep::core::pimpl::destruct_on(this);
+}
 
 std::string deep::cryptography::xml::method::digest::get_identifier() const
 {
-    auto it = std::find_if(digest_algorithm_identifiers.begin(), digest_algorithm_identifiers.end(), [this](const std::pair<deep::cryptography::cryptographic_hash::algorithm, std::string> &digest) {
-        return digest.first == this->impl_->algorithm_;
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    auto it = std::find_if(digest_algorithm_identifiers.begin(), digest_algorithm_identifiers.end(), [&p](const std::pair<deep::cryptography::cryptographic_hash::algorithm, std::string> &digest) {
+        return digest.first == p->algorithm_;
     });
 
     if(it != digest_algorithm_identifiers.end())
@@ -48,54 +100,81 @@ deep::cryptography::xml::method::digest deep::cryptography::xml::method::digest:
     });
 
     deep::cryptography::xml::method::digest d;
+    auto &dp = deep::core::pimpl::get(&d);
+    if (dp == nullptr)
+        dp = new digest_data;
 
     if(it == digest_algorithm_identifiers.end()) {
         rs.assign(deep::cryptography::xml::method_result_code::identifier_not_found_t(), identifier);
         return {};
     }
 
-    d.impl_->algorithm_ = it->first;
+    dp->algorithm_ = it->first;
     return d;
 }
 
 deep::cryptography::xml::method::digest deep::cryptography::xml::method::digest::from_sha1()
 {
     deep::cryptography::xml::method::digest d;
-    d.impl_->algorithm_ = deep::cryptography::cryptographic_hash::algorithm::sha1;
+    auto &dp = deep::core::pimpl::get(&d);
+    if (dp == nullptr)
+        dp = new digest_data;
+
+    dp->algorithm_ = deep::cryptography::cryptographic_hash::algorithm::sha1;
     return d;
 }
 
 deep::cryptography::xml::method::digest deep::cryptography::xml::method::digest::from_sha256()
 {
     deep::cryptography::xml::method::digest d;
-    d.impl_->algorithm_ = deep::cryptography::cryptographic_hash::algorithm::sha256;
+    auto &dp = deep::core::pimpl::get(&d);
+    if (dp == nullptr)
+        dp = new digest_data;
+
+    dp->algorithm_ = deep::cryptography::cryptographic_hash::algorithm::sha256;
     return d;
 }
 
 deep::cryptography::xml::method::digest deep::cryptography::xml::method::digest::from_sha224()
 {
     deep::cryptography::xml::method::digest d;
-    d.impl_->algorithm_ = deep::cryptography::cryptographic_hash::algorithm::sha224;
+    auto &dp = deep::core::pimpl::get(&d);
+    if (dp == nullptr)
+        dp = new digest_data;
+
+    dp->algorithm_ = deep::cryptography::cryptographic_hash::algorithm::sha224;
     return d;
 }
 
 deep::cryptography::xml::method::digest deep::cryptography::xml::method::digest::from_sha384()
 {
     deep::cryptography::xml::method::digest d;
-    d.impl_->algorithm_ = deep::cryptography::cryptographic_hash::algorithm::sha384;
+    auto &dp = deep::core::pimpl::get(&d);
+    if (dp == nullptr)
+        dp = new digest_data;
+
+    dp->algorithm_ = deep::cryptography::cryptographic_hash::algorithm::sha384;
     return d;
 }
 
 deep::cryptography::xml::method::digest deep::cryptography::xml::method::digest::from_sha512()
 {
     deep::cryptography::xml::method::digest d;
-    d.impl_->algorithm_ = deep::cryptography::cryptographic_hash::algorithm::sha512;
+    auto &dp = deep::core::pimpl::get(&d);
+    if (dp == nullptr)
+        dp = new digest_data;
+
+    dp->algorithm_ = deep::cryptography::cryptographic_hash::algorithm::sha512;
     return d;
 }
 
 deep::core::byte_array deep::cryptography::xml::method::digest::execute(const deep::core::byte_array &input, deep::core::result::stack &rs) const
 {
-    deep::cryptography::cryptographic_hash hash = deep::cryptography::cryptographic_hash::from_algorithm(this->impl_->algorithm_, rs);
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    deep::cryptography::cryptographic_hash hash = deep::cryptography::cryptographic_hash::from_algorithm(p->algorithm_, rs);
 
     if(rs.has_failed())
         return {};
@@ -104,5 +183,19 @@ deep::core::byte_array deep::cryptography::xml::method::digest::execute(const de
     return hash.finish(rs);
 }
 
-deep::cryptography::xml::method::digest& deep::cryptography::xml::method::digest::operator=(const digest &other) = default;
-deep::cryptography::xml::method::digest& deep::cryptography::xml::method::digest::operator=(digest &&other) noexcept = default;
+deep::cryptography::xml::method::digest &deep::cryptography::xml::method::digest::operator=(const deep::cryptography::xml::method::digest &other)
+{
+    deep::cryptography::xml::method::digest(other).swap(*this);
+    return *this;
+}
+
+deep::cryptography::xml::method::digest &deep::cryptography::xml::method::digest::operator=(deep::cryptography::xml::method::digest &&other) noexcept
+{
+    deep::cryptography::xml::method::digest(std::move(other)).swap(*this);
+    return *this;
+}
+
+void deep::cryptography::xml::method::digest::swap(deep::cryptography::xml::method::digest &other) noexcept
+{
+    std::swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
+}

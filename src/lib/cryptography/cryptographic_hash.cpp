@@ -3,19 +3,23 @@
 #include "deep/cryptography/detail/openssl/get_result_status.hpp"
 #include "deep/cryptography/detail/openssl/evp_md_ctx.hpp"
 #include "deep/cryptography/detail/openssl/errors.hpp"
+#include "deep/core/propagate_const.hpp"
 
 #include "cryptographic_hash_p.hpp"
 
-struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::cryptographic_hash::data
+namespace {
+    
+struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN cryptographic_hash_data
 {
-    data()
+    cryptographic_hash_data()
         : ctx_(nullptr)
-    {}
-    ~data() = default;
-    data(data &&other) noexcept = default;
-    data(const data &other) = default;
-    data& operator=(data &&) noexcept = default;
-    data& operator=(const data &) = default;
+    {
+    }
+    ~cryptographic_hash_data() = default;
+    cryptographic_hash_data(cryptographic_hash_data &&other) noexcept = default;
+    cryptographic_hash_data(const cryptographic_hash_data &other) = default;
+    cryptographic_hash_data& operator=(cryptographic_hash_data &&) noexcept = default;
+    cryptographic_hash_data& operator=(const cryptographic_hash_data &) = default;
 
     void reset(deep::cryptography::cryptographic_hash::algorithm alg, deep::core::result::stack &rs) {
 
@@ -58,17 +62,58 @@ struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::cryptographic
     deep::cryptography::cryptographic_hash::algorithm algorithm_;
 };
 
-deep::cryptography::cryptographic_hash::cryptographic_hash() = default;
-deep::cryptography::cryptographic_hash::~cryptographic_hash() = default;
-deep::cryptography::cryptographic_hash::cryptographic_hash(deep::cryptography::cryptographic_hash &&) noexcept = default;
-deep::cryptography::cryptographic_hash::cryptographic_hash(const deep::cryptography::cryptographic_hash &) = default;
-deep::cryptography::cryptographic_hash& deep::cryptography::cryptographic_hash::operator=(deep::cryptography::cryptographic_hash &&other) noexcept = default;
-deep::cryptography::cryptographic_hash& deep::cryptography::cryptographic_hash::operator=(const deep::cryptography::cryptographic_hash &other) = default;
+}
+
+struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::cryptographic_hash::pimpl_allocator_type
+{
+    using private_type = deep::core::propagate_const<cryptographic_hash_data *>;
+
+    static auto &get_storage(deep::cryptography::cryptographic_hash *i) noexcept {
+        return i->impl_;
+    }
+
+    static const auto &get_storage(const deep::cryptography::cryptographic_hash *i) noexcept {
+        return i->impl_;
+    }
+};
+
+deep::cryptography::cryptographic_hash::cryptographic_hash()
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+}
+
+deep::cryptography::cryptographic_hash::cryptographic_hash(const deep::cryptography::cryptographic_hash &other)
+    : cryptographic_hash()
+{
+    auto &p_other = deep::core::pimpl::get(&other);
+    if (p_other != nullptr) {
+        auto &p = deep::core::pimpl::get(this);
+        p = new cryptographic_hash_data(*p_other.get());
+    }
+}
+
+deep::cryptography::cryptographic_hash::cryptographic_hash(deep::cryptography::cryptographic_hash &&other) noexcept
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+    this->swap(other);
+}
+
+deep::cryptography::cryptographic_hash::~cryptographic_hash()
+{
+    auto &p = deep::core::pimpl::get(this);
+    if (p != nullptr) {
+        delete p.get();
+        p = nullptr;
+    }
+
+    deep::core::pimpl::destruct_on(this);
+}
 
 void deep::cryptography::cryptographic_hash::reset(deep::cryptography::cryptographic_hash::algorithm alg,
                                                    deep::core::result::stack &rs)
 {
-    this->impl_->reset(alg, rs);
+    auto &p = deep::core::pimpl::get(this);   
+    p->reset(alg, rs);
     if(rs.has_failed())
         return;
 }
@@ -85,17 +130,20 @@ void deep::cryptography::cryptographic_hash::update(const deep::core::byte_array
 
 void deep::cryptography::cryptographic_hash::update(const unsigned char *data, std::size_t size)
 {
-    this->impl_->update(data, size);
+    auto &p = deep::core::pimpl::get(this);   
+    p->update(data, size);
 }
 
 deep::core::byte_array deep::cryptography::cryptographic_hash::finish(deep::core::result::stack &rs) const
 {
-    return this->impl_->finish(rs);
+    auto &p = deep::core::pimpl::get(this);   
+    return p->finish(rs);
 }
 
 deep::cryptography::cryptographic_hash::algorithm deep::cryptography::cryptographic_hash::get_algorithm() const noexcept
 {
-    return this->impl_->algorithm_;
+    auto &p = deep::core::pimpl::get(this);   
+    return p->algorithm_;
 }
 
 deep::cryptography::cryptographic_hash deep::cryptography::cryptographic_hash::from_algorithm(algorithm algorithm, deep::core::result::stack &rs)
@@ -110,7 +158,26 @@ deep::cryptography::cryptographic_hash deep::cryptography::cryptographic_hash::f
 
     deep::cryptography::detail::openssl::get_functions()->EVP_DigestInit_ex(ctx.get(), deep::cryptography::evp_md_from_algorithm(algorithm), nullptr);
 
-    c.impl_->ctx_ = std::move(ctx);
-    c.impl_->algorithm_ = algorithm;
+    auto &cp = deep::core::pimpl::get(&c);
+
+    cp->ctx_ = std::move(ctx);
+    cp->algorithm_ = algorithm;
     return c;
+}
+
+deep::cryptography::cryptographic_hash &deep::cryptography::cryptographic_hash::operator=(const deep::cryptography::cryptographic_hash &other)
+{
+    deep::cryptography::cryptographic_hash(other).swap(*this);
+    return *this;
+}
+
+deep::cryptography::cryptographic_hash &deep::cryptography::cryptographic_hash::operator=(deep::cryptography::cryptographic_hash &&other) noexcept
+{
+    deep::cryptography::cryptographic_hash(std::move(other)).swap(*this);
+    return *this;
+}
+
+void deep::cryptography::cryptographic_hash::swap(deep::cryptography::cryptographic_hash &other) noexcept
+{
+    std::swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
 }

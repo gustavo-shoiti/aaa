@@ -21,6 +21,8 @@ class element;
 class DEEPBASE_XML_VISIBILITY_CLASS cdata_section
 {
 public:
+    struct pimpl_allocator_type;
+
     cdata_section();
     cdata_section(cdata_section &&other); /* TODO: noexcept, quando houver uma string que não lança exception */
     cdata_section(const cdata_section &other);
@@ -36,14 +38,14 @@ public:
     cdata_section &operator=(cdata_section &&other); /* TODO: noexcept, quando houver uma string que não lança exception */
     cdata_section &operator=(const cdata_section &other);
 
+    void swap(cdata_section &other) noexcept;
+
 private:
     friend deep::xml::detail::element_data;
 
-    struct data;
-
     void set_element_data(deep::xml::detail::element_data &e_data) noexcept;
 
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<cdata_section> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

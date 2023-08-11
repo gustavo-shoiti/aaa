@@ -17,6 +17,8 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 class DEEPBASE_CRYPTOGRAPHY_VISIBILITY_CLASS evp_private_key
 {
 public:
+    struct pimpl_allocator_type;
+
     enum class type : int {
         rsa,
         dsa,
@@ -35,11 +37,12 @@ public:
 
     deep::cryptography::evp_private_key::type get_type() const;
 
+    void swap(evp_private_key &other) noexcept;
+
 private:
     evp_private_key();
-
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    
+    deep::core::pimpl::storage<evp_private_key> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

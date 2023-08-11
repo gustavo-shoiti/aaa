@@ -4,6 +4,7 @@
 #include "deep/core/variant.hpp"
 #include "deep/core/binary_encoding.hpp"
 #include "deep/core/text_formatter.hpp"
+#include "deep/core/propagate_const.hpp"
 
 #include "deep/xml/document.hpp"
 #include "deep/xml/element.hpp"
@@ -87,30 +88,73 @@ deep::core::byte_array execute_impl(transform_algorithm method, const deep::core
 
 }
 
-struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN deep::cryptography::xml::method::transform::data
+struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN transform_data
 {
-    data() = default;
-    data(const data &) = default;
-    data(data &&) = default;
-    ~data() = default;
+    transform_data() = default;
+    transform_data(const transform_data &) = default;
+    transform_data(transform_data &&) noexcept = default;
+    ~transform_data() = default;
+    transform_data& operator=(const transform_data &) = default;
+    transform_data& operator=(transform_data &&) noexcept = default;
 
     deep::core::variant<transform_algorithm, deep::cryptography::xml::method::canonicalization> algorithm_;
-
-    data& operator=(const data &) = default;
-    data& operator=(data &&) = default;
 };
 
-deep::cryptography::xml::method::transform::transform() = default;
-deep::cryptography::xml::method::transform::transform(const transform &) = default;
-deep::cryptography::xml::method::transform::transform(transform &&) = default;
-deep::cryptography::xml::method::transform::~transform() = default;
+struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN deep::cryptography::xml::method::transform::pimpl_allocator_type
+{
+    using private_type = deep::core::propagate_const<transform_data *>;
+
+    static auto &get_storage(deep::cryptography::xml::method::transform *i) noexcept {
+        return i->impl_;
+    }
+
+    static const auto &get_storage(const deep::cryptography::xml::method::transform *i) noexcept {
+        return i->impl_;
+    }
+};
+
+deep::cryptography::xml::method::transform::transform()
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+}
+
+deep::cryptography::xml::method::transform::transform(const deep::cryptography::xml::method::transform &other)
+    : transform()
+{
+    auto &p_other = deep::core::pimpl::get(&other);
+    if (p_other != nullptr) {
+        auto &p = deep::core::pimpl::get(this);
+        p = new transform_data(*p_other.get());
+    }
+}
+
+deep::cryptography::xml::method::transform::transform(deep::cryptography::xml::method::transform &&other) noexcept
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+    this->swap(other);
+}
+
+deep::cryptography::xml::method::transform::~transform()
+{
+    auto &p = deep::core::pimpl::get(this);
+    if (p != nullptr) {
+        delete p.get();
+        p = nullptr;
+    }
+
+    deep::core::pimpl::destruct_on(this);
+}
 
 std::string deep::cryptography::xml::method::transform::get_identifier() const
 {
     std::string identifier;
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
     deep::core::visit([&identifier](const auto &method) {
         identifier = get_identifier_impl(method);
-    }, this->impl_->algorithm_);
+    }, p->algorithm_);
 
     return identifier;
 }
@@ -118,10 +162,13 @@ std::string deep::cryptography::xml::method::transform::get_identifier() const
 deep::cryptography::xml::method::transform deep::cryptography::xml::method::transform::from_identifier(const std::string &identifier, deep::core::result::stack &rs)
 {
     deep::cryptography::xml::method::transform t;
+    auto &tp = deep::core::pimpl::get(&t);
+    if (tp == nullptr)
+        tp = new transform_data;
 
     for(const auto &it : internal_map_of_transform_method) {
         if(it.second == identifier) {
-            t.impl_->algorithm_ = it.first;
+            tp->algorithm_ = it.first;
             return t;
         }
     }
@@ -133,37 +180,53 @@ deep::cryptography::xml::method::transform deep::cryptography::xml::method::tran
     if(rs.has_failed())
         return {};
 
-    t.impl_->algorithm_ = canonicalization;
+    tp->algorithm_ = canonicalization;
     return t;
 }
 
 deep::cryptography::xml::method::transform deep::cryptography::xml::method::transform::from_canonicalization_method(const deep::cryptography::xml::method::canonicalization &method)
 {
     deep::cryptography::xml::method::transform t;
-    t.impl_->algorithm_ = method;
+    auto &tp = deep::core::pimpl::get(&t);
+    if (tp == nullptr)
+        tp = new transform_data;
+
+    tp->algorithm_ = method;
     return t;
 }
 
 deep::cryptography::xml::method::transform deep::cryptography::xml::method::transform::from_base64()
 {
     deep::cryptography::xml::method::transform t;
-    t.impl_->algorithm_ = transform_algorithm::base64;
+    auto &tp = deep::core::pimpl::get(&t);
+    if (tp == nullptr)
+        tp = new transform_data;
+
+    tp->algorithm_ = transform_algorithm::base64;
     return t;
 }
 
 deep::cryptography::xml::method::transform deep::cryptography::xml::method::transform::from_enveloped_signature()
 {
     deep::cryptography::xml::method::transform t;
-    t.impl_->algorithm_ = transform_algorithm::enveloped_signature;
+    auto &tp = deep::core::pimpl::get(&t);
+    if (tp == nullptr)
+        tp = new transform_data;
+
+    tp->algorithm_ = transform_algorithm::enveloped_signature;
     return t;
 }
 
 deep::core::byte_array deep::cryptography::xml::method::transform::execute(const deep::core::byte_array &input, deep::core::result::stack &rs) const
 {
     deep::core::byte_array output;
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
     deep::core::visit([&output, &input, &rs](const auto &method) {
         output = execute_impl(method, input, rs);
-    }, this->impl_->algorithm_);
+    }, p->algorithm_);
 
     if(rs.has_failed())
         return {};
@@ -171,5 +234,19 @@ deep::core::byte_array deep::cryptography::xml::method::transform::execute(const
     return output;
 }
 
-deep::cryptography::xml::method::transform& deep::cryptography::xml::method::transform::operator=(const deep::cryptography::xml::method::transform &other) = default;
-deep::cryptography::xml::method::transform& deep::cryptography::xml::method::transform::operator=(deep::cryptography::xml::method::transform &&other) = default;
+deep::cryptography::xml::method::transform &deep::cryptography::xml::method::transform::operator=(const deep::cryptography::xml::method::transform &other)
+{
+    deep::cryptography::xml::method::transform(other).swap(*this);
+    return *this;
+}
+
+deep::cryptography::xml::method::transform &deep::cryptography::xml::method::transform::operator=(deep::cryptography::xml::method::transform &&other) noexcept
+{
+    deep::cryptography::xml::method::transform(std::move(other)).swap(*this);
+    return *this;
+}
+
+void deep::cryptography::xml::method::transform::swap(deep::cryptography::xml::method::transform &other) noexcept
+{
+    std::swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
+}

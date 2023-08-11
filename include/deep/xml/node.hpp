@@ -17,6 +17,9 @@ class element;
 class DEEPBASE_XML_VISIBILITY_CLASS node
 {
 public:
+    struct pimpl_allocator_type;
+
+    node();
     explicit node(deep::xml::text &&t);
     explicit node(const deep::xml::text &t);
     explicit node(deep::xml::cdata_section &&cdata);
@@ -41,9 +44,10 @@ public:
     node &operator=(node &&other); /* TODO: noexcept */
     node &operator=(const node &other);
 
+    void swap(node &other) noexcept;
+
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<node> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

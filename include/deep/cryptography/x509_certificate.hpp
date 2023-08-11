@@ -20,10 +20,12 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 class DEEPBASE_CRYPTOGRAPHY_VISIBILITY_CLASS x509_certificate
 {
 public:
+    struct pimpl_allocator_type;
+
     ~x509_certificate();
-//    x509_certificate(x509_certificate &&) noexcept;
+    //x509_certificate(x509_certificate &&) noexcept;
     x509_certificate(const x509_certificate &);
-//    x509_certificate &operator=(x509_certificate &&other) noexcept;
+    //x509_certificate &operator=(x509_certificate &&other) noexcept;
     x509_certificate &operator=(const x509_certificate &other);
 
     static deep::cryptography::x509_certificate from_byte_array(deep::cryptography::encoding encoding, const deep::core::byte_array &bytes_x509_certificate, deep::core::result::stack &rs);
@@ -35,11 +37,12 @@ public:
     deep::core::datetime get_not_after() const;
     deep::core::datetime get_not_before() const;
 
+    void swap(x509_certificate &other) noexcept;
+
 private:
     x509_certificate();
 
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<x509_certificate> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

@@ -18,6 +18,8 @@ namespace canonicalization_parameters {
 class DEEPBASE_XML_VISIBILITY_CLASS version_1_0
 {
 public:
+    struct pimpl_allocator_type;
+
     version_1_0();
     version_1_0(version_1_0 &&other) noexcept;
     version_1_0(const version_1_0 &other);
@@ -29,16 +31,19 @@ public:
     version_1_0 &operator=(version_1_0 &&other) noexcept;
     version_1_0 &operator=(const version_1_0 &other);
 
+    void swap(version_1_0 &other) noexcept;
+
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<version_1_0> impl_;
 };
 
 class DEEPBASE_XML_VISIBILITY_CLASS version_1_0_exclusive
 {
 public:
+    struct pimpl_allocator_type;
+
     version_1_0_exclusive();
-    version_1_0_exclusive(version_1_0_exclusive &&other);
+    version_1_0_exclusive(version_1_0_exclusive &&other) noexcept;
     version_1_0_exclusive(const version_1_0_exclusive &other);
     ~version_1_0_exclusive();
 
@@ -48,17 +53,20 @@ public:
     void set_inclusive_namespace_prefixes(const std::vector<std::string> &prefixes);
     std::vector<std::string> get_inclusive_namespace_prefixes() const;
 
-    version_1_0_exclusive &operator=(version_1_0_exclusive &&other);
+    version_1_0_exclusive &operator=(version_1_0_exclusive &&other) noexcept;
     version_1_0_exclusive &operator=(const version_1_0_exclusive &other);
 
+    void swap(version_1_0_exclusive &other) noexcept;
+
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<version_1_0_exclusive> impl_;
 };
 
 class DEEPBASE_XML_VISIBILITY_CLASS version_1_1
 {
 public:
+    struct pimpl_allocator_type;
+
     version_1_1();
     version_1_1(version_1_1 &&other) noexcept;
     version_1_1(const version_1_1 &other);
@@ -70,9 +78,10 @@ public:
     version_1_1 &operator=(version_1_1 &&other) noexcept;
     version_1_1 &operator=(const version_1_1 &other);
 
+    void swap(version_1_1 &other) noexcept;
+
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<version_1_1> impl_;
 };
 
 } /* canonicalization_parameters */

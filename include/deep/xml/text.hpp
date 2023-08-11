@@ -21,8 +21,10 @@ class element;
 class DEEPBASE_XML_VISIBILITY_CLASS text
 {
 public:
+    struct pimpl_allocator_type;
+
     text();
-    text(text &&other); /* TODO: noexcept */
+    text(text &&other) noexcept; /* TODO: noexcept */
     text(const text &other);
     explicit text(const std::string &contents);
     ~text();
@@ -33,17 +35,17 @@ public:
     deep::xml::element *get_parent_element() noexcept;
     const deep::xml::element *get_parent_element() const noexcept;
 
-    text &operator=(text &&other); /* TODO: noexcept */
+    text &operator=(text &&other) noexcept; /* TODO: noexcept */
     text &operator=(const text &other);
+
+    void swap(text &other) noexcept;
 
 private:
     friend deep::xml::detail::element_data;
 
-    struct data;
-
     void set_element_data(deep::xml::detail::element_data &e_data) noexcept;
 
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<text> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

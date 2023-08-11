@@ -21,6 +21,8 @@ enum class DEEPBASE_CORE_VISIBILITY_ENUM binary_encoding : int {
 class DEEPBASE_CORE_VISIBILITY_CLASS binary_encoder
 {
 public:
+    struct pimpl_allocator_type;
+
     binary_encoder(deep::core::binary_encoding enc);
     binary_encoder(const binary_encoder &other);
     ~binary_encoder();
@@ -65,14 +67,17 @@ public:
         return encoder.finish();
     }
 
+    void swap(binary_encoder &other) noexcept;
+
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<binary_encoder> impl_;
 };
 
 class DEEPBASE_CORE_VISIBILITY_CLASS binary_decoder
 {
 public:
+    struct pimpl_allocator_type;
+
     binary_decoder(deep::core::binary_encoding enc);
     binary_decoder(const binary_decoder &other);
     ~binary_decoder();
@@ -119,9 +124,10 @@ public:
         return decoder.finish();
     }
 
+    void swap(binary_decoder &other) noexcept;
+
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<binary_decoder> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

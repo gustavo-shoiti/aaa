@@ -5,6 +5,7 @@
 #include "deep/xml/element.hpp"
 #include "deep/xml/text.hpp"
 #include "deep/xml/result_category.hpp"
+#include "deep/core/propagate_const.hpp"
 
 #include <vector>
 
@@ -85,76 +86,173 @@ private:
     std::vector<std::string> current_path_components_;
 };
 
-}
-
-struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::tree_walker::data
+struct DEEPBASE_XML_VISIBILITY_HIDDEN tree_walker_data_
 {
-    data(deep::xml::tree_walker * public_walker) : internal_walker_(public_walker) {}
+    tree_walker_data_(deep::xml::tree_walker * public_walker) : internal_walker_(public_walker) {}
     tree_walker_data<deep::xml::tree_walker, true> internal_walker_;
 };
 
-struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::mutable_tree_walker::data
+struct DEEPBASE_XML_VISIBILITY_HIDDEN mutable_tree_walker_data
 {
-    data(deep::xml::mutable_tree_walker * public_walker) : internal_mutable_walker_(public_walker) {}
+    mutable_tree_walker_data(deep::xml::mutable_tree_walker * public_walker) : internal_mutable_walker_(public_walker) {}
     tree_walker_data<deep::xml::mutable_tree_walker, false> internal_mutable_walker_;
 };
 
-/* walker */
-deep::xml::tree_walker::tree_walker()
-    : impl_(deep::core::in_place_t(), this)
-{
 }
 
-deep::xml::tree_walker::tree_walker(const deep::xml::tree_walker &) = default;
-deep::xml::tree_walker::~tree_walker() = default;
+/* walker */
+struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::tree_walker::pimpl_allocator_type
+{
+    using private_type = deep::core::propagate_const<tree_walker_data_ *>;
+
+    static auto &get_storage(deep::xml::tree_walker *i) noexcept {
+        return i->impl_;
+    }
+
+    static const auto &get_storage(const deep::xml::tree_walker *i) noexcept {
+        return i->impl_;
+    }
+};
+
+deep::xml::tree_walker::tree_walker()
+{
+    deep::core::pimpl::construct_on(this, nullptr);   
+}
+
+deep::xml::tree_walker::tree_walker(const deep::xml::tree_walker &other)
+    : tree_walker()
+{
+    auto &p_other = deep::core::pimpl::get(&other);
+    if (p_other != nullptr) {
+        auto &p = deep::core::pimpl::get(this);
+        p = new tree_walker_data_(*p_other.get());
+    }
+}
+
+deep::xml::tree_walker::~tree_walker()
+{
+    auto &p = deep::core::pimpl::get(this);
+    if (p != nullptr) {
+        delete p.get();
+        p = nullptr;
+    }
+
+    deep::core::pimpl::destruct_on(this);
+}
 
 void deep::xml::tree_walker::traverse_document(const deep::xml::document &doc, deep::core::result::stack &rs)
 {
-    this->impl_->internal_walker_.traverse_document(doc, rs);
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        p = new tree_walker_data_(this);
+
+    p->internal_walker_.traverse_document(doc, rs);
 }
 
 void deep::xml::tree_walker::traverse_element(const  deep::xml::element &e, deep::core::result::stack &rs)
 {
-    this->impl_->internal_walker_.traverse_element(e, rs);
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        p = new tree_walker_data_(this);
+
+    p->internal_walker_.traverse_element(e, rs);
 }
 
-deep::xml::tree_walker &deep::xml::tree_walker::operator=(const deep::xml::tree_walker &other)
-{
-    this->impl_ = other.impl_;
-    return *this;
-}
 
 std::string deep::xml::tree_walker::get_current_path() const
 {
-    return this->impl_->internal_walker_.get_current_path();
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    return p->internal_walker_.get_current_path();
+}
+
+// deep::xml::tree_walker &deep::xml::tree_walker::operator=(const deep::xml::tree_walker &other)
+// {
+//     deep::xml::tree_walker(other).swap(*this);
+//     return *this;
+// }
+
+void deep::xml::tree_walker::swap(deep::xml::tree_walker &other) noexcept
+{
+    std::swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
 }
 
 /* mutable_walker */
-deep::xml::mutable_tree_walker::mutable_tree_walker()
-    : impl_(deep::core::in_place_t(), this)
+struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::mutable_tree_walker::pimpl_allocator_type
 {
+    using private_type = deep::core::propagate_const<mutable_tree_walker_data *>;
+
+    static auto &get_storage(deep::xml::mutable_tree_walker *i) noexcept {
+        return i->impl_;
+    }
+
+    static const auto &get_storage(const deep::xml::mutable_tree_walker *i) noexcept {
+        return i->impl_;
+    }
+};
+
+deep::xml::mutable_tree_walker::mutable_tree_walker()
+{
+    deep::core::pimpl::construct_on(this, nullptr);
 }
 
-deep::xml::mutable_tree_walker::mutable_tree_walker(const deep::xml::mutable_tree_walker &) = default;
-deep::xml::mutable_tree_walker::~mutable_tree_walker() = default;
+deep::xml::mutable_tree_walker::mutable_tree_walker(const deep::xml::mutable_tree_walker &other)
+    : mutable_tree_walker()
+{
+    auto &p_other = deep::core::pimpl::get(&other);
+    if (p_other != nullptr) {
+        auto &p = deep::core::pimpl::get(this);
+        p = new mutable_tree_walker_data(*p_other.get());
+    }
+}
+
+deep::xml::mutable_tree_walker::~mutable_tree_walker()
+{
+    auto &p = deep::core::pimpl::get(this);
+    if (p != nullptr) {
+        delete p.get();
+        p = nullptr;
+    }
+
+    deep::core::pimpl::destruct_on(this);
+}
 
 void deep::xml::mutable_tree_walker::traverse_document(deep::xml::document &doc, deep::core::result::stack &rs)
 {
-    this->impl_->internal_mutable_walker_.traverse_document(doc, rs);
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        p = new mutable_tree_walker_data(this);
+
+    p->internal_mutable_walker_.traverse_document(doc, rs);
 }
 
 void deep::xml::mutable_tree_walker::traverse_element(deep::xml::element &e, deep::core::result::stack &rs)
 {
-    this->impl_->internal_mutable_walker_.traverse_element(e, rs);
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        p = new mutable_tree_walker_data(this);
+
+    p->internal_mutable_walker_.traverse_element(e, rs);
 }
 
 std::string deep::xml::mutable_tree_walker::get_current_path() const
 {
-    return this->impl_->internal_mutable_walker_.get_current_path();
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    return p->internal_mutable_walker_.get_current_path();
 }
 
-deep::xml::mutable_tree_walker &deep::xml::mutable_tree_walker::operator=(const deep::xml::mutable_tree_walker &other)
+// deep::xml::mutable_tree_walker &deep::xml::mutable_tree_walker::operator=(const deep::xml::mutable_tree_walker &other)
+// {
+//     deep::xml::mutable_tree_walker(other).swap(*this);
+//     return *this;
+// }
+
+void deep::xml::mutable_tree_walker::swap(deep::xml::mutable_tree_walker &other) noexcept
 {
-    this->impl_ = other.impl_;
-    return *this;
+    std::swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
 }

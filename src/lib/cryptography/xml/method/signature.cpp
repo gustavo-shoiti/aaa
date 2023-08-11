@@ -2,6 +2,7 @@
 #include "deep/cryptography/xml/result_category.hpp"
 
 #include "deep/cryptography/cryptographic_system.hpp"
+#include "deep/core/propagate_const.hpp"
 
 #include <unordered_map>
 #include <algorithm>
@@ -74,18 +75,66 @@ struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN hash<signature_id>
 
 } /* std */
 
-struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN deep::cryptography::xml::method::signature::data
+namespace {
+
+struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN signature_data
 {
-    data() = default;
-    data(const data &) = default;
-    data(data &&) = default;
-    ~data() = default;
+    signature_data() = default;
+    signature_data(const signature_data &) = default;
+    signature_data(signature_data &&) = default;
+    ~signature_data() = default;
+    signature_data& operator=(const signature_data &) = default;
+    signature_data& operator=(signature_data &&) = default;
 
     signature_id signature_id_;
-
-    data& operator=(const data &) = default;
-    data& operator=(data &&) = default;
 };
+
+}
+
+struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN deep::cryptography::xml::method::signature::pimpl_allocator_type
+{
+    using private_type = deep::core::propagate_const<signature_data *>;
+
+    static auto &get_storage(deep::cryptography::xml::method::signature *i) noexcept {
+        return i->impl_;
+    }
+
+    static const auto &get_storage(const deep::cryptography::xml::method::signature *i) noexcept {
+        return i->impl_;
+    }
+};
+
+deep::cryptography::xml::method::signature::signature()
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+}
+
+deep::cryptography::xml::method::signature::signature(const deep::cryptography::xml::method::signature &other)
+    : signature()
+{
+    auto &p_other = deep::core::pimpl::get(&other);
+    if (p_other != nullptr) {
+        auto &p = deep::core::pimpl::get(this);
+        p = new signature_data(*p_other.get());
+    }
+}
+
+deep::cryptography::xml::method::signature::signature(deep::cryptography::xml::method::signature &&other) noexcept
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+    this->swap(other);
+}
+
+deep::cryptography::xml::method::signature::~signature()
+{
+    auto &p = deep::core::pimpl::get(this);
+    if (p != nullptr) {
+        delete p.get();
+        p = nullptr;
+    }
+
+    deep::core::pimpl::destruct_on(this);
+}
 
 static const std::unordered_map<signature_id, std::string> internal_map_of_signature_methods =
 {
@@ -105,14 +154,13 @@ static const std::unordered_map<signature_id, std::string> internal_map_of_signa
     {{encryption::ecdsa, deep::cryptography::cryptographic_hash::algorithm::sha512}, "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512"},
 };
 
-deep::cryptography::xml::method::signature::signature() = default;
-deep::cryptography::xml::method::signature::signature(const signature &) = default;
-deep::cryptography::xml::method::signature::signature(signature &&) = default;
-deep::cryptography::xml::method::signature::~signature() = default;
-
 std::string deep::cryptography::xml::method::signature::get_identifier() const
 {
-    auto it = internal_map_of_signature_methods.find(signature_id{this->impl_->signature_id_.encryption_, this->impl_->signature_id_.hash_algorithm_});
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    auto it = internal_map_of_signature_methods.find(signature_id{p->signature_id_.encryption_, p->signature_id_.hash_algorithm_});
 
     if(it != internal_map_of_signature_methods.end())
         return it->second;
@@ -124,6 +172,10 @@ deep::cryptography::xml::method::signature deep::cryptography::xml::method::sign
 {
     deep::cryptography::xml::method::signature s;
 
+    auto &sp = deep::core::pimpl::get(&s);
+    if (sp == nullptr)
+        sp = new signature_data;
+
     auto it = std::find_if(internal_map_of_signature_methods.begin(), internal_map_of_signature_methods.end(), [&identifier](const auto &value) {
         return value.second == identifier;
     });
@@ -133,7 +185,7 @@ deep::cryptography::xml::method::signature deep::cryptography::xml::method::sign
         return {};
     }
 
-    s.impl_->signature_id_ = it->first;
+    sp->signature_id_ = it->first;
 
     return s;
 }
@@ -141,7 +193,11 @@ deep::cryptography::xml::method::signature deep::cryptography::xml::method::sign
 deep::cryptography::xml::method::signature deep::cryptography::xml::method::signature::from_rsa(const deep::cryptography::cryptographic_hash::algorithm hash_algorithm)
 {
     deep::cryptography::xml::method::signature s;
-    s.impl_->signature_id_ = {encryption::rsa, hash_algorithm};
+    auto &sp = deep::core::pimpl::get(&s);
+    if (sp == nullptr)
+        sp = new signature_data;
+
+    sp->signature_id_ = {encryption::rsa, hash_algorithm};
     return s;
 }
 
@@ -162,5 +218,19 @@ deep::core::byte_array deep::cryptography::xml::method::signature::execute(const
     return c.finish(rs);
 }
 
-deep::cryptography::xml::method::signature& deep::cryptography::xml::method::signature::operator=(const deep::cryptography::xml::method::signature &) = default;
-deep::cryptography::xml::method::signature& deep::cryptography::xml::method::signature::operator=(deep::cryptography::xml::method::signature &&) = default;
+deep::cryptography::xml::method::signature &deep::cryptography::xml::method::signature::operator=(const deep::cryptography::xml::method::signature &other)
+{
+    deep::cryptography::xml::method::signature(other).swap(*this);
+    return *this;
+}
+
+deep::cryptography::xml::method::signature &deep::cryptography::xml::method::signature::operator=(deep::cryptography::xml::method::signature &&other) noexcept
+{
+    deep::cryptography::xml::method::signature(std::move(other)).swap(*this);
+    return *this;
+}
+
+void deep::cryptography::xml::method::signature::swap(deep::cryptography::xml::method::signature &other) noexcept
+{
+    std::swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
+}

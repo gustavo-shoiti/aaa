@@ -2,3 +2,7 @@
 *.pro.user
 *.txt.user
 *.qbs.user
+
+# VSCode files
+.vscode
+build

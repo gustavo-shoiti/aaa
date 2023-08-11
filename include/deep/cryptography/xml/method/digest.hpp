@@ -14,6 +14,8 @@ namespace method {
 class DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_CLASS digest
 {
 public:
+    struct pimpl_allocator_type;
+
     digest(const digest &other);
     digest(digest &&other) noexcept;
     ~digest();
@@ -32,10 +34,11 @@ public:
     digest& operator=(const digest &other);
     digest& operator=(digest &&other) noexcept;
 
+    void swap(digest &other) noexcept;
+
 private:
-    struct data;
     digest();
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<digest> impl_;
 };
 
 } /* method */

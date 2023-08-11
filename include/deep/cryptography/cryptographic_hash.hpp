@@ -27,6 +27,8 @@ public:
         sha512
     };
 
+    struct pimpl_allocator_type;
+
     ~cryptographic_hash();
     cryptographic_hash(cryptographic_hash &&other) noexcept;
     cryptographic_hash(const cryptographic_hash &other);
@@ -43,11 +45,12 @@ public:
 
     static cryptographic_hash from_algorithm(algorithm algorithm, deep::core::result::stack &rs);
 
+    void swap(cryptographic_hash &other) noexcept;
+
 private:
     cryptographic_hash();
 
-    struct data;
-    deep::core::pimpl::container<data, sizeof(void*) * 2> impl_;
+    deep::core::pimpl::storage<cryptographic_hash> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

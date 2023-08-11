@@ -3,6 +3,7 @@
 #include "deep/xml/detail/libxml2/launcher_support.hpp"
 
 #include "deep/core/adjust_integral.hpp"
+#include "deep/core/propagate_const.hpp"
 
 #include <libxml/c14n.h>
 
@@ -188,88 +189,287 @@ deep::core::byte_array deep_xml_canonicalize_impl(const deep::core::byte_array &
 
 }
 
-struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::canonicalization_parameters::version_1_0::data
+namespace {
+
+struct DEEPBASE_XML_VISIBILITY_HIDDEN version_1_0_data
 {
     bool with_comments_ = false;
 };
 
-struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::canonicalization_parameters::version_1_0_exclusive::data
+struct DEEPBASE_XML_VISIBILITY_HIDDEN version_1_0_exclusive_data
 {
     bool with_comments_ = false;
     std::vector<std::string> inclusive_ns_prefixes_;
 };
 
-struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::canonicalization_parameters::version_1_1::data
+struct DEEPBASE_XML_VISIBILITY_HIDDEN version_1_1_data
 {
     bool with_comments_ = false;
 };
 
+}
+
 /* version 1.0 */
-deep::xml::canonicalization_parameters::version_1_0::version_1_0() = default;
-deep::xml::canonicalization_parameters::version_1_0::version_1_0(deep::xml::canonicalization_parameters::version_1_0 &&) noexcept = default;
-deep::xml::canonicalization_parameters::version_1_0::version_1_0(const deep::xml::canonicalization_parameters::version_1_0 &) = default;
-deep::xml::canonicalization_parameters::version_1_0::~version_1_0() = default;
+struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::canonicalization_parameters::version_1_0::pimpl_allocator_type
+{
+    using private_type = deep::core::propagate_const<version_1_0_data *>;
+
+    static auto &get_storage(deep::xml::canonicalization_parameters::version_1_0 *i) noexcept {
+        return i->impl_;
+    }
+
+    static const auto &get_storage(const deep::xml::canonicalization_parameters::version_1_0 *i) noexcept {
+        return i->impl_;
+    }
+};
+
+deep::xml::canonicalization_parameters::version_1_0::version_1_0()
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+}
+
+deep::xml::canonicalization_parameters::version_1_0::version_1_0(deep::xml::canonicalization_parameters::version_1_0 && other) noexcept
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+    this->swap(other);
+}
+
+deep::xml::canonicalization_parameters::version_1_0::version_1_0(const deep::xml::canonicalization_parameters::version_1_0 &other)
+    : version_1_0()
+{
+        auto &p_other = deep::core::pimpl::get(&other);
+    if (p_other != nullptr) {
+        auto &p = deep::core::pimpl::get(this);
+        p = new version_1_0_data(*p_other.get());
+    }
+}
+
+deep::xml::canonicalization_parameters::version_1_0::~version_1_0()
+{
+    auto &p = deep::core::pimpl::get(this);
+    if (p != nullptr) {
+        delete p.get();
+        p = nullptr;
+    }
+
+    deep::core::pimpl::destruct_on(this);
+}
 
 void deep::xml::canonicalization_parameters::version_1_0::set_with_comments(bool c) noexcept
 {
-    this->impl_->with_comments_ = c;
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        p = new version_1_0_data;
+
+    p->with_comments_ = c;
 }
 
 bool deep::xml::canonicalization_parameters::version_1_0::get_with_comments() const noexcept
 {
-    return this->impl_->with_comments_;
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return false;
+
+    return p->with_comments_;
 }
 
-deep::xml::canonicalization_parameters::version_1_0 &deep::xml::canonicalization_parameters::version_1_0::operator=(deep::xml::canonicalization_parameters::version_1_0 &&) noexcept = default;
-deep::xml::canonicalization_parameters::version_1_0 &deep::xml::canonicalization_parameters::version_1_0::operator=(const deep::xml::canonicalization_parameters::version_1_0 &) = default;
+deep::xml::canonicalization_parameters::version_1_0 &deep::xml::canonicalization_parameters::version_1_0::operator=(deep::xml::canonicalization_parameters::version_1_0 &&other) noexcept
+{
+    deep::xml::canonicalization_parameters::version_1_0(other).swap(*this);
+    return *this;
+}
+
+deep::xml::canonicalization_parameters::version_1_0 &deep::xml::canonicalization_parameters::version_1_0::operator=(const deep::xml::canonicalization_parameters::version_1_0 &other)
+{
+    deep::xml::canonicalization_parameters::version_1_0(std::move(other)).swap(*this);
+    return *this;
+}
+
+void deep::xml::canonicalization_parameters::version_1_0::swap(deep::xml::canonicalization_parameters::version_1_0 &other) noexcept
+{
+    std::swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
+}
 
 /* version 1.0 exclusive */
-deep::xml::canonicalization_parameters::version_1_0_exclusive::version_1_0_exclusive() = default;
-deep::xml::canonicalization_parameters::version_1_0_exclusive::version_1_0_exclusive(deep::xml::canonicalization_parameters::version_1_0_exclusive &&) = default;
-deep::xml::canonicalization_parameters::version_1_0_exclusive::version_1_0_exclusive(const deep::xml::canonicalization_parameters::version_1_0_exclusive &) = default;
-deep::xml::canonicalization_parameters::version_1_0_exclusive::~version_1_0_exclusive() = default;
 
+struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::canonicalization_parameters::version_1_0_exclusive::pimpl_allocator_type
+{
+    using private_type = deep::core::propagate_const<version_1_0_exclusive_data *>;
+
+    static auto &get_storage(deep::xml::canonicalization_parameters::version_1_0_exclusive *i) noexcept {
+        return i->impl_;
+    }
+
+    static const auto &get_storage(const deep::xml::canonicalization_parameters::version_1_0_exclusive *i) noexcept {
+        return i->impl_;
+    }
+};
+
+deep::xml::canonicalization_parameters::version_1_0_exclusive::version_1_0_exclusive()
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+}
+
+deep::xml::canonicalization_parameters::version_1_0_exclusive::version_1_0_exclusive(deep::xml::canonicalization_parameters::version_1_0_exclusive && other) noexcept
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+    this->swap(other);
+}
+
+deep::xml::canonicalization_parameters::version_1_0_exclusive::version_1_0_exclusive(const deep::xml::canonicalization_parameters::version_1_0_exclusive &other)
+    : version_1_0_exclusive()
+{
+        auto &p_other = deep::core::pimpl::get(&other);
+    if (p_other != nullptr) {
+        auto &p = deep::core::pimpl::get(this);
+        p = new version_1_0_exclusive_data(*p_other.get());
+    }
+}
+
+deep::xml::canonicalization_parameters::version_1_0_exclusive::~version_1_0_exclusive()
+{
+    auto &p = deep::core::pimpl::get(this);
+    if (p != nullptr) {
+        delete p.get();
+        p = nullptr;
+    }
+
+    deep::core::pimpl::destruct_on(this);
+}
 void deep::xml::canonicalization_parameters::version_1_0_exclusive::set_with_comments(bool c) noexcept
 {
-    this->impl_->with_comments_ = c;
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        p = new version_1_0_exclusive_data;
+
+    p->with_comments_ = c;
 }
 
 bool deep::xml::canonicalization_parameters::version_1_0_exclusive::get_with_comments() const noexcept
 {
-    return this->impl_->with_comments_;
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return false;
+
+    return p->with_comments_;
 }
 
 void deep::xml::canonicalization_parameters::version_1_0_exclusive::set_inclusive_namespace_prefixes(const std::vector<std::string> &prefixes)
 {
-    this->impl_->inclusive_ns_prefixes_ = prefixes;
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        p = new version_1_0_exclusive_data;
+
+    p->inclusive_ns_prefixes_ = prefixes;
 }
 
 std::vector<std::string> deep::xml::canonicalization_parameters::version_1_0_exclusive::get_inclusive_namespace_prefixes() const
 {
-    return this->impl_->inclusive_ns_prefixes_;
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    return p->inclusive_ns_prefixes_;
 }
 
-deep::xml::canonicalization_parameters::version_1_0_exclusive &deep::xml::canonicalization_parameters::version_1_0_exclusive::operator=(deep::xml::canonicalization_parameters::version_1_0_exclusive &&) = default;
-deep::xml::canonicalization_parameters::version_1_0_exclusive &deep::xml::canonicalization_parameters::version_1_0_exclusive::operator=(const deep::xml::canonicalization_parameters::version_1_0_exclusive &) = default;
+deep::xml::canonicalization_parameters::version_1_0_exclusive &deep::xml::canonicalization_parameters::version_1_0_exclusive::operator=(deep::xml::canonicalization_parameters::version_1_0_exclusive &&other) noexcept
+{
+    deep::xml::canonicalization_parameters::version_1_0_exclusive(other).swap(*this);
+    return *this;
+}
+
+deep::xml::canonicalization_parameters::version_1_0_exclusive &deep::xml::canonicalization_parameters::version_1_0_exclusive::operator=(const deep::xml::canonicalization_parameters::version_1_0_exclusive &other)
+{
+    deep::xml::canonicalization_parameters::version_1_0_exclusive(std::move(other)).swap(*this);
+    return *this;
+}
+
+void deep::xml::canonicalization_parameters::version_1_0_exclusive::swap(deep::xml::canonicalization_parameters::version_1_0_exclusive &other) noexcept
+{
+    std::swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
+}
 
 /* version 1.1 */
-deep::xml::canonicalization_parameters::version_1_1::version_1_1() = default;
-deep::xml::canonicalization_parameters::version_1_1::version_1_1(deep::xml::canonicalization_parameters::version_1_1 &&) noexcept = default;
-deep::xml::canonicalization_parameters::version_1_1::version_1_1(const deep::xml::canonicalization_parameters::version_1_1 &) = default;
-deep::xml::canonicalization_parameters::version_1_1::~version_1_1() = default;
+
+struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::canonicalization_parameters::version_1_1::pimpl_allocator_type
+{
+    using private_type = deep::core::propagate_const<version_1_1_data *>;
+
+    static auto &get_storage(deep::xml::canonicalization_parameters::version_1_1 *i) noexcept {
+        return i->impl_;
+    }
+
+    static const auto &get_storage(const deep::xml::canonicalization_parameters::version_1_1 *i) noexcept {
+        return i->impl_;
+    }
+};
+
+deep::xml::canonicalization_parameters::version_1_1::version_1_1()
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+}
+
+deep::xml::canonicalization_parameters::version_1_1::version_1_1(deep::xml::canonicalization_parameters::version_1_1 && other) noexcept
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+    this->swap(other);
+}
+
+deep::xml::canonicalization_parameters::version_1_1::version_1_1(const deep::xml::canonicalization_parameters::version_1_1 &other)
+    : version_1_1()
+{
+        auto &p_other = deep::core::pimpl::get(&other);
+    if (p_other != nullptr) {
+        auto &p = deep::core::pimpl::get(this);
+        p = new version_1_1_data(*p_other.get());
+    }
+}
+
+deep::xml::canonicalization_parameters::version_1_1::~version_1_1()
+{
+    auto &p = deep::core::pimpl::get(this);
+    if (p != nullptr) {
+        delete p.get();
+        p = nullptr;
+    }
+
+    deep::core::pimpl::destruct_on(this);
+}
 
 void deep::xml::canonicalization_parameters::version_1_1::set_with_comments(bool c) noexcept
 {
-    this->impl_->with_comments_ = c;
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        p = new version_1_1_data;
+
+    p->with_comments_ = c;
 }
 
 bool deep::xml::canonicalization_parameters::version_1_1::get_with_comments() const noexcept
 {
-    return this->impl_->with_comments_;
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return false;
+
+    return p->with_comments_;
 }
 
-deep::xml::canonicalization_parameters::version_1_1 &deep::xml::canonicalization_parameters::version_1_1::operator=(deep::xml::canonicalization_parameters::version_1_1 &&) noexcept = default;
-deep::xml::canonicalization_parameters::version_1_1 &deep::xml::canonicalization_parameters::version_1_1::operator=(const deep::xml::canonicalization_parameters::version_1_1 &) = default;
+deep::xml::canonicalization_parameters::version_1_1 &deep::xml::canonicalization_parameters::version_1_1::operator=(deep::xml::canonicalization_parameters::version_1_1 &&other) noexcept
+{
+    deep::xml::canonicalization_parameters::version_1_1(other).swap(*this);
+    return *this;
+}
+
+deep::xml::canonicalization_parameters::version_1_1 &deep::xml::canonicalization_parameters::version_1_1::operator=(const deep::xml::canonicalization_parameters::version_1_1 &other)
+{
+    deep::xml::canonicalization_parameters::version_1_1(std::move(other)).swap(*this);
+    return *this;
+}
+
+void deep::xml::canonicalization_parameters::version_1_1::swap(deep::xml::canonicalization_parameters::version_1_1 &other) noexcept
+{
+    std::swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
+}
 
 /* canonicalization */
 deep::core::byte_array deep::xml::canonicalize(const deep::core::byte_array &xml, const deep::xml::canonicalization_parameters::version_1_0 &params, deep::core::result::stack &rs)

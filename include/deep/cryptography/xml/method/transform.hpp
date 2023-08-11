@@ -15,8 +15,10 @@ namespace method {
 class DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_CLASS transform
 {
 public:
+    struct pimpl_allocator_type;
+
     transform(const transform &other);
-    transform(transform &&other);
+    transform(transform &&other) noexcept;
     ~transform();
 
     std::string get_identifier() const;
@@ -29,13 +31,13 @@ public:
     deep::core::byte_array execute(const deep::core::byte_array &input, deep::core::result::stack &rs) const;
 
     transform& operator=(const transform &other);
-    transform& operator=(transform &&other);
+    transform& operator=(transform &&other) noexcept;
+
+    void swap(transform &other) noexcept;
 
 private:
     transform();
-
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<transform> impl_;
 };
 
 } /* method */

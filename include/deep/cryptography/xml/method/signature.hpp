@@ -17,8 +17,10 @@ namespace method {
 class DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_CLASS signature
 {
 public:
+    struct pimpl_allocator_type;
+
     signature(const signature &other);
-    signature(signature &&other);
+    signature(signature &&other) noexcept;
     ~signature();
 
     std::string get_identifier() const;
@@ -31,12 +33,13 @@ public:
     deep::core::byte_array execute(const deep::cryptography::evp_private_key &private_key, const deep::core::byte_array &message, deep::core::result::stack &rs) const;
 
     signature& operator=(const signature &other);
-    signature& operator=(signature &&other);
+    signature& operator=(signature &&other) noexcept;
+
+    void swap(signature &other) noexcept;
 
 private:
-    struct data;
     signature();
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<signature> impl_;
 };
 
 } /* method */

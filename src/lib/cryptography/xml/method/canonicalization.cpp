@@ -2,6 +2,7 @@
 #include "deep/cryptography/xml/result_category.hpp"
 
 #include "deep/core/variant.hpp"
+#include "deep/core/propagate_const.hpp"
 
 #include <algorithm>
 #include <map>
@@ -53,44 +54,77 @@ std::string get_identifier_from_canonicalization_parameters(const deep::xml::can
     return internal_map_of_canonical_method.at(canonicalization_version::v1_1);
 }
 
-}
-
-struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN deep::cryptography::xml::method::canonicalization::data
+struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN canonicalization_data
 {
-    data() = default;
-    data(const parameter_type &parametros)
+    canonicalization_data() = default;
+    canonicalization_data(const parameter_type &parametros)
         : parametros_(parametros)
     {}
 
-    data(const data &other) = default;
-    data(data &&other) = default;
-
-    data& operator=(const data &other) = default;
-    data& operator=(data &&other) = default;
+    canonicalization_data(const canonicalization_data &other) = default;
+    canonicalization_data(canonicalization_data &&other) noexcept = default;
+    ~canonicalization_data() = default;
+    canonicalization_data& operator=(const canonicalization_data &other) = default;
+    canonicalization_data& operator=(canonicalization_data &&other) noexcept = default;
 
     parameter_type parametros_;
 };
 
-deep::cryptography::xml::method::canonicalization::canonicalization() = default;
-
-deep::cryptography::xml::method::canonicalization::canonicalization(const deep::xml::canonicalization_parameters::version_1_0 &method)
-    : impl_(deep::core::in_place_t(), method)
-{
 }
 
-deep::cryptography::xml::method::canonicalization::canonicalization(const deep::xml::canonicalization_parameters::version_1_0_exclusive &method)
-    : impl_(deep::core::in_place_t(), method)
+struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN deep::cryptography::xml::method::canonicalization::pimpl_allocator_type
 {
+    using private_type = deep::core::propagate_const<canonicalization_data *>;
+
+    static auto &get_storage(deep::cryptography::xml::method::canonicalization *i) noexcept {
+        return i->impl_;
+    }
+
+    static const auto &get_storage(const deep::cryptography::xml::method::canonicalization *i) noexcept {
+        return i->impl_;
+    }
+};
+
+deep::cryptography::xml::method::canonicalization::canonicalization()
+{
+    deep::core::pimpl::construct_on(this, nullptr);
 }
 
-deep::cryptography::xml::method::canonicalization::canonicalization(const deep::xml::canonicalization_parameters::version_1_1 &method)
-    : impl_(deep::core::in_place_t(), method)
+deep::cryptography::xml::method::canonicalization::canonicalization(const parameter_type &method)
+    : canonicalization()
 {
+    auto &p = deep::core::pimpl::get(this);
+    p = new canonicalization_data;
+
+    p->parametros_ = method;
 }
 
-deep::cryptography::xml::method::canonicalization::canonicalization(const canonicalization &) = default;
-deep::cryptography::xml::method::canonicalization::canonicalization(canonicalization &&) = default;
-deep::cryptography::xml::method::canonicalization::~canonicalization() = default;
+deep::cryptography::xml::method::canonicalization::canonicalization(const cryptography::xml::method::canonicalization &other)
+    : canonicalization()
+{
+    auto &p_other = deep::core::pimpl::get(&other);
+    if (p_other != nullptr) {
+        auto &p = deep::core::pimpl::get(this);
+        p = new canonicalization_data(*p_other.get());
+    }
+}
+
+deep::cryptography::xml::method::canonicalization::canonicalization(deep::cryptography::xml::method::canonicalization &&other) noexcept
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+    this->swap(other);
+}
+
+deep::cryptography::xml::method::canonicalization::~canonicalization()
+{
+    auto &p = deep::core::pimpl::get(this);
+    if (p != nullptr) {
+        delete p.get();
+        p = nullptr;
+    }
+
+    deep::core::pimpl::destruct_on(this);
+}
 
 deep::cryptography::xml::method::canonicalization deep::cryptography::xml::method::canonicalization::from_identifier(const std::string &identifier, deep::core::result::stack &rs)
 {
@@ -135,6 +169,10 @@ std::string deep::cryptography::xml::method::canonicalization::get_identifier() 
 {
     std::string identifier;
 
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
     for(auto it : internal_map_of_canonical_method) {
        deep::core::visit([&identifier](const auto &method) {
             identifier = get_identifier_from_canonicalization_parameters(method);
@@ -145,7 +183,7 @@ std::string deep::cryptography::xml::method::canonicalization::get_identifier() 
 
                 identifier += "WithComments";
             }
-        },  this->impl_->parametros_);
+        },  p->parametros_);
     }
 
     return identifier;
@@ -154,12 +192,30 @@ std::string deep::cryptography::xml::method::canonicalization::get_identifier() 
 deep::core::byte_array deep::cryptography::xml::method::canonicalization::execute(const deep::core::byte_array &buffer, deep::core::result::stack &rs) const
 {
     deep::core::byte_array bytes;
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
     deep::core::visit([&bytes, &buffer, &rs](const auto &method) {
         bytes = deep::xml::canonicalize(buffer, method, rs);
-    }, this->impl_->parametros_);
+    }, p->parametros_);
 
     return bytes;
 }
 
-deep::cryptography::xml::method::canonicalization& deep::cryptography::xml::method::canonicalization::operator=(const deep::cryptography::xml::method::canonicalization &other) = default;
-deep::cryptography::xml::method::canonicalization& deep::cryptography::xml::method::canonicalization::operator=(deep::cryptography::xml::method::canonicalization &&other) = default;
+deep::cryptography::xml::method::canonicalization &deep::cryptography::xml::method::canonicalization::operator=(const deep::cryptography::xml::method::canonicalization &other)
+{
+    deep::cryptography::xml::method::canonicalization(other).swap(*this);
+    return *this;
+}
+
+deep::cryptography::xml::method::canonicalization &deep::cryptography::xml::method::canonicalization::operator=(deep::cryptography::xml::method::canonicalization &&other) noexcept
+{
+    deep::cryptography::xml::method::canonicalization(std::move(other)).swap(*this);
+    return *this;
+}
+
+void deep::cryptography::xml::method::canonicalization::swap(deep::cryptography::xml::method::canonicalization &other) noexcept
+{
+    std::swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
+}

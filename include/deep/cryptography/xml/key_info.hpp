@@ -19,9 +19,11 @@ public:
      * Para ver outros tipos, veja: https://www.w3.org/TR/xmldsig-core1/#sec-KeyInfo
      */
 
+    struct pimpl_allocator_type;
+
     key_info();
     key_info(const key_info &other);
-    key_info(key_info &&other);
+    key_info(key_info &&other) noexcept;
     ~key_info();
 
     void add_X509();
@@ -29,11 +31,12 @@ public:
     deep::xml::element get_element_template(deep::core::result::stack &rs) const;
 
     key_info& operator=(const key_info &other);
-    key_info& operator=(key_info &&other);
+    key_info& operator=(key_info &&other) noexcept;
+
+    void swap(key_info &other) noexcept;
 
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<key_info> impl_;
 };
 
 } /* xml */

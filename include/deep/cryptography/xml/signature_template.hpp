@@ -17,13 +17,15 @@ namespace xml {
 class DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_CLASS signature_template
 {
 public:
+    struct pimpl_allocator_type;
+
     /* Para construir um objeto 'signature_template' é necessário somente um 'signed_info' */
     signature_template(const deep::cryptography::xml::signed_info &signed_info,
                        const deep::core::optional<deep::cryptography::xml::key_info> &key_info = {},
                        const std::vector<deep::cryptography::xml::object> &objects = {});
 
     signature_template(const signature_template &other);
-    signature_template(signature_template &&other);
+    signature_template(signature_template &&other) noexcept;
     ~signature_template();
 
     void set_signed_info(const deep::cryptography::xml::signed_info &signed_info);
@@ -37,11 +39,12 @@ public:
     deep::xml::element get_element_template(deep::core::result::stack &rs) const;
 
     signature_template& operator=(const signature_template &other);
-    signature_template& operator=(signature_template &&other);
+    signature_template& operator=(signature_template &&other) noexcept;
+
+    void swap(signature_template &other) noexcept;
 
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<signature_template> impl_;
 };
 
 } /* xml */

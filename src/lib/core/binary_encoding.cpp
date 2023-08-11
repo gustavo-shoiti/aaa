@@ -1,28 +1,32 @@
 #include "deep/core/binary_encoding.hpp"
 #include "deep/core/adjust_integral.hpp"
 #include "deep/core/detail/binary_encoding_algorithms.hpp"
+#include "deep/core/propagate_const.hpp"
 
 #include <cstring>
 
+
 /*** encoder ***/
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::binary_encoder::data
+namespace {
+
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN binary_encoder_data
 {
-    data()
+    binary_encoder_data()
     {
     }
 
-    data(const data &other)
+    binary_encoder_data(const binary_encoder_data &other)
         : result_(other.result_),
           remaining_(other.remaining_),
           encoding_algorithm_(other.encoding_algorithm_)
     {
     }
 
-    ~data()
+    ~binary_encoder_data()
     {
     }
 
-    data &operator=(const data &other)
+    binary_encoder_data &operator=(const binary_encoder_data &other)
     {
         this->result_ = other.result_;
         this->remaining_ = other.remaining_;
@@ -36,18 +40,50 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::binary_encoder::data
     deep::core::detail::binary_encoding_algorithm_base *encoding_algorithm_;
 };
 
+}
+
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::binary_encoder::pimpl_allocator_type
+{
+    using private_type = deep::core::propagate_const<binary_encoder_data *>;
+
+    static auto &get_storage(deep::core::binary_encoder *i) noexcept {
+        return i->impl_;
+    }
+
+    static const auto &get_storage(const deep::core::binary_encoder *i) noexcept {
+        return i->impl_;
+    }
+};
+
 deep::core::binary_encoder::binary_encoder(deep::core::binary_encoding enc)
 {
-    this->impl_->encoding_algorithm_ = &deep::core::detail::get_binary_encoding_algorithm(enc);
+    deep::core::pimpl::construct_on(this, nullptr);
+    auto &p = deep::core::pimpl::get(this);
+    p = new binary_encoder_data;
+
+    p->encoding_algorithm_ = &deep::core::detail::get_binary_encoding_algorithm(enc);
 }
 
 deep::core::binary_encoder::binary_encoder(const deep::core::binary_encoder &other)
-    : impl_(*other.impl_)
 {
+    deep::core::pimpl::construct_on(this, nullptr);
+
+    auto &p_other = deep::core::pimpl::get(&other);
+    if (p_other != nullptr) {
+        auto &p = deep::core::pimpl::get(this);
+        p = new binary_encoder_data(*p_other.get());
+    }
 }
 
 deep::core::binary_encoder::~binary_encoder()
 {
+    auto &p = deep::core::pimpl::get(this);
+    if (p != nullptr) {
+        delete p.get();
+        p = nullptr;
+    }
+
+    deep::core::pimpl::destruct_on(this);
 }
 
 void deep::core::binary_encoder::add_data(const deep::core::byte_array &bin)
@@ -60,9 +96,13 @@ void deep::core::binary_encoder::add_data(const unsigned char *data, std::size_t
     unsigned int vec_size = 0;
     deep::core::detail::binary_encoding_algorithm_base::data_vector vec[2];
 
-    if(!this->impl_->remaining_.empty()) {
-        vec[0].ptr_ = this->impl_->remaining_.data();
-        vec[0].size_ = this->impl_->remaining_.size();
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        p = new binary_encoder_data;
+
+    if(!p->remaining_.empty()) {
+        vec[0].ptr_ = p->remaining_.data();
+        vec[0].size_ = p->remaining_.size();
 
         vec_size++;
     }
@@ -72,17 +112,21 @@ void deep::core::binary_encoder::add_data(const unsigned char *data, std::size_t
 
     vec_size++;
 
-    this->impl_->remaining_ = this->impl_->encoding_algorithm_->update_encoded_string(this->impl_->result_, vec, vec_size);
+    p->remaining_ = p->encoding_algorithm_->update_encoded_string(p->result_, vec, vec_size);
 }
 
 std::string deep::core::binary_encoder::finish()
 {
-    return this->impl_->encoding_algorithm_->finalize_encoded_string(this->impl_->result_, this->impl_->remaining_);
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+       return {};
+
+    return p->encoding_algorithm_->finalize_encoded_string(p->result_,p->remaining_);
 }
 
 deep::core::binary_encoder &deep::core::binary_encoder::operator=(const deep::core::binary_encoder &other)
 {
-    *this->impl_ = *other.impl_;
+    deep::core::binary_encoder(other).swap(*this);
     return *this;
 }
 
@@ -100,25 +144,32 @@ std::string deep::core::binary_encoder::encode(deep::core::binary_encoding enc, 
     return encoder.finish();
 }
 
-/*** decoder ***/
-struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::binary_decoder::data
+void deep::core::binary_encoder::swap(deep::core::binary_encoder &other) noexcept
 {
-    data()
+    std::swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
+}
+
+/*** decoder ***/
+namespace {
+    
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN binary_decoder_data
+{
+    binary_decoder_data()
     {
     }
 
-    data(const data &other)
+    binary_decoder_data(const binary_decoder_data &other)
         : remaining_(other.remaining_),
           result_(other.result_),
           encoding_algorithm_(other.encoding_algorithm_)
     {
     }
 
-    ~data()
+    ~binary_decoder_data()
     {
     }
 
-    data &operator=(const data &other)
+    binary_decoder_data &operator=(const binary_decoder_data &other)
     {
         this->result_ = other.result_;
         this->remaining_ = other.remaining_;
@@ -132,18 +183,51 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::binary_decoder::data
     deep::core::detail::binary_encoding_algorithm_base *encoding_algorithm_;
 };
 
+
+}
+
+struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::binary_decoder::pimpl_allocator_type
+{
+    using private_type = deep::core::propagate_const<binary_decoder_data *>;
+
+    static auto &get_storage(deep::core::binary_decoder *i) noexcept {
+        return i->impl_;
+    }
+
+    static const auto &get_storage(const deep::core::binary_decoder *i) noexcept {
+        return i->impl_;
+    }
+};
+
 deep::core::binary_decoder::binary_decoder(deep::core::binary_encoding enc)
 {
-    this->impl_->encoding_algorithm_ = &deep::core::detail::get_binary_encoding_algorithm(enc);
+    deep::core::pimpl::construct_on(this, nullptr);
+    auto &p = deep::core::pimpl::get(this);
+    p = new binary_decoder_data;
+
+    p->encoding_algorithm_ = &deep::core::detail::get_binary_encoding_algorithm(enc);
 }
 
 deep::core::binary_decoder::binary_decoder(const deep::core::binary_decoder &other)
-    : impl_(*other.impl_)
 {
+    deep::core::pimpl::construct_on(this, nullptr);
+
+    auto &p_other = deep::core::pimpl::get(&other);
+    if (p_other != nullptr) {
+        auto &p = deep::core::pimpl::get(this);
+        p = new binary_decoder_data(*p_other.get());
+    }
 }
 
 deep::core::binary_decoder::~binary_decoder()
 {
+    auto &p = deep::core::pimpl::get(this);
+    if (p != nullptr) {
+        delete p.get();
+        p = nullptr;
+    }
+
+    deep::core::pimpl::destruct_on(this);
 }
 
 void deep::core::binary_decoder::add_string(const std::string &str)
@@ -161,9 +245,13 @@ void deep::core::binary_decoder::add_string(const char *str, std::size_t length)
     unsigned int vec_size = 0;
     deep::core::detail::binary_encoding_algorithm_base::string_vector vec[2];
 
-    if(!this->impl_->remaining_.empty()) {
-        vec[0].ptr_ = this->impl_->remaining_.data();
-        vec[0].length_ = this->impl_->remaining_.length();
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return;
+
+    if(!p->remaining_.empty()) {
+        vec[0].ptr_ = p->remaining_.data();
+        vec[0].length_ = p->remaining_.length();
 
         vec_size++;
     }
@@ -173,17 +261,21 @@ void deep::core::binary_decoder::add_string(const char *str, std::size_t length)
 
     vec_size++;
 
-    this->impl_->remaining_ = this->impl_->encoding_algorithm_->update_decoded_data(this->impl_->result_, vec, vec_size);
+    p->remaining_ = p->encoding_algorithm_->update_decoded_data(p->result_, vec, vec_size);
 }
 
 deep::core::byte_array deep::core::binary_decoder::finish()
 {
-    return this->impl_->encoding_algorithm_->finalize_decoded_data(this->impl_->result_, this->impl_->remaining_);
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    return p->encoding_algorithm_->finalize_decoded_data(p->result_, p->remaining_);
 }
 
 deep::core::binary_decoder &deep::core::binary_decoder::operator=(const deep::core::binary_decoder &other)
 {
-    *this->impl_ = *other.impl_;
+    deep::core::binary_decoder(other).swap(*this);
     return *this;
 }
 
@@ -204,4 +296,9 @@ deep::core::byte_array deep::core::binary_decoder::decode(deep::core::binary_enc
     decoder.add_string(str, length);
 
     return decoder.finish();
+}
+
+void deep::core::binary_decoder::swap(deep::core::binary_decoder &other) noexcept
+{
+    std::swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
 }

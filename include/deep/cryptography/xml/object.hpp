@@ -18,10 +18,11 @@ public:
      * utilizado o element 'object' na assinatura, esta classe deve ser expandida de forma a
      * ser compatível com a documentação: https://www.w3.org/TR/xmldsig-core1/#sec-Object
      */
+    struct pimpl_allocator_type;
 
     object();
     object(const object &other);
-    object(object &&other);
+    object(object &&other) noexcept;
     ~object();
 
     void set_id(const std::string &id);
@@ -36,11 +37,12 @@ public:
     deep::xml::element get_element_template(deep::core::result::stack &rs) const;
 
     object& operator=(const object &other);
-    object& operator=(object &&other);
+    object& operator=(object &&other) noexcept;
+
+    void swap(object &other) noexcept;
 
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<object> impl_;
 };
 
 } /* xml */

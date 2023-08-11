@@ -15,9 +15,11 @@ namespace xml {
 class DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_CLASS signed_info
 {
 public:
+    struct pimpl_allocator_type;
+
     signed_info(const deep::cryptography::xml::method::canonicalization &canonicalization_method, const deep::cryptography::xml::method::signature &signature);
     signed_info(const signed_info &other);
-    signed_info(signed_info &&other);
+    signed_info(signed_info &&other) noexcept;
     ~signed_info();
 
     void set_canonicalization_method(const deep::cryptography::xml::method::canonicalization &canonicalization_method);
@@ -31,11 +33,12 @@ public:
     deep::xml::element get_element_template(deep::core::result::stack &rs) const;
 
     signed_info& operator=(const signed_info &other);
-    signed_info& operator=(signed_info &&other);
+    signed_info& operator=(signed_info &&other) noexcept;
+
+    void swap(signed_info &other) noexcept;
 
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<signed_info> impl_;
 };
 
 } /* xml */

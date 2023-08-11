@@ -8,6 +8,7 @@
 #include "deep/core/binary_encoding.hpp"
 #include "deep/core/scope_guard.hpp"
 #include "deep/core/string_converter.hpp"
+#include "deep/core/propagate_const.hpp"
 
 namespace  {
 
@@ -115,23 +116,68 @@ inline X509 * X509_from_pem(const deep::core::byte_array &byte_array, deep::core
     return nullptr;
 }
 
-}
-
-struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::x509_certificate::data
+struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN x509_certificate_data
 {
-    data() : x509_(nullptr) {}
-    ~data() = default;
+    x509_certificate_data() : x509_(nullptr) {}
+    ~x509_certificate_data() = default;
 
-    data(data &&) noexcept = default;
-    data(const data &) = default;
-    data& operator=(data &&) noexcept = default;
-    data& operator=(const data &) = default;
+    x509_certificate_data(x509_certificate_data &&) noexcept = default;
+    x509_certificate_data(const x509_certificate_data &) = default;
+    x509_certificate_data& operator=(x509_certificate_data &&) noexcept = default;
+    x509_certificate_data& operator=(const x509_certificate_data &) = default;
 
     deep::cryptography::detail::openssl::x509 x509_;
     deep::core::datetime not_after_;
     deep::core::datetime not_before_;
     std::multimap<std::string, std::string> oids_;
 };
+
+}
+
+struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::x509_certificate::pimpl_allocator_type
+{
+    using private_type = deep::core::propagate_const<x509_certificate_data *>;
+
+    static auto &get_storage(deep::cryptography::x509_certificate *i) noexcept {
+        return i->impl_;
+    }
+
+    static const auto &get_storage(const deep::cryptography::x509_certificate *i) noexcept {
+        return i->impl_;
+    }
+};
+
+deep::cryptography::x509_certificate::x509_certificate()
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+}
+
+deep::cryptography::x509_certificate::x509_certificate(const deep::cryptography::x509_certificate &other)
+    : x509_certificate()
+{
+    auto &p_other = deep::core::pimpl::get(&other);
+    if (p_other != nullptr) {
+        auto &p = deep::core::pimpl::get(this);
+        p = new x509_certificate_data(*p_other.get());
+    }
+}
+
+//deep::cryptography::x509_certificate::x509_certificate(deep::cryptography::x509_certificate &&other) noexcept
+//{
+//    deep::core::pimpl::construct_on(this, nullptr);
+//    this->swap(other);
+//}
+
+deep::cryptography::x509_certificate::~x509_certificate()
+{
+    auto &p = deep::core::pimpl::get(this);
+    if (p != nullptr) {
+        delete p.get();
+        p = nullptr;
+    }
+
+    deep::core::pimpl::destruct_on(this);
+}
 
 deep::cryptography::x509_certificate deep::cryptography::x509_certificate::from_byte_array(deep::cryptography::encoding encoding, const deep::core::byte_array &bytes_x509_certificate, deep::core::result::stack &rs)
 {
@@ -149,17 +195,20 @@ deep::cryptography::x509_certificate deep::cryptography::x509_certificate::from_
         return {};
 
     deep::cryptography::x509_certificate x509_certificate;
-    x509_certificate.impl_->x509_ = std::move(x509);
+    auto &p = deep::core::pimpl::get(&x509_certificate);
+    p = new x509_certificate_data;
+    
+    p->x509_ = std::move(x509);
 
-    x509_certificate.impl_->not_after_ = asn1_to_datetime(x509_certificate.impl_->x509_.get_not_after(), rs);
+    p->not_after_ = asn1_to_datetime(p->x509_.get_not_after(), rs);
     if (rs.has_failed())
         return {};
 
-    x509_certificate.impl_->not_before_ = asn1_to_datetime(x509_certificate.impl_->x509_.get_not_before(), rs);
+    p->not_before_ = asn1_to_datetime(p->x509_.get_not_before(), rs);
     if (rs.has_failed())
         return {};
 
-    x509_certificate.impl_->oids_ = x509_certificate.impl_->x509_.parse_oids(rs);
+    p->oids_ = p->x509_.parse_oids(rs);
     if (rs.has_failed())
         return {};
 
@@ -168,29 +217,30 @@ deep::cryptography::x509_certificate deep::cryptography::x509_certificate::from_
 
 deep::core::byte_array deep::cryptography::x509_certificate::to_byte_array(deep::cryptography::encoding encoding, deep::core::result::stack &rs) const
 {
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+    
     switch(encoding) {
     case deep::cryptography::encoding::der:
-        return this->impl_->x509_.to_der(rs);
+        return p->x509_.to_der(rs);
 
     case deep::cryptography::encoding::pem:
-        return this->impl_->x509_.to_pem(rs);
+        return p->x509_.to_pem(rs);
     }
 
     // unreachable
     return {};
 }
 
-deep::cryptography::x509_certificate::x509_certificate() = default;
-deep::cryptography::x509_certificate::~x509_certificate() = default;
-//deep::cryptography::x509_certificate::x509_certificate(deep::cryptography::x509_certificate &&) noexcept = default;
-deep::cryptography::x509_certificate::x509_certificate(const deep::cryptography::x509_certificate &) = default;
-//deep::cryptography::x509_certificate &deep::cryptography::x509_certificate::operator=(deep::cryptography::x509_certificate &&) noexcept = default;
-deep::cryptography::x509_certificate &deep::cryptography::x509_certificate::operator=(const deep::cryptography::x509_certificate &) = default;
-
 std::string deep::cryptography::x509_certificate::find_first_oid(const deep::cryptography::oid &oid) const
 {
-    auto result = this->impl_->oids_.lower_bound(oid.get_id());
-    if (result == this->impl_->oids_.end())
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    auto result = p->oids_.lower_bound(oid.get_id());
+    if (result == p->oids_.end())
         return {};
 
     if (result->first != oid.get_id())
@@ -201,7 +251,11 @@ std::string deep::cryptography::x509_certificate::find_first_oid(const deep::cry
 
 std::vector<std::string> deep::cryptography::x509_certificate::find_oid(const deep::cryptography::oid &oid) const
 {
-    auto result = this->impl_->oids_.equal_range(oid.get_id());
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    auto result = p->oids_.equal_range(oid.get_id());
 
     std::vector<std::string> oids;
     for (auto it = result.first; it != result.second; ++it)
@@ -212,10 +266,35 @@ std::vector<std::string> deep::cryptography::x509_certificate::find_oid(const de
 
 deep::core::datetime deep::cryptography::x509_certificate::get_not_after() const
 {
-    return this->impl_->not_after_;
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    return p->not_after_;
 }
 
 deep::core::datetime deep::cryptography::x509_certificate::get_not_before() const
 {
-    return this->impl_->not_before_;
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    return p->not_before_;
+}
+
+deep::cryptography::x509_certificate &deep::cryptography::x509_certificate::operator=(const deep::cryptography::x509_certificate &other)
+{
+    deep::cryptography::x509_certificate(other).swap(*this);
+    return *this;
+}
+
+// deep::cryptography::x509_certificate &deep::cryptography::x509_certificate::operator=(deep::cryptography::x509_certificate &&other) noexcept
+// {
+//     deep::cryptography::x509_certificate(std::move(other)).swap(*this);
+//     return *this;
+// }
+
+void deep::cryptography::x509_certificate::swap(deep::cryptography::x509_certificate &other) noexcept
+{
+    std::swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
 }

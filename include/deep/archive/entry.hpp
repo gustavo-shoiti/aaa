@@ -52,11 +52,11 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 class DEEPBASE_ARCHIVE_VISIBILITY_CLASS entry
 {
 public:
+    struct pimpl_allocator_type;
+
     entry();
     entry(const entry &other);
     ~entry();
-
-    void swap(entry &other) noexcept;
 
     std::string get_name() const;
     void set_name(const std::string &name);
@@ -90,9 +90,10 @@ public:
 
     entry &operator=(const entry &other);
 
+    void swap(entry &other) noexcept;
+
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<entry> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

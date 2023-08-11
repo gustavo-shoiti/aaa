@@ -18,6 +18,8 @@ class text;
 class DEEPBASE_XML_VISIBILITY_CLASS tree_walker
 {
 public:
+    struct pimpl_allocator_type;
+
     tree_walker();
     tree_walker(const deep::xml::tree_walker &other);
     virtual ~tree_walker();
@@ -30,19 +32,22 @@ public:
     virtual void visit_node(const deep::xml::text &t, deep::core::result::stack &rs) = 0;
     virtual void visit_node(const deep::xml::cdata_section &cs, deep::core::result::stack &rs) = 0;
 
-    tree_walker &operator=(const tree_walker &other);
+    virtual tree_walker &operator=(const tree_walker &other) = 0;
+
+    void swap(tree_walker &other) noexcept;
 
 protected:
     std::string get_current_path() const;
 
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<tree_walker> impl_;
 };
 
 class DEEPBASE_XML_VISIBILITY_CLASS mutable_tree_walker
 {
 public:
+    struct pimpl_allocator_type;
+
     mutable_tree_walker();
     mutable_tree_walker(const deep::xml::mutable_tree_walker &other);
     virtual ~mutable_tree_walker();
@@ -55,14 +60,15 @@ public:
     virtual void visit_node(deep::xml::text &t, deep::core::result::stack &rs) = 0;
     virtual void visit_node(deep::xml::cdata_section &cs, deep::core::result::stack &rs) = 0;
 
-    mutable_tree_walker &operator=(const mutable_tree_walker &other);
+    virtual mutable_tree_walker &operator=(const mutable_tree_walker &other) = 0;
+
+    void swap(mutable_tree_walker &other) noexcept;
 
 protected:
     std::string get_current_path() const;
 
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<mutable_tree_walker> impl_;
 };
 
 

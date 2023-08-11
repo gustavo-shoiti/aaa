@@ -13,6 +13,8 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 class DEEPBASE_CORE_VISIBILITY_CLASS stopwatch
 {
 public:
+    struct pimpl_allocator_type;
+
     stopwatch();
     stopwatch(stopwatch &&other) noexcept;
     stopwatch(const stopwatch &other);
@@ -21,14 +23,14 @@ public:
     void start();
     void reset();
     std::chrono::milliseconds split();
-    void swap(stopwatch &other) noexcept;
 
     stopwatch &operator=(stopwatch &&other) noexcept;
     stopwatch &operator=(const stopwatch &other);
 
+    void swap(stopwatch &other) noexcept;
+
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<stopwatch> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

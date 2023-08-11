@@ -7,6 +7,7 @@
 
 #include "deep/core/binary_encoding.hpp"
 #include "deep/core/variant.hpp"
+#include "deep/core/propagate_const.hpp"
 
 #include <iostream>
 #include <sstream>
@@ -382,18 +383,16 @@ void set_signature_value(deep::xml::element &signature_template,
         return;
 }
 
-}
-
-struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN deep::cryptography::xml::signer::data
+struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN signer_data
 {
-    data(const deep::cryptography::x509_certificate &certificate, const deep::cryptography::evp_private_key &key)
+    signer_data(const deep::cryptography::x509_certificate &certificate, const deep::cryptography::evp_private_key &key)
         : certificate_(certificate),
           key_(key)
     {
     }
 
-    data(const data &) = default;
-    data(data &&) = default;
+    signer_data(const signer_data &other) = default;
+    signer_data(signer_data &&other) noexcept = default;
 
     deep::core::variant<
         deep::cryptography::x509_certificate
@@ -405,27 +404,69 @@ struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN deep::cryptography::xml::signe
         /* ... */
     > key_;
 
-    data& operator=(const data &) = default;
-    data& operator=(data &&) = default;
+    signer_data& operator=(const signer_data &other) = default;
+    signer_data& operator=(signer_data &&other) noexcept = default;
+};
+
+}
+
+struct DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_HIDDEN deep::cryptography::xml::signer::pimpl_allocator_type
+{
+    using private_type = deep::core::propagate_const<signer_data *>;
+
+    static auto &get_storage(deep::cryptography::xml::signer *i) noexcept {
+        return i->impl_;
+    }
+
+    static const auto &get_storage(const deep::cryptography::xml::signer *i) noexcept {
+        return i->impl_;
+    }
 };
 
 deep::cryptography::xml::signer::signer(const deep::cryptography::x509_certificate &certificate, const deep::cryptography::evp_private_key &key)
-    : impl_(deep::core::in_place_t(), certificate, key)
 {
+    deep::core::pimpl::construct_on(this, nullptr);
+    auto &p = deep::core::pimpl::get(this);
+    p = new signer_data(certificate, key);
 }
 
-deep::cryptography::xml::signer::signer(const signer &) = default;
-deep::cryptography::xml::signer::signer(signer &&) = default;
-deep::cryptography::xml::signer::~signer() = default;
+deep::cryptography::xml::signer::signer(const signer &other)
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+    auto &p_other = deep::core::pimpl::get(&other);
+    if (p_other != nullptr) {
+        auto &p = deep::core::pimpl::get(this);
+        p = new signer_data(*p_other.get());
+    }
+}
+
+deep::cryptography::xml::signer::signer(signer &&other) noexcept
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+    this->swap(other);
+}
+
+deep::cryptography::xml::signer::~signer()
+{
+    auto &p = deep::core::pimpl::get(this);
+    if (p != nullptr) {
+        delete p.get();
+        p = nullptr;
+    }
+
+    deep::core::pimpl::destruct_on(this);
+}
 
 void deep::cryptography::xml::signer::set_certificate(const deep::cryptography::x509_certificate &certificate)
 {
-    this->impl_->certificate_ = certificate;
+    auto &p = deep::core::pimpl::get(this);
+    p->certificate_ = certificate;
 }
 
 void deep::cryptography::xml::signer::set_key(const deep::cryptography::evp_private_key &key)
 {
-    this->impl_->key_ = key;
+    auto &p = deep::core::pimpl::get(this);
+    p->key_ = key;
 }
 
 void deep::cryptography::xml::signer::execute(deep::xml::document &document, deep::core::result::stack &rs)
@@ -476,12 +517,27 @@ void deep::cryptography::xml::signer::execute(deep::xml::element &root, deep::co
                 return;
         }
 
-        set_signature_value(*signature_template, *signed_info, this->impl_->certificate_, this->impl_->key_, rs);
+        auto &p = deep::core::pimpl::get(this);
+        set_signature_value(*signature_template, *signed_info, p->certificate_, p->key_, rs);
 
         if(rs.has_failed())
             return;
     }
 }
 
-deep::cryptography::xml::signer& deep::cryptography::xml::signer::operator=(const deep::cryptography::xml::signer &) = default;
-deep::cryptography::xml::signer& deep::cryptography::xml::signer::operator=(deep::cryptography::xml::signer &&) = default;
+deep::cryptography::xml::signer& deep::cryptography::xml::signer::operator=(const signer &other)
+{
+    deep::cryptography::xml::signer(other).swap(*this);
+    return *this;
+}
+
+deep::cryptography::xml::signer& deep::cryptography::xml::signer::operator=(signer &&other) noexcept
+{
+    deep::cryptography::xml::signer(std::move(other)).swap(*this);
+    return *this;
+}
+
+void deep::cryptography::xml::signer::swap(deep::cryptography::xml::signer &other) noexcept
+{
+    std::swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
+}

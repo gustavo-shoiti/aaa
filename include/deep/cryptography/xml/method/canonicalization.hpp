@@ -5,6 +5,7 @@
 #include "deep/xml/canonicalization.hpp"
 
 #include "deep/core/result/stack.hpp"
+#include "deep/core/variant.hpp"
 
 namespace deep {
 namespace cryptography {
@@ -15,12 +16,14 @@ namespace method {
 class DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_CLASS canonicalization
 {
 public:
-    explicit canonicalization(const deep::xml::canonicalization_parameters::version_1_0 &method);
-    explicit canonicalization(const deep::xml::canonicalization_parameters::version_1_0_exclusive &method);
-    explicit canonicalization(const deep::xml::canonicalization_parameters::version_1_1 &method);
+    typedef deep::core::variant<deep::xml::canonicalization_parameters::version_1_0, deep::xml::canonicalization_parameters::version_1_0_exclusive, deep::xml::canonicalization_parameters::version_1_1> parameter_type;
+
+    struct pimpl_allocator_type;
+
+    explicit canonicalization(const parameter_type &method);
 
     canonicalization(const canonicalization &other);
-    canonicalization(canonicalization &&other);
+    canonicalization(canonicalization &&other) noexcept;
     ~canonicalization();
 
     static canonicalization from_identifier(const std::string &identifier, deep::core::result::stack &rs);
@@ -29,12 +32,13 @@ public:
     deep::core::byte_array execute(const deep::core::byte_array &buffer, deep::core::result::stack &rs) const;
 
     canonicalization& operator=(const canonicalization &other);
-    canonicalization& operator=(canonicalization &&other);
+    canonicalization& operator=(canonicalization &&other) noexcept;
+
+    void swap(canonicalization &other) noexcept;
 
 private:
-    struct data;
     canonicalization();
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<canonicalization> impl_;
 };
 
 } /* method */

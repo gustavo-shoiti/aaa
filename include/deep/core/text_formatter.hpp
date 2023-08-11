@@ -131,15 +131,18 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN arg_converter<long long int> : deep::core
 template <>
 struct DEEPBASE_CORE_VISIBILITY_HIDDEN arg_converter<unsigned long long int> : deep::core::detail::integer_converter<unsigned long long int> {};
 
+/* argument*/
 struct DEEPBASE_CORE_VISIBILITY_CLASS argument
 {
 public:
+    struct pimpl_allocator_type;
+
     argument();
     argument(const argument &other);
     ~argument();
 
     void set_name(const std::string &value);
-    std::string get_name() const;
+    std::string get_name() const;   
 
     void set_begin(const std::size_t &index);
     std::size_t get_begin() const;
@@ -155,20 +158,26 @@ public:
 
     argument &operator=(const argument &other);
 
+    void swap(argument &other) noexcept;
+
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<argument> impl_;
 };
 
+/* text formatter*/
 class DEEPBASE_CORE_VISIBILITY_CLASS text_formatter
 {
     text_formatter &replace_arg_escape_impl(const std::string &arg, const std::string &value);
 
 public:
+    struct pimpl_allocator_type;
+
     text_formatter();
     text_formatter(const text_formatter &other);
-    text_formatter(text_formatter &&other);
+    text_formatter(text_formatter &&other) noexcept;
     ~text_formatter();
+    text_formatter &operator=(const text_formatter &other);
+    text_formatter &operator=(text_formatter &&other) noexcept;
 
     static text_formatter parser(deep::core::string_view str);
 
@@ -229,12 +238,11 @@ public:
 
     std::string make_string();
 
-    text_formatter &operator=(const text_formatter &other);
-    text_formatter &operator=(text_formatter &&other);
+
+    void swap(text_formatter &other) noexcept;
 
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<text_formatter> impl_;
 };
 
 template <std::size_t N, typename T>

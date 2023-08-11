@@ -16,10 +16,12 @@ DEEPBASE_VERSIONNAMESPACE_BEGIN
 class DEEPBASE_CRYPTOGRAPHY_VISIBILITY_CLASS pkcs12
 {
 public:
+    struct pimpl_allocator_type;
+
     ~pkcs12();
-    pkcs12(pkcs12 &&);
+    pkcs12(pkcs12 &&) noexcept;
     pkcs12(const pkcs12 &);
-    pkcs12& operator=(pkcs12 &&);
+    pkcs12& operator=(pkcs12 &&) noexcept;
     pkcs12& operator=(const pkcs12 &);
 
     deep::cryptography::x509_certificate get_certificate() const;
@@ -28,11 +30,12 @@ public:
 
     static deep::cryptography::pkcs12 from_byte_array(const deep::core::byte_array &pkcs12, const std::string &password, deep::core::result::stack &rs);
 
+    void swap(pkcs12 &other) noexcept;
+
 private:
     pkcs12();
 
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<pkcs12> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

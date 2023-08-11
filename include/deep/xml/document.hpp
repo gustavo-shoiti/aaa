@@ -18,6 +18,8 @@ class element;
 class DEEPBASE_XML_VISIBILITY_CLASS document
 {
 public:
+    struct pimpl_allocator_type;
+
     document();
     document(document &&other); /* TODO: noexcept */
     document(const document &other);
@@ -41,9 +43,10 @@ public:
     static document load(const deep::core::byte_array &bytes, deep::core::result::stack &rs);
     static deep::core::byte_array save(const document &doc, deep::core::result::stack &rs);
 
+    void swap(document &other) noexcept;
+
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<document> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

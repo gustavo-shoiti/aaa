@@ -2,6 +2,7 @@
 #include "deep/xml/text.hpp"
 #include "deep/xml/cdata_section.hpp"
 #include "deep/xml/element.hpp"
+#include "deep/core/propagate_const.hpp"
 
 namespace {
 
@@ -77,18 +78,16 @@ deep_xml_node_function_table deep_xml_get_node_function_table(deep::xml::node_ty
     return {};
 }
 
-}
-
-struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::node::data
+struct DEEPBASE_XML_VISIBILITY_HIDDEN node_data
 {
 public:
-    data() noexcept;
-    data(data &&other);
-    data(const data &other);
-    ~data();
+    node_data() noexcept;
+    node_data(node_data &&other) noexcept;
+    node_data(const node_data &other);
+    ~node_data();
 
     template <typename T>
-    explicit data(T &&value) : data() {
+    explicit node_data(T &&value) : node_data() {
         this->assign(std::forward<T>(value));
     }
 
@@ -108,8 +107,8 @@ public:
         return nullptr;
     }
 
-    data &operator=(data &&other);
-    data &operator=(const data &other);
+    node_data &operator=(node_data &&other) noexcept;
+    node_data &operator=(const node_data &other);
 
 private:
     void destruct();
@@ -138,107 +137,203 @@ private:
     };
 };
 
-deep::xml::node::node(deep::xml::text &&t)
-    : impl_(deep::core::in_place_t(), std::move(t))
+}
+
+struct DEEPBASE_XML_VISIBILITY_HIDDEN deep::xml::node::pimpl_allocator_type
 {
+    using private_type = deep::core::propagate_const<node_data *>;
+
+    static auto &get_storage(deep::xml::node *i) noexcept {
+        return i->impl_;
+    }
+
+    static const auto &get_storage(const deep::xml::node *i) noexcept {
+        return i->impl_;
+    }
+};
+
+deep::xml::node::node()
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+}
+
+deep::xml::node::node(deep::xml::text &&t)
+    : node() 
+{
+    auto &p = deep::core::pimpl::get(this);
+    p = new node_data(std::move(t));
 }
 
 deep::xml::node::node(const deep::xml::text &t)
-    : impl_(deep::core::in_place_t(), t)
+    : node()
 {
+    auto &p = deep::core::pimpl::get(this);
+    p = new node_data(t);
 }
 
 deep::xml::node::node(deep::xml::cdata_section &&cdata)
-    : impl_(deep::core::in_place_t(), std::move(cdata))
+    : node()
 {
+    auto &p = deep::core::pimpl::get(this);
+    p = new node_data(std::move(cdata));
 }
 
 deep::xml::node::node(const deep::xml::cdata_section &cdata)
-    : impl_(deep::core::in_place_t(), cdata)
+    : node()
 {
+    auto &p = deep::core::pimpl::get(this);
+    p = new node_data(cdata);
 }
 
 deep::xml::node::node(deep::xml::element &&e)
-    : impl_(deep::core::in_place_t(), std::move(e))
+    : node()
 {
+    auto &p = deep::core::pimpl::get(this);
+    p = new node_data(std::move(e));
 }
 
 deep::xml::node::node(const deep::xml::element &e)
-    : impl_(deep::core::in_place_t(), e)
+    : node()
 {
+    auto &p = deep::core::pimpl::get(this);
+    p = new node_data(e);
 }
 
-deep::xml::node::node(deep::xml::node &&) = default;
-deep::xml::node::node(const deep::xml::node &) = default;
-deep::xml::node::~node() = default;
+deep::xml::node::node(deep::xml::node &&other)
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+    this->swap(other);
+}
+
+deep::xml::node::node(const deep::xml::node &other)
+    : node()
+{
+    auto &other_p = deep::core::pimpl::get(&other);
+    auto &p = deep::core::pimpl::get(this);
+    p = new node_data(*other_p.get());
+
+}
+
+deep::xml::node::~node()
+{
+    auto &p = deep::core::pimpl::get(this);
+    if (p != nullptr) {
+        delete p.get();
+        p = nullptr;
+    }
+
+    deep::core::pimpl::destruct_on(this);
+}
 
 deep::xml::node_type deep::xml::node::get_type() const noexcept
 {
-    return this->impl_->get_type();
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    return p->get_type();
 }
 
 deep::xml::text *deep::xml::node::as_text() noexcept
 {
-    return this->impl_->as<deep::xml::text>();
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    return p->as<deep::xml::text>();
 }
 
 const deep::xml::text *deep::xml::node::as_text() const noexcept
 {
-    return this->impl_->as<deep::xml::text>();
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    return p->as<deep::xml::text>();
 }
 
 deep::xml::cdata_section *deep::xml::node::as_cdata_section() noexcept
 {
-    return this->impl_->as<deep::xml::cdata_section>();
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    return p->as<deep::xml::cdata_section>();
 }
 
 const deep::xml::cdata_section *deep::xml::node::as_cdata_section() const noexcept
 {
-    return this->impl_->as<deep::xml::cdata_section>();
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    return p->as<deep::xml::cdata_section>();
 }
 
 deep::xml::element *deep::xml::node::as_element() noexcept
 {
-    return this->impl_->as<deep::xml::element>();
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    return p->as<deep::xml::element>();
 }
 
 const deep::xml::element *deep::xml::node::as_element() const noexcept
 {
-    return this->impl_->as<deep::xml::element>();
+    auto &p = deep::core::pimpl::get(this);
+    if (p == nullptr)
+        return {};
+
+    return p->as<deep::xml::element>();
 }
 
-deep::xml::node &deep::xml::node::operator=(deep::xml::node &&) = default;
-deep::xml::node &deep::xml::node::operator=(const deep::xml::node &) = default;
+deep::xml::node &deep::xml::node::operator=(const deep::xml::node &other)
+{
+    deep::xml::node(other).swap(*this);
+    return *this;
+}
+
+deep::xml::node &deep::xml::node::operator=(deep::xml::node &&other)
+{
+    deep::xml::node(std::move(other)).swap(*this);
+    return *this;
+}
+
+void deep::xml::node::swap(deep::xml::node &other) noexcept
+{
+    std::swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
+}
 
 /*** data ***/
-deep::xml::node::data::data() noexcept
+node_data::node_data() noexcept
     : has_value_(false)
 {
 }
 
-deep::xml::node::data::data(deep::xml::node::data &&other)
-    : data()
+node_data::node_data(node_data &&other) noexcept
+    : node_data()
 {
     *this = std::move(other);
 }
 
-deep::xml::node::data::data(const deep::xml::node::data &other)
-    : data()
+node_data::node_data(const node_data &other)
+    : node_data()
 {
     *this = other;
 }
 
-deep::xml::node::data::~data()
+node_data::~node_data()
 {
     this->destruct();
 }
 
-deep::xml::node_type deep::xml::node::data::get_type() const noexcept
+deep::xml::node_type node_data::get_type() const noexcept
 {
     return this->type_;
 }
 
-deep::xml::node::data &deep::xml::node::data::operator=(deep::xml::node::data &&other)
+node_data &node_data::operator=(node_data &&other) noexcept
 {
     if(other.has_value_)
         this->assign_impl(other.type_, other.get_active_union_member());
@@ -248,7 +343,7 @@ deep::xml::node::data &deep::xml::node::data::operator=(deep::xml::node::data &&
     return *this;
 }
 
-deep::xml::node::data &deep::xml::node::data::operator=(const deep::xml::node::data &other)
+node_data &node_data::operator=(const node_data &other)
 {
     if(other.has_value_)
         this->assign_impl(other.type_, other.get_active_union_member());
@@ -258,7 +353,7 @@ deep::xml::node::data &deep::xml::node::data::operator=(const deep::xml::node::d
     return *this;
 }
 
-void deep::xml::node::data::destruct()
+void node_data::destruct()
 {
     if(!this->has_value_)
         return;
@@ -268,7 +363,7 @@ void deep::xml::node::data::destruct()
     deep_xml_get_node_function_table(this->type_).destructor_(this->get_union_member(this->type_));
 }
 
-void *deep::xml::node::data::get_union_member(deep::xml::node_type other_type) noexcept
+void *node_data::get_union_member(deep::xml::node_type other_type) noexcept
 {
     switch(other_type) {
     case deep::xml::node_type::text:
@@ -284,7 +379,7 @@ void *deep::xml::node::data::get_union_member(deep::xml::node_type other_type) n
     return nullptr;
 }
 
-const void *deep::xml::node::data::get_union_member(deep::xml::node_type other_type) const noexcept
+const void *node_data::get_union_member(deep::xml::node_type other_type) const noexcept
 {
     switch(other_type) {
     case deep::xml::node_type::text:
@@ -300,7 +395,7 @@ const void *deep::xml::node::data::get_union_member(deep::xml::node_type other_t
     return nullptr;
 }
 
-void *deep::xml::node::data::get_active_union_member() noexcept
+void *node_data::get_active_union_member() noexcept
 {
     if(!this->has_value_)
         return nullptr;
@@ -308,7 +403,7 @@ void *deep::xml::node::data::get_active_union_member() noexcept
     return this->get_union_member(this->type_);
 }
 
-const void *deep::xml::node::data::get_active_union_member() const noexcept
+const void *node_data::get_active_union_member() const noexcept
 {
     if(!this->has_value_)
         return nullptr;
@@ -316,7 +411,7 @@ const void *deep::xml::node::data::get_active_union_member() const noexcept
     return this->get_union_member(this->type_);
 }
 
-void deep::xml::node::data::assign_impl(deep::xml::node_type type, void *value)
+void node_data::assign_impl(deep::xml::node_type type, void *value)
 {
     if(this->has_value_ && this->type_ == type) {
         deep_xml_get_node_function_table(this->type_).move_assignment_(this->get_active_union_member(), value);
@@ -331,7 +426,7 @@ void deep::xml::node::data::assign_impl(deep::xml::node_type type, void *value)
     this->has_value_ = true;
 }
 
-void deep::xml::node::data::assign_impl(deep::xml::node_type type, const void *value)
+void node_data::assign_impl(deep::xml::node_type type, const void *value)
 {
     if(this->has_value_ && this->type_ == type) {
         deep_xml_get_node_function_table(this->type_).copy_assignment_(this->get_active_union_member(), value);

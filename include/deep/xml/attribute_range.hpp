@@ -26,6 +26,8 @@ class DEEPBASE_XML_VISIBILITY_CLASS mutable_attribute_range
     using list_type = deep::core::double_linked_list<deep::xml::attribute>;
 
 public:
+    struct pimpl_allocator_type;
+
     using value_type             = list_type::value_type;
     using size_type              = list_type::size_type;
     using difference_type        = list_type::difference_type;
@@ -37,7 +39,8 @@ public:
     using const_iterator         = list_type::const_iterator;
     using reverse_iterator       = list_type::reverse_iterator;
     using const_reverse_iterator = list_type::const_reverse_iterator;
-
+    
+    mutable_attribute_range();
     explicit mutable_attribute_range(deep::xml::detail::element_data &data) noexcept;
     mutable_attribute_range(mutable_attribute_range &&other) noexcept;
     mutable_attribute_range(const mutable_attribute_range &other) noexcept;
@@ -83,9 +86,7 @@ public:
 private:
     friend deep::xml::const_attribute_range;
 
-    struct data;
-
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<mutable_attribute_range> impl_;
 };
 
 class DEEPBASE_XML_VISIBILITY_CLASS const_attribute_range
@@ -93,6 +94,8 @@ class DEEPBASE_XML_VISIBILITY_CLASS const_attribute_range
     using list_type = deep::core::double_linked_list<deep::xml::attribute>;
 
 public:
+    struct pimpl_allocator_type;
+
     using value_type             = list_type::value_type;
     using size_type              = list_type::size_type;
     using difference_type        = list_type::difference_type;
@@ -105,6 +108,7 @@ public:
     using reverse_iterator       = list_type::reverse_iterator;
     using const_reverse_iterator = list_type::const_reverse_iterator;
 
+    const_attribute_range();    
     explicit const_attribute_range(const deep::xml::detail::element_data &data) noexcept;
     const_attribute_range(const_attribute_range &&other) noexcept;
     const_attribute_range(const const_attribute_range &other) noexcept;
@@ -137,8 +141,7 @@ public:
     const_attribute_range &operator=(const deep::xml::mutable_attribute_range &other) noexcept;
 
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<const_attribute_range> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

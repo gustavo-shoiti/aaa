@@ -23,6 +23,9 @@ class namespace_id;
 class DEEPBASE_XML_VISIBILITY_CLASS attribute
 {
 public:
+    struct pimpl_allocator_type;
+    
+    attribute();
     explicit attribute(const std::string &name, const std::string &value);
     explicit attribute(const std::string &name, const std::string &value, const deep::xml::namespace_id &ns);
     attribute(const attribute &other);
@@ -46,14 +49,14 @@ public:
 
     attribute& operator=(const attribute &other);
 
+    void swap(attribute &other) noexcept;
+
 private:
     friend deep::xml::detail::element_data;
 
-    struct data;
-
     void set_element_data(deep::xml::detail::element_data &e_data, deep::xml::namespace_id *ns);
 
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<attribute> impl_;
 };
 
 DEEPBASE_VERSIONNAMESPACE_END

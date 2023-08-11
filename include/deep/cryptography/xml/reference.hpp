@@ -15,10 +15,14 @@ namespace xml {
 class DEEPBASE_CRYPTOGRAPHYXML_VISIBILITY_CLASS reference
 {
 public:
+    struct pimpl_allocator_type;
+
     reference(const deep::cryptography::xml::method::digest &digest_method);
     reference(const reference &other);
-    reference(reference &&other);
+    reference(reference &&other) noexcept;
     ~reference();
+    reference& operator=(const reference &other);
+    reference& operator=(reference &&other) noexcept;
 
     void set_id(const std::string &id);
     std::string get_id() const;
@@ -37,12 +41,11 @@ public:
 
     deep::xml::element get_element_template(deep::core::result::stack &rs) const;
 
-    reference& operator=(const reference &other);
-    reference& operator=(reference &&other);
 
+    void swap(reference &other) noexcept;
+    
 private:
-    struct data;
-    deep::core::pimpl::container<data> impl_;
+    deep::core::pimpl::storage<reference> impl_;
 };
 
 } /* xml */

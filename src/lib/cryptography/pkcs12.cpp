@@ -8,11 +8,24 @@
 #include "deep/cryptography/detail/openssl/errors.hpp"
 
 #include "deep/core/adjust_integral.hpp"
+#include "deep/core/propagate_const.hpp"
 
 namespace {
 
-struct pkcs12_impl
+struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN pkcs12_data
 {
+    pkcs12_data(deep::cryptography::x509_certificate &&certificate, deep::cryptography::evp_private_key &&private_key, std::vector<deep::cryptography::x509_certificate> &&ca)
+    :   certificate_(certificate),
+        private_key_ (private_key),
+        ca_(ca)
+    { 
+    }
+    ~pkcs12_data() = default;
+    pkcs12_data(pkcs12_data &&) noexcept = default;
+    pkcs12_data(const pkcs12_data &) = default;
+    pkcs12_data& operator=(pkcs12_data &&) noexcept = default;
+    pkcs12_data& operator=(const pkcs12_data &) = default;
+
     deep::cryptography::x509_certificate certificate_;
     deep::cryptography::evp_private_key private_key_;
     std::vector<deep::cryptography::x509_certificate> ca_;
@@ -20,50 +33,50 @@ struct pkcs12_impl
 
 }
 
-struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::pkcs12::data
+struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_HIDDEN deep::cryptography::pkcs12::pimpl_allocator_type
 {
-    data() : pkcs12_(nullptr) {}
-    ~data() {
-        if(this->pkcs12_ != nullptr)
-            delete this->pkcs12_;
+    using private_type = deep::core::propagate_const<pkcs12_data *>;
+
+    static auto &get_storage(deep::cryptography::pkcs12 *i) noexcept {
+        return i->impl_;
     }
 
-    data(data &&other) noexcept {
-        this->pkcs12_ = other.pkcs12_;
-        other.pkcs12_ = nullptr;
+    static const auto &get_storage(const deep::cryptography::pkcs12 *i) noexcept {
+        return i->impl_;
     }
-
-    data(const data &other) {
-        if(other.pkcs12_ == nullptr) {
-            this->pkcs12_ = nullptr;
-        } else if(other.pkcs12_ != nullptr) {
-            this->pkcs12_ = new pkcs12_impl(*other.pkcs12_);
-        }
-    }
-
-    data(const pkcs12_impl &other) {
-        this->pkcs12_ = new pkcs12_impl(other);
-    }
-
-    data& operator=(data &&other) noexcept {
-        this->pkcs12_ = other.pkcs12_;
-        other.pkcs12_ = nullptr;
-
-        return *this;
-    }
-
-    data& operator=(const data &other) {
-        if(this->pkcs12_ != nullptr) {
-            *this->pkcs12_ = *other.pkcs12_;
-        } else {
-            this->pkcs12_ = new pkcs12_impl(*other.pkcs12_);
-        }
-
-        return *this;
-    }
-
-    pkcs12_impl * pkcs12_;
 };
+
+deep::cryptography::pkcs12::pkcs12()
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+}
+
+deep::cryptography::pkcs12::pkcs12(const deep::cryptography::pkcs12 &other)
+    : pkcs12()
+{
+    auto &p_other = deep::core::pimpl::get(&other);
+    if (p_other != nullptr) {
+        auto &p = deep::core::pimpl::get(this);
+        p = new pkcs12_data(*p_other.get());
+    }
+}
+
+deep::cryptography::pkcs12::pkcs12(deep::cryptography::pkcs12 &&other) noexcept
+{
+    deep::core::pimpl::construct_on(this, nullptr);
+    this->swap(other);
+}
+
+deep::cryptography::pkcs12::~pkcs12()
+{
+    auto &p = deep::core::pimpl::get(this);
+    if (p != nullptr) {
+        delete p.get();
+        p = nullptr;
+    }
+
+    deep::core::pimpl::destruct_on(this);
+}
 
 deep::cryptography::pkcs12 deep::cryptography::pkcs12::from_byte_array(const deep::core::byte_array &bytes_pkcs12, const std::string &password, deep::core::result::stack &rs)
 {
@@ -144,31 +157,49 @@ deep::cryptography::pkcs12 deep::cryptography::pkcs12::from_byte_array(const dee
         sk_X509_free(ca);
     }
 
-    deep::cryptography::pkcs12::data d(pkcs12_impl{std::move(internal_x509), std::move(internal_pkey), std::move(internal_ca)});
     deep::cryptography::pkcs12 pkcs12;
-    pkcs12.impl_ = std::move(d);
+    auto &p = deep::core::pimpl::get(&pkcs12);
+    if (p == nullptr)
+        p = new pkcs12_data({std::move(internal_x509), std::move(internal_pkey), std::move(internal_ca)});
 
     return pkcs12;
 }
 
-deep::cryptography::pkcs12::pkcs12() = default;
-deep::cryptography::pkcs12::~pkcs12() = default;
-deep::cryptography::pkcs12::pkcs12(deep::cryptography::pkcs12 &&) = default;
-deep::cryptography::pkcs12::pkcs12(const deep::cryptography::pkcs12 &) = default;
-deep::cryptography::pkcs12& deep::cryptography::pkcs12::operator=(deep::cryptography::pkcs12 &&) = default;
-deep::cryptography::pkcs12& deep::cryptography::pkcs12::operator=(const deep::cryptography::pkcs12 &) = default;
-
 deep::cryptography::x509_certificate deep::cryptography::pkcs12::get_certificate() const
 {
-    return this->impl_->pkcs12_->certificate_;
+    auto &p = deep::core::pimpl::get(this);
+
+    return p->certificate_;
 }
 
 deep::cryptography::evp_private_key deep::cryptography::pkcs12::get_evp_private_key() const
 {
-    return this->impl_->pkcs12_->private_key_;
+    auto &p = deep::core::pimpl::get(this);
+
+    return p->private_key_;
 }
 
 std::vector<deep::cryptography::x509_certificate> deep::cryptography::pkcs12::get_ca() const
 {
-    return this->impl_->pkcs12_->ca_;
+    auto &p = deep::core::pimpl::get(this);
+
+    return p->ca_;
 }
+
+deep::cryptography::pkcs12 &deep::cryptography::pkcs12::operator=(const deep::cryptography::pkcs12&other)
+{
+    deep::cryptography::pkcs12(other).swap(*this);
+    return *this;
+}
+
+deep::cryptography::pkcs12 &deep::cryptography::pkcs12::operator=(deep::cryptography::pkcs12&&other) noexcept
+{
+    deep::cryptography::pkcs12(std::move(other)).swap(*this);
+    return *this;
+}
+
+void deep::cryptography::pkcs12::swap(deep::cryptography::pkcs12&other) noexcept
+{
+    std::swap(deep::core::pimpl::get(this), deep::core::pimpl::get(&other));
+}
+    
