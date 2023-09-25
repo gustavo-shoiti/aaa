@@ -62,7 +62,7 @@ libdeep-posix.so.4 libdeep-posix4 #MINVER#
  _ZN4deep5posix2v44useraSERKS2_@Base 4.0.0
  _ZN4deep5posix2v44usereqERKS2_@Base 4.0.0
  _ZN4deep5posix2v44userneERKS2_@Base 4.0.0
- _ZN4deep5posix2v45closeERKNS1_10descriptorE@Base 4.0.0
+ _ZN4deep5posix2v45closeERNS1_10descriptorE@Base 4.0.0
  _ZN4deep5posix2v45dirfdERNS1_9directoryE@Base 4.0.0
  _ZN4deep5posix2v45fstatERKNS1_10descriptorE@Base 4.0.0
  _ZN4deep5posix2v45group4swapERS2_@Base 4.0.0
