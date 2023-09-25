@@ -450,12 +450,16 @@ deep::core::expected<void, deep::posix::error_code> deep::posix::shutdown(const 
     return {};
 }
 
-deep::core::expected<void, deep::posix::error_code> deep::posix::close(const descriptor &descriptor)
+deep::core::expected<void, deep::posix::error_code> deep::posix::close(descriptor &descriptor)
 {
-    auto d = deep::core::pimpl::get(&descriptor);
+    auto &d = deep::core::pimpl::get(&descriptor);
 
-    if (::close(d) < 0)
-        return deep::core::make_unexpected(deep::posix::get_current_error_code());
+    if (d >= 0) {
+        if (::close(d) < 0)
+            return deep::core::make_unexpected(deep::posix::get_current_error_code());
+
+        d = invalid_descriptor_value;
+    }
 
     return {};
 }

@@ -47,12 +47,7 @@ deep::posix::directory::directory(directory &&other) noexcept
 
 deep::posix::directory::~directory()
 {
-    auto &d = deep::core::pimpl::get(this);
-    if (d != nullptr) {
-        ::closedir(d);
-        d = nullptr;
-    }
-
+    deep::posix::closedir(*this);
     deep::core::pimpl::destruct_on(this);
 }
 

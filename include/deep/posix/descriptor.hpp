@@ -101,7 +101,7 @@ DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<ssize_t, deep::posix::er
 DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<ssize_t, deep::posix::error_code> pwrite(const descriptor &descriptor, const void * data, std::size_t size, ::off_t offset);
 DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<ssize_t, deep::posix::error_code> pread(const descriptor &descriptor, void * data, std::size_t size, ::off_t offset);
 DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<void, deep::posix::error_code> shutdown(const descriptor &descriptor, shutdown_flag flag);
-DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<void, deep::posix::error_code> close(const descriptor &d);
+DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<void, deep::posix::error_code> close(descriptor &d);
 //DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<void, deep::posix::error_code> get_socket_option(const descriptor &descriptor, int level, int name, const void * data, std::size_t size);
 DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<void, deep::posix::error_code> set_socket_option(descriptor &descriptor, int level, int name, const void * data, socket_address::size size);
 DEEPBASE_POSIX_VISIBILITY_FUNCTION deep::core::expected<int, deep::posix::error_code> get_descriptor_flags(const descriptor &d); // fcntl with get
