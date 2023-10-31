@@ -4,7 +4,7 @@ include:
     file: 'packaging.yml'
 
 variables:
-  DEEP_CITEMPLATES_PACKAGINGREF: 'dd8117e7725761a010de33419c0ececa39f3f8eb'
+  DEEP_CITEMPLATES_PACKAGINGREF: '52d7110a1146325fab8e8adbeebbea37fd0beb10'
   GIT_SUBMODULE_STRATEGY: recursive
 
 stages:
