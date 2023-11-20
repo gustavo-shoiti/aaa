@@ -9,7 +9,7 @@ namespace deep {
 namespace cryptography {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
 
-struct DEEPBASE_CORE_VISIBILITY_CLASS oid {
+struct DEEPBASE_CRYPTOGRAPHY_VISIBILITY_CLASS oid {
 public:
     constexpr explicit oid(deep::core::string_view id) noexcept : id_{id} { }
 
