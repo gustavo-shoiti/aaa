@@ -2,29 +2,7 @@ include(sgbsys-library)
 
 find_package(PkgConfig REQUIRED)
 
-if("${CMAKE_VERSION}" VERSION_LESS "3.6")
-    pkg_check_modules(systemd REQUIRED "libsystemd")
-
-    add_library("PkgConfig::systemd" INTERFACE IMPORTED)
-
-    if(systemd_INCLUDE_DIRS)
-        set_property(TARGET PkgConfig::systemd PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${systemd_INCLUDE_DIRS}")
-    endif()
-
-    if(systemd_LIBRARIES)
-        set_property(TARGET PkgConfig::systemd PROPERTY INTERFACE_LINK_LIBRARIES "${systemd_LIBRARIES}")
-    endif()
-
-    if(systemd_LDFLAGS_OTHER)
-        set_property(TARGET PkgConfig::systemd PROPERTY INTERFACE_LINK_OPTIONS "${systemd_LDFLAGS_OTHER}")
-    endif()
-
-    if(systemd_CFLAGS_OTHER)
-        set_property(TARGET PkgConfig::systemd PROPERTY INTERFACE_COMPILE_OPTIONS "${systemd_CFLAGS_OTHER}")
-    endif()
-else()
-    pkg_check_modules(systemd REQUIRED IMPORTED_TARGET "libsystemd")
-endif()
+pkg_check_modules(systemd REQUIRED IMPORTED_TARGET "libsystemd")
 
 set(DEEP_JSON_HEADERS "category.hpp"
                       "config.h"

@@ -2,8 +2,8 @@
 
 #include "deep/xml/result_category.hpp"
 
-#include "deep/core/show_message_and_exit.hpp"
 #include "deep/core/adjust_integral.hpp"
+#include "deep/core/show_message_and_exit.hpp"
 
 #include <array>
 #include <cstring>
@@ -32,7 +32,7 @@ private:
 };
 
 class dynamic_buffer
-{   
+{
     std::size_t size_to_alloc(std::size_t required_size)
     {
         if (required_size > 16384) {
@@ -108,6 +108,13 @@ public:
     {
         return this->append(s, std::strlen(s), rs);
     }
+
+#if(WIN32)
+    char* append(std::_Array_iterator<char, 9> it, deep::core::result::stack& rs)
+    {
+        return this->append(it._Unwrapped(), rs);
+    }
+#endif
 
     dynamic_buffer &operator=(const dynamic_buffer &) = delete;
     dynamic_buffer &operator=(dynamic_buffer &&) = delete;
