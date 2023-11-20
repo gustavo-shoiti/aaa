@@ -1,17 +1,10 @@
 include(sgbsys-library)
 
-if("${CMAKE_VERSION}" VERSION_LESS "3.17")
-    if(WIN32)
-        find_package(CURL CONFIG REQUIRED)
+if(WIN32)
+    if(BUILD_STATIC_LIBS)
+        find_package(CURL CONFIG REQUIRED NAMES curl-static)
     else()
-        find_package(CURL REQUIRED)
-
-        if("${CMAKE_VERSION}" VERSION_LESS "3.12")
-            add_library(CURL::libcurl UNKNOWN IMPORTED)
-
-            set_target_properties(CURL::libcurl PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "${CURL_INCLUDE_DIRS}")
-            set_target_properties(CURL::libcurl PROPERTIES IMPORTED_LINK_INTERFACE_LANGUAGES "C" IMPORTED_LOCATION "${CURL_LIBRARIES}")
-        endif()
+        find_package(CURL CONFIG REQUIRED NAMES curl-shared)
     endif()
 else()
     find_package(CURL REQUIRED)
