@@ -24,7 +24,7 @@ std::int32_t get_offset_from_st(const SYSTEMTIME &st_utc, const SYSTEMTIME &st_l
 
     ULARGE_INTEGER utc, local;
     utc.HighPart = filetime.dwHighDateTime;
-    utc.LowPart = filetime.dwLowDateTime;  
+    utc.LowPart = filetime.dwLowDateTime;
 
     local.HighPart = filetime_local.dwHighDateTime;
     local.LowPart = filetime_local.dwLowDateTime;
