@@ -49,7 +49,7 @@ set(DEEP_XML_SOURCES "attribute.cpp"
                      # detail/libxml2
                      "detail/libxml2/launcher_support.cpp")
 
-sgbsys_library_add("xml" SHARED TARGET_VAR _target HEADERS ${DEEP_XML_HEADERS} SOURCES ${DEEP_XML_SOURCES})
+sgbsys_library_add("xml" ${LIB_TYPE} TARGET_VAR _target HEADERS ${DEEP_XML_HEADERS} SOURCES ${DEEP_XML_SOURCES})
 
 target_link_libraries("${_target}" PUBLIC deep::core)
 target_link_libraries("${_target}" PRIVATE deep::launcher::libxml2)

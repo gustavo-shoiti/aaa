@@ -16,7 +16,7 @@ set(DEEP_LAUNCHER_LIBXML2_HEADERS "config.h"
 set(DEEP_LAUNCHER_LIBXML2_SOURCES "functions.cpp"
                                   "library_specification.cpp")
 
-sgbsys_library_add("libxml2" SHARED TARGET_VAR _target HEADERS ${DEEP_LAUNCHER_LIBXML2_HEADERS} SOURCES ${DEEP_LAUNCHER_LIBXML2_SOURCES})
+sgbsys_library_add("libxml2" ${LIB_TYPE} TARGET_VAR _target HEADERS ${DEEP_LAUNCHER_LIBXML2_HEADERS} SOURCES ${DEEP_LAUNCHER_LIBXML2_SOURCES})
 
 if(WIN32)
     if(BUILD_STATIC_LIBS)

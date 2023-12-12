@@ -33,7 +33,7 @@ set(DEEP_POSIX_SOURCES "access.cpp"
                        "stat.cpp"
                        "user.cpp")
 
-sgbsys_library_add("posix" SHARED TARGET_VAR _target HEADERS ${DEEP_POSIX_HEADERS}
+sgbsys_library_add("posix" ${LIB_TYPE} TARGET_VAR _target HEADERS ${DEEP_POSIX_HEADERS}
                                                      PRIVATE_HEADERS ${DEEP_POSIX_PRIVATE_HEADERS}
                                                      SOURCES ${DEEP_POSIX_SOURCES})
 

@@ -29,7 +29,7 @@ set(DEEP_CRYPTOGRAPHY_XML_SOURCES "key_info.cpp"
                                   "method/signature.cpp"
                                   "method/transform.cpp")
 
-sgbsys_library_add("xml" SHARED TARGET_VAR _target HEADERS ${DEEP_CRYPTOGRAPHY_XML_HEADERS} SOURCES ${DEEP_CRYPTOGRAPHY_XML_SOURCES})
+sgbsys_library_add("xml" ${LIB_TYPE} TARGET_VAR _target HEADERS ${DEEP_CRYPTOGRAPHY_XML_HEADERS} SOURCES ${DEEP_CRYPTOGRAPHY_XML_SOURCES})
 
 target_link_libraries("${_target}" PUBLIC deep::core deep::xml deep::cryptography)
 # GCC com problemas de validação desde a versão 12.4

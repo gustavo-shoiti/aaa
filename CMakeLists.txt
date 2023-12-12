@@ -2,6 +2,12 @@ cmake_minimum_required(VERSION 3.17)
 
 project("deep-base")
 
+if(BUILD_STATIC_LIBS)
+    set(LIB_TYPE STATIC)
+else()
+    set(LIB_TYPE SHARED)
+endif()
+
 if(WIN32)
   if("${CMAKE_SIZEOF_VOID_P}" STREQUAL "8")
     get_filename_component(SGPKG_CMAKE_SCRIPTS_PATH "[HKEY_LOCAL_MACHINE\\SOFTWARE\\SG Sistemas\\cmake-scripts;sgpkg-cmake-scripts-amd64]" ABSOLUTE CACHE)
