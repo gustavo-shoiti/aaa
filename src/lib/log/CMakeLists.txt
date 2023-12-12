@@ -29,7 +29,7 @@ set(DEEP_JSON_SOURCES "category.cpp"
                       "detail/journal.cpp"
                       "detail/syslog.cpp")
 
-sgbsys_library_add("log" SHARED TARGET_VAR _target HEADERS ${DEEP_JSON_HEADERS} SOURCES ${DEEP_JSON_SOURCES})
+sgbsys_library_add("log" ${LIB_TYPE} TARGET_VAR _target HEADERS ${DEEP_JSON_HEADERS} SOURCES ${DEEP_JSON_SOURCES})
 
 target_link_libraries("${_target}" PUBLIC deep::core)
 target_link_libraries("${_target}" PRIVATE PkgConfig::systemd)
