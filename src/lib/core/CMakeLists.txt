@@ -83,4 +83,4 @@ set(DEEP_CORE_SOURCES "binary_encoding.cpp"
                       "result/category.cpp"
                       "result/stack.cpp")
 
-sgbsys_library_add("core" SHARED HEADERS ${DEEP_CORE_HEADERS} SOURCES ${DEEP_CORE_SOURCES})
+sgbsys_library_add("core" ${LIB_TYPE} HEADERS ${DEEP_CORE_HEADERS} SOURCES ${DEEP_CORE_SOURCES})

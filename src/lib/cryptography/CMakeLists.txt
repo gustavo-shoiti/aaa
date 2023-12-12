@@ -45,7 +45,7 @@ set(DEEP_CRYPTOGRAPHY_SOURCES "cipher.cpp"
                               "detail/openssl/launcher_support.cpp"
                               "detail/openssl/x509.cpp")
 
-sgbsys_library_add("cryptography" SHARED TARGET_VAR _target HEADERS ${DEEP_CRYPTOGRAPHY_HEADERS}
+sgbsys_library_add("cryptography" ${LIB_TYPE} TARGET_VAR _target HEADERS ${DEEP_CRYPTOGRAPHY_HEADERS}
                                                             PRIVATE_HEADERS ${DEEP_CRYPTOGRAPHY_PRIVATE_HEADERS}
                                                             SOURCES ${DEEP_CRYPTOGRAPHY_SOURCES})
 

@@ -18,7 +18,7 @@ set(DEEP_ARCHIVE_SOURCES "entry.cpp"
                          "io_device.cpp"
                          "writer.cpp")
 
-sgbsys_library_add("archive" SHARED TARGET_VAR _target HEADERS ${DEEP_ARCHIVE_HEADERS} SOURCES ${DEEP_ARCHIVE_SOURCES})
+sgbsys_library_add("archive" ${LIB_TYPE} TARGET_VAR _target HEADERS ${DEEP_ARCHIVE_HEADERS} SOURCES ${DEEP_ARCHIVE_SOURCES})
 
 target_include_directories("${_target}" PRIVATE ${LibArchive_INCLUDE_DIRS})
 target_link_libraries("${_target}" PUBLIC deep::core
