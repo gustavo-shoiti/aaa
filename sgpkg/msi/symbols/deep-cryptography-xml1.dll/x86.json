@@ -1,0 +1,727 @@
+{
+    "assembly": {
+        "name": "br.com.sgsistemas.3rd.deep-cryptography-xml"
+    },
+    "symbols": [
+        {
+            "name": "??0canonicalization@method@xml@v1@cryptography@deep@@AAE@XZ",
+            "ordinal": 1,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0canonicalization@method@xml@v1@cryptography@deep@@QAE@$$QAV012345@@Z",
+            "ordinal": 2,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0canonicalization@method@xml@v1@cryptography@deep@@QAE@ABV012345@@Z",
+            "ordinal": 3,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0canonicalization@method@xml@v1@cryptography@deep@@QAE@ABVversion_1_0@canonicalization_parameters@325@@Z",
+            "ordinal": 4,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0canonicalization@method@xml@v1@cryptography@deep@@QAE@ABVversion_1_0_exclusive@canonicalization_parameters@325@@Z",
+            "ordinal": 5,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0canonicalization@method@xml@v1@cryptography@deep@@QAE@ABVversion_1_1@canonicalization_parameters@325@@Z",
+            "ordinal": 6,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0digest@method@xml@v1@cryptography@deep@@AAE@XZ",
+            "ordinal": 7,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0digest@method@xml@v1@cryptography@deep@@QAE@$$QAV012345@@Z",
+            "ordinal": 8,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0digest@method@xml@v1@cryptography@deep@@QAE@ABV012345@@Z",
+            "ordinal": 9,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0key_info@xml@v1@cryptography@deep@@QAE@$$QAV01234@@Z",
+            "ordinal": 10,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0key_info@xml@v1@cryptography@deep@@QAE@ABV01234@@Z",
+            "ordinal": 11,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0key_info@xml@v1@cryptography@deep@@QAE@XZ",
+            "ordinal": 12,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0method_result_category@xml@v1@cryptography@deep@@QAE@ABV01234@@Z",
+            "ordinal": 13,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0method_result_category@xml@v1@cryptography@deep@@QAE@XZ",
+            "ordinal": 14,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0object@xml@v1@cryptography@deep@@QAE@$$QAV01234@@Z",
+            "ordinal": 15,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0object@xml@v1@cryptography@deep@@QAE@ABV01234@@Z",
+            "ordinal": 16,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0object@xml@v1@cryptography@deep@@QAE@XZ",
+            "ordinal": 17,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0reference@xml@v1@cryptography@deep@@QAE@$$QAV01234@@Z",
+            "ordinal": 18,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0reference@xml@v1@cryptography@deep@@QAE@ABV01234@@Z",
+            "ordinal": 19,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0reference@xml@v1@cryptography@deep@@QAE@ABVdigest@method@1234@@Z",
+            "ordinal": 20,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0signature@method@xml@v1@cryptography@deep@@AAE@XZ",
+            "ordinal": 21,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0signature@method@xml@v1@cryptography@deep@@QAE@$$QAV012345@@Z",
+            "ordinal": 22,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0signature@method@xml@v1@cryptography@deep@@QAE@ABV012345@@Z",
+            "ordinal": 23,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0signature_template@xml@v1@cryptography@deep@@QAE@$$QAV01234@@Z",
+            "ordinal": 24,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0signature_template@xml@v1@cryptography@deep@@QAE@ABV01234@@Z",
+            "ordinal": 25,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0signature_template@xml@v1@cryptography@deep@@QAE@ABVsigned_info@1234@ABV?$optional@Vkey_info@xml@v1@cryptography@deep@@@2core@4@ABV?$vector@Vobject@xml@v1@cryptography@deep@@V?$allocator@Vobject@xml@v1@cryptography@deep@@@std@@@std@@@Z",
+            "ordinal": 26,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0signed_info@xml@v1@cryptography@deep@@QAE@$$QAV01234@@Z",
+            "ordinal": 27,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0signed_info@xml@v1@cryptography@deep@@QAE@ABV01234@@Z",
+            "ordinal": 28,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0signed_info@xml@v1@cryptography@deep@@QAE@ABVcanonicalization@method@1234@ABVsignature@61234@@Z",
+            "ordinal": 29,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0signer@xml@v1@cryptography@deep@@QAE@$$QAV01234@@Z",
+            "ordinal": 30,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0signer@xml@v1@cryptography@deep@@QAE@ABV01234@@Z",
+            "ordinal": 31,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0signer@xml@v1@cryptography@deep@@QAE@ABVx509_certificate@234@ABVevp_private_key@234@@Z",
+            "ordinal": 32,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0signer_result_category@xml@v1@cryptography@deep@@QAE@ABV01234@@Z",
+            "ordinal": 33,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0signer_result_category@xml@v1@cryptography@deep@@QAE@XZ",
+            "ordinal": 34,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0transform@method@xml@v1@cryptography@deep@@AAE@XZ",
+            "ordinal": 35,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0transform@method@xml@v1@cryptography@deep@@QAE@$$QAV012345@@Z",
+            "ordinal": 36,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0transform@method@xml@v1@cryptography@deep@@QAE@ABV012345@@Z",
+            "ordinal": 37,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1canonicalization@method@xml@v1@cryptography@deep@@QAE@XZ",
+            "ordinal": 38,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1digest@method@xml@v1@cryptography@deep@@QAE@XZ",
+            "ordinal": 39,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1key_info@xml@v1@cryptography@deep@@QAE@XZ",
+            "ordinal": 40,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1method_result_category@xml@v1@cryptography@deep@@UAE@XZ",
+            "ordinal": 41,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1object@xml@v1@cryptography@deep@@QAE@XZ",
+            "ordinal": 42,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1reference@xml@v1@cryptography@deep@@QAE@XZ",
+            "ordinal": 43,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1signature@method@xml@v1@cryptography@deep@@QAE@XZ",
+            "ordinal": 44,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1signature_template@xml@v1@cryptography@deep@@QAE@XZ",
+            "ordinal": 45,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1signed_info@xml@v1@cryptography@deep@@QAE@XZ",
+            "ordinal": 46,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1signer@xml@v1@cryptography@deep@@QAE@XZ",
+            "ordinal": 47,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1signer_result_category@xml@v1@cryptography@deep@@UAE@XZ",
+            "ordinal": 48,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1transform@method@xml@v1@cryptography@deep@@QAE@XZ",
+            "ordinal": 49,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4canonicalization@method@xml@v1@cryptography@deep@@QAEAAV012345@$$QAV012345@@Z",
+            "ordinal": 50,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4canonicalization@method@xml@v1@cryptography@deep@@QAEAAV012345@ABV012345@@Z",
+            "ordinal": 51,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4digest@method@xml@v1@cryptography@deep@@QAEAAV012345@$$QAV012345@@Z",
+            "ordinal": 52,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4digest@method@xml@v1@cryptography@deep@@QAEAAV012345@ABV012345@@Z",
+            "ordinal": 53,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4key_info@xml@v1@cryptography@deep@@QAEAAV01234@$$QAV01234@@Z",
+            "ordinal": 54,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4key_info@xml@v1@cryptography@deep@@QAEAAV01234@ABV01234@@Z",
+            "ordinal": 55,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4method_result_category@xml@v1@cryptography@deep@@QAEAAV01234@ABV01234@@Z",
+            "ordinal": 56,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4object@xml@v1@cryptography@deep@@QAEAAV01234@$$QAV01234@@Z",
+            "ordinal": 57,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4object@xml@v1@cryptography@deep@@QAEAAV01234@ABV01234@@Z",
+            "ordinal": 58,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4reference@xml@v1@cryptography@deep@@QAEAAV01234@$$QAV01234@@Z",
+            "ordinal": 59,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4reference@xml@v1@cryptography@deep@@QAEAAV01234@ABV01234@@Z",
+            "ordinal": 60,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4signature@method@xml@v1@cryptography@deep@@QAEAAV012345@$$QAV012345@@Z",
+            "ordinal": 61,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4signature@method@xml@v1@cryptography@deep@@QAEAAV012345@ABV012345@@Z",
+            "ordinal": 62,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4signature_template@xml@v1@cryptography@deep@@QAEAAV01234@$$QAV01234@@Z",
+            "ordinal": 63,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4signature_template@xml@v1@cryptography@deep@@QAEAAV01234@ABV01234@@Z",
+            "ordinal": 64,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4signed_info@xml@v1@cryptography@deep@@QAEAAV01234@$$QAV01234@@Z",
+            "ordinal": 65,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4signed_info@xml@v1@cryptography@deep@@QAEAAV01234@ABV01234@@Z",
+            "ordinal": 66,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4signer@xml@v1@cryptography@deep@@QAEAAV01234@$$QAV01234@@Z",
+            "ordinal": 67,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4signer@xml@v1@cryptography@deep@@QAEAAV01234@ABV01234@@Z",
+            "ordinal": 68,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4signer_result_category@xml@v1@cryptography@deep@@QAEAAV01234@ABV01234@@Z",
+            "ordinal": 69,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4transform@method@xml@v1@cryptography@deep@@QAEAAV012345@$$QAV012345@@Z",
+            "ordinal": 70,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4transform@method@xml@v1@cryptography@deep@@QAEAAV012345@ABV012345@@Z",
+            "ordinal": 71,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??_7method_result_category@xml@v1@cryptography@deep@@6B@",
+            "ordinal": 72,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??_7signer_result_category@xml@v1@cryptography@deep@@6B@",
+            "ordinal": 73,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?add_X509@key_info@xml@v1@cryptography@deep@@QAEXXZ",
+            "ordinal": 74,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?add_reference@signed_info@xml@v1@cryptography@deep@@QAEXABVreference@2345@@Z",
+            "ordinal": 75,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?add_transform@reference@xml@v1@cryptography@deep@@QAEXABVtransform@method@2345@@Z",
+            "ordinal": 76,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?create@method_result_category@xml@v1@cryptography@deep@@QBEXAAVitem@stack@result@3core@5@V?$code@Vmethod_result_category@xml@v1@cryptography@deep@@$00@8395@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 77,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?create@method_result_category@xml@v1@cryptography@deep@@QBEXAAVitem@stack@result@3core@5@V?$code@Vmethod_result_category@xml@v1@cryptography@deep@@$01@8395@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2@Z",
+            "ordinal": 78,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?create@method_result_category@xml@v1@cryptography@deep@@QBEXAAVitem@stack@result@3core@5@V?$code@Vmethod_result_category@xml@v1@cryptography@deep@@$02@8395@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 79,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?create@signer_result_category@xml@v1@cryptography@deep@@QBEXAAVitem@stack@result@3core@5@V?$code@Vsigner_result_category@xml@v1@cryptography@deep@@$00@8395@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 80,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?create@signer_result_category@xml@v1@cryptography@deep@@QBEXAAVitem@stack@result@3core@5@V?$code@Vsigner_result_category@xml@v1@cryptography@deep@@$01@8395@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVelement@325@@Z",
+            "ordinal": 81,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?create@signer_result_category@xml@v1@cryptography@deep@@QBEXAAVitem@stack@result@3core@5@V?$code@Vsigner_result_category@xml@v1@cryptography@deep@@$02@8395@ABVattribute@325@@Z",
+            "ordinal": 82,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?create@signer_result_category@xml@v1@cryptography@deep@@QBEXAAVitem@stack@result@3core@5@V?$code@Vsigner_result_category@xml@v1@cryptography@deep@@$03@8395@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 83,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?create@signer_result_category@xml@v1@cryptography@deep@@QBEXAAVitem@stack@result@3core@5@V?$code@Vsigner_result_category@xml@v1@cryptography@deep@@$04@8395@@Z",
+            "ordinal": 84,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?create@signer_result_category@xml@v1@cryptography@deep@@QBEXAAVitem@stack@result@3core@5@V?$code@Vsigner_result_category@xml@v1@cryptography@deep@@$05@8395@@Z",
+            "ordinal": 85,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?execute@canonicalization@method@xml@v1@cryptography@deep@@QBE?AVbyte_array@4core@6@ABV7486@AAVstack@result@486@@Z",
+            "ordinal": 86,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?execute@digest@method@xml@v1@cryptography@deep@@QBE?AVbyte_array@4core@6@ABV7486@AAVstack@result@486@@Z",
+            "ordinal": 87,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?execute@signature@method@xml@v1@cryptography@deep@@QBE?AVbyte_array@4core@6@ABVevp_private_key@456@ABV7486@AAVstack@result@486@@Z",
+            "ordinal": 88,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?execute@signer@xml@v1@cryptography@deep@@QAEXAAVdocument@325@AAVstack@result@3core@5@@Z",
+            "ordinal": 89,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?execute@signer@xml@v1@cryptography@deep@@QAEXAAVelement@325@AAVstack@result@3core@5@@Z",
+            "ordinal": 90,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?execute@transform@method@xml@v1@cryptography@deep@@QBE?AVbyte_array@4core@6@ABV7486@AAVstack@result@486@@Z",
+            "ordinal": 91,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_base64@transform@method@xml@v1@cryptography@deep@@SA?AV123456@XZ",
+            "ordinal": 92,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_canonicalization_method@transform@method@xml@v1@cryptography@deep@@SA?AV123456@ABVcanonicalization@23456@@Z",
+            "ordinal": 93,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_enveloped_signature@transform@method@xml@v1@cryptography@deep@@SA?AV123456@XZ",
+            "ordinal": 94,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_identifier@canonicalization@method@xml@v1@cryptography@deep@@SA?AV123456@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVstack@result@4core@6@@Z",
+            "ordinal": 95,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_identifier@digest@method@xml@v1@cryptography@deep@@SA?AV123456@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVstack@result@4core@6@@Z",
+            "ordinal": 96,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_identifier@signature@method@xml@v1@cryptography@deep@@SA?AV123456@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVstack@result@4core@6@@Z",
+            "ordinal": 97,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_identifier@transform@method@xml@v1@cryptography@deep@@SA?AV123456@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVstack@result@4core@6@@Z",
+            "ordinal": 98,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_rsa@signature@method@xml@v1@cryptography@deep@@SA?AV123456@W4algorithm@cryptographic_hash@456@@Z",
+            "ordinal": 99,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_sha1@digest@method@xml@v1@cryptography@deep@@SA?AV123456@XZ",
+            "ordinal": 100,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_sha224@digest@method@xml@v1@cryptography@deep@@SA?AV123456@XZ",
+            "ordinal": 101,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_sha256@digest@method@xml@v1@cryptography@deep@@SA?AV123456@XZ",
+            "ordinal": 102,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_sha384@digest@method@xml@v1@cryptography@deep@@SA?AV123456@XZ",
+            "ordinal": 103,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_sha512@digest@method@xml@v1@cryptography@deep@@SA?AV123456@XZ",
+            "ordinal": 104,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_canonicalization_method@signed_info@xml@v1@cryptography@deep@@QBE?AVcanonicalization@method@2345@XZ",
+            "ordinal": 105,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_digest_method@reference@xml@v1@cryptography@deep@@QBE?AVdigest@method@2345@XZ",
+            "ordinal": 106,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_element_template@key_info@xml@v1@cryptography@deep@@QBE?AVelement@325@AAVstack@result@3core@5@@Z",
+            "ordinal": 107,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_element_template@object@xml@v1@cryptography@deep@@QBE?AVelement@325@AAVstack@result@3core@5@@Z",
+            "ordinal": 108,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_element_template@reference@xml@v1@cryptography@deep@@QBE?AVelement@325@AAVstack@result@3core@5@@Z",
+            "ordinal": 109,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_element_template@signature_template@xml@v1@cryptography@deep@@QBE?AVelement@325@AAVstack@result@3core@5@@Z",
+            "ordinal": 110,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_element_template@signed_info@xml@v1@cryptography@deep@@QBE?AVelement@325@AAVstack@result@3core@5@@Z",
+            "ordinal": 111,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_encoding@object@xml@v1@cryptography@deep@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+            "ordinal": 112,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_id@object@xml@v1@cryptography@deep@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+            "ordinal": 113,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_id@reference@xml@v1@cryptography@deep@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+            "ordinal": 114,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_identifier@canonicalization@method@xml@v1@cryptography@deep@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+            "ordinal": 115,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_identifier@digest@method@xml@v1@cryptography@deep@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+            "ordinal": 116,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_identifier@signature@method@xml@v1@cryptography@deep@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+            "ordinal": 117,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_identifier@transform@method@xml@v1@cryptography@deep@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+            "ordinal": 118,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_key_info@signature_template@xml@v1@cryptography@deep@@QBE?AV?$optional@Vkey_info@xml@v1@cryptography@deep@@@3core@5@XZ",
+            "ordinal": 119,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_message@method_result_category@xml@v1@cryptography@deep@@UBEPBDH@Z",
+            "ordinal": 120,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_message@signer_result_category@xml@v1@cryptography@deep@@UBEPBDH@Z",
+            "ordinal": 121,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_mime_type@object@xml@v1@cryptography@deep@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+            "ordinal": 122,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_name@method_result_category@xml@v1@cryptography@deep@@UBEPBDXZ",
+            "ordinal": 123,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_name@signer_result_category@xml@v1@cryptography@deep@@UBEPBDXZ",
+            "ordinal": 124,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_signature@signed_info@xml@v1@cryptography@deep@@QBE?AVsignature@method@2345@XZ",
+            "ordinal": 125,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_signed_info@signature_template@xml@v1@cryptography@deep@@QBE?AVsigned_info@2345@XZ",
+            "ordinal": 126,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_transforms@reference@xml@v1@cryptography@deep@@QBE?AV?$vector@Vtransform@method@xml@v1@cryptography@deep@@V?$allocator@Vtransform@method@xml@v1@cryptography@deep@@@std@@@std@@XZ",
+            "ordinal": 127,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_type@reference@xml@v1@cryptography@deep@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+            "ordinal": 128,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_uri@reference@xml@v1@cryptography@deep@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+            "ordinal": 129,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?instance@method_result_category@xml@v1@cryptography@deep@@SAABV12345@XZ",
+            "ordinal": 130,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?instance@signer_result_category@xml@v1@cryptography@deep@@SAABV12345@XZ",
+            "ordinal": 131,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?set_canonicalization_method@signed_info@xml@v1@cryptography@deep@@QAEXABVcanonicalization@method@2345@@Z",
+            "ordinal": 132,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?set_certificate@signer@xml@v1@cryptography@deep@@QAEXABVx509_certificate@345@@Z",
+            "ordinal": 133,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?set_digest_method@reference@xml@v1@cryptography@deep@@QAEXABVdigest@method@2345@@Z",
+            "ordinal": 134,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?set_encoding@object@xml@v1@cryptography@deep@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 135,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?set_id@object@xml@v1@cryptography@deep@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 136,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?set_id@reference@xml@v1@cryptography@deep@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 137,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?set_key@signer@xml@v1@cryptography@deep@@QAEXABVevp_private_key@345@@Z",
+            "ordinal": 138,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?set_key_info@signature_template@xml@v1@cryptography@deep@@QAEXABV?$optional@Vkey_info@xml@v1@cryptography@deep@@@3core@5@@Z",
+            "ordinal": 139,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?set_mime_type@object@xml@v1@cryptography@deep@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 140,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?set_signature_method@signed_info@xml@v1@cryptography@deep@@QAEXABVsignature@method@2345@@Z",
+            "ordinal": 141,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?set_signed_info@signature_template@xml@v1@cryptography@deep@@QAEXABVsigned_info@2345@@Z",
+            "ordinal": 142,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?set_type@reference@xml@v1@cryptography@deep@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 143,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?set_uri@reference@xml@v1@cryptography@deep@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 144,
+            "assembly_version": "0.1.0.0"
+        }
+    ]
+}
