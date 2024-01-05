@@ -1,0 +1,44 @@
+{
+    "project_name": "deep-base",
+    "packages": [
+        "deep-base-runtime",
+        "deep-base-devel"
+    ],
+    "build_dependencies": [
+        {
+            "project_name": "cmake-scripts",
+            "package_name": "cmake-scripts-devel",
+            "branch": "atualizar_tarball_com_modulo_openssl"
+        },
+    	{
+    		"project_name": "libiconv",
+    		"package_name": "libiconv-devel",
+    		"branch": "inicio_implementacao"
+    	},
+    	{
+    		"project_name": "liblzma",
+    		"package_name": "liblzma-devel",
+    		"branch": "gerar_pacotes"
+    	},
+    	{
+    		"project_name": "zlib",
+    		"package_name": "zlib-devel",
+    		"branch": "gerar_pacotes"
+    	},
+        {
+            "project_name": "libxml2",
+            "package_name": "libxml2-devel",
+            "branch": "gerar_pacotes"
+        },
+        {
+            "project_name": "openssl",
+            "package_name": "openssl-devel",
+            "branch": "geracao_pacotes"
+        },
+        {
+            "project_name": "curl",
+            "package_name": "curl-devel",
+            "branch": "gerar_pacotes"
+        }
+    ]
+}
