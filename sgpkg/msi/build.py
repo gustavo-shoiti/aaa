@@ -127,6 +127,14 @@ def _merge_directories(output: pathlib.Path, dir1: pathlib.Path, dir2: pathlib.P
 def _msi_build(source_directory: pathlib.Path, install_directory: pathlib.Path, architecture: str,
                      disable_tests: bool, build_jobs: Optional[int]) -> bool:
 
+    # TODO: Está fixo enquanto não temos um "gerenciador de pacotes instalados"
+    if architecture == 'amd64':
+        openssl_path = pathlib.Path('C:\\Program Files\\SG Sistemas\\openssl')
+    elif architecture == 'x86':
+        openssl_path = pathlib.Path('C:\\Program Files (x86)\\SG Sistemas\\openssl')
+    else:
+        raise RuntimeError('Unknown architecture: ' + architecture)
+
     with tempfile.TemporaryDirectory() as tmp_dir:
         debug_build_directory = pathlib.Path(tmp_dir).joinpath('build-debug')
         release_build_directory = pathlib.Path(tmp_dir).joinpath('build-release')
@@ -159,20 +167,19 @@ def _msi_build(source_directory: pathlib.Path, install_directory: pathlib.Path, 
                                                    ('Debug', debug_build_directory, debug_install_directory)]:
             build_dir.mkdir()
             install_dir.mkdir()
-            try:
-                subprocess.run(args=['cmake',
-                                    '-G', 'NMake Makefiles',
-                                    '-DCMAKE_BUILD_TYPE=' + build_type,
-                                    '-DCMAKE_INSTALL_PREFIX:PATH=.',
-                                    '-DCMAKE_VERBOSE_MAKEFILE=ON',
-                                    str(source_directory)],
-                            check=True,
-                            cwd=str(build_dir),
-                            env=cmake_environment,
-                            stdout=sys.stdout,
-                            stderr=sys.stderr)
-            except:
-                print("sleep 1")
+            subprocess.run(args=['cmake',
+                                '-G', 'NMake Makefiles',
+                                '-DCMAKE_BUILD_TYPE=' + build_type,
+                                '-DCMAKE_INSTALL_PREFIX:PATH=.',
+                                '-DCMAKE_VERBOSE_MAKEFILE=ON',
+                                '-DOPENSSL_ROOT_DIR=' + str(openssl_path),
+                                str(source_directory)],
+                        check=True,
+                        cwd=str(build_dir),
+                        env=cmake_environment,
+                        stdout=sys.stdout,
+                        stderr=sys.stderr)
+            print("subprocess run 1")
 
             subprocess.run(args=['nmake'] + nmake_additional_arguments,
                            check=True,
@@ -189,6 +196,14 @@ def _msi_build(source_directory: pathlib.Path, install_directory: pathlib.Path, 
                            stdout=sys.stdout,
                            stderr=sys.stderr)
             print("subprocess run 3")
+
+        _merge_directories(install_directory, release_install_directory, debug_install_directory,
+                           exclude=set(),
+                           allow_non_existing={'bin/*', 'lib/*', 'cmake/deep-core-targets-*.cmake',
+                                               'cmake/deep-cryptography-targets-*.cmake', 'cmake/deep-cryptography-xml-targets-*.cmake',
+                                               'cmake/deep-launcher-targets-*.cmake', 'cmake/deep-launcher-curl-targets-*.cmake',
+                                               'cmake/deep-launcher-libxml2-targets-*.cmake', 'cmake/deep-launcher-openssl-targets-*.cmake',
+                                               'cmake/deep-xml-targets-*.cmake'})
 
         print('Done.', flush=True)
 
