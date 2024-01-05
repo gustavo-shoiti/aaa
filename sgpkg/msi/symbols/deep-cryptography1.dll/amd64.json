@@ -1,0 +1,322 @@
+{
+    "assembly": {
+        "name": "br.com.sgsistemas.3rd.deep-cryptography"
+    },
+    "symbols": [
+        {
+            "name": "??0certificate_result_category@v1@cryptography@deep@@QEAA@AEBV0123@@Z",
+            "ordinal": 1,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0certificate_result_category@v1@cryptography@deep@@QEAA@XZ",
+            "ordinal": 2,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0cryptographic_hash@v1@cryptography@deep@@AEAA@XZ",
+            "ordinal": 3,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0cryptographic_hash@v1@cryptography@deep@@QEAA@$$QEAV0123@@Z",
+            "ordinal": 4,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0cryptographic_hash@v1@cryptography@deep@@QEAA@AEBV0123@@Z",
+            "ordinal": 5,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0cryptographic_system@v1@cryptography@deep@@AEAA@XZ",
+            "ordinal": 6,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0cryptographic_system@v1@cryptography@deep@@QEAA@$$QEAV0123@@Z",
+            "ordinal": 7,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0cryptographic_system@v1@cryptography@deep@@QEAA@AEBV0123@@Z",
+            "ordinal": 8,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0evp_private_key@v1@cryptography@deep@@AEAA@XZ",
+            "ordinal": 9,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0evp_private_key@v1@cryptography@deep@@QEAA@$$QEAV0123@@Z",
+            "ordinal": 10,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0evp_private_key@v1@cryptography@deep@@QEAA@AEBV0123@@Z",
+            "ordinal": 11,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0pkcs12@v1@cryptography@deep@@AEAA@XZ",
+            "ordinal": 12,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0pkcs12@v1@cryptography@deep@@QEAA@$$QEAV0123@@Z",
+            "ordinal": 13,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0pkcs12@v1@cryptography@deep@@QEAA@AEBV0123@@Z",
+            "ordinal": 14,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0x509_certificate@v1@cryptography@deep@@AEAA@XZ",
+            "ordinal": 15,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0x509_certificate@v1@cryptography@deep@@QEAA@AEBV0123@@Z",
+            "ordinal": 16,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1certificate_result_category@v1@cryptography@deep@@UEAA@XZ",
+            "ordinal": 17,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1cryptographic_hash@v1@cryptography@deep@@QEAA@XZ",
+            "ordinal": 18,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1cryptographic_system@v1@cryptography@deep@@QEAA@XZ",
+            "ordinal": 19,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1evp_private_key@v1@cryptography@deep@@QEAA@XZ",
+            "ordinal": 20,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1pkcs12@v1@cryptography@deep@@QEAA@XZ",
+            "ordinal": 21,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1x509_certificate@v1@cryptography@deep@@QEAA@XZ",
+            "ordinal": 22,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4certificate_result_category@v1@cryptography@deep@@QEAAAEAV0123@AEBV0123@@Z",
+            "ordinal": 23,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4cryptographic_hash@v1@cryptography@deep@@QEAAAEAV0123@$$QEAV0123@@Z",
+            "ordinal": 24,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4cryptographic_hash@v1@cryptography@deep@@QEAAAEAV0123@AEBV0123@@Z",
+            "ordinal": 25,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4cryptographic_system@v1@cryptography@deep@@QEAAAEAV0123@$$QEAV0123@@Z",
+            "ordinal": 26,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4cryptographic_system@v1@cryptography@deep@@QEAAAEAV0123@AEBV0123@@Z",
+            "ordinal": 27,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4evp_private_key@v1@cryptography@deep@@QEAAAEAV0123@$$QEAV0123@@Z",
+            "ordinal": 28,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4evp_private_key@v1@cryptography@deep@@QEAAAEAV0123@AEBV0123@@Z",
+            "ordinal": 29,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4pkcs12@v1@cryptography@deep@@QEAAAEAV0123@$$QEAV0123@@Z",
+            "ordinal": 30,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4pkcs12@v1@cryptography@deep@@QEAAAEAV0123@AEBV0123@@Z",
+            "ordinal": 31,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??4x509_certificate@v1@cryptography@deep@@QEAAAEAV0123@AEBV0123@@Z",
+            "ordinal": 32,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??_7certificate_result_category@v1@cryptography@deep@@6B@",
+            "ordinal": 33,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?create@certificate_result_category@v1@cryptography@deep@@QEBAXAEAVitem@stack@result@2core@4@V?$code@Vcertificate_result_category@v1@cryptography@deep@@$00@7284@@Z",
+            "ordinal": 34,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?create@certificate_result_category@v1@cryptography@deep@@QEBAXAEAVitem@stack@result@2core@4@V?$code@Vcertificate_result_category@v1@cryptography@deep@@$01@7284@@Z",
+            "ordinal": 35,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?create@certificate_result_category@v1@cryptography@deep@@QEBAXAEAVitem@stack@result@2core@4@V?$code@Vcertificate_result_category@v1@cryptography@deep@@$02@7284@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 36,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?finish@cryptographic_hash@v1@cryptography@deep@@QEBA?AVbyte_array@2core@4@AEAVstack@result@264@@Z",
+            "ordinal": 37,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?finish@cryptographic_system@v1@cryptography@deep@@QEBA?AVbyte_array@2core@4@AEAVstack@result@264@@Z",
+            "ordinal": 38,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_algorithm@cryptographic_hash@v1@cryptography@deep@@SA?AV1234@W4algorithm@1234@AEAVstack@result@2core@4@@Z",
+            "ordinal": 39,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_algorithm@cryptographic_system@v1@cryptography@deep@@SA?AV1234@W4algorithm@1234@W45cryptographic_hash@234@AEBVevp_private_key@234@AEAVstack@result@2core@4@@Z",
+            "ordinal": 40,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_byte_array@evp_private_key@v1@cryptography@deep@@SA?AV1234@W4encoding@234@AEBVbyte_array@2core@4@W4type@1234@AEAVstack@result@274@@Z",
+            "ordinal": 41,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_byte_array@pkcs12@v1@cryptography@deep@@SA?AV1234@AEBVbyte_array@2core@4@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAVstack@result@264@@Z",
+            "ordinal": 42,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?from_byte_array@x509_certificate@v1@cryptography@deep@@SA?AV1234@W4encoding@234@AEBVbyte_array@2core@4@AEAVstack@result@274@@Z",
+            "ordinal": 43,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_algorithm@cryptographic_hash@v1@cryptography@deep@@QEBA?AW4algorithm@1234@XZ",
+            "ordinal": 44,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_ca@pkcs12@v1@cryptography@deep@@QEBA?AV?$vector@Vx509_certificate@v1@cryptography@deep@@V?$allocator@Vx509_certificate@v1@cryptography@deep@@@std@@@std@@XZ",
+            "ordinal": 45,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_certificate@pkcs12@v1@cryptography@deep@@QEBA?AVx509_certificate@234@XZ",
+            "ordinal": 46,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_evp_private_key@pkcs12@v1@cryptography@deep@@QEBA?AVevp_private_key@234@XZ",
+            "ordinal": 47,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_message@certificate_result_category@v1@cryptography@deep@@UEBAPEBDH@Z",
+            "ordinal": 48,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_name@certificate_result_category@v1@cryptography@deep@@UEBAPEBDXZ",
+            "ordinal": 49,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_not_after@x509_certificate@v1@cryptography@deep@@QEBA?AVdatetime@2core@4@XZ",
+            "ordinal": 50,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_not_before@x509_certificate@v1@cryptography@deep@@QEBA?AVdatetime@2core@4@XZ",
+            "ordinal": 51,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_type@evp_private_key@v1@cryptography@deep@@QEBA?AW4type@1234@XZ",
+            "ordinal": 52,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?instance@certificate_result_category@v1@cryptography@deep@@SAAEBV1234@XZ",
+            "ordinal": 53,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?reset@cryptographic_hash@v1@cryptography@deep@@QEAAXW4algorithm@1234@AEAVstack@result@2core@4@@Z",
+            "ordinal": 54,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?reset@cryptographic_system@v1@cryptography@deep@@QEAAXW4algorithm@1234@W45cryptographic_hash@234@AEBVevp_private_key@234@AEAVstack@result@2core@4@@Z",
+            "ordinal": 55,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?to_byte_array@evp_private_key@v1@cryptography@deep@@QEBA?AVbyte_array@2core@4@W4encoding@234@AEAVstack@result@264@@Z",
+            "ordinal": 56,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?to_byte_array@x509_certificate@v1@cryptography@deep@@QEBA?AVbyte_array@2core@4@W4encoding@234@AEAVstack@result@264@@Z",
+            "ordinal": 57,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?update@cryptographic_hash@v1@cryptography@deep@@QEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 58,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?update@cryptographic_hash@v1@cryptography@deep@@QEAAXAEBVbyte_array@2core@4@@Z",
+            "ordinal": 59,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?update@cryptographic_hash@v1@cryptography@deep@@QEAAXPEBE_K@Z",
+            "ordinal": 60,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?update@cryptographic_system@v1@cryptography@deep@@QEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAVstack@result@2core@4@@Z",
+            "ordinal": 61,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?update@cryptographic_system@v1@cryptography@deep@@QEAAXAEBVbyte_array@2core@4@AEAVstack@result@264@@Z",
+            "ordinal": 62,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?update@cryptographic_system@v1@cryptography@deep@@QEAAXPEBE_KAEAVstack@result@2core@4@@Z",
+            "ordinal": 63,
+            "assembly_version": "0.1.0.0"
+        }
+    ]
+}

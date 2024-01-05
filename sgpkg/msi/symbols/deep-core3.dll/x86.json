@@ -1,0 +1,2002 @@
+{
+    "assembly": {
+        "name": "br.com.sgsistemas.3rd.deep-core"
+    },
+    "symbols": [
+        {
+            "name": "??0?$bad_expected_access@X@v3@core@deep@@IAE@$$QAV0123@@Z",
+            "ordinal": 1,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0?$bad_expected_access@X@v3@core@deep@@IAE@ABV0123@@Z",
+            "ordinal": 2,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0?$bad_expected_access@X@v3@core@deep@@IAE@XZ",
+            "ordinal": 3,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0argument@v3@core@deep@@QAE@ABU0123@@Z",
+            "ordinal": 4,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0argument@v3@core@deep@@QAE@XZ",
+            "ordinal": 5,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0argument_list@result@v3@core@deep@@QAE@$$QAV01234@@Z",
+            "ordinal": 6,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0argument_list@result@v3@core@deep@@QAE@XZ",
+            "ordinal": 7,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0binary_decoder@v3@core@deep@@QAE@ABV0123@@Z",
+            "ordinal": 8,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0binary_decoder@v3@core@deep@@QAE@W4binary_encoding@123@@Z",
+            "ordinal": 9,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0binary_encoder@v3@core@deep@@QAE@ABV0123@@Z",
+            "ordinal": 10,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0binary_encoder@v3@core@deep@@QAE@W4binary_encoding@123@@Z",
+            "ordinal": 11,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0byte_array@v3@core@deep@@QAE@$$QAV0123@@Z",
+            "ordinal": 12,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0byte_array@v3@core@deep@@QAE@ABV0123@@Z",
+            "ordinal": 13,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0byte_array@v3@core@deep@@QAE@I@Z",
+            "ordinal": 14,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0byte_array@v3@core@deep@@QAE@IE@Z",
+            "ordinal": 15,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0byte_array@v3@core@deep@@QAE@PBD@Z",
+            "ordinal": 16,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0byte_array@v3@core@deep@@QAE@V?$initializer_list@E@std@@@Z",
+            "ordinal": 17,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0byte_array@v3@core@deep@@QAE@XZ",
+            "ordinal": 18,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0category@result@v3@core@deep@@QAE@ABV01234@@Z",
+            "ordinal": 19,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0category@result@v3@core@deep@@QAE@XZ",
+            "ordinal": 20,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0const_iterator@argument_list@result@v3@core@deep@@AAE@PBVargument@2345@@Z",
+            "ordinal": 21,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0const_iterator@argument_list@result@v3@core@deep@@QAE@$$QAV012345@@Z",
+            "ordinal": 22,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0const_iterator@argument_list@result@v3@core@deep@@QAE@ABV012345@@Z",
+            "ordinal": 23,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0const_iterator@argument_list@result@v3@core@deep@@QAE@ABViterator@12345@@Z",
+            "ordinal": 24,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0const_iterator@argument_list@result@v3@core@deep@@QAE@XZ",
+            "ordinal": 25,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0const_iterator@stack@result@v3@core@deep@@AAE@PBVitem@12345@@Z",
+            "ordinal": 26,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0const_iterator@stack@result@v3@core@deep@@QAE@$$QAV012345@@Z",
+            "ordinal": 27,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0const_iterator@stack@result@v3@core@deep@@QAE@ABV012345@@Z",
+            "ordinal": 28,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0const_iterator@stack@result@v3@core@deep@@QAE@ABViterator@12345@@Z",
+            "ordinal": 29,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0const_iterator@stack@result@v3@core@deep@@QAE@XZ",
+            "ordinal": 30,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0converter_result_category@v3@core@deep@@QAE@ABV0123@@Z",
+            "ordinal": 31,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0converter_result_category@v3@core@deep@@QAE@XZ",
+            "ordinal": 32,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0date@v3@core@deep@@QAE@$$QAV0123@@Z",
+            "ordinal": 33,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0date@v3@core@deep@@QAE@ABV0123@@Z",
+            "ordinal": 34,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0date@v3@core@deep@@QAE@IIH@Z",
+            "ordinal": 35,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0date@v3@core@deep@@QAE@XZ",
+            "ordinal": 36,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0datetime@v3@core@deep@@QAE@$$QAV0123@@Z",
+            "ordinal": 37,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0datetime@v3@core@deep@@QAE@ABV0123@@Z",
+            "ordinal": 38,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0datetime@v3@core@deep@@QAE@ABVdate@123@ABVtime@123@H@Z",
+            "ordinal": 39,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0datetime@v3@core@deep@@QAE@XZ",
+            "ordinal": 40,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0decimal@v3@core@deep@@QAE@$$QAV0123@@Z",
+            "ordinal": 41,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0decimal@v3@core@deep@@QAE@ABV0123@@Z",
+            "ordinal": 42,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0decimal@v3@core@deep@@QAE@XZ",
+            "ordinal": 43,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0decimal@v3@core@deep@@QAE@_JF@Z",
+            "ordinal": 44,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0error@v3@core@deep@@QAE@$$QAV0123@@Z",
+            "ordinal": 45,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0error@v3@core@deep@@QAE@ABV0123@@Z",
+            "ordinal": 46,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0error@v3@core@deep@@QAE@XZ",
+            "ordinal": 47,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0error_datetime@v3@core@deep@@QAE@ABV0123@@Z",
+            "ordinal": 48,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0error_datetime@v3@core@deep@@QAE@XZ",
+            "ordinal": 49,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0integral_conversion_error@v3@core@deep@@QAE@ABV0123@@Z",
+            "ordinal": 50,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0integral_conversion_error@v3@core@deep@@QAE@XZ",
+            "ordinal": 51,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0item@stack@result@v3@core@deep@@IAE@XZ",
+            "ordinal": 52,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0iterator@argument_list@result@v3@core@deep@@AAE@PAVargument@2345@@Z",
+            "ordinal": 53,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0iterator@argument_list@result@v3@core@deep@@QAE@$$QAV012345@@Z",
+            "ordinal": 54,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0iterator@argument_list@result@v3@core@deep@@QAE@ABV012345@@Z",
+            "ordinal": 55,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0iterator@argument_list@result@v3@core@deep@@QAE@XZ",
+            "ordinal": 56,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0iterator@stack@result@v3@core@deep@@AAE@PAVitem@12345@@Z",
+            "ordinal": 57,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0iterator@stack@result@v3@core@deep@@QAE@$$QAV012345@@Z",
+            "ordinal": 58,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0iterator@stack@result@v3@core@deep@@QAE@ABV012345@@Z",
+            "ordinal": 59,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0iterator@stack@result@v3@core@deep@@QAE@XZ",
+            "ordinal": 60,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0stack@result@v3@core@deep@@QAE@$$QAV01234@@Z",
+            "ordinal": 61,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0stack@result@v3@core@deep@@QAE@ABV01234@@Z",
+            "ordinal": 62,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0stack@result@v3@core@deep@@QAE@XZ",
+            "ordinal": 63,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0stopwatch@v3@core@deep@@QAE@$$QAV0123@@Z",
+            "ordinal": 64,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0stopwatch@v3@core@deep@@QAE@ABV0123@@Z",
+            "ordinal": 65,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0stopwatch@v3@core@deep@@QAE@XZ",
+            "ordinal": 66,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0text_formatter@v3@core@deep@@QAE@$$QAV0123@@Z",
+            "ordinal": 67,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0text_formatter@v3@core@deep@@QAE@ABV0123@@Z",
+            "ordinal": 68,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0text_formatter@v3@core@deep@@QAE@XZ",
+            "ordinal": 69,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0time@v3@core@deep@@QAE@$$QAV0123@@Z",
+            "ordinal": 70,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0time@v3@core@deep@@QAE@ABV0123@@Z",
+            "ordinal": 71,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0time@v3@core@deep@@QAE@HIII@Z",
+            "ordinal": 72,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??0time@v3@core@deep@@QAE@XZ",
+            "ordinal": 73,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1?$bad_expected_access@X@v3@core@deep@@MAE@XZ",
+            "ordinal": 74,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1argument@v3@core@deep@@QAE@XZ",
+            "ordinal": 75,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1argument_list@result@v3@core@deep@@QAE@XZ",
+            "ordinal": 76,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1binary_decoder@v3@core@deep@@QAE@XZ",
+            "ordinal": 77,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1binary_encoder@v3@core@deep@@QAE@XZ",
+            "ordinal": 78,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1byte_array@v3@core@deep@@QAE@XZ",
+            "ordinal": 79,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1category@result@v3@core@deep@@UAE@XZ",
+            "ordinal": 80,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1const_iterator@argument_list@result@v3@core@deep@@QAE@XZ",
+            "ordinal": 81,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1const_iterator@stack@result@v3@core@deep@@QAE@XZ",
+            "ordinal": 82,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1converter_result_category@v3@core@deep@@UAE@XZ",
+            "ordinal": 83,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1date@v3@core@deep@@QAE@XZ",
+            "ordinal": 84,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1datetime@v3@core@deep@@QAE@XZ",
+            "ordinal": 85,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1decimal@v3@core@deep@@QAE@XZ",
+            "ordinal": 86,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1error@v3@core@deep@@QAE@XZ",
+            "ordinal": 87,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1error_datetime@v3@core@deep@@UAE@XZ",
+            "ordinal": 88,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1integral_conversion_error@v3@core@deep@@UAE@XZ",
+            "ordinal": 89,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1item@stack@result@v3@core@deep@@IAE@XZ",
+            "ordinal": 90,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1iterator@argument_list@result@v3@core@deep@@QAE@XZ",
+            "ordinal": 91,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1iterator@stack@result@v3@core@deep@@QAE@XZ",
+            "ordinal": 92,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1stack@result@v3@core@deep@@QAE@XZ",
+            "ordinal": 93,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1stopwatch@v3@core@deep@@QAE@XZ",
+            "ordinal": 94,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1text_formatter@v3@core@deep@@QAE@XZ",
+            "ordinal": 95,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??1time@v3@core@deep@@QAE@XZ",
+            "ordinal": 96,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4?$bad_expected_access@X@v3@core@deep@@IAEAAV0123@$$QAV0123@@Z",
+            "ordinal": 97,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4?$bad_expected_access@X@v3@core@deep@@IAEAAV0123@ABV0123@@Z",
+            "ordinal": 98,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4?$chars_converter@Vdate@v3@core@deep@@@v3@core@deep@@QAEAAU0123@$$QAU0123@@Z",
+            "ordinal": 99,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4?$chars_converter@Vdate@v3@core@deep@@@v3@core@deep@@QAEAAU0123@ABU0123@@Z",
+            "ordinal": 100,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4?$chars_converter@Vdatetime@v3@core@deep@@@v3@core@deep@@QAEAAU0123@$$QAU0123@@Z",
+            "ordinal": 101,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4?$chars_converter@Vdatetime@v3@core@deep@@@v3@core@deep@@QAEAAU0123@ABU0123@@Z",
+            "ordinal": 102,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4?$chars_converter@Vtime@v3@core@deep@@@v3@core@deep@@QAEAAU0123@$$QAU0123@@Z",
+            "ordinal": 103,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4?$chars_converter@Vtime@v3@core@deep@@@v3@core@deep@@QAEAAU0123@ABU0123@@Z",
+            "ordinal": 104,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4?$value_converter@Vdate@v3@core@deep@@@v3@core@deep@@QAEAAU0123@$$QAU0123@@Z",
+            "ordinal": 105,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4?$value_converter@Vdate@v3@core@deep@@@v3@core@deep@@QAEAAU0123@ABU0123@@Z",
+            "ordinal": 106,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4?$value_converter@Vdatetime@v3@core@deep@@@v3@core@deep@@QAEAAU0123@$$QAU0123@@Z",
+            "ordinal": 107,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4?$value_converter@Vdatetime@v3@core@deep@@@v3@core@deep@@QAEAAU0123@ABU0123@@Z",
+            "ordinal": 108,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4?$value_converter@Vtime@v3@core@deep@@@v3@core@deep@@QAEAAU0123@$$QAU0123@@Z",
+            "ordinal": 109,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4?$value_converter@Vtime@v3@core@deep@@@v3@core@deep@@QAEAAU0123@ABU0123@@Z",
+            "ordinal": 110,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4argument@v3@core@deep@@QAEAAU0123@ABU0123@@Z",
+            "ordinal": 111,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4argument_list@result@v3@core@deep@@QAEAAV01234@$$QAV01234@@Z",
+            "ordinal": 112,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4binary_decoder@v3@core@deep@@QAEAAV0123@ABV0123@@Z",
+            "ordinal": 113,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4binary_encoder@v3@core@deep@@QAEAAV0123@ABV0123@@Z",
+            "ordinal": 114,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4byte_array@v3@core@deep@@QAEAAV0123@$$QAV0123@@Z",
+            "ordinal": 115,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4byte_array@v3@core@deep@@QAEAAV0123@ABV0123@@Z",
+            "ordinal": 116,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4byte_array@v3@core@deep@@QAEAAV0123@PBD@Z",
+            "ordinal": 117,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4byte_array@v3@core@deep@@QAEAAV0123@V?$initializer_list@E@std@@@Z",
+            "ordinal": 118,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4category@result@v3@core@deep@@QAEAAV01234@ABV01234@@Z",
+            "ordinal": 119,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4const_iterator@argument_list@result@v3@core@deep@@QAEAAV012345@$$QAV012345@@Z",
+            "ordinal": 120,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4const_iterator@argument_list@result@v3@core@deep@@QAEAAV012345@ABV012345@@Z",
+            "ordinal": 121,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4const_iterator@argument_list@result@v3@core@deep@@QAEAAV012345@ABViterator@12345@@Z",
+            "ordinal": 122,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4const_iterator@stack@result@v3@core@deep@@QAEAAV012345@$$QAV012345@@Z",
+            "ordinal": 123,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4const_iterator@stack@result@v3@core@deep@@QAEAAV012345@ABV012345@@Z",
+            "ordinal": 124,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4const_iterator@stack@result@v3@core@deep@@QAEAAV012345@ABViterator@12345@@Z",
+            "ordinal": 125,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4converter_result_category@v3@core@deep@@QAEAAV0123@ABV0123@@Z",
+            "ordinal": 126,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4date@v3@core@deep@@QAEAAV0123@$$QAV0123@@Z",
+            "ordinal": 127,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4date@v3@core@deep@@QAEAAV0123@ABV0123@@Z",
+            "ordinal": 128,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4datetime@v3@core@deep@@QAEAAV0123@$$QAV0123@@Z",
+            "ordinal": 129,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4datetime@v3@core@deep@@QAEAAV0123@ABV0123@@Z",
+            "ordinal": 130,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4decimal@v3@core@deep@@QAEAAV0123@$$QAV0123@@Z",
+            "ordinal": 131,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4decimal@v3@core@deep@@QAEAAV0123@ABV0123@@Z",
+            "ordinal": 132,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4error@v3@core@deep@@QAEAAV0123@$$QAV0123@@Z",
+            "ordinal": 133,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4error@v3@core@deep@@QAEAAV0123@ABV0123@@Z",
+            "ordinal": 134,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4error_datetime@v3@core@deep@@QAEAAV0123@ABV0123@@Z",
+            "ordinal": 135,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4from_specific_error_fn@detail@v3@core@deep@@QAEAAU01234@$$QAU01234@@Z",
+            "ordinal": 136,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4from_specific_error_fn@detail@v3@core@deep@@QAEAAU01234@ABU01234@@Z",
+            "ordinal": 137,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4integral_conversion_error@v3@core@deep@@QAEAAV0123@ABV0123@@Z",
+            "ordinal": 138,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4iterator@argument_list@result@v3@core@deep@@QAEAAV012345@$$QAV012345@@Z",
+            "ordinal": 139,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4iterator@argument_list@result@v3@core@deep@@QAEAAV012345@ABV012345@@Z",
+            "ordinal": 140,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4iterator@stack@result@v3@core@deep@@QAEAAV012345@$$QAV012345@@Z",
+            "ordinal": 141,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4iterator@stack@result@v3@core@deep@@QAEAAV012345@ABV012345@@Z",
+            "ordinal": 142,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4stack@result@v3@core@deep@@QAEAAV01234@$$QAV01234@@Z",
+            "ordinal": 143,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4stack@result@v3@core@deep@@QAEAAV01234@ABV01234@@Z",
+            "ordinal": 144,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4stopwatch@v3@core@deep@@QAEAAV0123@$$QAV0123@@Z",
+            "ordinal": 145,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4stopwatch@v3@core@deep@@QAEAAV0123@ABV0123@@Z",
+            "ordinal": 146,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4tag_invoke_fn@tag_invoke_ns@detail@v3@core@deep@@QAEAAU012345@$$QAU012345@@Z",
+            "ordinal": 147,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4tag_invoke_fn@tag_invoke_ns@detail@v3@core@deep@@QAEAAU012345@ABU012345@@Z",
+            "ordinal": 148,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4text_formatter@v3@core@deep@@QAEAAV0123@$$QAV0123@@Z",
+            "ordinal": 149,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4text_formatter@v3@core@deep@@QAEAAV0123@ABV0123@@Z",
+            "ordinal": 150,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4time@v3@core@deep@@QAEAAV0123@$$QAV0123@@Z",
+            "ordinal": 151,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??4time@v3@core@deep@@QAEAAV0123@ABV0123@@Z",
+            "ordinal": 152,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??8category@result@v3@core@deep@@QBE_NABV01234@@Z",
+            "ordinal": 153,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??8const_iterator@argument_list@result@v3@core@deep@@QBE_NABV012345@@Z",
+            "ordinal": 154,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??8const_iterator@stack@result@v3@core@deep@@QBE_NABV012345@@Z",
+            "ordinal": 155,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??8date@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 156,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??8datetime@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 157,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??8item@stack@result@v3@core@deep@@QBE_NABV012345@@Z",
+            "ordinal": 158,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??8iterator@argument_list@result@v3@core@deep@@QBE_NABV012345@@Z",
+            "ordinal": 159,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??8iterator@stack@result@v3@core@deep@@QBE_NABV012345@@Z",
+            "ordinal": 160,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??8stack@result@v3@core@deep@@QBE_NABV01234@@Z",
+            "ordinal": 161,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??8time@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 162,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??9category@result@v3@core@deep@@QBE_NABV01234@@Z",
+            "ordinal": 163,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??9const_iterator@argument_list@result@v3@core@deep@@QBE_NABV012345@@Z",
+            "ordinal": 164,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??9const_iterator@stack@result@v3@core@deep@@QBE_NABV012345@@Z",
+            "ordinal": 165,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??9date@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 166,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??9datetime@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 167,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??9item@stack@result@v3@core@deep@@QBE_NABV012345@@Z",
+            "ordinal": 168,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??9iterator@argument_list@result@v3@core@deep@@QBE_NABV012345@@Z",
+            "ordinal": 169,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??9iterator@stack@result@v3@core@deep@@QBE_NABV012345@@Z",
+            "ordinal": 170,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??9stack@result@v3@core@deep@@QBE_NABV01234@@Z",
+            "ordinal": 171,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??9time@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 172,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Abyte_array@v3@core@deep@@QAEAAEI@Z",
+            "ordinal": 173,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Abyte_array@v3@core@deep@@QBEABEI@Z",
+            "ordinal": 174,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Cconst_iterator@argument_list@result@v3@core@deep@@QBEPBVargument@2345@XZ",
+            "ordinal": 175,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Cconst_iterator@stack@result@v3@core@deep@@QBEPBVitem@12345@XZ",
+            "ordinal": 176,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Citerator@argument_list@result@v3@core@deep@@QBEPAVargument@2345@XZ",
+            "ordinal": 177,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Citerator@stack@result@v3@core@deep@@QBEPAVitem@12345@XZ",
+            "ordinal": 178,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Dconst_iterator@argument_list@result@v3@core@deep@@QBEABVargument@2345@XZ",
+            "ordinal": 179,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Dconst_iterator@stack@result@v3@core@deep@@QBEABVitem@12345@XZ",
+            "ordinal": 180,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Diterator@argument_list@result@v3@core@deep@@QBEAAVargument@2345@XZ",
+            "ordinal": 181,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Diterator@stack@result@v3@core@deep@@QBEAAVitem@12345@XZ",
+            "ordinal": 182,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Econst_iterator@argument_list@result@v3@core@deep@@QAE?AV012345@H@Z",
+            "ordinal": 183,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Econst_iterator@argument_list@result@v3@core@deep@@QAEAAV012345@XZ",
+            "ordinal": 184,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Econst_iterator@stack@result@v3@core@deep@@QAE?AV012345@H@Z",
+            "ordinal": 185,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Econst_iterator@stack@result@v3@core@deep@@QAEAAV012345@XZ",
+            "ordinal": 186,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Eiterator@argument_list@result@v3@core@deep@@QAE?AV012345@H@Z",
+            "ordinal": 187,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Eiterator@argument_list@result@v3@core@deep@@QAEAAV012345@XZ",
+            "ordinal": 188,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Eiterator@stack@result@v3@core@deep@@QAE?AV012345@H@Z",
+            "ordinal": 189,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Eiterator@stack@result@v3@core@deep@@QAEAAV012345@XZ",
+            "ordinal": 190,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Gdecimal@v3@core@deep@@QAE?AV0123@ABV0123@@Z",
+            "ordinal": 191,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Hdecimal@v3@core@deep@@QAE?AV0123@ABV0123@@Z",
+            "ordinal": 192,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Mdate@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 193,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Mdatetime@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 194,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Mtime@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 195,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Ndate@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 196,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Ndatetime@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 197,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Ntime@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 198,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Odate@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 199,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Odatetime@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 200,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Otime@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 201,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Pdate@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 202,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Pdatetime@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 203,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??Ptime@v3@core@deep@@QBE_NABV0123@@Z",
+            "ordinal": 204,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??_7?$bad_expected_access@X@v3@core@deep@@6B@",
+            "ordinal": 205,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??_7category@result@v3@core@deep@@6B@",
+            "ordinal": 206,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??_7converter_result_category@v3@core@deep@@6B@",
+            "ordinal": 207,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??_7error_datetime@v3@core@deep@@6B@",
+            "ordinal": 208,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "??_7integral_conversion_error@v3@core@deep@@6B@",
+            "ordinal": 209,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?add_data@binary_encoder@v3@core@deep@@QAEXABVbyte_array@234@@Z",
+            "ordinal": 210,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?add_data@binary_encoder@v3@core@deep@@QAEXPBEI@Z",
+            "ordinal": 211,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?add_string@binary_decoder@v3@core@deep@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 212,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?add_string@binary_decoder@v3@core@deep@@QAEXPBD@Z",
+            "ordinal": 213,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?add_string@binary_decoder@v3@core@deep@@QAEXPBDI@Z",
+            "ordinal": 214,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?append@byte_array@v3@core@deep@@QAEAAV1234@ABV1234@@Z",
+            "ordinal": 215,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?append@byte_array@v3@core@deep@@QAEAAV1234@IE@Z",
+            "ordinal": 216,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?append@byte_array@v3@core@deep@@QAEAAV1234@PBD0@Z",
+            "ordinal": 217,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?append@byte_array@v3@core@deep@@QAEAAV1234@PBD@Z",
+            "ordinal": 218,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?append@byte_array@v3@core@deep@@QAEAAV1234@PBDI@Z",
+            "ordinal": 219,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?append@byte_array@v3@core@deep@@QAEAAV1234@PBE0@Z",
+            "ordinal": 220,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?append@byte_array@v3@core@deep@@QAEAAV1234@V?$initializer_list@E@std@@@Z",
+            "ordinal": 221,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?assign@byte_array@v3@core@deep@@QAEXABV1234@@Z",
+            "ordinal": 222,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?assign@byte_array@v3@core@deep@@QAEXIE@Z",
+            "ordinal": 223,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?assign@byte_array@v3@core@deep@@QAEXPBD0@Z",
+            "ordinal": 224,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?assign@byte_array@v3@core@deep@@QAEXPBD@Z",
+            "ordinal": 225,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?assign@byte_array@v3@core@deep@@QAEXPBDI@Z",
+            "ordinal": 226,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?assign@byte_array@v3@core@deep@@QAEXPBE0@Z",
+            "ordinal": 227,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?assign@byte_array@v3@core@deep@@QAEXV?$initializer_list@E@std@@@Z",
+            "ordinal": 228,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?at@byte_array@v3@core@deep@@QAEAAEI@Z",
+            "ordinal": 229,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?at@byte_array@v3@core@deep@@QBEABEI@Z",
+            "ordinal": 230,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?back@byte_array@v3@core@deep@@QAEAAEXZ",
+            "ordinal": 231,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?back@byte_array@v3@core@deep@@QBEABEXZ",
+            "ordinal": 232,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?begin@argument_list@result@v3@core@deep@@QAE?AViterator@12345@XZ",
+            "ordinal": 233,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?begin@argument_list@result@v3@core@deep@@QBE?AVconst_iterator@12345@XZ",
+            "ordinal": 234,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?begin@byte_array@v3@core@deep@@QAEPAEXZ",
+            "ordinal": 235,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?begin@byte_array@v3@core@deep@@QBEPBEXZ",
+            "ordinal": 236,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?begin@stack@result@v3@core@deep@@QAE?AViterator@12345@XZ",
+            "ordinal": 237,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?begin@stack@result@v3@core@deep@@QBE?AVconst_iterator@12345@XZ",
+            "ordinal": 238,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?capacity@byte_array@v3@core@deep@@QBEIXZ",
+            "ordinal": 239,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?cbegin@argument_list@result@v3@core@deep@@QBE?AVconst_iterator@12345@XZ",
+            "ordinal": 240,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?cbegin@byte_array@v3@core@deep@@QBEPBEXZ",
+            "ordinal": 241,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?cbegin@stack@result@v3@core@deep@@QBE?AVconst_iterator@12345@XZ",
+            "ordinal": 242,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?cend@argument_list@result@v3@core@deep@@QBE?AVconst_iterator@12345@XZ",
+            "ordinal": 243,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?cend@byte_array@v3@core@deep@@QBEPBEXZ",
+            "ordinal": 244,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?cend@stack@result@v3@core@deep@@QBE?AVconst_iterator@12345@XZ",
+            "ordinal": 245,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?clear@byte_array@v3@core@deep@@QAEXXZ",
+            "ordinal": 246,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?crbegin@byte_array@v3@core@deep@@QBE?AV?$reverse_iterator@PBE@std@@XZ",
+            "ordinal": 247,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?create@converter_result_category@v3@core@deep@@QBEXAAVitem@stack@result@234@V?$code@Vconverter_result_category@v3@core@deep@@$00@7234@@Z",
+            "ordinal": 248,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?create@converter_result_category@v3@core@deep@@QBEXAAVitem@stack@result@234@V?$code@Vconverter_result_category@v3@core@deep@@$01@7234@@Z",
+            "ordinal": 249,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?create@error_datetime@v3@core@deep@@QBEXAAVitem@stack@result@234@V?$code@Verror_datetime@v3@core@deep@@$00@7234@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 250,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?create@integral_conversion_error@v3@core@deep@@QBEXAAVitem@stack@result@234@V?$code@Vintegral_conversion_error@v3@core@deep@@$00@7234@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 251,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?create@integral_conversion_error@v3@core@deep@@QBEXAAVitem@stack@result@234@V?$code@Vintegral_conversion_error@v3@core@deep@@$01@7234@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 252,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?crend@byte_array@v3@core@deep@@QBE?AV?$reverse_iterator@PBE@std@@XZ",
+            "ordinal": 253,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?data@byte_array@v3@core@deep@@QAEPAEXZ",
+            "ordinal": 254,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?data@byte_array@v3@core@deep@@QBEPBEXZ",
+            "ordinal": 255,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?decode@binary_decoder@v3@core@deep@@SA?AVbyte_array@234@W4binary_encoding@234@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 256,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?decode@binary_decoder@v3@core@deep@@SA?AVbyte_array@234@W4binary_encoding@234@PBD@Z",
+            "ordinal": 257,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?decode@binary_decoder@v3@core@deep@@SA?AVbyte_array@234@W4binary_encoding@234@PBDI@Z",
+            "ordinal": 258,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?empty@byte_array@v3@core@deep@@QBE_NXZ",
+            "ordinal": 259,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?encode@binary_encoder@v3@core@deep@@SA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4binary_encoding@234@ABVbyte_array@234@@Z",
+            "ordinal": 260,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?encode@binary_encoder@v3@core@deep@@SA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4binary_encoding@234@PBEI@Z",
+            "ordinal": 261,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?end@argument_list@result@v3@core@deep@@QAE?AViterator@12345@XZ",
+            "ordinal": 262,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?end@argument_list@result@v3@core@deep@@QBE?AVconst_iterator@12345@XZ",
+            "ordinal": 263,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?end@byte_array@v3@core@deep@@QAEPAEXZ",
+            "ordinal": 264,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?end@byte_array@v3@core@deep@@QBEPBEXZ",
+            "ordinal": 265,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?end@stack@result@v3@core@deep@@QAE?AViterator@12345@XZ",
+            "ordinal": 266,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?end@stack@result@v3@core@deep@@QBE?AVconst_iterator@12345@XZ",
+            "ordinal": 267,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?erase@byte_array@v3@core@deep@@QAEPAEPBE0@Z",
+            "ordinal": 268,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?erase@byte_array@v3@core@deep@@QAEPAEPBE@Z",
+            "ordinal": 269,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?finish@binary_decoder@v3@core@deep@@QAE?AVbyte_array@234@XZ",
+            "ordinal": 270,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?finish@binary_encoder@v3@core@deep@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+            "ordinal": 271,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?from_julian_day@date@v3@core@deep@@SA?AV1234@_J@Z",
+            "ordinal": 272,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?from_milliseconds@time@v3@core@deep@@SA?AV1234@H@Z",
+            "ordinal": 273,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?from_msecs_since_epoch@datetime@v3@core@deep@@SA?AV1234@_J@Z",
+            "ordinal": 274,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?front@byte_array@v3@core@deep@@QAEAAEXZ",
+            "ordinal": 275,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?front@byte_array@v3@core@deep@@QBEABEXZ",
+            "ordinal": 276,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_argument_range@item@stack@result@v3@core@deep@@QAEAAVargument_list@3456@XZ",
+            "ordinal": 277,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_argument_range@item@stack@result@v3@core@deep@@QBEABVargument_list@3456@XZ",
+            "ordinal": 278,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_argument_range@stack@result@v3@core@deep@@QAEAAVargument_list@2345@XZ",
+            "ordinal": 279,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_argument_range@stack@result@v3@core@deep@@QBEABVargument_list@2345@XZ",
+            "ordinal": 280,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_argument_value@item@stack@result@v3@core@deep@@QBEPBDABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 281,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_arguments@text_formatter@v3@core@deep@@QAE?AV?$vector@Uargument@v3@core@deep@@V?$allocator@Uargument@v3@core@deep@@@std@@@std@@XZ",
+            "ordinal": 282,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_begin@argument@v3@core@deep@@QBEIXZ",
+            "ordinal": 283,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_category@item@stack@result@v3@core@deep@@QBEABVcategory@3456@XZ",
+            "ordinal": 284,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_category@stack@result@v3@core@deep@@QBEABVcategory@2345@XZ",
+            "ordinal": 285,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_date@datetime@v3@core@deep@@QBE?AVdate@234@XZ",
+            "ordinal": 286,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_day@date@v3@core@deep@@QBEIXZ",
+            "ordinal": 287,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_end@argument@v3@core@deep@@QBEIXZ",
+            "ordinal": 288,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_factor@decimal@v3@core@deep@@QBEFXZ",
+            "ordinal": 289,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_full_arg@argument@v3@core@deep@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+            "ordinal": 290,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_hour@time@v3@core@deep@@QBEHXZ",
+            "ordinal": 291,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_message@converter_result_category@v3@core@deep@@UBEPBDH@Z",
+            "ordinal": 292,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_message@error@v3@core@deep@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+            "ordinal": 293,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_message@error_datetime@v3@core@deep@@UBEPBDH@Z",
+            "ordinal": 294,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_message@integral_conversion_error@v3@core@deep@@UBEPBDH@Z",
+            "ordinal": 295,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_message@item@stack@result@v3@core@deep@@QBEPBDXZ",
+            "ordinal": 296,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_message@stack@result@v3@core@deep@@QBEPBDXZ",
+            "ordinal": 297,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_milliseconds@time@v3@core@deep@@QBEIXZ",
+            "ordinal": 298,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_minute@time@v3@core@deep@@QBEIXZ",
+            "ordinal": 299,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_month@date@v3@core@deep@@QBEIXZ",
+            "ordinal": 300,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_name@argument@result@v3@core@deep@@QBEPBDXZ",
+            "ordinal": 301,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_name@argument@v3@core@deep@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+            "ordinal": 302,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_name@converter_result_category@v3@core@deep@@UBEPBDXZ",
+            "ordinal": 303,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_name@error_datetime@v3@core@deep@@UBEPBDXZ",
+            "ordinal": 304,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_name@integral_conversion_error@v3@core@deep@@UBEPBDXZ",
+            "ordinal": 305,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_new_vector_capacity@vector_impl@core@deep@@YAII@Z",
+            "ordinal": 306,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_number@decimal@v3@core@deep@@QBE_JXZ",
+            "ordinal": 307,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_offset@datetime@v3@core@deep@@QBEHXZ",
+            "ordinal": 308,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_params@argument@v3@core@deep@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+            "ordinal": 309,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_second@time@v3@core@deep@@QBEIXZ",
+            "ordinal": 310,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_time@datetime@v3@core@deep@@QBE?AVtime@234@XZ",
+            "ordinal": 311,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_value@argument@result@v3@core@deep@@QBEPBDXZ",
+            "ordinal": 312,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_value@item@stack@result@v3@core@deep@@QBEHXZ",
+            "ordinal": 313,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_value@stack@result@v3@core@deep@@QBEHXZ",
+            "ordinal": 314,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_version_number@v3@core@deep@@YAKXZ",
+            "ordinal": 315,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_version_string@v3@core@deep@@YAPBDXZ",
+            "ordinal": 316,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?get_year@date@v3@core@deep@@QBEHXZ",
+            "ordinal": 317,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?has_arg_args@text_formatter@v3@core@deep@@QAE_NI@Z",
+            "ordinal": 318,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?has_arg_escape@text_formatter@v3@core@deep@@QAE_NI@Z",
+            "ordinal": 319,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?has_failed@item@stack@result@v3@core@deep@@QBE_NXZ",
+            "ordinal": 320,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?has_failed@stack@result@v3@core@deep@@QBE_NXZ",
+            "ordinal": 321,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?insert@byte_array@v3@core@deep@@QAEPAEPBE00@Z",
+            "ordinal": 322,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?insert@byte_array@v3@core@deep@@QAEPAEPBEABV1234@@Z",
+            "ordinal": 323,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?insert@byte_array@v3@core@deep@@QAEPAEPBEE@Z",
+            "ordinal": 324,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?insert@byte_array@v3@core@deep@@QAEPAEPBEIE@Z",
+            "ordinal": 325,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?insert@byte_array@v3@core@deep@@QAEPAEPBEPBD1@Z",
+            "ordinal": 326,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?insert@byte_array@v3@core@deep@@QAEPAEPBEPBD@Z",
+            "ordinal": 327,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?insert@byte_array@v3@core@deep@@QAEPAEPBEPBDI@Z",
+            "ordinal": 328,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?insert@byte_array@v3@core@deep@@QAEPAEPBEV?$initializer_list@E@std@@@Z",
+            "ordinal": 329,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?instance@converter_result_category@v3@core@deep@@SAABV1234@XZ",
+            "ordinal": 330,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?instance@error_datetime@v3@core@deep@@SAABV1234@XZ",
+            "ordinal": 331,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?instance@integral_conversion_error@v3@core@deep@@SAABV1234@XZ",
+            "ordinal": 332,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?invalid_value@integral_conversion_error@v3@core@deep@@2V?$code@Vintegral_conversion_error@v3@core@deep@@$01@result@234@B",
+            "ordinal": 333,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?make_chars@?$chars_converter@Vdate@v3@core@deep@@@v3@core@deep@@QAE?AW4converter_status@234@PADAAIVdate@234@@Z",
+            "ordinal": 334,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?make_chars@?$chars_converter@Vdatetime@v3@core@deep@@@v3@core@deep@@QAE?AW4converter_status@234@PADAAIVdatetime@234@@Z",
+            "ordinal": 335,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?make_chars@?$chars_converter@Vtime@v3@core@deep@@@v3@core@deep@@QAE?AW4converter_status@234@PADAAIVtime@234@@Z",
+            "ordinal": 336,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?make_string@text_formatter@v3@core@deep@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+            "ordinal": 337,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?make_value@?$value_converter@Vdate@v3@core@deep@@@v3@core@deep@@QAE?AW4converter_status@234@AAVdate@234@PBDI@Z",
+            "ordinal": 338,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?make_value@?$value_converter@Vdatetime@v3@core@deep@@@v3@core@deep@@QAE?AW4converter_status@234@AAVdatetime@234@PBDI@Z",
+            "ordinal": 339,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?make_value@?$value_converter@Vtime@v3@core@deep@@@v3@core@deep@@QAE?AW4converter_status@234@AAVtime@234@PBDI@Z",
+            "ordinal": 340,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?max_size@byte_array@v3@core@deep@@QBEIXZ",
+            "ordinal": 341,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?now@datetime@v3@core@deep@@SA?AV1234@H@Z",
+            "ordinal": 342,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?now@datetime@v3@core@deep@@SA?AV1234@XZ",
+            "ordinal": 343,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?nullopt@v3@core@deep@@3Unullopt_t@123@A",
+            "ordinal": 344,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?overflow@integral_conversion_error@v3@core@deep@@2V?$code@Vintegral_conversion_error@v3@core@deep@@$00@result@234@B",
+            "ordinal": 345,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?parser@text_formatter@v3@core@deep@@SA?AV1234@Vstring_view@234@@Z",
+            "ordinal": 346,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?pop_back@byte_array@v3@core@deep@@QAEXXZ",
+            "ordinal": 347,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?push_back@byte_array@v3@core@deep@@QAEXE@Z",
+            "ordinal": 348,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?push_item@stack@result@v3@core@deep@@AAEAAVitem@12345@ABVcategory@2345@H@Z",
+            "ordinal": 349,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?rbegin@byte_array@v3@core@deep@@QAE?AV?$reverse_iterator@PAE@std@@XZ",
+            "ordinal": 350,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?rbegin@byte_array@v3@core@deep@@QBE?AV?$reverse_iterator@PBE@std@@XZ",
+            "ordinal": 351,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?rend@byte_array@v3@core@deep@@QAE?AV?$reverse_iterator@PAE@std@@XZ",
+            "ordinal": 352,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?rend@byte_array@v3@core@deep@@QBE?AV?$reverse_iterator@PBE@std@@XZ",
+            "ordinal": 353,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?replace_arg_escape_impl@text_formatter@v3@core@deep@@AAEAAV1234@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z",
+            "ordinal": 354,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?reserve@byte_array@v3@core@deep@@QAEXI@Z",
+            "ordinal": 355,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?reset@stack@result@v3@core@deep@@QAEXXZ",
+            "ordinal": 356,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?reset@stopwatch@v3@core@deep@@QAEXXZ",
+            "ordinal": 357,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?resize@byte_array@v3@core@deep@@QAEXI@Z",
+            "ordinal": 358,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?resize@byte_array@v3@core@deep@@QAEXIE@Z",
+            "ordinal": 359,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?set_argument@argument_list@result@v3@core@deep@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z",
+            "ordinal": 360,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?set_argument@item@stack@result@v3@core@deep@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z",
+            "ordinal": 361,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?set_begin@argument@v3@core@deep@@QAEXABI@Z",
+            "ordinal": 362,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?set_date@datetime@v3@core@deep@@QAEXABVdate@234@@Z",
+            "ordinal": 363,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?set_day@date@v3@core@deep@@QAEXI@Z",
+            "ordinal": 364,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?set_end@argument@v3@core@deep@@QAEXABI@Z",
+            "ordinal": 365,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?set_full_arg@argument@v3@core@deep@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 366,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?set_hour@time@v3@core@deep@@QAEXH@Z",
+            "ordinal": 367,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?set_milliseconds@time@v3@core@deep@@QAEXI@Z",
+            "ordinal": 368,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?set_minute@time@v3@core@deep@@QAEXI@Z",
+            "ordinal": 369,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?set_month@date@v3@core@deep@@QAEXI@Z",
+            "ordinal": 370,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?set_name@argument@v3@core@deep@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 371,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?set_offset@datetime@v3@core@deep@@QAEXH@Z",
+            "ordinal": 372,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?set_params@argument@v3@core@deep@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 373,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?set_second@time@v3@core@deep@@QAEXI@Z",
+            "ordinal": 374,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?set_time@datetime@v3@core@deep@@QAEXABVtime@234@@Z",
+            "ordinal": 375,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?set_year@date@v3@core@deep@@QAEXH@Z",
+            "ordinal": 376,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?show_invalid_value_message_and_exit@category@result@v3@core@deep@@IBEXH@Z",
+            "ordinal": 377,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?size@byte_array@v3@core@deep@@QBEIXZ",
+            "ordinal": 378,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?split@stopwatch@v3@core@deep@@QAE?AV?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@XZ",
+            "ordinal": 379,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?start@stopwatch@v3@core@deep@@QAEXXZ",
+            "ordinal": 380,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?swap@argument_list@result@v3@core@deep@@QAEXAAV12345@@Z",
+            "ordinal": 381,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?swap@byte_array@v3@core@deep@@QAEXAAV1234@@Z",
+            "ordinal": 382,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?swap@const_iterator@argument_list@result@v3@core@deep@@QAEXAAV123456@@Z",
+            "ordinal": 383,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?swap@const_iterator@stack@result@v3@core@deep@@QAEXAAV123456@@Z",
+            "ordinal": 384,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?swap@date@v3@core@deep@@QAEXAAV1234@@Z",
+            "ordinal": 385,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?swap@datetime@v3@core@deep@@QAEXAAV1234@@Z",
+            "ordinal": 386,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?swap@error@v3@core@deep@@QAEXAAV1234@@Z",
+            "ordinal": 387,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?swap@iterator@argument_list@result@v3@core@deep@@QAEXAAV123456@@Z",
+            "ordinal": 388,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?swap@iterator@stack@result@v3@core@deep@@QAEXAAV123456@@Z",
+            "ordinal": 389,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?swap@stack@result@v3@core@deep@@QAEXAAV12345@@Z",
+            "ordinal": 390,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?swap@stopwatch@v3@core@deep@@QAEXAAV1234@@Z",
+            "ordinal": 391,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?swap@time@v3@core@deep@@QAEXAAV1234@@Z",
+            "ordinal": 392,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?to_julian_day@date@v3@core@deep@@QBE_JXZ",
+            "ordinal": 393,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?to_milliseconds@time@v3@core@deep@@QBEHXZ",
+            "ordinal": 394,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?to_msecs_since_epoch@datetime@v3@core@deep@@QBE_JXZ",
+            "ordinal": 395,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?to_offset@datetime@v3@core@deep@@QAE?AV1234@H@Z",
+            "ordinal": 396,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?to_string@decimal@v3@core@deep@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ID@Z",
+            "ordinal": 397,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?utc_now@datetime@v3@core@deep@@SA?AV1234@XZ",
+            "ordinal": 398,
+            "assembly_version": "0.3.0.0"
+        },
+        {
+            "name": "?what@?$bad_expected_access@X@v3@core@deep@@UBEPBDXZ",
+            "ordinal": 399,
+            "assembly_version": "0.3.0.0"
+        }
+    ]
+}

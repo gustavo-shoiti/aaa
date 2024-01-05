@@ -1,0 +1,42 @@
+{
+    "assembly": {
+        "name": "br.com.sgsistemas.3rd.deep-launcher-openssl"
+    },
+    "symbols": [
+        {
+            "name": "??0functions@openssl@v1@launcher@deep@@QAE@XZ",
+            "ordinal": 1,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??0library_specification@openssl@v1@launcher@deep@@AAE@XZ",
+            "ordinal": 2,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1functions@openssl@v1@launcher@deep@@QAE@XZ",
+            "ordinal": 3,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "??1library_specification@openssl@v1@launcher@deep@@QAE@XZ",
+            "ordinal": 4,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?create_static_instance@library_specification@openssl@v1@launcher@deep@@SAAAV12345@XZ",
+            "ordinal": 5,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_function_pointer@functions@openssl@v1@launcher@deep@@ABEPAXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+            "ordinal": 6,
+            "assembly_version": "0.1.0.0"
+        },
+        {
+            "name": "?get_functions@library_specification@openssl@v1@launcher@deep@@QBEPBVfunctions@2345@XZ",
+            "ordinal": 7,
+            "assembly_version": "0.1.0.0"
+        }
+    ]
+}
