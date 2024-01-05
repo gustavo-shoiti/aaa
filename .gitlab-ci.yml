@@ -1,70 +1,7 @@
 include:
-  - project: 'desenvolvimento/tools/gitlab-ci-templates'
-    ref: '62bf65fcc099e29f8bccb79f09920a1425b90a9a'
-    file: 'packaging.yml'
+  - project: 'gustavo.eto/ymls'
+    ref: 'c7835eb0c02aa3a603f90945c79f32d33af8db83'
+    file: 'package.yml'
 
 variables:
-  DEEP_CITEMPLATES_PACKAGINGREF: 'dd8117e7725761a010de33419c0ececa39f3f8eb'
-  GIT_SUBMODULE_STRATEGY: recursive
-
-stages:
-  - build
-  - upload
-
-.package-linux-base: &package-linux-base
-  extends: .linux-package-generation-before-script
-  stage: build
-  script:
-    - ${DEEP_PACKAGEHELPER_SCRIPT} build --jobs 4 --dont-sign
-  artifacts:
-    expire_in: 1 day
-    paths:
-      - result/*
-    when: always
-  tags:
-    - linux
-
-.upload-packages-base: &upload-packages-base
-  extends: .linux-package-generation-before-script
-  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-bionic:amd64-1.0.3
-  stage: upload
-  script:
-    - ${DEEP_PACKAGEHELPER_SCRIPT} upload
-  tags:
-    - linux
-
-package-ubuntu-16.04-amd64:
-  <<: *package-linux-base
-  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-xenial:amd64-1.0.3
-
-package-ubuntu-18.04-amd64:
-  <<: *package-linux-base
-  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-bionic:amd64-1.0.3
-
-package-ubuntu-20.04-amd64:
-  <<: *package-linux-base
-  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-focal:amd64-1.0.3
-
-package-ubuntu-22.04-amd64:
-  <<: *package-linux-base
-  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-jammy:amd64-1.0.0
-
-package-ubuntu-16.04-i386:
-  <<: *package-linux-base
-  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-xenial:i386-1.0.3
-
-package-ubuntu-18.04-i386:
-  <<: *package-linux-base
-  image: 192.168.1.246:62104/desenvolvimento/tools/container-images/ubuntu-bionic:i386-1.0.3
-
-upload-release-packages:
-  <<: *upload-packages-base
-  only:
-    - tags
-    - ^release/.*$
-
-upload-devel-packages:
-  <<: *upload-packages-base
-  except:
-    - tags
-  when: manual
+  SGPKG_JOBS_COUNT: 4
