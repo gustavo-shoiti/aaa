@@ -5,5 +5,5 @@ include:
 
 variables:
   SGPKG_BUILD_WINDOWS_PACKAGES: "true" 
-  SGPKG_BUILD_LINUX_PACKAGES: "false" 
+  SGPKG_BUILD_LINUX_PACKAGES: "true" 
   SGPKG_JOBS_COUNT: 4
