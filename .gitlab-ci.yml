@@ -1,7 +1,8 @@
 include:
   - project: 'gustavo.eto/ymls'
-    ref: 'c7835eb0c02aa3a603f90945c79f32d33af8db83'
+    ref: '904ff2e8f90e6df6c22bab107de77ef8c006743d'
     file: 'package.yml'
 
 variables:
+  SGPKG_BUILD_LINUX_PACKAGES: "false" 
   SGPKG_JOBS_COUNT: 4
