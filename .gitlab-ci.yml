@@ -1,6 +1,6 @@
 include:
   - project: 'gustavo.eto/ymls'
-    ref: '1dc2450272a0dfe2c31dd50e8841a274ff0cc158'
+    ref: '69c7bec988f338e017e3e64edb9077a4adea1385'
     file: 'package.yml'
 
 variables:
