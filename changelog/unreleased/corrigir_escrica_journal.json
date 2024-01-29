@@ -1,7 +1,0 @@
-{
-    "message": "Corrigido o problema de refer\u00eancia na escrita do log no journalctl",
-    "tasks": [
-        "SGPS-1336146"
-    ],
-    "type": 1
-}

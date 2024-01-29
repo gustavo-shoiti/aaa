@@ -2,6 +2,14 @@
     "source-package-name": "deep-base-src",
     "releases": [
         {
+            "version": "4.0.0",
+            "date": 1706547108,
+            "changes": [
+                "Corrigido o fechamento de descriptors e diret\u00f3rios (SGPS-1335001)",
+                "Corrigido o problema de refer\u00eancia na escrita do log no journalctl (SGPS-1336146)"
+            ]
+        },
+        {
             "version": "3.0.0",
             "date": 1672839403,
             "changes": [
