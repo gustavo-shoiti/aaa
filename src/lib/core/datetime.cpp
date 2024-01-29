@@ -16,8 +16,6 @@
 #if defined(DEEP_OS_WINDOWS)
 namespace {
 
-std::once_flag flag;
-
 std::int32_t get_offset_from_st(const SYSTEMTIME &st_utc, const SYSTEMTIME &st_local)
 {
     FILETIME filetime, filetime_local;
@@ -148,28 +146,14 @@ deep::core::datetime deep::core::datetime::now()
     deep::core::detail::timestamp ts;
 
 #if defined(DEEP_OS_WINDOWS)
-    typedef WINBOOL (*FPTR_SYSTEMTIMETOTZSPECIFICLOCALTIMEEX)(CONST DYNAMIC_TIME_ZONE_INFORMATION *lpTimeZoneInformation, CONST SYSTEMTIME *lpUniversalTime, LPSYSTEMTIME lpLocalTime);
-
-    FPTR_SYSTEMTIMETOTZSPECIFICLOCALTIMEEX fptr_system_time_to_tz;
-
-    std::call_once(flag, [&] {
-        auto handle = GetModuleHandleA("kernel32.dll");
-
-        fptr_system_time_to_tz = (FPTR_SYSTEMTIMETOTZSPECIFICLOCALTIMEEX)GetProcAddress(handle, "SystemTimeToTzSpecificLocalTimeEx");
-    });
-
     SYSTEMTIME st;
     std::memset(&st, 0, sizeof(SYSTEMTIME));
     GetSystemTime(&st);
 
     SYSTEMTIME st_local;
-    if (fptr_system_time_to_tz != nullptr) {
-        if (!fptr_system_time_to_tz(nullptr, &st, &st_local))
-            st_local = st;
-    } else {
-        if (!SystemTimeToTzSpecificLocalTime(nullptr, &st, &st_local))
-            st_local = st;
-    }
+
+    if (!SystemTimeToTzSpecificLocalTimeEx(nullptr, &st, &st_local))
+        st_local = st;
 
     deep::core::detail::julian_day_number jd;
     jd.set_dmy(st_local.wDay, st_local.wMonth, st_local.wYear);
