@@ -1,0 +1,14 @@
+# SymbolsHelper-Confirmed: 5.0.0 amd64
+libdeep-launcher-openssl.so.5 libdeep-launcher-openssl5 #MINVER#
+* Build-Depends-Package: deep-base-dev
+ _ZN4deep8launcher2v57openssl21library_specification22create_static_instanceEv@Base 5.0.0
+ _ZN4deep8launcher2v57openssl21library_specificationC1Ev@Base 5.0.0
+ _ZN4deep8launcher2v57openssl21library_specificationC2Ev@Base 5.0.0
+ _ZN4deep8launcher2v57openssl21library_specificationD1Ev@Base 5.0.0
+ _ZN4deep8launcher2v57openssl21library_specificationD2Ev@Base 5.0.0
+ _ZN4deep8launcher2v57openssl9functionsC1Ev@Base 5.0.0
+ _ZN4deep8launcher2v57openssl9functionsC2Ev@Base 5.0.0
+ _ZN4deep8launcher2v57openssl9functionsD1Ev@Base 5.0.0
+ _ZN4deep8launcher2v57openssl9functionsD2Ev@Base 5.0.0
+ _ZNK4deep8launcher2v57openssl21library_specification13get_functionsEv@Base 5.0.0
+ _ZNK4deep8launcher2v57openssl9functions20get_function_pointerERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 5.0.0
