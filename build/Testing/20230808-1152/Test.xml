@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="Linux-clang++-14"
+	BuildStamp="20230808-1152-Experimental"
+	Name="gustavos"
+	Generator="ctest-3.22.1"
+	CompilerName="/usr/bin/clang++-14"
+	CompilerVersion="14.0.0"
+	OSName="Linux"
+	Hostname="gustavos"
+	OSRelease="6.2.0-26-generic"
+	OSVersion="#26~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Jul 13 16:27:29 UTC 2"
+	OSPlatform="x86_64"
+	Is64Bits="1"
+	VendorString="GenuineIntel"
+	VendorID="Intel Corporation"
+	FamilyID="6"
+	ModelID="158"
+	ProcessorCacheSize="9216"
+	NumberOfLogicalCPU="6"
+	NumberOfPhysicalCPU="6"
+	TotalVirtualMemory="7628"
+	TotalPhysicalMemory="15885"
+	LogicalProcessorsPerPhysical="1"
+	ProcessorClockFrequency="3800"
+	>
+	<Testing>
+		<StartDateTime>Aug 08 11:56 -03</StartDateTime>
+		<StartTestTime>1691506584</StartTestTime>
+		<TestList>
+			<Test>./tests/auto/xml/XmlElementTest.SpecialCharacters</Test>
+		</TestList>
+		<Test Status="passed">
+			<Name>XmlElementTest.SpecialCharacters</Name>
+			<Path>./tests/auto/xml</Path>
+			<FullName>./tests/auto/xml/XmlElementTest.SpecialCharacters</FullName>
+			<FullCommandLine>/home/gustavos/work/projetos/dev/deepbase/build/install-root/bin/autotest_deep_xmld "--gtest_filter=XmlElementTest.SpecialCharacters" "--gtest_also_run_disabled_tests"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.0159579</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/home/gustavos/work/projetos/dev/deepbase/build/install-root/bin/autotest_deep_xmld "--gtest_filter=XmlElementTest.SpecialCharacters" "--gtest_also_run_disabled_tests"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value encoding="base64" compression="gzip">eJy9Us1OwzAMvucprCJN7NCuvaGt7YRg7IAY07pJSFUPoQ0jUhpXaTr6PjwKL0bSiokiIXrCh/zYX/x9jr1BzeawRjwKBntWa3jhQjMFETyVYiVYyaS2fi+pWM6puHmliuYGUZM0OlsGu0ZKLo8QgO6yKCy/znXDNfNI6p4tg7XAZyr6OJMnrlBaJqiZdpvqB/h7zqEqksLusIHOsr8Vb2mhPt5xDuGyLQWcjI+jjJzA8x0jI8fClBA5h/2de+Us49Aoi0PLHU9oWS1gIrRZLtrA9/1gEc66kAG0PKb2ZvZwZh+RB5SaFv/BlPbVw+P9iB+ASx/Kejr2e3s4aNRUTMm4DmpGlVvgmxzOx29zAYpKb8hjKtpeJ8nq1va0x3rkE+qO2Ek=</Value>
+				</Measurement>
+			</Results>
+		</Test>
+		<EndDateTime>Aug 08 11:56 -03</EndDateTime>
+		<EndTestTime>1691506584</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>

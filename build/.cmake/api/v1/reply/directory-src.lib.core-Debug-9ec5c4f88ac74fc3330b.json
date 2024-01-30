@@ -1,0 +1,1277 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"install",
+			"_sgbsys_library_install_header",
+			"sgbsys_library_add_headers",
+			"sgbsys_library_add",
+			"_sgbsys_library_add_visibility_header",
+			"_sgbsys_library_add_version_header"
+		],
+		"files" : 
+		[
+			"third_party/cmake/modules/sgbsys-library.cmake",
+			"src/lib/core/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 3,
+				"file" : 1,
+				"line" : 86,
+				"parent" : 0
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 497,
+				"parent" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 3
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 5
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 7
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 9
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 11
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 13
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 15
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 17
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 19
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 21
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 23
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 25
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 27
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 29
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 31
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 33
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 35
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 37
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 39
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 41
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 43
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 45
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 47
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 49
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 51
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 53
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 55
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 57
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 59
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 61
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 63
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 65
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 67
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 69
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 71
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 73
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 75
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 77
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 79
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 81
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 83
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 85
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 87
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 89
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 91
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 93
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 95
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 742,
+				"parent" : 2
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 97
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 98
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 751,
+				"parent" : 2
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 100
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 101
+			},
+			{
+				"command" : 4,
+				"file" : 0,
+				"line" : 512,
+				"parent" : 1
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 279,
+				"parent" : 103
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 104
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 105
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 520,
+				"parent" : 1
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 348,
+				"parent" : 107
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 709,
+				"parent" : 108
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 249,
+				"parent" : 109
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 556,
+				"parent" : 1
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 579,
+				"parent" : 1
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 583,
+				"parent" : 1
+			}
+		]
+	},
+	"installers" : 
+	[
+		{
+			"backtrace" : 4,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/adjust_integral.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 6,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/binary_encoding.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 8,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/byte_array.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 10,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/compiler_detection.h"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 12,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/config.h"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 14,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/date.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 16,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/datetime.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 18,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/decimal.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 20,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/double_linked_list.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 22,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/endian.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 24,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/error.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 26,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/expected.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 28,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/flags.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 30,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/functional.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 32,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/integral.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 34,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/math.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 36,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/old_pimpl.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 38,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/optional.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 40,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/pimpl.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 42,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/processor_detection.h"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 44,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/propagate_const.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 46,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/scope_guard.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 48,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/show_message_and_exit.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 50,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/static_storage.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 52,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/stopwatch.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 54,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/string_converter.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 56,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/string_view.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 58,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/system_detection.h"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 60,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/tag_invoke.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 62,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/text_formatter.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 64,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/time.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 66,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/type_traits.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 68,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/utility.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 70,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/variant.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 72,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/vector.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 74,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"include/deep/core/version.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 76,
+			"component" : "Unspecified",
+			"destination" : "/deep/core/detail",
+			"paths" : 
+			[
+				"include/deep/core/detail/binary_encoding_algorithms.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 78,
+			"component" : "Unspecified",
+			"destination" : "/deep/core/detail",
+			"paths" : 
+			[
+				"include/deep/core/detail/byte_array_data.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 80,
+			"component" : "Unspecified",
+			"destination" : "/deep/core/detail",
+			"paths" : 
+			[
+				"include/deep/core/detail/datetime.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 82,
+			"component" : "Unspecified",
+			"destination" : "/deep/core/detail",
+			"paths" : 
+			[
+				"include/deep/core/detail/integral_traits.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 84,
+			"component" : "Unspecified",
+			"destination" : "/deep/core/detail",
+			"paths" : 
+			[
+				"include/deep/core/detail/str_len.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 86,
+			"component" : "Unspecified",
+			"destination" : "/deep/core/detail/binary_encoding_algorithms",
+			"paths" : 
+			[
+				"include/deep/core/detail/binary_encoding_algorithms/base64.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 88,
+			"component" : "Unspecified",
+			"destination" : "/deep/core/detail/binary_encoding_algorithms",
+			"paths" : 
+			[
+				"include/deep/core/detail/binary_encoding_algorithms/hex.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 90,
+			"component" : "Unspecified",
+			"destination" : "/deep/core/result",
+			"paths" : 
+			[
+				"include/deep/core/result/argument.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 92,
+			"component" : "Unspecified",
+			"destination" : "/deep/core/result",
+			"paths" : 
+			[
+				"include/deep/core/result/category.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 94,
+			"component" : "Unspecified",
+			"destination" : "/deep/core/result",
+			"paths" : 
+			[
+				"include/deep/core/result/code.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 96,
+			"component" : "Unspecified",
+			"destination" : "/deep/core/result",
+			"paths" : 
+			[
+				"include/deep/core/result/stack.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 99,
+			"component" : "Unspecified",
+			"destination" : "/deep",
+			"paths" : 
+			[
+				"include/deep/core.h"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 102,
+			"component" : "Unspecified",
+			"destination" : "/deep",
+			"paths" : 
+			[
+				"include/deep/core.hpp"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 106,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"build/src/lib/core/sgbsys/generated-visibility-header/deep/core/visibility.h"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 110,
+			"component" : "Unspecified",
+			"destination" : "/deep/core",
+			"paths" : 
+			[
+				"build/src/lib/core/sgbsys/generated-version-header/deep/core/version_info.h"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 111,
+			"component" : "Unspecified",
+			"destination" : "lib",
+			"paths" : 
+			[
+				"install-root/lib/libdeep-core.so.3.1.0",
+				"install-root/lib/libdeep-core.so.3"
+			],
+			"targetId" : "library.deep.core::@a0f0ea145c6a42f32922",
+			"targetIndex" : 39,
+			"targetInstallNamelink" : "skip",
+			"type" : "target"
+		},
+		{
+			"backtrace" : 111,
+			"component" : "Unspecified",
+			"destination" : "lib",
+			"paths" : 
+			[
+				"install-root/lib/libdeep-core.so"
+			],
+			"targetId" : "library.deep.core::@a0f0ea145c6a42f32922",
+			"targetIndex" : 39,
+			"targetInstallNamelink" : "only",
+			"type" : "target"
+		},
+		{
+			"backtrace" : 112,
+			"component" : "Unspecified",
+			"destination" : "lib/cmake/deep-core",
+			"paths" : 
+			[
+				"build/src/lib/core/deep-core-config.cmake",
+				"build/src/lib/core/deep-core-config-version.cmake"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 113,
+			"component" : "Unspecified",
+			"destination" : "lib/cmake/deep-core",
+			"exportName" : "deep-core-targets",
+			"exportTargets" : 
+			[
+				{
+					"id" : "library.deep.core::@a0f0ea145c6a42f32922",
+					"index" : 39
+				}
+			],
+			"paths" : 
+			[
+				"src/lib/core/CMakeFiles/Export/lib/cmake/deep-core/deep-core-targets.cmake"
+			],
+			"type" : "export"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "src/lib/core",
+		"source" : "src/lib/core"
+	}
+}

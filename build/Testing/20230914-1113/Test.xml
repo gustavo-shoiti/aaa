@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="Linux-clang++-14"
+	BuildStamp="20230914-1113-Experimental"
+	Name="gustavos"
+	Generator="ctest-3.22.1"
+	CompilerName="/usr/bin/clang++-14"
+	CompilerVersion="14.0.0"
+	OSName="Linux"
+	Hostname="gustavos"
+	OSRelease="6.2.0-32-generic"
+	OSVersion="#32~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Aug 18 10:40:13 UTC 2"
+	OSPlatform="x86_64"
+	Is64Bits="1"
+	VendorString="GenuineIntel"
+	VendorID="Intel Corporation"
+	FamilyID="6"
+	ModelID="158"
+	ProcessorCacheSize="9216"
+	NumberOfLogicalCPU="6"
+	NumberOfPhysicalCPU="6"
+	TotalVirtualMemory="7628"
+	TotalPhysicalMemory="15885"
+	LogicalProcessorsPerPhysical="1"
+	ProcessorClockFrequency="3800"
+	>
+	<Testing>
+		<StartDateTime>Sep 14 08:58 -03</StartDateTime>
+		<StartTestTime>1694692708</StartTestTime>
+		<TestList/>
+		<EndDateTime>Sep 14 08:58 -03</EndDateTime>
+		<EndTestTime>1694692708</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>

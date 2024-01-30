@@ -1,0 +1,5 @@
+if(EXISTS "/home/gustavos/work/projetos/dev/deepbase/build/tests/auto/cryptography-xml/executable.autotest_deep_cryptography_xml[1]_tests.cmake")
+  include("/home/gustavos/work/projetos/dev/deepbase/build/tests/auto/cryptography-xml/executable.autotest_deep_cryptography_xml[1]_tests.cmake")
+else()
+  add_test(executable.autotest_deep_cryptography_xml_NOT_BUILT executable.autotest_deep_cryptography_xml_NOT_BUILT)
+endif()

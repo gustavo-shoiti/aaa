@@ -1,0 +1,5 @@
+if(EXISTS "/home/gustavos/work/projetos/dev/deepbase/build/tests/auto/archive/executable.autotest_deep_archive[1]_tests.cmake")
+  include("/home/gustavos/work/projetos/dev/deepbase/build/tests/auto/archive/executable.autotest_deep_archive[1]_tests.cmake")
+else()
+  add_test(executable.autotest_deep_archive_NOT_BUILT executable.autotest_deep_archive_NOT_BUILT)
+endif()

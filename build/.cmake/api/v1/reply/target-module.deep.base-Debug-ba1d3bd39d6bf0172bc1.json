@@ -1,0 +1,269 @@
+{
+	"backtrace" : 2,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_custom_target",
+			"sgbsys_module_register",
+			"add_dependencies",
+			"sgbsys_library_add"
+		],
+		"files" : 
+		[
+			"third_party/cmake/modules/sgbsys-module.cmake",
+			"CMakeLists.txt",
+			"third_party/cmake/modules/sgbsys-library.cmake",
+			"src/lib/archive/CMakeLists.txt",
+			"src/lib/log/CMakeLists.txt",
+			"src/lib/posix/CMakeLists.txt",
+			"src/lib/core/CMakeLists.txt",
+			"src/lib/cryptography/CMakeLists.txt",
+			"src/lib/cryptography/xml/CMakeLists.txt",
+			"src/lib/launcher/CMakeLists.txt",
+			"src/lib/launcher/curl/CMakeLists.txt",
+			"src/lib/launcher/libxml2/CMakeLists.txt",
+			"src/lib/launcher/openssl/CMakeLists.txt",
+			"src/lib/xml/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 12,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 36,
+				"parent" : 1
+			},
+			{
+				"file" : 3
+			},
+			{
+				"command" : 3,
+				"file" : 3,
+				"line" : 21,
+				"parent" : 3
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 399,
+				"parent" : 4
+			},
+			{
+				"file" : 4
+			},
+			{
+				"command" : 3,
+				"file" : 4,
+				"line" : 54,
+				"parent" : 6
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 399,
+				"parent" : 7
+			},
+			{
+				"file" : 5
+			},
+			{
+				"command" : 3,
+				"file" : 5,
+				"line" : 36,
+				"parent" : 9
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 399,
+				"parent" : 10
+			},
+			{
+				"file" : 6
+			},
+			{
+				"command" : 3,
+				"file" : 6,
+				"line" : 86,
+				"parent" : 12
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 399,
+				"parent" : 13
+			},
+			{
+				"file" : 7
+			},
+			{
+				"command" : 3,
+				"file" : 7,
+				"line" : 48,
+				"parent" : 15
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 399,
+				"parent" : 16
+			},
+			{
+				"file" : 8
+			},
+			{
+				"command" : 3,
+				"file" : 8,
+				"line" : 32,
+				"parent" : 18
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 399,
+				"parent" : 19
+			},
+			{
+				"file" : 9
+			},
+			{
+				"command" : 3,
+				"file" : 9,
+				"line" : 10,
+				"parent" : 21
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 399,
+				"parent" : 22
+			},
+			{
+				"file" : 10
+			},
+			{
+				"command" : 3,
+				"file" : 10,
+				"line" : 30,
+				"parent" : 24
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 399,
+				"parent" : 25
+			},
+			{
+				"file" : 11
+			},
+			{
+				"command" : 3,
+				"file" : 11,
+				"line" : 27,
+				"parent" : 27
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 399,
+				"parent" : 28
+			},
+			{
+				"file" : 12
+			},
+			{
+				"command" : 3,
+				"file" : 12,
+				"line" : 15,
+				"parent" : 30
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 399,
+				"parent" : 31
+			},
+			{
+				"file" : 13
+			},
+			{
+				"command" : 3,
+				"file" : 13,
+				"line" : 52,
+				"parent" : 33
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 399,
+				"parent" : 34
+			}
+		]
+	},
+	"dependencies" : 
+	[
+		{
+			"backtrace" : 5,
+			"id" : "library.deep.archive::@87bb1e3acde57b20778d"
+		},
+		{
+			"backtrace" : 8,
+			"id" : "library.deep.log::@801611571f5f5685239b"
+		},
+		{
+			"backtrace" : 11,
+			"id" : "library.deep.posix::@d7624ae8bc2665785991"
+		},
+		{
+			"backtrace" : 14,
+			"id" : "library.deep.core::@a0f0ea145c6a42f32922"
+		},
+		{
+			"backtrace" : 17,
+			"id" : "library.deep.cryptography::@941b8dd4818adae6c71b"
+		},
+		{
+			"backtrace" : 20,
+			"id" : "library.deep.cryptography.xml::@dc0039b6a951429fe911"
+		},
+		{
+			"backtrace" : 23,
+			"id" : "library.deep.launcher::@d232f2746d6ca41ac065"
+		},
+		{
+			"backtrace" : 26,
+			"id" : "library.deep.launcher.curl::@0ab748e1c057c928fc08"
+		},
+		{
+			"backtrace" : 29,
+			"id" : "library.deep.launcher.libxml2::@03767832342a7ca83ed5"
+		},
+		{
+			"backtrace" : 32,
+			"id" : "library.deep.launcher.openssl::@ffd602e109123d3d1a9a"
+		},
+		{
+			"backtrace" : 35,
+			"id" : "library.deep.xml::@ced9a246dd47b6384e93"
+		}
+	],
+	"id" : "module.deep.base::@6890427a1f51a3e7e1df",
+	"name" : "module.deep.base",
+	"paths" : 
+	{
+		"build" : ".",
+		"source" : "."
+	},
+	"sources" : [],
+	"type" : "UTILITY"
+}

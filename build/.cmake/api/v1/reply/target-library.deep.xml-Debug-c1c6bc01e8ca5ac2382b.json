@@ -1,0 +1,891 @@
+{
+	"artifacts" : 
+	[
+		{
+			"path" : "install-root/lib/libdeep-xml.so"
+		}
+	],
+	"backtrace" : 2,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"sgbsys_library_add",
+			"install",
+			"target_link_libraries",
+			"set_property",
+			"_sgbsys_warning_replace_compiler_options",
+			"_sgbsys_warning_set_treat_as_erros_for_gcc",
+			"sgbsys_warning_set_treat_as_erros",
+			"target_compile_definitions",
+			"target_include_directories",
+			"sgbsys_library_add_headers",
+			"_sgbsys_library_add_visibility_header",
+			"target_sources",
+			"sgbsys_library_add_sources"
+		],
+		"files" : 
+		[
+			"third_party/cmake/modules/sgbsys-library.cmake",
+			"src/lib/xml/CMakeLists.txt",
+			"third_party/cmake/modules/sgbsys-warning.cmake"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 52,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 397,
+				"parent" : 1
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 556,
+				"parent" : 1
+			},
+			{
+				"command" : 3,
+				"file" : 1,
+				"line" : 55,
+				"parent" : 0
+			},
+			{
+				"command" : 3,
+				"file" : 1,
+				"line" : 54,
+				"parent" : 0
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 542,
+				"parent" : 1
+			},
+			{
+				"command" : 6,
+				"file" : 2,
+				"line" : 240,
+				"parent" : 6
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 125,
+				"parent" : 7
+			},
+			{
+				"command" : 4,
+				"file" : 2,
+				"line" : 69,
+				"parent" : 8
+			},
+			{
+				"command" : 8,
+				"file" : 0,
+				"line" : 484,
+				"parent" : 1
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 497,
+				"parent" : 1
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 723,
+				"parent" : 11
+			},
+			{
+				"command" : 11,
+				"file" : 0,
+				"line" : 512,
+				"parent" : 1
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 279,
+				"parent" : 13
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 723,
+				"parent" : 14
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 742,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 38
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 751,
+				"parent" : 11
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 40
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 509,
+				"parent" : 1
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 14
+			}
+		]
+	},
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-g -fPIC -fvisibility=hidden -fvisibility-inlines-hidden"
+				},
+				{
+					"backtrace" : 9,
+					"fragment" : "-Werror"
+				},
+				{
+					"backtrace" : 9,
+					"fragment" : "-Wall"
+				},
+				{
+					"backtrace" : 9,
+					"fragment" : "-Wpedantic"
+				},
+				{
+					"backtrace" : 9,
+					"fragment" : "-Wextra"
+				},
+				{
+					"fragment" : "-std=c++14"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 5,
+					"define" : "DEEPBASE_CORE_DYNAMIC_LIBRARY"
+				},
+				{
+					"backtrace" : 4,
+					"define" : "DEEPBASE_LAUNCHERLIBXML2_DYNAMIC_LIBRARY"
+				},
+				{
+					"backtrace" : 4,
+					"define" : "DEEPBASE_LAUNCHER_DYNAMIC_LIBRARY"
+				},
+				{
+					"backtrace" : 10,
+					"define" : "DEEPBASE_XML_BEING_BUILD"
+				},
+				{
+					"backtrace" : 10,
+					"define" : "DEEPBASE_XML_DYNAMIC_LIBRARY"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 12,
+					"path" : "/home/gustavos/work/projetos/dev/deepbase/include"
+				},
+				{
+					"backtrace" : 15,
+					"path" : "/home/gustavos/work/projetos/dev/deepbase/build/src/lib/xml/sgbsys/generated-visibility-header"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "/home/gustavos/work/projetos/dev/deepbase/build/src/lib/core/sgbsys/generated-visibility-header"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "/home/gustavos/work/projetos/dev/deepbase/build/src/lib/core/sgbsys/generated-version-header"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "/home/gustavos/work/projetos/dev/deepbase/build/src/lib/launcher/libxml2/sgbsys/generated-visibility-header"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "/home/gustavos/work/projetos/dev/deepbase/build/src/lib/launcher/sgbsys/generated-visibility-header"
+				},
+				{
+					"backtrace" : 4,
+					"isSystem" : true,
+					"path" : "/usr/include/libxml2"
+				}
+			],
+			"language" : "CXX",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					2
+				],
+				"standard" : "14"
+			},
+			"sourceIndexes" : 
+			[
+				24,
+				25,
+				26,
+				27,
+				28,
+				29,
+				30,
+				31,
+				32,
+				33,
+				34,
+				35,
+				36,
+				37,
+				38,
+				39,
+				40
+			]
+		}
+	],
+	"dependencies" : 
+	[
+		{
+			"backtrace" : 5,
+			"id" : "library.deep.core::@a0f0ea145c6a42f32922"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "library.deep.launcher::@d232f2746d6ca41ac065"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "library.deep.launcher.libxml2::@03767832342a7ca83ed5"
+		}
+	],
+	"id" : "library.deep.xml::@ced9a246dd47b6384e93",
+	"install" : 
+	{
+		"destinations" : 
+		[
+			{
+				"backtrace" : 3,
+				"path" : "lib"
+			},
+			{
+				"backtrace" : 3,
+				"path" : "lib"
+			}
+		],
+		"prefix" : 
+		{
+			"path" : "/home/gustavos/work/install/dev"
+		}
+	},
+	"link" : 
+	{
+		"commandFragments" : 
+		[
+			{
+				"fragment" : "",
+				"role" : "flags"
+			},
+			{
+				"fragment" : "-Wl,-rpath,/home/gustavos/work/projetos/dev/deepbase/build/install-root/lib:",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 4,
+				"fragment" : "install-root/lib/libdeep-launcher-libxml2.so.3.1.0",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "install-root/lib/libdeep-launcher.so.3.1.0",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 5,
+				"fragment" : "install-root/lib/libdeep-core.so.3.1.0",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "/usr/lib/x86_64-linux-gnu/libxml2.so",
+				"role" : "libraries"
+			}
+		],
+		"language" : "CXX"
+	},
+	"name" : "library.deep.xml",
+	"nameOnDisk" : "libdeep-xml.so",
+	"paths" : 
+	{
+		"build" : "src/lib/xml",
+		"source" : "src/lib/xml"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Header Files",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				20,
+				21,
+				22,
+				23,
+				41
+			]
+		},
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				24,
+				25,
+				26,
+				27,
+				28,
+				29,
+				30,
+				31,
+				32,
+				33,
+				34,
+				35,
+				36,
+				37,
+				38,
+				39,
+				40
+			]
+		},
+		{
+			"name" : "CMake Rules",
+			"sourceIndexes" : 
+			[
+				42
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 16,
+			"path" : "include/deep/xml/attribute.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 17,
+			"path" : "include/deep/xml/attribute_range.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 18,
+			"path" : "include/deep/xml/canonicalization.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 19,
+			"path" : "include/deep/xml/cdata_section.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"path" : "include/deep/xml/config.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 21,
+			"path" : "include/deep/xml/document.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 22,
+			"path" : "include/deep/xml/element.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 23,
+			"path" : "include/deep/xml/namespace_id.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 24,
+			"path" : "include/deep/xml/namespace_range.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 25,
+			"path" : "include/deep/xml/node.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 26,
+			"path" : "include/deep/xml/node_range.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 27,
+			"path" : "include/deep/xml/node_type.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 28,
+			"path" : "include/deep/xml/result_category.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 29,
+			"path" : "include/deep/xml/text.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 30,
+			"path" : "include/deep/xml/tree_walker.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 31,
+			"path" : "include/deep/xml/detail/attribute_data.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 32,
+			"path" : "include/deep/xml/detail/element_data.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 33,
+			"path" : "include/deep/xml/detail/load_document.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 34,
+			"path" : "include/deep/xml/detail/namespace_data.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 35,
+			"path" : "include/deep/xml/detail/save_document.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 36,
+			"path" : "include/deep/xml/detail/save_element.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 37,
+			"path" : "include/deep/xml/detail/libxml2/launcher_support.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 39,
+			"path" : "include/deep/xml.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 41,
+			"path" : "include/deep/xml.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 43,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/xml/attribute.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 44,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/xml/attribute_range.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 45,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/xml/canonicalization.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 46,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/xml/cdata_section.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 47,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/xml/document.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 48,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/xml/element.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 49,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/xml/namespace_id.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 50,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/xml/namespace_range.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 51,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/xml/node.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 52,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/xml/node_range.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 53,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/xml/result_category.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 54,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/xml/text.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 55,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/xml/tree_walker.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 56,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/xml/detail/load_document.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 57,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/xml/detail/save_document.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 58,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/xml/detail/save_element.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 59,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/xml/detail/libxml2/launcher_support.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 60,
+			"isGenerated" : true,
+			"path" : "build/src/lib/xml/sgbsys/generated-visibility-header/deep/xml/visibility.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/src/lib/xml/sgbsys/generated-visibility-header/deep/xml/visibility.h.rule",
+			"sourceGroupIndex" : 2
+		}
+	],
+	"type" : "SHARED_LIBRARY"
+}

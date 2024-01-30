@@ -1,0 +1,23 @@
+Start testing: Aug 09 16:36 -03
+----------------------------------------------------------
+131/140 Testing: SignatureXml.withRsaSha512
+131/140 Test: SignatureXml.withRsaSha512
+Command: "/home/gustavos/work/projetos/dev/deepbase/build/install-root/bin/autotest_deep_cryptography_xmld" "--gtest_filter=SignatureXml.withRsaSha512" "--gtest_also_run_disabled_tests"
+Directory: /home/gustavos/work/projetos/dev/deepbase/build/tests/auto/cryptography-xml
+"SignatureXml.withRsaSha512" start time: Aug 09 16:36 -03
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SignatureXml.withRsaSha512
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SignatureXml
+[ RUN      ] SignatureXml.withRsaSha512
+<end of output>
+Test time =   0.11 sec
+----------------------------------------------------------
+Test Failed.
+"SignatureXml.withRsaSha512" end time: Aug 09 16:36 -03
+"SignatureXml.withRsaSha512" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Aug 09 16:36 -03

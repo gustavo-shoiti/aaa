@@ -1,0 +1,1665 @@
+{
+	"inputs" : 
+	[
+		{
+			"path" : "CMakeLists.txt"
+		},
+		{
+			"isGenerated" : true,
+			"path" : "build/CMakeFiles/3.22.1/CMakeSystem.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakeSystemSpecificInitialize.cmake"
+		},
+		{
+			"isGenerated" : true,
+			"path" : "build/CMakeFiles/3.22.1/CMakeCCompiler.cmake"
+		},
+		{
+			"isGenerated" : true,
+			"path" : "build/CMakeFiles/3.22.1/CMakeCXXCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakeSystemSpecificInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakeGenericSystem.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakeInitializeConfigs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Platform/Linux.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Platform/UnixPaths.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakeCInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakeLanguageInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Compiler/Clang-C.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Compiler/Clang.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Compiler/CMakeCommonCompilerMacros.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Compiler/GNU.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Compiler/CMakeCommonCompilerMacros.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Platform/Linux-Clang-C.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Platform/Linux-GNU-C.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Platform/Linux-GNU.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakeCommonLanguageInclude.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakeCXXInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakeLanguageInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Compiler/Clang-CXX.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Compiler/Clang.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Platform/Linux-Clang-CXX.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Platform/Linux-GNU-CXX.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Platform/Linux-GNU.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakeCommonLanguageInclude.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-module.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CTest.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CTestUseLaunchers.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CTestTargets.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/DartConfiguration.tcl.in"
+		},
+		{
+			"path" : "VERSION"
+		},
+		{
+			"path" : "src/CMakeLists.txt"
+		},
+		{
+			"path" : "src/lib/CMakeLists.txt"
+		},
+		{
+			"path" : "src/lib/archive/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-library.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-module.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXSourceCompiles.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Internal/CheckSourceCompiles.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Internal/CheckCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Internal/CheckSourceCompiles.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindLibArchive.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakePackageConfigHelpers.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/WriteBasicConfigVersionFile.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/BasicConfigVersion-SameMajorVersion.cmake.in"
+		},
+		{
+			"path" : "src/lib/archive/deep-archive-config.cmake.in"
+		},
+		{
+			"path" : "src/lib/log/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-library.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-module.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPkgConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakePackageConfigHelpers.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/WriteBasicConfigVersionFile.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/BasicConfigVersion-SameMajorVersion.cmake.in"
+		},
+		{
+			"path" : "src/lib/log/deep-log-config.cmake.in"
+		},
+		{
+			"path" : "src/lib/posix/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-library.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-module.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCSourceCompiles.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/Internal/CheckSourceCompiles.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakePackageConfigHelpers.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/WriteBasicConfigVersionFile.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/BasicConfigVersion-SameMajorVersion.cmake.in"
+		},
+		{
+			"path" : "src/lib/posix/deep-posix-config.cmake.in"
+		},
+		{
+			"path" : "include/deep/posix/memory_map_available.hpp.in"
+		},
+		{
+			"path" : "src/lib/core/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-library.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-module.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-vcs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindGit.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakePackageConfigHelpers.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/WriteBasicConfigVersionFile.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/BasicConfigVersion-SameMajorVersion.cmake.in"
+		},
+		{
+			"path" : "src/lib/core/deep-core-config.cmake.in"
+		},
+		{
+			"path" : "src/lib/cryptography/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-library.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-module.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakePackageConfigHelpers.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/WriteBasicConfigVersionFile.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/BasicConfigVersion-SameMajorVersion.cmake.in"
+		},
+		{
+			"path" : "src/lib/cryptography/deep-cryptography-config.cmake.in"
+		},
+		{
+			"path" : "src/lib/cryptography/xml/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-library.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-module.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakePackageConfigHelpers.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/WriteBasicConfigVersionFile.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/BasicConfigVersion-SameMajorVersion.cmake.in"
+		},
+		{
+			"path" : "src/lib/cryptography/xml/deep-cryptography-xml-config.cmake.in"
+		},
+		{
+			"path" : "src/lib/launcher/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-library.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-module.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakePackageConfigHelpers.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/WriteBasicConfigVersionFile.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/BasicConfigVersion-SameMajorVersion.cmake.in"
+		},
+		{
+			"path" : "src/lib/launcher/deep-launcher-config.cmake.in"
+		},
+		{
+			"path" : "src/lib/launcher/curl/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-library.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-module.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindCURL.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPkgConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/SelectLibraryConfigurations.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakePackageConfigHelpers.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/WriteBasicConfigVersionFile.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/BasicConfigVersion-SameMajorVersion.cmake.in"
+		},
+		{
+			"path" : "src/lib/launcher/curl/deep-launcher-curl-config.cmake.in"
+		},
+		{
+			"path" : "src/lib/launcher/libxml2/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-library.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-module.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindLibXml2.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPkgConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakePackageConfigHelpers.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/WriteBasicConfigVersionFile.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/BasicConfigVersion-SameMajorVersion.cmake.in"
+		},
+		{
+			"path" : "src/lib/launcher/libxml2/deep-launcher-libxml2-config.cmake.in"
+		},
+		{
+			"path" : "src/lib/launcher/openssl/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-library.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-module.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindOpenSSL.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPkgConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakePackageConfigHelpers.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/WriteBasicConfigVersionFile.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/BasicConfigVersion-SameMajorVersion.cmake.in"
+		},
+		{
+			"path" : "src/lib/launcher/openssl/deep-launcher-openssl-config.cmake.in"
+		},
+		{
+			"path" : "src/lib/xml/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-library.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-module.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-project.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-version.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakePackageConfigHelpers.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/WriteBasicConfigVersionFile.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/BasicConfigVersion-SameMajorVersion.cmake.in"
+		},
+		{
+			"path" : "src/lib/xml/deep-xml-config.cmake.in"
+		},
+		{
+			"path" : "third_party/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/googletest/CMakeLists.txt"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CMakeDependentOption.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"path" : "third_party/googletest/googlemock/CMakeLists.txt"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindThreads.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckLibraryExists.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckIncludeFile.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCSourceCompiles.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake"
+		},
+		{
+			"path" : "third_party/googletest/googletest/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/googletest/googletest/cmake/internal_utils.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPython.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPython/Support.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindThreads.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckLibraryExists.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckIncludeFile.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCSourceCompiles.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake"
+		},
+		{
+			"path" : "tests/CMakeLists.txt"
+		},
+		{
+			"path" : "tests/auto/CMakeLists.txt"
+		},
+		{
+			"path" : "tests/auto/archive/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-autotest.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-executable.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GoogleTest.cmake"
+		},
+		{
+			"path" : "tests/auto/core/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-autotest.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-executable.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GoogleTest.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"path" : "tests/auto/cryptography/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-autotest.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-executable.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GoogleTest.cmake"
+		},
+		{
+			"path" : "tests/auto/cryptography-xml/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-autotest.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-executable.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GoogleTest.cmake"
+		},
+		{
+			"path" : "tests/auto/xml/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-autotest.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-executable.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GoogleTest.cmake"
+		},
+		{
+			"path" : "tests/manual/CMakeLists.txt"
+		},
+		{
+			"path" : "tests/manual/x509-parser/CMakeLists.txt"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-executable.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-util.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-warning.cmake"
+		},
+		{
+			"path" : "third_party/cmake/modules/sgbsys-target.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/CheckCXXCompilerFlag.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindOpenSSL.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPkgConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake"
+		}
+	],
+	"kind" : "cmakeFiles",
+	"paths" : 
+	{
+		"build" : "/home/gustavos/work/projetos/dev/deepbase/build",
+		"source" : "/home/gustavos/work/projetos/dev/deepbase"
+	},
+	"version" : 
+	{
+		"major" : 1,
+		"minor" : 0
+	}
+}

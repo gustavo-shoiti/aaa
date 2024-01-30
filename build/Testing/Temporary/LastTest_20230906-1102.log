@@ -1,0 +1,31 @@
+Start testing: Sep 06 09:39 -03
+----------------------------------------------------------
+140/140 Testing: XmlElementTest.SpecialCharacters
+140/140 Test: XmlElementTest.SpecialCharacters
+Command: "/home/gustavos/work/projetos/dev/deepbase/build/install-root/bin/autotest_deep_xmld" "--gtest_filter=XmlElementTest.SpecialCharacters" "--gtest_also_run_disabled_tests"
+Directory: /home/gustavos/work/projetos/dev/deepbase/build/tests/auto/xml
+"XmlElementTest.SpecialCharacters" start time: Sep 06 09:39 -03
+Output:
+----------------------------------------------------------
+Note: Google Test filter = XmlElementTest.SpecialCharacters
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from XmlElementTest
+[ RUN      ] XmlElementTest.SpecialCharacters
+Padrão: <?xml version="1.0" encoding="UTF-8"?><env><test>&amp; &lt; &#x10001;</test><texi>a</texi></env>
+Montado: <?xml version="1.0" encoding="UTF-8"?><env><test>&amp; &lt; &#x10001;</test><texi>a</texi></env>
+[       OK ] XmlElementTest.SpecialCharacters (0 ms)
+[----------] 1 test from XmlElementTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"XmlElementTest.SpecialCharacters" end time: Sep 06 09:39 -03
+"XmlElementTest.SpecialCharacters" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Sep 06 09:39 -03

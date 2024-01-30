@@ -1,0 +1,903 @@
+{
+	"artifacts" : 
+	[
+		{
+			"path" : "install-root/lib/libdeep-cryptography.so"
+		}
+	],
+	"backtrace" : 2,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"sgbsys_library_add",
+			"install",
+			"target_link_libraries",
+			"set_property",
+			"_sgbsys_warning_replace_compiler_options",
+			"_sgbsys_warning_set_treat_as_erros_for_gcc",
+			"sgbsys_warning_set_treat_as_erros",
+			"target_compile_definitions",
+			"target_include_directories",
+			"sgbsys_library_add_headers",
+			"sgbsys_library_add_private_headers",
+			"_sgbsys_library_add_visibility_header",
+			"target_sources",
+			"sgbsys_library_add_sources"
+		],
+		"files" : 
+		[
+			"third_party/cmake/modules/sgbsys-library.cmake",
+			"src/lib/cryptography/CMakeLists.txt",
+			"third_party/cmake/modules/sgbsys-warning.cmake"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 48,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 397,
+				"parent" : 1
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 556,
+				"parent" : 1
+			},
+			{
+				"command" : 3,
+				"file" : 1,
+				"line" : 53,
+				"parent" : 0
+			},
+			{
+				"command" : 3,
+				"file" : 1,
+				"line" : 52,
+				"parent" : 0
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 542,
+				"parent" : 1
+			},
+			{
+				"command" : 6,
+				"file" : 2,
+				"line" : 240,
+				"parent" : 6
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 125,
+				"parent" : 7
+			},
+			{
+				"command" : 4,
+				"file" : 2,
+				"line" : 69,
+				"parent" : 8
+			},
+			{
+				"command" : 8,
+				"file" : 0,
+				"line" : 484,
+				"parent" : 1
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 497,
+				"parent" : 1
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 723,
+				"parent" : 11
+			},
+			{
+				"command" : 11,
+				"file" : 0,
+				"line" : 501,
+				"parent" : 1
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 779,
+				"parent" : 13
+			},
+			{
+				"command" : 12,
+				"file" : 0,
+				"line" : 512,
+				"parent" : 1
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 279,
+				"parent" : 15
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 723,
+				"parent" : 16
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 11
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 742,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 37
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 751,
+				"parent" : 11
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 39
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 774,
+				"parent" : 13
+			},
+			{
+				"command" : 14,
+				"file" : 0,
+				"line" : 509,
+				"parent" : 1
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 800,
+				"parent" : 42
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 706,
+				"parent" : 16
+			}
+		]
+	},
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-g -fPIC -fvisibility=hidden -fvisibility-inlines-hidden"
+				},
+				{
+					"backtrace" : 9,
+					"fragment" : "-Werror"
+				},
+				{
+					"backtrace" : 9,
+					"fragment" : "-Wall"
+				},
+				{
+					"backtrace" : 9,
+					"fragment" : "-Wpedantic"
+				},
+				{
+					"backtrace" : 9,
+					"fragment" : "-Wextra"
+				},
+				{
+					"fragment" : "-std=c++14"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 5,
+					"define" : "DEEPBASE_CORE_DYNAMIC_LIBRARY"
+				},
+				{
+					"backtrace" : 10,
+					"define" : "DEEPBASE_CRYPTOGRAPHY_BEING_BUILD"
+				},
+				{
+					"backtrace" : 10,
+					"define" : "DEEPBASE_CRYPTOGRAPHY_DYNAMIC_LIBRARY"
+				},
+				{
+					"backtrace" : 4,
+					"define" : "DEEPBASE_LAUNCHEROPENSSL_DYNAMIC_LIBRARY"
+				},
+				{
+					"backtrace" : 4,
+					"define" : "DEEPBASE_LAUNCHER_DYNAMIC_LIBRARY"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 12,
+					"path" : "/home/gustavos/work/projetos/dev/deepbase/include"
+				},
+				{
+					"backtrace" : 14,
+					"path" : "/home/gustavos/work/projetos/dev/deepbase/src"
+				},
+				{
+					"backtrace" : 17,
+					"path" : "/home/gustavos/work/projetos/dev/deepbase/build/src/lib/cryptography/sgbsys/generated-visibility-header"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "/home/gustavos/work/projetos/dev/deepbase/build/src/lib/core/sgbsys/generated-visibility-header"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "/home/gustavos/work/projetos/dev/deepbase/build/src/lib/core/sgbsys/generated-version-header"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "/home/gustavos/work/projetos/dev/deepbase/build/src/lib/launcher/openssl/sgbsys/generated-visibility-header"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "/home/gustavos/work/projetos/dev/deepbase/build/src/lib/launcher/sgbsys/generated-visibility-header"
+				}
+			],
+			"language" : "CXX",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					2
+				],
+				"standard" : "14"
+			},
+			"sourceIndexes" : 
+			[
+				22,
+				23,
+				24,
+				25,
+				26,
+				27,
+				28,
+				29,
+				30,
+				31,
+				32,
+				33,
+				34,
+				35,
+				36,
+				37,
+				38,
+				39
+			]
+		}
+	],
+	"dependencies" : 
+	[
+		{
+			"backtrace" : 5,
+			"id" : "library.deep.core::@a0f0ea145c6a42f32922"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "library.deep.launcher::@d232f2746d6ca41ac065"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "library.deep.launcher.openssl::@ffd602e109123d3d1a9a"
+		}
+	],
+	"id" : "library.deep.cryptography::@941b8dd4818adae6c71b",
+	"install" : 
+	{
+		"destinations" : 
+		[
+			{
+				"backtrace" : 3,
+				"path" : "lib"
+			},
+			{
+				"backtrace" : 3,
+				"path" : "lib"
+			}
+		],
+		"prefix" : 
+		{
+			"path" : "/home/gustavos/work/install/dev"
+		}
+	},
+	"link" : 
+	{
+		"commandFragments" : 
+		[
+			{
+				"fragment" : "",
+				"role" : "flags"
+			},
+			{
+				"fragment" : "-Wl,-rpath,/home/gustavos/work/projetos/dev/deepbase/build/install-root/lib:",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 4,
+				"fragment" : "install-root/lib/libdeep-launcher-openssl.so.3.1.0",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "install-root/lib/libdeep-launcher.so.3.1.0",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 5,
+				"fragment" : "install-root/lib/libdeep-core.so.3.1.0",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "/usr/lib/x86_64-linux-gnu/libssl.so",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "/usr/lib/x86_64-linux-gnu/libcrypto.so",
+				"role" : "libraries"
+			}
+		],
+		"language" : "CXX"
+	},
+	"name" : "library.deep.cryptography",
+	"nameOnDisk" : "libdeep-cryptography.so",
+	"paths" : 
+	{
+		"build" : "src/lib/cryptography",
+		"source" : "src/lib/cryptography"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Header Files",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				20,
+				40
+			]
+		},
+		{
+			"name" : "",
+			"sourceIndexes" : 
+			[
+				21
+			]
+		},
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				22,
+				23,
+				24,
+				25,
+				26,
+				27,
+				28,
+				29,
+				30,
+				31,
+				32,
+				33,
+				34,
+				35,
+				36,
+				37,
+				38,
+				39
+			]
+		},
+		{
+			"name" : "CMake Rules",
+			"sourceIndexes" : 
+			[
+				41
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 18,
+			"path" : "include/deep/cryptography/cipher.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 19,
+			"path" : "include/deep/cryptography/config.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 20,
+			"path" : "include/deep/cryptography/cryptographic_hash.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 21,
+			"path" : "include/deep/cryptography/cryptographic_system.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 22,
+			"path" : "include/deep/cryptography/encoding.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 23,
+			"path" : "include/deep/cryptography/evp_private_key.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 24,
+			"path" : "include/deep/cryptography/hmac.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 25,
+			"path" : "include/deep/cryptography/oid.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 26,
+			"path" : "include/deep/cryptography/pkcs12.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 27,
+			"path" : "include/deep/cryptography/result_category.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 28,
+			"path" : "include/deep/cryptography/x509_certificate.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 29,
+			"path" : "include/deep/cryptography/detail/openssl/errors.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 30,
+			"path" : "include/deep/cryptography/detail/openssl/evp_cipher_ctx.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 31,
+			"path" : "include/deep/cryptography/detail/openssl/evp_md_ctx.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 32,
+			"path" : "include/deep/cryptography/detail/openssl/evp_pkey.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 33,
+			"path" : "include/deep/cryptography/detail/openssl/evp_pkey_type.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 34,
+			"path" : "include/deep/cryptography/detail/openssl/get_result_status.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 35,
+			"path" : "include/deep/cryptography/detail/openssl/launcher_support.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 36,
+			"path" : "include/deep/cryptography/detail/openssl/x509.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 38,
+			"path" : "include/deep/cryptography.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 40,
+			"path" : "include/deep/cryptography.hpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 41,
+			"path" : ".",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 43,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/cipher.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 44,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/cryptographic_hash.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 45,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/cryptographic_hash_p.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 46,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/cryptographic_system.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 47,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/evp_private_key.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 48,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/hmac.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 49,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/oid.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 50,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/pkcs12.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 51,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/result_category.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 52,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/x509_certificate.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 53,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/detail/openssl/errors.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 54,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/detail/openssl/evp_cipher_ctx.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 55,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/detail/openssl/evp_md_ctx.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 56,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/detail/openssl/evp_pkey.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 57,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/detail/openssl/evp_pkey_type.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 58,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/detail/openssl/get_result_status.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 59,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/detail/openssl/launcher_support.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 60,
+			"compileGroupIndex" : 0,
+			"path" : "src/lib/cryptography/detail/openssl/x509.cpp",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 61,
+			"isGenerated" : true,
+			"path" : "build/src/lib/cryptography/sgbsys/generated-visibility-header/deep/cryptography/visibility.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/src/lib/cryptography/sgbsys/generated-visibility-header/deep/cryptography/visibility.h.rule",
+			"sourceGroupIndex" : 3
+		}
+	],
+	"type" : "SHARED_LIBRARY"
+}

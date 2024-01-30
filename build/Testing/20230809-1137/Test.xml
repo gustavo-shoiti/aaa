@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="Linux-clang++-14"
+	BuildStamp="20230809-1137-Experimental"
+	Name="gustavos"
+	Generator="ctest-3.22.1"
+	CompilerName="/usr/bin/clang++-14"
+	CompilerVersion="14.0.0"
+	OSName="Linux"
+	Hostname="gustavos"
+	OSRelease="6.2.0-26-generic"
+	OSVersion="#26~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Jul 13 16:27:29 UTC 2"
+	OSPlatform="x86_64"
+	Is64Bits="1"
+	VendorString="GenuineIntel"
+	VendorID="Intel Corporation"
+	FamilyID="6"
+	ModelID="158"
+	ProcessorCacheSize="9216"
+	NumberOfLogicalCPU="6"
+	NumberOfPhysicalCPU="6"
+	TotalVirtualMemory="7628"
+	TotalPhysicalMemory="15885"
+	LogicalProcessorsPerPhysical="1"
+	ProcessorClockFrequency="3800"
+	>
+	<Testing>
+		<StartDateTime>Aug 09 16:36 -03</StartDateTime>
+		<StartTestTime>1691609790</StartTestTime>
+		<TestList>
+			<Test>./tests/auto/cryptography-xml/SignatureXml.withRsaSha512</Test>
+		</TestList>
+		<Test Status="failed">
+			<Name>SignatureXml.withRsaSha512</Name>
+			<Path>./tests/auto/cryptography-xml</Path>
+			<FullName>./tests/auto/cryptography-xml/SignatureXml.withRsaSha512</FullName>
+			<FullCommandLine>/home/gustavos/work/projetos/dev/deepbase/build/install-root/bin/autotest_deep_cryptography_xmld "--gtest_filter=SignatureXml.withRsaSha512" "--gtest_also_run_disabled_tests"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="text/string" name="Exit Code">
+					<Value>SEGFAULT</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Exit Value">
+					<Value>0</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.108954</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/home/gustavos/work/projetos/dev/deepbase/build/install-root/bin/autotest_deep_cryptography_xmld "--gtest_filter=SignatureXml.withRsaSha512" "--gtest_also_run_disabled_tests"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value encoding="base64" compression="gzip">eJx9jk0KwjAQhfc5xVyghQpuhK676yJVKIQsIozpQDKRZKLXVyqW4sJv9eD98MYkeIIhJR8QzlgEbhQEM/QwkWcnNeMcQ/skWXRx0+KO3UGZfsOCrszEHjqQtZ9T/OpSSbBVptmwMIR0deHjIz8oJ47I7yxKU+8/4f3m/o8yoC8jrNh/T18iGUf1====</Value>
+				</Measurement>
+			</Results>
+		</Test>
+		<EndDateTime>Aug 09 16:36 -03</EndDateTime>
+		<EndTestTime>1691609790</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>
