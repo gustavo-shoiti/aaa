@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.17)
 
 project("deep-base")
 
+include(CMakeDependentOption)
+cmake_dependent_option(BUILD_STATIC_LIBS "Build static libs" ON "NOT BUILD_SHARED_LIBS" OFF)
 if(BUILD_STATIC_LIBS)
     set(LIB_TYPE STATIC)
 else()
