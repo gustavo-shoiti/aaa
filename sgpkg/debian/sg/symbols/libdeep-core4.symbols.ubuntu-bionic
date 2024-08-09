@@ -1,4 +1,4 @@
-# SymbolsHelper-Confirmed: 4.0.0 amd64 i386
+# SymbolsHelper-Confirmed: 4.1.0 amd64 i386
 libdeep-core.so.4 libdeep-core4 #MINVER#
  _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb0EEclEcE5__nul@Base 0.3.3
  _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb1EEclEcE5__nul@Base 4.0.0
@@ -116,6 +116,7 @@ libdeep-core.so.4 libdeep-core4 #MINVER#
  (optional=templinst|subst)_ZN4deep4core2v415chars_converterINS1_8datetimeEE10make_charsEPcR{size_t}S3_@Base 4.0.0
  (optional=templinst|subst)_ZN4deep4core2v415value_converterINS1_4dateEE10make_valueERS3_PKc{size_t}@Base 4.0.0
  (optional=templinst|subst)_ZN4deep4core2v415value_converterINS1_4timeEE10make_valueERS3_PKc{size_t}@Base 4.0.0
+ (optional=templinst|subst)_ZN4deep4core2v415value_converterINS1_7decimalEE10make_valueERS3_PKc{size_t}@Base 4.1.0
  (optional=templinst|subst)_ZN4deep4core2v415value_converterINS1_8datetimeEE10make_valueERS3_PKc{size_t}@Base 4.0.0
  _ZN4deep4core2v418get_version_numberEv@Base 4.0.0
  _ZN4deep4core2v418get_version_stringEv@Base 4.0.0
