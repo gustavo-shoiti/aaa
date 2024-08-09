@@ -1,5 +1,6 @@
 #include "deep/core/string_converter.hpp"
 #include "deep/core/datetime.hpp"
+#include "deep/core/decimal.hpp"
 
 #include "gtest/gtest.h"
 
@@ -79,4 +80,72 @@ TEST(StringConverterTest, integer) {
     EXPECT_FALSE(rs.has_failed());
 
     EXPECT_EQ(number, number2);
+}
+
+TEST(StringConverterTest, decimal)
+{
+    deep::core::result::stack rs;
+
+    /* to_value */
+    auto decimal1 = deep::core::from_string<deep::core::decimal>("123.123", rs);
+    EXPECT_FALSE(rs.has_failed());
+    EXPECT_EQ(123123, decimal1.get_number());
+    EXPECT_EQ(-3, decimal1.get_factor());
+
+    auto decimal2 = deep::core::from_string<deep::core::decimal>("-123.123", rs);
+    EXPECT_FALSE(rs.has_failed());
+    EXPECT_EQ(-123123, decimal2.get_number());
+    EXPECT_EQ(-3, decimal2.get_factor());
+
+    auto decimal3 = deep::core::from_string<deep::core::decimal>("0.123", rs);
+    EXPECT_FALSE(rs.has_failed());
+    EXPECT_EQ(123, decimal3.get_number());
+    EXPECT_EQ(-3, decimal3.get_factor());
+
+    auto decimal4 = deep::core::from_string<deep::core::decimal>("-0.123", rs);
+    EXPECT_FALSE(rs.has_failed());
+    EXPECT_EQ(-123, decimal4.get_number());
+    EXPECT_EQ(-3, decimal4.get_factor());
+
+    auto decimal5 = deep::core::from_string<deep::core::decimal>("10", rs);
+    EXPECT_FALSE(rs.has_failed());
+    EXPECT_EQ(10, decimal5.get_number());
+    EXPECT_EQ(0, decimal5.get_factor());
+
+    auto decimal6 = deep::core::from_string<deep::core::decimal>("-10", rs);
+    EXPECT_FALSE(rs.has_failed());
+    EXPECT_EQ(-10, decimal6.get_number());
+    EXPECT_EQ(0, decimal6.get_factor());
+
+    auto decimal7 = deep::core::from_string<deep::core::decimal>("0", rs);
+    EXPECT_FALSE(rs.has_failed());
+    EXPECT_EQ(0, decimal7.get_number());
+    EXPECT_EQ(0, decimal7.get_factor());
+
+    deep::core::from_string<deep::core::decimal>("1.321.313", rs);
+    EXPECT_TRUE(rs.has_failed());
+    rs.reset();
+
+    deep::core::from_string<deep::core::decimal>(".1", rs);
+    EXPECT_TRUE(rs.has_failed());
+    rs.reset();
+
+    deep::core::from_string<deep::core::decimal>("-.1", rs);
+    EXPECT_TRUE(rs.has_failed());
+    rs.reset();
+
+    deep::core::from_string<deep::core::decimal>("1.", rs);
+    EXPECT_TRUE(rs.has_failed());
+    rs.reset();
+
+    deep::core::from_string<deep::core::decimal>("-1.", rs);
+    EXPECT_TRUE(rs.has_failed());
+    rs.reset();
+
+    deep::core::value_converter<deep::core::decimal> converter;
+    converter.separator_ = ',';
+    auto decimal8 = deep::core::from_string<deep::core::decimal>(converter, "123,123", rs);
+    EXPECT_FALSE(rs.has_failed());
+    EXPECT_EQ(123123, decimal8.get_number());
+    EXPECT_EQ(-3, decimal8.get_factor());
 }

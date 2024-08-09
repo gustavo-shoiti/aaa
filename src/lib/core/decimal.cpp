@@ -101,3 +101,45 @@ deep::core::decimal deep::core::decimal::operator-(const deep::core::decimal &b)
 
     return deep::core::decimal(a_number - b_number, result_factor);
 }
+
+deep::core::converter_status deep::core::value_converter<deep::core::decimal>::make_value(deep::core::decimal &decimal,
+                                                                                          const char *str,
+                                                                                          std::size_t size)
+{
+    long long number = 0;
+    short factor = 0;
+    std::size_t index = 0;
+    std::size_t first_digit_index = 0;
+    int sign = 1;
+    bool separator_found = false;
+
+    if (str[index] == '-') {
+        index++;
+        first_digit_index++;
+        sign = -1;
+    }
+
+    for (; index < size; index++) {
+        if (str[index] == this->separator_) {
+            if (index == first_digit_index || index == size - 1 || separator_found)
+                return deep::core::converter_status::unsupported_argument;
+
+            factor = -(size - index - 1);
+            separator_found = true;
+
+            continue;
+        }
+
+        int a = available_chars[static_cast<int>(str[index])];
+
+        if (a == -1 || a >= 10)
+            return deep::core::converter_status::unsupported_argument;
+
+        number *= 10;
+        number += a * sign;
+    }
+
+    decimal = deep::core::decimal(number, factor);
+
+    return deep::core::converter_status::success;
+}
