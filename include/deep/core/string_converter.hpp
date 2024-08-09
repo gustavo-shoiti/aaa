@@ -153,10 +153,6 @@ struct DEEPBASE_CORE_VISIBILITY_HIDDEN to_integer
             return deep::core::converter_status::invalid_converter_parameter;
         }
 
-        if (std::numeric_limits<T>::digits < size) {
-            return deep::core::converter_status::unsupported_argument;
-        }
-
         value = 0;
         std::size_t index = 0;
         int sign = 1;
