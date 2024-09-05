@@ -354,6 +354,9 @@ libdeep-core.so.4 libdeep-core4 #MINVER#
  _ZN4deep4core2v49stopwatchaSEOS2_@Base 4.0.0
  _ZN4deep4core2v49stopwatchaSERKS2_@Base 4.0.0
  (optional=templinst|arch=i386)_ZN9__gnu_cxx12__to_xstringINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEET_PFiPT0_jPKS8_PcEjSB_z@Base 0.3.4
+ _ZNK4deep4core2v410byte_array11starts_withEPKh@Base 4.1.0
+ _ZNK4deep4core2v410byte_array11starts_withERKS2_@Base 4.1.0
+ _ZNK4deep4core2v410byte_array11starts_withEh@Base 4.1.0
  _ZNK4deep4core2v410byte_array2atEm@Base 4.0.0
  _ZNK4deep4core2v410byte_array3endEv@Base 4.0.0
  _ZNK4deep4core2v410byte_array4backEv@Base 4.0.0
@@ -370,6 +373,9 @@ libdeep-core.so.4 libdeep-core4 #MINVER#
  _ZNK4deep4core2v410byte_array7crbeginEv@Base 4.0.0
  _ZNK4deep4core2v410byte_array8capacityEv@Base 4.0.0
  _ZNK4deep4core2v410byte_array8max_sizeEv@Base 4.0.0
+ _ZNK4deep4core2v410byte_array9ends_withEPKh@Base 4.1.0
+ _ZNK4deep4core2v410byte_array9ends_withERKS2_@Base 4.1.0
+ _ZNK4deep4core2v410byte_array9ends_withEh@Base 4.1.0
  _ZNK4deep4core2v410byte_arrayixEm@Base 4.0.0
  _ZNK4deep4core2v414error_datetime11get_messageEi@Base 4.0.0
  _ZNK4deep4core2v414error_datetime6createERNS1_6result5stack4itemENS3_4codeIS2_Li1EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 4.0.0
