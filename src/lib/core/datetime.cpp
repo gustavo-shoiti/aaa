@@ -24,7 +24,7 @@ std::int32_t get_offset_from_st(const SYSTEMTIME &st_utc, const SYSTEMTIME &st_l
 
     ULARGE_INTEGER utc, local;
     utc.HighPart = filetime.dwHighDateTime;
-    utc.LowPart = filetime.dwLowDateTime;  
+    utc.LowPart = filetime.dwLowDateTime;
 
     local.HighPart = filetime_local.dwHighDateTime;
     local.LowPart = filetime_local.dwLowDateTime;
@@ -292,6 +292,77 @@ void deep::core::error_datetime::create(deep::core::result::stack::item &i, deep
 
 namespace {
 
+std::string read_escaped_format_string(deep::core::string_view format, int *idx)
+{
+    int &i = *idx;
+    // Q_ASSERT(format.at(i) == QLatin1Char('\''));
+    ++i;
+    if (static_cast<long unsigned int>(i) == format.size())
+        return {};
+    if (format[i] == '\'') { // "''" outside of a quoted string
+        ++i;
+        return "'";
+    }
+
+    std::string result;
+    while (static_cast<long unsigned int>(i) < format.size()) {
+        if (format[i] == '\'') {
+            if (format[i + 1] == '\'') {
+                // "''" inside a quoted string
+                result.append(1, '\'');
+                i += 2;
+            } else {
+                break;
+            }
+        } else {
+            result.append(1, format[i++]);
+        }
+    }
+
+    if (static_cast<long unsigned int>(i) < format.size())
+        ++i;
+
+    return result;
+}
+
+int repeat_count(deep::core::string_view s)
+{
+    if (s.empty())
+        return 0;
+
+    const auto c = s.front();
+    std::size_t j = 1;
+    while (j < s.size() && s[j] == c)
+        ++j;
+
+    return int(j);
+}
+
+bool time_format_contains_ap(deep::core::string_view format)
+{
+    int i = 0;
+    while (static_cast<long unsigned int>(i) < format.size()) {
+        if (format[i] == '\'') {
+            read_escaped_format_string(format, &i);
+            continue;
+        }
+        if (format[i] == 'a' || format[i] == 'A')
+            return true;
+        ++i;
+    }
+    return false;
+}
+
+template <typename T>
+typename std::enable_if<std::is_integral<T>::value, deep::core::converter_status>::type
+convert_integer(char *str, std::size_t &size, T value, unsigned int minimum = 0, unsigned int maximum = 0)
+{
+    auto converter = deep::core::chars_converter<T>();
+    converter.minimum_ = minimum;
+    converter.maximum_ = maximum;
+    return deep::core::to_chars<int>(converter, str, size, value);
+}
+
 template <typename T>
 deep::core::converter_status get_value(deep::core::chars_converter<T> fmt, char *ptr, std::size_t &begin, std::size_t &end, T value)
 {
@@ -314,9 +385,7 @@ deep::core::converter_status get_value(char *ptr, std::size_t &begin, std::size_
     return get_value(deep::core::chars_converter<T>{}, ptr, begin, end, value);
 }
 
-}
-
-deep::core::converter_status deep::core::chars_converter<deep::core::datetime>::make_chars(char *buffer, std::size_t &buffer_size, deep::core::datetime datetime)
+deep::core::converter_status default_make_chars(char *buffer, std::size_t &buffer_size, const deep::core::datetime &datetime)
 {
     /* https://tools.ietf.org/html/rfc3339 */
 
@@ -374,6 +443,315 @@ deep::core::converter_status deep::core::chars_converter<deep::core::datetime>::
     std::memcpy(buffer, str, index);
     buffer_size = index;
     return deep::core::converter_status::success;
+}
+
+// Baseado na implementação do Qt disponível em https://codebrowser.dev/qt5/qtbase/src/corelib/text/qlocale.cpp.html#_ZNK16QCalendarBackend16dateTimeToStringE11QStringViewRK9QDateTimeRK5QDateRK5QTimeRK7QLocale
+deep::core::converter_status format_make_chars(char *buffer,
+                                               std::size_t &buffer_size,
+                                               const deep::core::datetime &datetime,
+                                               deep::core::string_view format)
+{
+    std::string result;
+    int i = 0;
+
+    while (static_cast<long unsigned int>(i) < format.size()) {
+        if (format[i] == '\'') {
+            result.append(read_escaped_format_string(format, &i));
+            continue;
+        }
+
+        const auto c = format[i];
+        int repeat = repeat_count(format.substr(i));
+        bool used = false;
+
+        char str[32] = {};
+        std::size_t size = 32;
+
+        switch(c) {
+        case 'y': {
+            used = true;
+            if (repeat >= 4)
+                repeat = 4;
+            else if (repeat >= 2)
+                repeat = 2;
+
+            auto year = datetime.get_date().get_year();
+            deep::core::converter_status cs;
+
+            switch (repeat) {
+            case 4:
+                cs = convert_integer(str, size, year, year < 0 ? 5 : 4);
+                if (cs != deep::core::converter_status::success)
+                    return cs;
+
+                result.append(str);
+                break;
+            case 2:
+                cs = convert_integer(str, size, year % 100, 2);
+                if (cs != deep::core::converter_status::success)
+                    return cs;
+
+                result.append(str);
+                break;
+            default:
+                repeat = 1;
+                result.append(1, c);
+                break;
+            }
+            break;
+        }
+        case 'M': {
+            used = true;
+            repeat = std::min(repeat, 2);
+            auto month = datetime.get_date().get_month();
+            deep::core::converter_status cs;
+
+            switch (repeat) {
+            case 1:
+                cs = convert_integer(str, size, month);
+                if (cs != deep::core::converter_status::success)
+                    return cs;
+
+                result.append(str);
+                break;
+            case 2:
+                cs = convert_integer(str, size, month, 2);
+                if (cs != deep::core::converter_status::success)
+                    return cs;
+
+                result.append(str);
+                break;
+            // TODO: Implementar casos 3 e 4 p/ nomes dos meses por extenso. 3 -> abreviado, 4 -> completo
+            }
+            break;
+        }
+        case 'd': {
+            used = true;
+            repeat = std::min(repeat, 4);
+            auto day = datetime.get_date().get_day();
+            deep::core::converter_status cs;
+
+            switch (repeat) {
+            case 1:
+                cs = convert_integer(str, size, day);
+                if (cs != deep::core::converter_status::success)
+                    return cs;
+
+                result.append(str);
+                break;
+            case 2:
+                cs = convert_integer(str, size, day, 2);
+                if (cs != deep::core::converter_status::success)
+                    return cs;
+
+                result.append(str);
+                break;
+            // TODO: Implementar casos 3 e 4 p/ nomes dos dias da semana. 3 -> abreviado, 4 -> completo
+            }
+            break;
+        }
+        default: {
+            break;
+        }
+        }
+
+        if (!used) {
+            switch (c) {
+            case 'h': {
+                used = true;
+                repeat = std::min(repeat, 2);
+                auto hour = datetime.get_time().get_hour();
+                if (time_format_contains_ap(format)) {
+                    if (hour > 12)
+                        hour -= 12;
+                    else if (hour == 0)
+                        hour = 12;
+                }
+
+                deep::core::converter_status cs;
+
+                switch (repeat) {
+                case 1:
+                    cs = convert_integer(str, size, hour);
+                    if (cs != deep::core::converter_status::success)
+                        return cs;
+
+                    result.append(str);
+                    break;
+                case 2:
+                    cs = convert_integer(str, size, hour, 2);
+                    if (cs != deep::core::converter_status::success)
+                        return cs;
+
+                    result.append(str);
+                    break;
+                }
+                break;
+            }
+            case 'H': {
+                used = true;
+                repeat = std::min(repeat, 2);
+                auto hour = datetime.get_time().get_hour();
+                deep::core::converter_status cs;
+
+                switch (repeat) {
+                case 1:
+                    cs = convert_integer(str, size, hour);
+                    if (cs != deep::core::converter_status::success)
+                        return cs;
+
+                    result.append(str);
+                    break;
+                case 2:
+                    cs = convert_integer(str, size, hour, 2);
+                    if (cs != deep::core::converter_status::success)
+                        return cs;
+
+                    result.append(str);
+                    break;
+                }
+                break;
+            }
+            case 'm': {
+                used = true;
+                repeat = std::min(repeat, 2);
+                auto minute = datetime.get_time().get_minute();
+                deep::core::converter_status cs;
+
+                switch (repeat) {
+                case 1:
+                    cs = convert_integer(str, size, minute);
+                    if (cs != deep::core::converter_status::success)
+                        return cs;
+
+                    result.append(str);
+                    break;
+                case 2:
+                    cs = convert_integer(str, size, minute, 2);
+                    if (cs != deep::core::converter_status::success)
+                        return cs;
+
+                    result.append(str);
+                    break;
+                }
+                break;
+            }
+            case 's': {
+                used = true;
+                repeat = std::min(repeat, 2);
+                auto second = datetime.get_time().get_second();
+                deep::core::converter_status cs;
+
+                switch (repeat) {
+                case 1:
+                    cs = convert_integer(str, size, second);
+                    if (cs != deep::core::converter_status::success)
+                        return cs;
+
+                    result.append(str);
+                    break;
+                case 2:
+                    cs = convert_integer(str, size, second, 2);
+                    if (cs != deep::core::converter_status::success)
+                        return cs;
+
+                    result.append(str);
+                    break;
+                }
+                break;
+            }
+            case 'a': {
+                used = true;
+                repeat = format[i + 1] == 'p' ? 2 : 1;
+
+                result.append(datetime.get_time().get_hour() < 12 ? "am" : "pm");
+                break;
+            }
+            case 'A': {
+                used = true;
+                repeat = format[i + 1] == 'P' ? 2 : 1;
+
+                result.append(datetime.get_time().get_hour() < 12 ? "AM" : "PM");
+                break;
+            }
+            case 'z': {
+                used = true;
+                repeat = (repeat >= 3) ? 3 : 1;
+                // note: the millisecond component is treated like the decimal part of the seconds
+                // so ms == 2 is always printed as "002", but ms == 200 can be either "2" or "200"
+                auto cs = convert_integer(str, size, datetime.get_time().get_milliseconds(), 3);
+                if (cs != deep::core::converter_status::success)
+                    return cs;
+
+                result.append(str);
+
+                if (repeat == 1) {
+                    if (result.back() == '0')
+                        result.pop_back();
+                    if (result.back() == '0')
+                        result.pop_back();
+                }
+                break;
+            }
+            case 't': {
+                used = true;
+                repeat = 1;
+                auto offset = datetime.get_offset();
+                if(offset != 0) {
+                    unsigned int uoffset;
+
+                    if (datetime.get_offset() < 0) {
+                        str[0] = '-';
+                        uoffset = static_cast<unsigned int>(-offset);
+                    } else {
+                        str[0] = '+';
+                        uoffset = static_cast<unsigned int>(offset);
+                    }
+
+                    deep::core::chars_converter<unsigned int> converter;
+                    converter.minimum_ = 2;
+                    converter.maximum_ = 2;
+
+                    auto size_aux = size - 1;
+                    uoffset /= 60;
+                    auto cs = convert_integer(str + 1, --size_aux, uoffset / 60, 2, 2);
+                    if (cs != deep::core::converter_status::success)
+                        return cs;
+
+                    str[3] = ':';
+                    size_aux = size - size_aux - 2;
+                    cs = convert_integer(str + 4, --size_aux, uoffset % 60, 2, 2);
+                    if (cs != deep::core::converter_status::success)
+                        return cs;
+
+                    result.append(str);
+                }
+                break;
+            }
+            default: {
+                break;
+            }
+            }
+        }
+
+        if (!used)
+            result.append(repeat, c);
+        i += repeat;
+    }
+
+    std::memcpy(buffer, result.data(), result.size());
+    buffer_size = result.size();
+    return deep::core::converter_status::success;
+}
+
+}
+
+deep::core::converter_status deep::core::chars_converter<deep::core::datetime>::make_chars(char *buffer, std::size_t &buffer_size, const deep::core::datetime &datetime)
+{
+    if (this->format_.empty())
+        return default_make_chars(buffer, buffer_size, datetime);
+    else
+        return format_make_chars(buffer, buffer_size, datetime, this->format_);
 }
 
 deep::core::converter_status deep::core::value_converter<deep::core::datetime>::make_value(deep::core::datetime &datetime, const char *str, std::size_t size)

@@ -71,7 +71,9 @@ public:
 
 template <> struct DEEPBASE_CORE_VISIBILITY_CLASS chars_converter<deep::core::datetime>
 {
-    deep::core::converter_status make_chars(char *buffer, std::size_t &buffer_size, deep::core::datetime datetime);
+    std::string format_;
+
+    deep::core::converter_status make_chars(char *buffer, std::size_t &buffer_size, const deep::core::datetime &datetime);
 };
 
 template <> struct DEEPBASE_CORE_VISIBILITY_CLASS value_converter<deep::core::datetime>

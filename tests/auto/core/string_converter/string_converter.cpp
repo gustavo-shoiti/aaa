@@ -18,6 +18,36 @@ TEST(StringConverterTest, datetime)
     auto d = deep::core::from_string<deep::core::datetime>(datetime, rs);
 
     EXPECT_FALSE(rs.has_failed());
+
+    deep::core::chars_converter<deep::core::datetime> converter;
+    converter.format_ = "ddMMyyyy";
+
+    a = deep::core::date(01, 02, 2024);
+    b = deep::core::time(13, 02, 03);
+    c = deep::core::datetime(a, b, -10800);
+
+    datetime = deep::core::to_string(converter, c, rs);
+    EXPECT_EQ(datetime, "01022024");
+
+    converter.format_ = "yy-MM-dd";
+    datetime = deep::core::to_string(converter, c, rs);
+    EXPECT_EQ(datetime, "24-02-01");
+
+    converter.format_ = "'yy-MM-dd'";
+    datetime = deep::core::to_string(converter, c, rs);
+    EXPECT_EQ(datetime, "yy-MM-dd");
+
+    converter.format_ = "hh:mm:ss.zzz";
+    datetime = deep::core::to_string(converter, c, rs);
+    EXPECT_EQ(datetime, "13:02:03.000");
+
+    converter.format_ = "hh:mm:ss.zzz AP";
+    datetime = deep::core::to_string(converter, c, rs);
+    EXPECT_EQ(datetime, "01:02:03.000 PM");
+
+    converter.format_ = "hh:mm:ss.zzzt AP";
+    datetime = deep::core::to_string(converter, c, rs);
+    EXPECT_EQ(datetime, "01:02:03.000-03:00 PM");
 }
 
 TEST(StringConverterTest, time)
