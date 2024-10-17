@@ -1,0 +1,7 @@
+{
+    "message": "Adicionada op\u00e7\u00e3o de informar m\u00e1scara de formata\u00e7\u00e3o na convers\u00e3o de uma deep::core::datetime p/ string",
+    "tasks": [
+        "SGPS-1428206"
+    ],
+    "type": 4
+}

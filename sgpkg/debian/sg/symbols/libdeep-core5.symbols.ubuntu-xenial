@@ -114,7 +114,7 @@ libdeep-core.so.5 libdeep-core5 #MINVER#
  _ZN4deep4core2v514text_formatteraSERKS2_@Base 5.0.0
  (optional=templinst|subst)_ZN4deep4core2v515chars_converterINS1_4dateEE10make_charsEPcR{size_t}S3_@Base 5.0.0
  (optional=templinst|subst)_ZN4deep4core2v515chars_converterINS1_4timeEE10make_charsEPcR{size_t}S3_@Base 5.0.0
- (optional=templinst|subst)_ZN4deep4core2v515chars_converterINS1_8datetimeEE10make_charsEPcR{size_t}S3_@Base 5.0.0
+ (optional=templinst|subst)_ZN4deep4core2v515chars_converterINS1_8datetimeEE10make_charsEPcR{size_t}RKS3_@Base 5.0.0
  (optional=templinst|subst)_ZN4deep4core2v515value_converterINS1_4dateEE10make_valueERS3_PKc{size_t}@Base 5.0.0
  (optional=templinst|subst)_ZN4deep4core2v515value_converterINS1_4timeEE10make_valueERS3_PKc{size_t}@Base 5.0.0
  (optional=templinst|subst)_ZN4deep4core2v515value_converterINS1_8datetimeEE10make_valueERS3_PKc{size_t}@Base 5.0.0
