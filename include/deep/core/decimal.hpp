@@ -3,6 +3,7 @@
 
 #include "deep/core/config.h"
 #include "deep/core/pimpl.hpp"
+#include "deep/core/string_converter.hpp"
 
 #include <string>
 
@@ -33,6 +34,13 @@ public:
 private:
     struct data;
     deep::core::pimpl::container<data> impl_;
+};
+
+template <> struct DEEPBASE_CORE_VISIBILITY_CLASS value_converter<deep::core::decimal>
+{
+    char separator_ = '.';
+
+    deep::core::converter_status make_value(deep::core::decimal &decimal, const char *str, std::size_t size);
 };
 
 DEEPBASE_VERSIONNAMESPACE_END
