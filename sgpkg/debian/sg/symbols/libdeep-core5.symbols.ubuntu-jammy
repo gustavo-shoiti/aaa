@@ -117,6 +117,7 @@ libdeep-core.so.5 libdeep-core5 #MINVER#
  (optional=templinst)_ZN4deep4core2v515chars_converterINS1_8datetimeEE10make_charsEPcRmRKS3_@Base 5.0.0
  (optional=templinst)_ZN4deep4core2v515value_converterINS1_4dateEE10make_valueERS3_PKcm@Base 5.0.0
  (optional=templinst)_ZN4deep4core2v515value_converterINS1_4timeEE10make_valueERS3_PKcm@Base 5.0.0
+ (optional=templinst)_ZN4deep4core2v515value_converterINS1_7decimalEE10make_valueERS3_PKcm@Base 5.0.0
  (optional=templinst)_ZN4deep4core2v515value_converterINS1_8datetimeEE10make_valueERS3_PKcm@Base 5.0.0
  _ZN4deep4core2v518get_version_numberEv@Base 5.0.0
  _ZN4deep4core2v518get_version_stringEv@Base 5.0.0
