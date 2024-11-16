@@ -188,6 +188,9 @@ const deep::core::vector<associated_error> errors_impl =
     {EOVERFLOW, deep::posix::error_code::overflow},
     {ETXTBSY, deep::posix::error_code::pathname_is_busy},
 
+    // seek
+    {ESPIPE, deep::posix::error_code::pipe_socket_fifo_descriptor},
+
     // directories
     {EMLINK, deep::posix::error_code::link_max_exceeded},
     {ENOTSUP, deep::posix::error_code::not_supported},

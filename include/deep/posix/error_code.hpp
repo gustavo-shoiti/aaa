@@ -75,6 +75,8 @@ enum class DEEPBASE_POSIX_VISIBILITY_ENUM error_code
     overflow,
     pathname_is_busy,
 
+    pipe_socket_fifo_descriptor,
+
     link_max_exceeded,
     not_supported,
     range_error,

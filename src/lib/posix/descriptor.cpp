@@ -14,6 +14,25 @@
 #include <unistd.h>
 #include <fcntl.h>
 
+namespace {
+
+int deep_posix_get_integer_whence(deep::posix::seek_whence whence)
+{
+    switch (whence)
+    {
+    case deep::posix::seek_whence::start:
+        return SEEK_SET;
+    case deep::posix::seek_whence::current:
+        return SEEK_CUR;
+    case deep::posix::seek_whence::end:
+        return SEEK_END;
+    }
+
+    return {};
+}
+
+}
+
 struct DEEPBASE_POSIX_VISIBILITY_HIDDEN deep::posix::ipv4_socket_address::pimpl_allocator_type
 {
     using private_type = deep::core::propagate_const<::sockaddr_in *>;
@@ -403,6 +422,32 @@ deep::core::expected<ssize_t, deep::posix::error_code> deep::posix::read(const d
         return deep::core::make_unexpected(deep::posix::get_current_error_code());
 
     return received;
+}
+
+deep::core::expected<::off_t, deep::posix::error_code> deep::posix::seek(const descriptor &descriptor,
+                                                                         ::off_t offset,
+                                                                         deep::posix::seek_whence whence)
+{
+    auto d = deep::core::pimpl::get(&descriptor);
+
+    ::off_t result_offset = ::lseek(d, offset, deep_posix_get_integer_whence(whence));
+    if (-1 == result_offset)
+        return deep::core::make_unexpected(deep::posix::get_current_error_code());
+
+    return result_offset;
+}
+
+deep::core::expected<::off64_t, deep::posix::error_code> deep::posix::seek64(const descriptor &descriptor,
+                                                                             ::off64_t offset,
+                                                                             deep::posix::seek_whence whence)
+{
+    auto d = deep::core::pimpl::get(&descriptor);
+
+    ::off64_t result_offset = ::lseek64(d, offset, deep_posix_get_integer_whence(whence));
+    if (-1 == result_offset)
+        return deep::core::make_unexpected(deep::posix::get_current_error_code());
+
+    return result_offset;
 }
 
 deep::core::expected<ssize_t, deep::posix::error_code> deep::posix::pwrite(const descriptor &descriptor, const void * data, std::size_t size, ::off_t offset)
