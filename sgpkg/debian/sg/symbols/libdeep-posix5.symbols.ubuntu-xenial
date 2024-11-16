@@ -47,6 +47,7 @@ libdeep-posix.so.5 libdeep-posix5 #MINVER#
  _ZN4deep5posix2v54openEPKcNS_4core2v55flagsINS1_9open_flagEEENS6_INS1_9open_modeEEE@Base 5.0.0
  (subst)_ZN4deep5posix2v54readERKNS1_10descriptorEPv{size_t}@Base 5.0.0
  (subst)_ZN4deep5posix2v54recvERKNS1_10descriptorEPv{size_t}i@Base 5.0.0
+ _ZN4deep5posix2v54seekERKNS1_10descriptorElNS1_11seek_whenceE@Base 5.0.0
  (subst)_ZN4deep5posix2v54sendERKNS1_10descriptorEPKv{size_t}i@Base 5.0.0
  _ZN4deep5posix2v54statEPKc@Base 5.0.0
  _ZN4deep5posix2v54user4swapERS2_@Base 5.0.0
@@ -93,6 +94,7 @@ libdeep-posix.so.5 libdeep-posix5 #MINVER#
  (subst)_ZN4deep5posix2v56munmapEPv{size_t}@Base 5.0.0
  (subst)_ZN4deep5posix2v56pwriteERKNS1_10descriptorEPKv{size_t}l@Base 5.0.0
  _ZN4deep5posix2v56removeEPKc@Base 5.0.0
+ (subst)_ZN4deep5posix2v56seek64ERKNS1_10descriptorE{int64_t}NS1_11seek_whenceE@Base 5.0.0
  _ZN4deep5posix2v56status4swapERS2_@Base 5.0.0
  _ZN4deep5posix2v56statusC1EOS2_@Base 5.0.0
  _ZN4deep5posix2v56statusC1ERKS2_@Base 5.0.0
