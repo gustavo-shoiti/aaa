@@ -9,3 +9,24 @@ TEST(ByteArrayTest, Constructor) {
 
     EXPECT_EQ(str, "byte array test");
 }
+
+TEST(ByteArrayTest, StartsWith) {
+    deep::core::byte_array ba = "byte array test";
+
+    EXPECT_TRUE(ba.starts_with("byte"));
+    EXPECT_FALSE(ba.starts_with("bytes"));
+
+    EXPECT_TRUE(ba.starts_with("byte array test"));
+    EXPECT_FALSE(ba.starts_with("byte array test byte array test"));
+}
+
+TEST(ByteArrayTest, EndsWith) {
+    deep::core::byte_array ba = "byte array test";
+
+    EXPECT_TRUE(ba.ends_with("test"));
+    EXPECT_FALSE(ba.ends_with("ttest"));
+    EXPECT_FALSE(ba.ends_with("tests"));
+
+    EXPECT_TRUE(ba.ends_with("byte array test"));
+    EXPECT_FALSE(ba.ends_with("byte array test byte array test"));
+}

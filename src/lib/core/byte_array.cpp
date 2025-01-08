@@ -388,3 +388,33 @@ deep::core::byte_array::iterator deep::core::byte_array::insert(deep::core::byte
 {
     return deep::core::byte_array::iterator{deep::core::detail::byte_array_impl::insert(this->impl_->ptr_, std::addressof(*pos), first, last)};
 }
+
+bool deep::core::byte_array::starts_with(const deep::core::byte_array &other) const noexcept
+{
+    return this->size() >= other.size() && std::memcmp(other.data(), this->data(), other.size()) == 0;
+}
+
+bool deep::core::byte_array::starts_with(deep::core::byte_array::byte_type value) const noexcept
+{
+    return this->starts_with(deep::core::byte_array(1, value));
+}
+
+bool deep::core::byte_array::starts_with(const deep::core::byte_array::byte_type *value) const
+{
+    return this->starts_with(deep::core::byte_array(reinterpret_cast<const char *>(value)));
+}
+
+bool deep::core::byte_array::ends_with(const deep::core::byte_array &other) const noexcept
+{
+    return this->size() >= other.size() && std::memcmp(other.data(), this->data() + this->size() - other.size(), other.size()) == 0;
+}
+
+bool deep::core::byte_array::ends_with(deep::core::byte_array::byte_type value) const noexcept
+{
+    return this->ends_with(deep::core::byte_array(1, value));
+}
+
+bool deep::core::byte_array::ends_with(const deep::core::byte_array::byte_type *value) const
+{
+    return this->ends_with(deep::core::byte_array(reinterpret_cast<const char *>(value)));
+}

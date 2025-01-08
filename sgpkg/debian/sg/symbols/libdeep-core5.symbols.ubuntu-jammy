@@ -352,6 +352,9 @@ libdeep-core.so.5 libdeep-core5 #MINVER#
  _ZN4deep4core2v59stopwatchD2Ev@Base 5.0.0
  _ZN4deep4core2v59stopwatchaSEOS2_@Base 5.0.0
  _ZN4deep4core2v59stopwatchaSERKS2_@Base 5.0.0
+ _ZNK4deep4core2v510byte_array11starts_withEPKh@Base 5.0.0
+ _ZNK4deep4core2v510byte_array11starts_withERKS2_@Base 5.0.0
+ _ZNK4deep4core2v510byte_array11starts_withEh@Base 5.0.0
  _ZNK4deep4core2v510byte_array2atEm@Base 5.0.0
  _ZNK4deep4core2v510byte_array3endEv@Base 5.0.0
  _ZNK4deep4core2v510byte_array4backEv@Base 5.0.0
@@ -368,6 +371,9 @@ libdeep-core.so.5 libdeep-core5 #MINVER#
  _ZNK4deep4core2v510byte_array7crbeginEv@Base 5.0.0
  _ZNK4deep4core2v510byte_array8capacityEv@Base 5.0.0
  _ZNK4deep4core2v510byte_array8max_sizeEv@Base 5.0.0
+ _ZNK4deep4core2v510byte_array9ends_withEPKh@Base 5.0.0
+ _ZNK4deep4core2v510byte_array9ends_withERKS2_@Base 5.0.0
+ _ZNK4deep4core2v510byte_array9ends_withEh@Base 5.0.0
  _ZNK4deep4core2v510byte_arrayixEm@Base 5.0.0
  _ZNK4deep4core2v514error_datetime11get_messageEi@Base 5.0.0
  _ZNK4deep4core2v514error_datetime6createERNS1_6result5stack4itemENS3_4codeIS2_Li1EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 5.0.0

@@ -175,6 +175,14 @@ public:
     iterator insert(const_iterator pos, const char *first, const char *last);
     iterator insert(const_iterator pos, const_pointer first, const_pointer last);
 
+    bool starts_with(const byte_array &other) const noexcept;
+    bool starts_with(byte_type value) const noexcept;
+    bool starts_with(const byte_type *value) const;
+
+    bool ends_with(const byte_array &other) const noexcept;
+    bool ends_with(byte_type value) const noexcept;
+    bool ends_with(const byte_type *value) const;
+
 private:
     struct impl_data;
     deep::core::pimpl::container<impl_data> impl_;
