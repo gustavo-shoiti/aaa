@@ -8,6 +8,7 @@
 #include <initializer_list>
 #include <exception>
 #include <cstring>
+#include <utility>
 
 namespace deep {
 namespace core {

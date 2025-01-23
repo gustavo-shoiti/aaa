@@ -6,6 +6,7 @@
 #include "deep/core/result/stack.hpp"
 #include "deep/core/string_converter.hpp"
 
+#include <cstdint>
 #include <string>
 
 namespace deep {

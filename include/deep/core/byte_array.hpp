@@ -4,6 +4,8 @@
 #include "deep/core/config.h"
 #include "deep/core/pimpl.hpp"
 
+#include <iterator>
+
 namespace deep {
 namespace core {
 DEEPBASE_VERSIONNAMESPACE_BEGIN

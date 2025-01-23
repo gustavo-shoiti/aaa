@@ -7,6 +7,8 @@
 #include "deep/core/pimpl.hpp"
 #include "deep/core/expected.hpp"
 
+#include <cstdint>
+
 namespace deep {
 namespace posix {
 DEEPBASE_VERSIONNAMESPACE_BEGIN
