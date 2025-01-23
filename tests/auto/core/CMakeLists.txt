@@ -47,3 +47,6 @@ sgbsys_autotest_add("deep_core" TARGET_VAR _target SOURCES "main.cpp"
 target_link_libraries("${_target}" deep::core)
 sgbsys_warning_set_property("${_target}" CHECK GCC_NAME "deprecated-copy" PROPERTY TREAT_AS_WARNING)
 sgbsys_warning_set_property("${_target}" CHECK GCC_NAME "gnu-zero-variadic-macro-arguments" PROPERTY TREAT_AS_WARNING)
+# GCC com problemas de validação desde a versão 12.4
+# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=110498
+sgbsys_warning_set_property("${_target}" CHECK GCC_NAME "array-bounds" PROPERTY TREAT_AS_WARNING)
