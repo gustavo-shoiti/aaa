@@ -376,6 +376,7 @@ libdeep-core.so.5 libdeep-core5 #MINVER#
  _ZNK4deep4core2v510byte_array9ends_withEPKh@Base 5.0.0
  _ZNK4deep4core2v510byte_array9ends_withERKS2_@Base 5.0.0
  _ZNK4deep4core2v510byte_array9ends_withEh@Base 5.0.0
+ _ZNK4deep4core2v510byte_arrayeqERKS2_@Base 5.0.0
  (subst)_ZNK4deep4core2v510byte_arrayixE{size_t}@Base 5.0.0
  _ZNK4deep4core2v514error_datetime11get_messageEi@Base 5.0.0
  _ZNK4deep4core2v514error_datetime6createERNS1_6result5stack4itemENS3_4codeIS2_Li1EEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 5.0.0
