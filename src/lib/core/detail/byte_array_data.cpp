@@ -62,7 +62,7 @@ deep::core::detail::byte_array_data *allocate(deep::core::byte_array::size_type 
     if(block_size < 1)
         throw std::length_error{"deep::core::detail::deep::core::detail::byte_array_impl::allocate"};
 
-    deep::core::detail::byte_array_data *ptr = reinterpret_cast<deep::core::detail::byte_array_data *>(std::malloc(block_size));
+    deep::core::detail::byte_array_data *ptr = reinterpret_cast<deep::core::detail::byte_array_data *>(std::calloc(block_size, 1));
 
     if(ptr == nullptr)
         throw std::bad_alloc{};

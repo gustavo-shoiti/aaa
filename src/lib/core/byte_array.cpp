@@ -307,6 +307,11 @@ deep::core::byte_array &deep::core::byte_array::operator=(std::initializer_list<
     return *this;
 }
 
+bool deep::core::byte_array::operator==(const deep::core::byte_array &other) const noexcept
+{
+    return this->size() == other.size() && std::memcmp(this->data(), other.data(), this->size()) == 0;
+}
+
 deep::core::byte_array::reference deep::core::byte_array::operator[](deep::core::byte_array::size_type pos)
 {
     return this->data()[pos];

@@ -159,6 +159,7 @@ public:
     byte_array &operator=(const byte_array &other);
     byte_array &operator=(const char *str);
     byte_array &operator=(std::initializer_list<unsigned char> ilist);
+    bool operator==(const byte_array &other) const noexcept;
     reference operator[](size_type pos);
     const_reference operator[](size_type pos) const;
 

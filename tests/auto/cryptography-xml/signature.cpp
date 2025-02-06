@@ -168,8 +168,8 @@ deep::core::byte_array certificate =
 
 void generic_test_sign_xml(deep::cryptography::cryptographic_hash::algorithm algorithm_hash,
                            const std::string uri,
-                           const char * original_xml,
-                           const char * expected_signed_xml)
+                           deep::core::byte_array original_xml,
+                           deep::core::byte_array expected_signed_xml)
 {
     deep::core::result::stack rs;
 
@@ -192,7 +192,7 @@ void generic_test_sign_xml(deep::cryptography::cryptographic_hash::algorithm alg
     deep::xml::element signature_template = signature.get_element_template(rs);
     EXPECT_FALSE(rs.has_failed());
 
-    deep::xml::document doc = deep::xml::document::load(deep::core::byte_array(original_xml, original_xml + std::strlen(original_xml)), rs);
+    deep::xml::document doc = deep::xml::document::load(original_xml, rs);
     EXPECT_FALSE(rs.has_failed());
 
     deep::xml::element * root = doc.get_root_element();
@@ -210,8 +210,7 @@ void generic_test_sign_xml(deep::cryptography::cryptographic_hash::algorithm alg
     deep::core::byte_array ba_signed_xml = deep::xml::document::save(doc, rs);
     EXPECT_FALSE(rs.has_failed());
 
-    EXPECT_EQ(expected_signed_xml,
-              std::string(ba_signed_xml.begin(), ba_signed_xml.end()));
+    EXPECT_EQ(expected_signed_xml, ba_signed_xml);
 }
 
 }
