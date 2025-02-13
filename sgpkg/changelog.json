@@ -2,6 +2,14 @@
     "source-package-name": "deep-base-src",
     "releases": [
         {
+            "version": "5.0.0",
+            "date": 1739475222,
+            "changes": [
+                "Implementados m\u00e9todos para a verifica\u00e7\u00e3o de come\u00e7o e fim do byte_array",
+                "Adicionada op\u00e7\u00e3o de informar m\u00e1scara de formata\u00e7\u00e3o na convers\u00e3o de uma deep::core::datetime p/ string (SGPS-1428206)"
+            ]
+        },
+        {
             "version": "4.0.0",
             "date": 1706547108,
             "changes": [
