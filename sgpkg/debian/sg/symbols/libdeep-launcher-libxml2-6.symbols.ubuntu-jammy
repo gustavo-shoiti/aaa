@@ -1,3 +1,16 @@
 # SymbolsHelper-Confirmed: 6.0.0 amd64
 libdeep-launcher-libxml2.so.6 libdeep-launcher-libxml2-6 #MINVER#
 * Build-Depends-Package: deep-base-dev
+ _ZN4deep8launcher2v67libxml221library_specification22create_static_instanceEv@Base 6.0.0
+ _ZN4deep8launcher2v67libxml221library_specificationC1Ev@Base 6.0.0
+ _ZN4deep8launcher2v67libxml221library_specificationC2Ev@Base 6.0.0
+ _ZN4deep8launcher2v67libxml221library_specificationD1Ev@Base 6.0.0
+ _ZN4deep8launcher2v67libxml221library_specificationD2Ev@Base 6.0.0
+ _ZN4deep8launcher2v67libxml29functionsC1Ev@Base 6.0.0
+ _ZN4deep8launcher2v67libxml29functionsC2Ev@Base 6.0.0
+ _ZN4deep8launcher2v67libxml29functionsD1Ev@Base 6.0.0
+ _ZN4deep8launcher2v67libxml29functionsD2Ev@Base 6.0.0
+ _ZNK4deep8launcher2v67libxml221library_specification13get_functionsEv@Base 6.0.0
+ _ZNK4deep8launcher2v67libxml29functions20get_function_pointerERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@Base 6.0.0
+ _ZNK4deep8launcher2v67libxml29functions21run_xml_free_functionEPv@Base 6.0.0
+ _ZNK4deep8launcher2v67libxml29functions31run_set_init_generic_error_funcEPPFvPvPKczE@Base 6.0.0
