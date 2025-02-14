@@ -1,0 +1,3 @@
+# SymbolsHelper-Confirmed: 6.0.0 amd64 i386
+libdeep-launcher.so.6 libdeep-launcher6 #MINVER#
+* Build-Depends-Package: deep-base-dev

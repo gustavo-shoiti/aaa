@@ -1,0 +1,3 @@
+# SymbolsHelper-Confirmed: 6.0.0 amd64 i386
+libdeep-archive.so.6 libdeep-archive6 #MINVER#
+* Build-Depends-Package: deep-base-dev

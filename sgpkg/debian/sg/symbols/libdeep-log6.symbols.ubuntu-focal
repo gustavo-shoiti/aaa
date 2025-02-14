@@ -1,0 +1,3 @@
+# SymbolsHelper-Confirmed: 6.0.0 amd64
+libdeep-log.so.6 libdeep-log6 #MINVER#
+* Build-Depends-Package: deep-base-dev

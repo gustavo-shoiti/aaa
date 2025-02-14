@@ -16,7 +16,7 @@ Build-depends:
  libsystemd-dev
 XS-Autobuild: yes
 
-Package: libdeep-core5
+Package: libdeep-core6
 Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -27,7 +27,7 @@ Description: deep core library
  Esta lib faz parte do modulo 'base' e disponibiliza as funcionalidades
  mais básicas para qualquer software.
 
-Package: libdeep-archive5
+Package: libdeep-archive6
 Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -38,7 +38,7 @@ Description: deep archive library
  Esta lib faz parte do modulo 'base' e disponibiliza uma API
  para compactação/descompactação de arquivos em vários formatos.
 
-Package: libdeep-cryptography5
+Package: libdeep-cryptography6
 Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -49,7 +49,7 @@ Description: deep cryptography library
  Esta lib faz parte do modulo 'base' e disponibiliza funcionalidades
  relacionadas à criptografia de dados (como certificados X509, por exemplo).
 
-Package: libdeep-xml5
+Package: libdeep-xml6
 Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -60,7 +60,7 @@ Description: deep xml library
  Esta lib faz parte do modulo 'base' e disponibiliza funções para
  manipulação/validação de arquivos XML.
 
-Package: libdeep-cryptography-xml5
+Package: libdeep-cryptography-xml6
 Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -71,7 +71,7 @@ Description: deep cryptography-xml library
  Esta lib faz parte do modulo 'base' e disponibiliza funcionalidades
  para assinatura de arquivos XML.
 
-Package: libdeep-log5
+Package: libdeep-log6
 Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -82,7 +82,7 @@ Description: deep log library
  Esta lib faz parte do modulo 'base' e disbonibiliza uma API
  para geração de logs nativos do sistema operacional.
 
-Package: libdeep-launcher5
+Package: libdeep-launcher6
 Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -93,7 +93,7 @@ Description: deep launcher library
  Esta lib faz parte do modulo 'base' e é responsável pelo processo
  de inicialização de outras libs de terceiro.
 
-Package: libdeep-launcher-curl5
+Package: libdeep-launcher-curl6
 Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -104,7 +104,7 @@ Description: deep launcher-curl library
  Esta lib faz parte do modulo 'base' e contém os procedimentos
  para a inicialização correta da libcurl.
 
-Package: libdeep-launcher-libxml2-5
+Package: libdeep-launcher-libxml2-6
 Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -115,7 +115,7 @@ Description: deep launcher-libxml2 library
  Esta lib faz parte do modulo 'base' e contém os procedimentos
  para a inicialização correta da libxml2.
 
-Package: libdeep-launcher-openssl5
+Package: libdeep-launcher-openssl6
 Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -126,7 +126,7 @@ Description: deep launcher-openssl library
  Esta lib faz parte do modulo 'base' e contém os procedimentos
  para a inicialização correta da lib openssl.
 
-Package: libdeep-posix5
+Package: libdeep-posix6
 Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -142,17 +142,17 @@ Architecture: any
 Multi-Arch: same
 Section: non-free/libdevel
 Depends:
- libdeep-core5 (= ${binary:Version}),
- libdeep-archive5 (= ${binary:Version}),
- libdeep-cryptography5 (= ${binary:Version}),
- libdeep-xml5 (= ${binary:Version}),
- libdeep-cryptography-xml5 (= ${binary:Version}),
- libdeep-log5 (= ${binary:Version}),
- libdeep-launcher5 (= ${binary:Version}),
- libdeep-launcher-curl5 (= ${binary:Version}),
- libdeep-launcher-libxml2-5 (= ${binary:Version}),
- libdeep-launcher-openssl5 (= ${binary:Version}),
- libdeep-posix5 (= ${binary:Version}),
+ libdeep-core6 (= ${binary:Version}),
+ libdeep-archive6 (= ${binary:Version}),
+ libdeep-cryptography6 (= ${binary:Version}),
+ libdeep-xml6 (= ${binary:Version}),
+ libdeep-cryptography-xml6 (= ${binary:Version}),
+ libdeep-log6 (= ${binary:Version}),
+ libdeep-launcher6 (= ${binary:Version}),
+ libdeep-launcher-curl6 (= ${binary:Version}),
+ libdeep-launcher-libxml2-6 (= ${binary:Version}),
+ libdeep-launcher-openssl6 (= ${binary:Version}),
+ libdeep-posix6 (= ${binary:Version}),
  libcurl4-openssl-dev,
  libssl-dev,
  libxml2-dev,
@@ -169,7 +169,7 @@ Package: deep-base-dbg
 Architecture: any
 Multi-Arch: same
 Section: non-free/debug
-Depends: libdeep-core5 (= ${binary:Version}), ${misc:Depends}
+Depends: libdeep-core6 (= ${binary:Version}), ${misc:Depends}
 Description: deep base (debug information)
  O framework deep é desenvolvido pela SG Sistemas e utilizado
  no desenvolvimento de vários produtos.

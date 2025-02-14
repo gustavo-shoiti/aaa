@@ -1,0 +1,3 @@
+# SymbolsHelper-Confirmed: 6.0.0 amd64
+libdeep-cryptography.so.6 libdeep-cryptography6 #MINVER#
+* Build-Depends-Package: deep-base-dev
