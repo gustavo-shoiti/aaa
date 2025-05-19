@@ -374,28 +374,15 @@ void deep_xml_save_node(const deep::xml::node &n, dynamic_buffer &buffer, deep::
 std::string deep::xml::detail::deep_xml_save_element(const deep::xml::element &e, deep::core::result::stack &rs)
 {
     dynamic_buffer buffer;
+    buffer.append('<', rs);
+    if (rs.has_failed())
+        return {};
 
-    auto ensure_begin_start_element = [&]() -> bool {
-        if(buffer.empty()) {
-            buffer.append('<', rs);
-            if (rs.has_failed())
-                return false;
+    deep_xml_get_element_name(e, buffer, rs);
+    if (rs.has_failed())
+        return {};
 
-            deep_xml_get_element_name(e, buffer, rs);
-            return !rs.has_failed();
-        }
-
-        return false;
-    };
-
-    auto ensure_end_start_element = [&](deep::core::result::stack &rs) -> void {
-        if(!buffer.empty())
-            buffer.append('>', rs);
-    };
-
-    for(const deep::xml::namespace_id &ns : e.get_namespace_range()) {
-        ensure_begin_start_element();
-
+    for (const deep::xml::namespace_id &ns : e.get_namespace_range()) {
         buffer.append(" xmlns", rs);
         if (rs.has_failed())
             return {};
@@ -424,8 +411,6 @@ std::string deep::xml::detail::deep_xml_save_element(const deep::xml::element &e
     }
 
     for(const deep::xml::attribute &attr : e.get_attribute_range()) {
-        ensure_begin_start_element();
-
         buffer.append(' ', rs);
         if (rs.has_failed())
             return {};
@@ -447,28 +432,18 @@ std::string deep::xml::detail::deep_xml_save_element(const deep::xml::element &e
             return {};
     }
 
-    ensure_end_start_element(rs);
-    if (rs.has_failed())
-        return {};
+    auto node_range = e.get_node_range();
+    if (node_range.size()) {
+        buffer.append('>', rs);
+        if (rs.has_failed())
+            return {};
 
-    for (const deep::xml::node &n : e.get_node_range()) {
-        if (ensure_begin_start_element()) {
-            ensure_end_start_element(rs);
+        for (const deep::xml::node &n : e.get_node_range()) {
+            deep_xml_save_node(n, buffer, rs);
             if (rs.has_failed())
                 return {};
         }
 
-        deep_xml_save_node(n, buffer, rs);
-        if (rs.has_failed())
-            return {};
-    }
-
-    if (ensure_begin_start_element()) {
-        buffer.append(" />", rs);
-        if (rs.has_failed())
-            return {};
-
-    } else {
         buffer.append("</", rs);
         if (rs.has_failed())
             return {};
@@ -478,6 +453,10 @@ std::string deep::xml::detail::deep_xml_save_element(const deep::xml::element &e
             return {};
 
         buffer.append('>', rs);
+        if (rs.has_failed())
+            return {};
+    } else {
+        buffer.append("/>", rs);
         if (rs.has_failed())
             return {};
     }
