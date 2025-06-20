@@ -1,34 +1,34 @@
 {
     "br.com.sgsistemas.3rd.deep-core": {
-        "version": "0.3.0.0",
-        "file": "bin/deep-core3.dll"
+        "version": "0.5.0.0",
+        "file": "bin/deep-core5.dll"
     },
     "br.com.sgsistemas.3rd.deep-cryptography": {
-        "version": "0.3.0.0",
-        "file": "bin/deep-cryptography3.dll"
+        "version": "0.5.0.0",
+        "file": "bin/deep-cryptography5.dll"
     },
     "br.com.sgsistemas.3rd.deep-cryptography-xml": {
-        "version": "0.3.0.0",
-        "file": "bin/deep-cryptography-xml3.dll"
+        "version": "0.5.0.0",
+        "file": "bin/deep-cryptography-xml5.dll"
     },
     "br.com.sgsistemas.3rd.deep-launcher": {
-        "version": "0.3.0.0",
-        "file": "bin/deep-launcher3.dll"
+        "version": "0.5.0.0",
+        "file": "bin/deep-launcher5.dll"
     },
     "br.com.sgsistemas.3rd.deep-launcher-curl": {
-        "version": "0.3.0.0",
-        "file": "bin/deep-launcher-curl3.dll"
+        "version": "0.5.0.0",
+        "file": "bin/deep-launcher-curl5.dll"
     },
     "br.com.sgsistemas.3rd.deep-launcher-libxml2": {
-        "version": "0.3.0.0",
-        "file": "bin/deep-launcher-libxml2-3.dll"
+        "version": "0.5.0.0",
+        "file": "bin/deep-launcher-libxml2-5.dll"
     },
     "br.com.sgsistemas.3rd.deep-launcher-openssl": {
-        "version": "0.3.0.0",
-        "file": "bin/deep-launcher-openssl3.dll"
+        "version": "0.5.0.0",
+        "file": "bin/deep-launcher-openssl5.dll"
     },
     "br.com.sgsistemas.3rd.deep-xml": {
-        "version": "0.3.0.0",
-        "file": "bin/deep-xml3.dll"
+        "version": "0.5.0.0",
+        "file": "bin/deep-xml5.dll"
     }
 }
