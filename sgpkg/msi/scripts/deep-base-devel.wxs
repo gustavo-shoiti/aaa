@@ -3,11 +3,11 @@
 <?if $(sys.BUILDARCH) = "x86" ?>
     <?define DEEP_BASE_PRODUCT_NAME = "deep-base-devel (x86)" ?>
     <?define DEEP_BASE_SYMBOLS_ARCHITECTURE = "x86" ?>
-    <?define DEEP_BASE_PRODUCT_ID = "7BD8D362-A2EB-473C-B65C-378CEA3B5DC5" ?>
+    <?define DEEP_BASE_PRODUCT_ID = "B72DCB24-EC1D-44AA-A820-9BB080B54CD9" ?>
     <?define DEEP_BASE_UPGRADE_CODE = "3C00DF05-DBDC-4552-8090-7A6B892F88BE" ?>
     <?define DEEP_BASE_DEFAULT_TARGETDIR = "[ProgramFilesFolder][Manufacturer]\deep-base" ?>
     <?define DEEP_BASE_COMPONENT_CMAKE_GUID = "0F659039-4E19-4B70-9FD0-6CA0EF674C08" ?>
-    <?define DEEP_BASE_COMPONENT_DLL_GUID = "47B04CC0-F344-4457-B2CF-2A0407036FCC" ?>
+    <?define DEEP_BASE_COMPONENT_DLL_GUID = "33871D5B-A409-4B2D-B11B-E89F0D6C58E7" ?>
     <?define DEEP_BASE_COMPONENT_IMPLIB_GUID = "A505227B-74A5-44EC-A8AF-91A691858094" ?>
     <?define DEEP_BASE_COMPONENT_HEADERS_DEEP_GUID = "C2E382C6-E838-43E8-BA1A-81DDEF7D2059" ?>
     <?define DEEP_BASE_COMPONENT_HEADERS_DEEP_CORE_GUID = "B88ED63C-A33F-4F44-9A75-E2FE6CA7FA29" ?>
@@ -28,14 +28,14 @@
     <?define DEEP_BASE_COMPONENT_HEADERS_DEEP_XML_GUID = "C3390DF7-0576-4026-8D30-9E9178AE5BEE" ?>
     <?define DEEP_BASE_COMPONENT_HEADERS_DEEP_XML_DETAIL_GUID = "F1AE40DE-D490-4553-A0E3-A1BEA14D452D" ?>
     <?define DEEP_BASE_COMPONENT_HEADERS_DEEP_XML_DETAIL_LIBXML2_GUID = "02D4034C-721A-4E50-8B5C-F15761C9B33B" ?>
-    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CORE3_DLL_GUID = "ABA3A725-2E4F-437C-839D-817DC1743E0C" ?>
-    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CRYPTOGRAPHY3_DLL_GUID = "3124F517-8C4F-4F52-95FE-E11F50DA7270" ?>
-    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CRYPTOGRAPHY_XML3_DLL_GUID = "4272C42C-469D-449C-BCC9-B9B431487B4D" ?>
-    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER3_DLL_GUID = "BF5D33A5-272A-4229-A23F-617395A27940" ?>
-    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_CURL3_DLL_GUID = "6C53DD29-4947-4CED-A93C-CE2337CA664A" ?>
-    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_LIBXML2_3_DLL_GUID = "3047C81E-662A-4548-BBF9-CFEA7357F427" ?>
-    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_OPENSSL3_DLL_GUID = "04A58DB3-EB83-4097-B281-32E414DC1A20" ?>
-    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_XML3_DLL_GUID = "A57F6A04-558C-48AA-8F0D-76B3174035D6" ?>
+    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CORE5_DLL_GUID = "9B7F6132-5D29-4937-93EE-BF99370EA140" ?>
+    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CRYPTOGRAPHY5_DLL_GUID = "6F45B205-2238-4E05-97C9-7AEB868366B2" ?>
+    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CRYPTOGRAPHY_XML5_DLL_GUID = "1C3C927B-4E9F-4786-BA66-C0985B014110" ?>
+    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER5_DLL_GUID = "FB82C7ED-1609-4F84-9E1D-46B357122485" ?>
+    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_CURL5_DLL_GUID = "57AA59D5-81FC-4A9B-8A63-35BCFD2E2B74" ?>
+    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_LIBXML2_5_DLL_GUID = "D9DCD333-FBB1-4163-B49D-FFD9330ECC1A" ?>
+    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_OPENSSL5_DLL_GUID = "9092A48B-777B-4E28-9CE8-058158C8AFF9" ?>
+    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_XML5_DLL_GUID = "C67458E3-EB05-471F-B71A-A3E010788BA5" ?>
     <?define DEEP_BASE_CMAKE_REGISTRY_DEEP_CORE_VALUE_NAME = "sgpkg-deep-core-x86" ?>
     <?define DEEP_BASE_CMAKE_REGISTRY_DEEP_CRYPTOGRAPHY_VALUE_NAME = "sgpkg-deep-cryptography-x86" ?>
     <?define DEEP_BASE_CMAKE_REGISTRY_DEEP_CRYPTOGRAPHY_XML_VALUE_NAME = "sgpkg-deep-cryptography-xml-x86" ?>
@@ -47,11 +47,11 @@
 <?elseif $(sys.BUILDARCH) = "x64" ?>
     <?define DEEP_BASE_PRODUCT_NAME = "deep-base-devel (x64)" ?>
     <?define DEEP_BASE_SYMBOLS_ARCHITECTURE = "amd64" ?>
-    <?define DEEP_BASE_PRODUCT_ID = "9F21D500-0BDE-497A-83EF-6F5CFFB1207B" ?>
+    <?define DEEP_BASE_PRODUCT_ID = "E6D33958-1273-4B58-936E-D4762A598AEE" ?>
     <?define DEEP_BASE_UPGRADE_CODE = "7D522FD4-8FA0-409D-A86A-965FC70BA1BE" ?>
     <?define DEEP_BASE_DEFAULT_TARGETDIR = "[ProgramFiles64Folder][Manufacturer]\deep-base" ?>
     <?define DEEP_BASE_COMPONENT_CMAKE_GUID = "35182797-2A10-472E-93FA-2AC3C7633598" ?>
-    <?define DEEP_BASE_COMPONENT_DLL_GUID = "00DF1DBD-FFC6-414B-BD56-CFB5CFB3FEB5" ?>
+    <?define DEEP_BASE_COMPONENT_DLL_GUID = "6F43D963-4E39-4970-A436-1F055E6B4953" ?>
     <?define DEEP_BASE_COMPONENT_IMPLIB_GUID = "701B0E9B-B209-4C52-AFFD-8EB2DB9B9D89" ?>
     <?define DEEP_BASE_COMPONENT_HEADERS_DEEP_GUID = "3BAB2AF1-A237-4966-BE51-FE1088AC4268" ?>
     <?define DEEP_BASE_COMPONENT_HEADERS_DEEP_CORE_GUID = "2B2B28AE-136D-4AD8-8414-5A8615D1D84E" ?>
@@ -72,14 +72,14 @@
     <?define DEEP_BASE_COMPONENT_HEADERS_DEEP_XML_GUID = "31082B48-4D79-4B4B-AEF9-1784C5E8289C" ?>
     <?define DEEP_BASE_COMPONENT_HEADERS_DEEP_XML_DETAIL_GUID = "FB2C6A57-EFCA-4767-BD4C-325165DA0DD3" ?>
     <?define DEEP_BASE_COMPONENT_HEADERS_DEEP_XML_DETAIL_LIBXML2_GUID = "019835D2-0842-4855-B5A0-B81F5544F97E" ?>
-    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CORE3_DLL_GUID = "945CEE5D-99C5-4D03-85B8-BC1B4EACFBDC" ?>
-    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CRYPTOGRAPHY3_DLL_GUID = "60486EB4-E1FF-42C1-8C73-25D5CBD7A15E" ?>
-    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CRYPTOGRAPHY_XML3_DLL_GUID = "94436344-073F-4C81-891C-9A4E174D9989" ?>
-    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER3_DLL_GUID = "E50E7C56-A6F2-442C-8606-02A62697E846" ?>
-    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_CURL3_DLL_GUID = "B47893CB-185B-489D-8C70-74F1765062B1" ?>
-    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_LIBXML2_3_DLL_GUID = "A8816E26-4869-45EC-A459-5BAFFE111A5C" ?>
-    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_OPENSSL3_DLL_GUID = "D88CB2B5-C841-40FC-9E78-3C12548028A3" ?>
-    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_XML3_DLL_GUID = "02714689-9F07-4D47-9DF3-9752C5F33AE0" ?>
+    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CORE5_DLL_GUID = "6CB354AA-D79C-41A8-8D4D-8AB8C006556F" ?>
+    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CRYPTOGRAPHY5_DLL_GUID = "F14CC1E3-21C0-4901-AA0E-E82B35258654" ?>
+    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CRYPTOGRAPHY_XML5_DLL_GUID = 3CBE0321-3857-4743-9A55-C94CDB119790" ?>
+    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER5_DLL_GUID = "43A34825-5351-44E1-B50C-B38EC6155AE5" ?>
+    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_CURL5_DLL_GUID = "19D1499B-942C-4DFB-AF2E-0D66623ADF22" ?>
+    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_LIBXML2_5_DLL_GUID = "5E4450EC-7187-4B11-98F4-949FB259D1F0" ?>
+    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_OPENSSL5_DLL_GUID = "9DDB0C35-50BF-494B-901E-463904B16CB1" ?>
+    <?define DEEP_BASE_COMPONENT_SYMBOLS_DEEP_XML5_DLL_GUID = "790E6E0C-120E-4E50-AF95-13017C697E07" ?>
     <?define DEEP_BASE_CMAKE_REGISTRY_DEEP_CORE_VALUE_NAME = "sgpkg-deep-core-amd64" ?>
     <?define DEEP_BASE_CMAKE_REGISTRY_DEEP_CRYPTOGRAPHY_VALUE_NAME = "sgpkg-deep-cryptography-amd64" ?>
     <?define DEEP_BASE_CMAKE_REGISTRY_DEEP_CRYPTOGRAPHY_XML_VALUE_NAME = "sgpkg-deep-cryptography-xml-amd64" ?>
@@ -149,14 +149,14 @@
                 <Directory Id="directory.appdata.manufacturer" Name="SG Sistemas">
                     <Directory Id="directory.appdata.root" Name="sgpkg">
                         <Directory Id="directory.appdata.symbols" Name="symbols">
-                            <Directory Id="directory.appdata.symbols.deep_core3_dll" Name="deep-core3.dll"/>
-                            <Directory Id="directory.appdata.symbols.deep_cryptoghaphy3_dll" Name="deep-cryptography3.dll"/>
-                            <Directory Id="directory.appdata.symbols.deep_cryptoghaphy_xml3_dll" Name="deep-cryptography-xml3.dll"/>
-                            <Directory Id="directory.appdata.symbols.deep_launcher3_dll" Name="deep-launcher3.dll"/>
-                            <Directory Id="directory.appdata.symbols.deep_launcher_curl3_dll" Name="deep-launcher-curl3.dll"/>
-                            <Directory Id="directory.appdata.symbols.deep_launcher_libxml2_3_dll" Name="deep-launcher-libxml2-3.dll"/>
-                            <Directory Id="directory.appdata.symbols.deep_launcher_openssl3_dll" Name="deep-launcher-openssl3.dll"/>
-                            <Directory Id="directory.appdata.symbols.deep_xml3_dll" Name="deep-xml3.dll"/>
+                            <Directory Id="directory.appdata.symbols.deep_core5_dll" Name="deep-core5.dll"/>
+                            <Directory Id="directory.appdata.symbols.deep_cryptoghaphy5_dll" Name="deep-cryptography5.dll"/>
+                            <Directory Id="directory.appdata.symbols.deep_cryptoghaphy_xml5_dll" Name="deep-cryptography-xml5.dll"/>
+                            <Directory Id="directory.appdata.symbols.deep_launcher5_dll" Name="deep-launcher5.dll"/>
+                            <Directory Id="directory.appdata.symbols.deep_launcher_curl5_dll" Name="deep-launcher-curl5.dll"/>
+                            <Directory Id="directory.appdata.symbols.deep_launcher_libxml2_5_dll" Name="deep-launcher-libxml2-5.dll"/>
+                            <Directory Id="directory.appdata.symbols.deep_launcher_openssl5_dll" Name="deep-launcher-openssl5.dll"/>
+                            <Directory Id="directory.appdata.symbols.deep_xml5_dll" Name="deep-xml5.dll"/>
                         </Directory>
                     </Directory>
                 </Directory>
@@ -167,22 +167,22 @@
         <Property Id="WIXUI_INSTALLDIR" Value="TARGETDIR"/>
 
         <Component Directory="directory.bin" Id="component.dll" Guid="$(var.DEEP_BASE_COMPONENT_DLL_GUID)">
-            <File Id="file.bin.deep_core_dll.release" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-core3.dll" KeyPath="yes"/>
-            <File Id="file.bin.deep_core_dll.debug" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-core3d.dll"/>
-            <File Id="file.bin.deep_cryptography_dll.release" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography3.dll"/>
-            <File Id="file.bin.deep_cryptography_dll.debug" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography3d.dll"/>
-            <File Id="file.bin.deep_cryptography_xml_dll.release" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography-xml3.dll"/>
-            <File Id="file.bin.deep_cryptography_xml_dll.debug" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography-xml3d.dll"/>
-            <File Id="file.bin.deep_launcher_dll.release" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher3.dll"/>
-            <File Id="file.bin.deep_launcher_dll.debug" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher3d.dll"/>
-            <File Id="file.bin.deep_launcher_curl_dll.release" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-curl3.dll"/>
-            <File Id="file.bin.deep_launcher_curl_dll.debug" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-curl3d.dll"/>
-            <File Id="file.bin.deep_launcher_libxml2_dll.release" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-libxml2-3.dll"/>
-            <File Id="file.bin.deep_launcher_libxml2_dll.debug" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-libxml2-3d.dll"/>
-            <File Id="file.bin.deep_launcher_openssl_dll.release" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-openssl3.dll"/>
-            <File Id="file.bin.deep_launcher_openssl_dll.debug" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-openssl3d.dll"/>
-            <File Id="file.bin.deep_xml_dll.release" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-xml3.dll"/>
-            <File Id="file.bin.deep_xml_dll.debug" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-xml3d.dll"/>
+            <File Id="file.bin.deep_core_dll.release" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-core5.dll" KeyPath="yes"/>
+            <File Id="file.bin.deep_core_dll.debug" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-core5d.dll"/>
+            <File Id="file.bin.deep_cryptography_dll.release" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography5.dll"/>
+            <File Id="file.bin.deep_cryptography_dll.debug" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography5d.dll"/>
+            <File Id="file.bin.deep_cryptography_xml_dll.release" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography-xml5.dll"/>
+            <File Id="file.bin.deep_cryptography_xml_dll.debug" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography-xml5d.dll"/>
+            <File Id="file.bin.deep_launcher_dll.release" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher5.dll"/>
+            <File Id="file.bin.deep_launcher_dll.debug" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher5d.dll"/>
+            <File Id="file.bin.deep_launcher_curl_dll.release" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-curl5.dll"/>
+            <File Id="file.bin.deep_launcher_curl_dll.debug" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-curl5d.dll"/>
+            <File Id="file.bin.deep_launcher_libxml2_dll.release" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-libxml2-5.dll"/>
+            <File Id="file.bin.deep_launcher_libxml2_dll.debug" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-libxml2-5d.dll"/>
+            <File Id="file.bin.deep_launcher_openssl_dll.release" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-openssl5.dll"/>
+            <File Id="file.bin.deep_launcher_openssl_dll.debug" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-openssl5d.dll"/>
+            <File Id="file.bin.deep_xml_dll.release" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-xml5.dll"/>
+            <File Id="file.bin.deep_xml_dll.debug" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-xml5d.dll"/>
         </Component>
 
         <Component Directory="directory.lib" Id="component.implib" Guid="$(var.DEEP_BASE_COMPONENT_IMPLIB_GUID)">
@@ -481,36 +481,36 @@
             </RegistryKey>
         </Component>
 
-        <Component Directory="directory.appdata.symbols.deep_core3_dll" Id="component.symbols.deep_core3_dll" Guid="$(var.DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CORE3_DLL_GUID)">
-            <File Id="file.symbols.deep_core3_dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\SGPKG\symbols\deep-core3.dll\$(var.DEEP_BASE_SYMBOLS_ARCHITECTURE).json"/>
+        <Component Directory="directory.appdata.symbols.deep_core5_dll" Id="component.symbols.deep_core5_dll" Guid="$(var.DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CORE5_DLL_GUID)">
+            <File Id="file.symbols.deep_core5_dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\SGPKG\symbols\deep-core5.dll\$(var.DEEP_BASE_SYMBOLS_ARCHITECTURE).json"/>
         </Component>
 
-        <Component Directory="directory.appdata.symbols.deep_cryptoghaphy3_dll" Id="component.symbols.deep_cryptoghaphy3_dll" Guid="$(var.DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CRYPTOGRAPHY3_DLL_GUID)">
-            <File Id="file.symbols.deep_cryptography3_dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\SGPKG\symbols\deep-cryptography3.dll\$(var.DEEP_BASE_SYMBOLS_ARCHITECTURE).json"/>
+        <Component Directory="directory.appdata.symbols.deep_cryptoghaphy5_dll" Id="component.symbols.deep_cryptoghaphy5_dll" Guid="$(var.DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CRYPTOGRAPHY5_DLL_GUID)">
+            <File Id="file.symbols.deep_cryptography5_dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\SGPKG\symbols\deep-cryptography5.dll\$(var.DEEP_BASE_SYMBOLS_ARCHITECTURE).json"/>
         </Component>
 
-        <Component Directory="directory.appdata.symbols.deep_cryptoghaphy_xml3_dll" Id="component.symbols.deep_cryptoghaphy_xml3_dll" Guid="$(var.DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CRYPTOGRAPHY_XML3_DLL_GUID)">
-            <File Id="file.symbols.deep_cryptography_xml3_dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\SGPKG\symbols\deep-cryptography-xml3.dll\$(var.DEEP_BASE_SYMBOLS_ARCHITECTURE).json"/>
+        <Component Directory="directory.appdata.symbols.deep_cryptoghaphy_xml5_dll" Id="component.symbols.deep_cryptoghaphy_xml5_dll" Guid="$(var.DEEP_BASE_COMPONENT_SYMBOLS_DEEP_CRYPTOGRAPHY_XML5_DLL_GUID)">
+            <File Id="file.symbols.deep_cryptography_xml5_dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\SGPKG\symbols\deep-cryptography-xml5.dll\$(var.DEEP_BASE_SYMBOLS_ARCHITECTURE).json"/>
         </Component>
 
-        <Component Directory="directory.appdata.symbols.deep_launcher3_dll" Id="component.symbols.deep_launcher3_dll" Guid="$(var.DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER3_DLL_GUID)">
-            <File Id="file.symbols.deep_launcher3_dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\SGPKG\symbols\deep-launcher3.dll\$(var.DEEP_BASE_SYMBOLS_ARCHITECTURE).json"/>
+        <Component Directory="directory.appdata.symbols.deep_launcher5_dll" Id="component.symbols.deep_launcher5_dll" Guid="$(var.DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER5_DLL_GUID)">
+            <File Id="file.symbols.deep_launcher5_dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\SGPKG\symbols\deep-launcher5.dll\$(var.DEEP_BASE_SYMBOLS_ARCHITECTURE).json"/>
         </Component>
 
-        <Component Directory="directory.appdata.symbols.deep_launcher_curl3_dll" Id="component.symbols.deep_launcher_curl3_dll" Guid="$(var.DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_CURL3_DLL_GUID)">
-            <File Id="file.symbols.deep_launcher_curl3_dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\SGPKG\symbols\deep-launcher-curl3.dll\$(var.DEEP_BASE_SYMBOLS_ARCHITECTURE).json"/>
+        <Component Directory="directory.appdata.symbols.deep_launcher_curl5_dll" Id="component.symbols.deep_launcher_curl5_dll" Guid="$(var.DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_CURL5_DLL_GUID)">
+            <File Id="file.symbols.deep_launcher_curl5_dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\SGPKG\symbols\deep-launcher-curl5.dll\$(var.DEEP_BASE_SYMBOLS_ARCHITECTURE).json"/>
         </Component>
 
-        <Component Directory="directory.appdata.symbols.deep_launcher_libxml2_3_dll" Id="component.symbols.deep_launcher_libxml2_3_dll" Guid="$(var.DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_LIBXML2_3_DLL_GUID)">
-            <File Id="file.symbols.deep_launcher_libxml2_3_dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\SGPKG\symbols\deep-launcher-libxml2-3.dll\$(var.DEEP_BASE_SYMBOLS_ARCHITECTURE).json"/>
+        <Component Directory="directory.appdata.symbols.deep_launcher_libxml2_5_dll" Id="component.symbols.deep_launcher_libxml2_5_dll" Guid="$(var.DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_LIBXML2_5_DLL_GUID)">
+            <File Id="file.symbols.deep_launcher_libxml2_5_dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\SGPKG\symbols\deep-launcher-libxml2-5.dll\$(var.DEEP_BASE_SYMBOLS_ARCHITECTURE).json"/>
         </Component>
 
-        <Component Directory="directory.appdata.symbols.deep_launcher_openssl3_dll" Id="component.symbols.deep_launcher_openssl3_dll" Guid="$(var.DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_OPENSSL3_DLL_GUID)">
-            <File Id="file.symbols.deep_launcher_openssl3_dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\SGPKG\symbols\deep-launcher-openssl3.dll\$(var.DEEP_BASE_SYMBOLS_ARCHITECTURE).json"/>
+        <Component Directory="directory.appdata.symbols.deep_launcher_openssl5_dll" Id="component.symbols.deep_launcher_openssl5_dll" Guid="$(var.DEEP_BASE_COMPONENT_SYMBOLS_DEEP_LAUNCHER_OPENSSL5_DLL_GUID)">
+            <File Id="file.symbols.deep_launcher_openssl5_dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\SGPKG\symbols\deep-launcher-openssl5.dll\$(var.DEEP_BASE_SYMBOLS_ARCHITECTURE).json"/>
         </Component>
 
-        <Component Directory="directory.appdata.symbols.deep_xml3_dll" Id="component.symbols.deep_xml3_dll" Guid="$(var.DEEP_BASE_COMPONENT_SYMBOLS_DEEP_XML3_DLL_GUID)">
-            <File Id="file.symbols.deep_xml3_dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\SGPKG\symbols\deep-xml3.dll\$(var.DEEP_BASE_SYMBOLS_ARCHITECTURE).json"/>
+        <Component Directory="directory.appdata.symbols.deep_xml5_dll" Id="component.symbols.deep_xml5_dll" Guid="$(var.DEEP_BASE_COMPONENT_SYMBOLS_DEEP_XML5_DLL_GUID)">
+            <File Id="file.symbols.deep_xml5_dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\SGPKG\symbols\deep-xml5.dll\$(var.DEEP_BASE_SYMBOLS_ARCHITECTURE).json"/>
         </Component>
 
         <Feature Id="feature.main" Title="Arquivos de desenvolvimento da deep-base" Description="Arquivos que possibilitam o desenvolvimento de aplicações utilizando a deep-base" Absent="disallow" ConfigurableDirectory="TARGETDIR">
@@ -537,14 +537,14 @@
             <ComponentRef Id="component.headers.deep.xml.detail"/>
             <ComponentRef Id="component.headers.deep.xml.detail.libxml2"/>
             <ComponentRef Id="component.cmake"/>
-            <ComponentRef Id="component.symbols.deep_core3_dll"/>
-            <ComponentRef Id="component.symbols.deep_cryptoghaphy3_dll"/>
-            <ComponentRef Id="component.symbols.deep_cryptoghaphy_xml3_dll"/>
-            <ComponentRef Id="component.symbols.deep_launcher3_dll"/>
-            <ComponentRef Id="component.symbols.deep_launcher_curl3_dll"/>
-            <ComponentRef Id="component.symbols.deep_launcher_libxml2_3_dll"/>
-            <ComponentRef Id="component.symbols.deep_launcher_openssl3_dll"/>
-            <ComponentRef Id="component.symbols.deep_xml3_dll"/>
+            <ComponentRef Id="component.symbols.deep_core5_dll"/>
+            <ComponentRef Id="component.symbols.deep_cryptoghaphy5_dll"/>
+            <ComponentRef Id="component.symbols.deep_cryptoghaphy_xml5_dll"/>
+            <ComponentRef Id="component.symbols.deep_launcher5_dll"/>
+            <ComponentRef Id="component.symbols.deep_launcher_curl5_dll"/>
+            <ComponentRef Id="component.symbols.deep_launcher_libxml2_5_dll"/>
+            <ComponentRef Id="component.symbols.deep_launcher_openssl5_dll"/>
+            <ComponentRef Id="component.symbols.deep_xml5_dll"/>
         </Feature>
     </Product>
 </Wix>

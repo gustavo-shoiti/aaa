@@ -2,62 +2,62 @@
 
 <?if $(sys.BUILDARCH) = "x86" ?>
     <?define DEEP_BASE_PRODUCT_NAME = "deep-base-runtime (x86)" ?>
-    <?define DEEP_BASE_PRODUCT_ID = "90EBBEE0-966F-40C5-B266-B71C8D3A7879" ?>
+    <?define DEEP_BASE_PRODUCT_ID = "ACB3F475-3C8A-41C6-81D5-D9116E57F0EF" ?>
     <?define DEEP_BASE_UPGRADE_CODE = "1E4BA241-02AC-4FB2-8A9A-58BD5BDC18C9" ?>
     <?define DEEP_BASE_DEFAULT_TARGETDIR = "[ProgramFilesFolder][Manufacturer]\deep-base" ?>
     
     <?define DEEP_BASE_COMPONENT_SXS_DEEP_CORE_ID = "component.sxs.deep_core.x86" ?>
-    <?define DEEP_BASE_COMPONENT_SXS_DEEP_CORE_GUID = "C7FA2758-42FB-4A0B-9E58-F5DF1DDFE228" ?>
+    <?define DEEP_BASE_COMPONENT_SXS_DEEP_CORE_GUID = "D4E4DA7B-0F63-4EC4-99E0-EC4C0EECE4DF" ?>
 
     <?define DEEP_BASE_COMPONENT_SXS_DEEP_CRYPTOGRAPHY_ID = "component.sxs.deep_cryptography.x86" ?>
-    <?define DEEP_BASE_COMPONENT_SXS_DEEP_CRYPTOGRAPHY_GUID = "18999AC0-B859-454E-A256-0C5CE618FC4B" ?>
+    <?define DEEP_BASE_COMPONENT_SXS_DEEP_CRYPTOGRAPHY_GUID = "A4B96932-F695-494D-A690-0121F84B6995" ?>
 
     <?define DEEP_BASE_COMPONENT_SXS_DEEP_CRYPTOGRAPHY_XML_ID = "component.sxs.deep_cryptography_xml.x86" ?>
-    <?define DEEP_BASE_COMPONENT_SXS_DEEP_CRYPTOGRAPHY_XML_GUID = "8DEE7ECB-C49C-45F4-AC41-12889E015094" ?>
+    <?define DEEP_BASE_COMPONENT_SXS_DEEP_CRYPTOGRAPHY_XML_GUID = "0E67C6DA-8026-4F85-8E61-3004636EF2D4" ?>
 
     <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_ID = "component.sxs.deep_launcher.x86" ?>
-    <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_GUID = "BEA3F2D8-8560-4C65-A22D-0032E51530FF" ?>
+    <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_GUID = "B44E200D-0E3E-4AE2-9A13-57DD9BB9CBC7" ?>
 
     <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_CURL_ID = "component.sxs.deep_launcher_curl.x86" ?>
-    <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_CURL_GUID = "7AF32B41-752C-4F5C-9FF6-0ED7810D8A51" ?>
+    <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_CURL_GUID = "AD3F24AF-7673-4D78-A73B-97CA1B274751" ?>
 
     <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_LIBXML2_ID = "component.sxs.deep_launcher_libxml2.x86" ?>
-    <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_LIBXML2_GUID = "AB8F5D00-F69C-4CBF-9D2C-65D4FC664E2A" ?>
+    <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_LIBXML2_GUID = "1B52B315-6217-421D-870A-7D1EC4E56670" ?>
 
     <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_OPENSSL_ID = "component.sxs.deep_launcher_openssl.x86" ?>
-    <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_OPENSSL_GUID = "F7771E4F-877C-4AFE-A95D-64D0BA8D448D" ?>
+    <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_OPENSSL_GUID = "115452F3-C43E-4923-AF2A-DE714738A05F" ?>
 
     <?define DEEP_BASE_COMPONENT_SXS_DEEP_XML_ID = "component.sxs.deep_xml.x86" ?>
-    <?define DEEP_BASE_COMPONENT_SXS_DEEP_XML_GUID = "B33D1587-1694-47C0-93DC-7CE6B3275C5C" ?>
+    <?define DEEP_BASE_COMPONENT_SXS_DEEP_XML_GUID = "5CCFAC2B-6D16-42FE-9B5E-4F0ADEDCEA12" ?>
 <?elseif $(sys.BUILDARCH) = "x64" ?>
     <?define DEEP_BASE_PRODUCT_NAME = "deep-base-runtime (x64)" ?>
-    <?define DEEP_BASE_PRODUCT_ID = "3718B29D-805D-4E69-A909-676129AC14A9" ?>
+    <?define DEEP_BASE_PRODUCT_ID = "841837C7-C366-458A-90B1-CA48CAA3C834" ?>
     <?define DEEP_BASE_UPGRADE_CODE = "CEDFEB8D-7D47-4D8B-9D23-0F3DD8824423" ?>
     <?define DEEP_BASE_DEFAULT_TARGETDIR = "[ProgramFiles64Folder][Manufacturer]\deep-base" ?>
     
     <?define DEEP_BASE_COMPONENT_SXS_DEEP_CORE_ID = "component.sxs.deep_core.x86" ?>
-    <?define DEEP_BASE_COMPONENT_SXS_DEEP_CORE_GUID = "E15CC8F8-EC97-4EEF-8216-862BAAA70096" ?>
+    <?define DEEP_BASE_COMPONENT_SXS_DEEP_CORE_GUID = "668BD703-5408-4135-A847-DF10A1F1913E" ?>
 
     <?define DEEP_BASE_COMPONENT_SXS_DEEP_CRYPTOGRAPHY_ID = "component.sxs.deep_cryptography.x86" ?>
-    <?define DEEP_BASE_COMPONENT_SXS_DEEP_CRYPTOGRAPHY_GUID = "036ACD11-4104-4029-A737-1FD76A8286F1" ?>
+    <?define DEEP_BASE_COMPONENT_SXS_DEEP_CRYPTOGRAPHY_GUID = "46BEE3DE-EC74-48AC-A7DE-85D115F08C75" ?>
 
     <?define DEEP_BASE_COMPONENT_SXS_DEEP_CRYPTOGRAPHY_XML_ID = "component.sxs.deep_cryptography_xml.x86" ?>
-    <?define DEEP_BASE_COMPONENT_SXS_DEEP_CRYPTOGRAPHY_XML_GUID = "455F3EF6-5EAE-4284-88DA-B49B8FC36B35" ?>
+    <?define DEEP_BASE_COMPONENT_SXS_DEEP_CRYPTOGRAPHY_XML_GUID = "81F48790-1751-42A5-9AF8-8A444E77F730" ?>
 
     <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_ID = "component.sxs.deep_launcher.x86" ?>
-    <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_GUID = "3331FCDC-C359-4ACC-871C-8857818FECF5" ?>
+    <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_GUID = "14F5C127-27B0-4E32-BB8C-61D5CE491197" ?>
 
     <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_CURL_ID = "component.sxs.deep_launcher_curl.x86" ?>
-    <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_CURL_GUID = "E8973417-0316-46A8-B6EE-1C5539213BED" ?>
+    <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_CURL_GUID = "C220611C-EC12-4041-A275-EF574050E0D4" ?>
 
     <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_LIBXML2_ID = "component.sxs.deep_launcher_libxml2.x86" ?>
-    <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_LIBXML2_GUID = "D3DE7242-4C83-4327-B658-0DF072FD31FF" ?>
+    <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_LIBXML2_GUID = "08B494DC-EC7C-49B6-AF39-570D89493311" ?>
 
     <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_OPENSSL_ID = "component.sxs.deep_launcher_openssl.x86" ?>
-    <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_OPENSSL_GUID = "9984E024-C5BC-4970-88B6-8D906E4BC5C9" ?>
+    <?define DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_OPENSSL_GUID = "48C61593-18BB-4598-99A8-759AF1B04795" ?>
 
     <?define DEEP_BASE_COMPONENT_SXS_DEEP_XML_ID = "component.sxs.deep_xml.x86" ?>
-    <?define DEEP_BASE_COMPONENT_SXS_DEEP_XML_GUID = "AC6C6B38-7E0F-4E25-8AEE-2C1C54A36EE2" ?>
+    <?define DEEP_BASE_COMPONENT_SXS_DEEP_XML_GUID = "2EA3F6CF-9EE4-4C6A-8B2B-9BE53AEBF6A4" ?>
 <?else ?>
     <?error "Unknown architecture $(sys.BUILDARCH)"?>
 <?endif ?>
@@ -76,51 +76,51 @@
         <Property Id="WIXUI_INSTALLDIR" Value="TARGETDIR"/>
 
         <Component Directory="directory.bin" Id="$(var.DEEP_BASE_COMPONENT_SXS_DEEP_CORE_ID)" Guid="$(var.DEEP_BASE_COMPONENT_SXS_DEEP_CORE_GUID)">
-            <File Id="file.sxs.deep_core.dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-core3.dll" AssemblyManifest="file.sxs.deep_core.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
-            <File Id="file.sxs.deep_core.cat" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-core3.dll.cat" Vital="yes"/>
-            <File Id="file.sxs.deep_core.manifest" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-core3.dll.manifest" Vital="yes"/>
+            <File Id="file.sxs.deep_core.dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-core5.dll" AssemblyManifest="file.sxs.deep_core.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
+            <File Id="file.sxs.deep_core.cat" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-core5.dll.cat" Vital="yes"/>
+            <File Id="file.sxs.deep_core.manifest" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-core5.dll.manifest" Vital="yes"/>
         </Component>
 
         <Component Directory="directory.bin" Id="$(var.DEEP_BASE_COMPONENT_SXS_DEEP_CRYPTOGRAPHY_ID)" Guid="$(var.DEEP_BASE_COMPONENT_SXS_DEEP_CRYPTOGRAPHY_GUID)">
-            <File Id="file.sxs.deep_cryptography.dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography3.dll" AssemblyManifest="file.sxs.deep_cryptography.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
-            <File Id="file.sxs.deep_cryptography.cat" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography3.dll.cat" Vital="yes"/>
-            <File Id="file.sxs.deep_cryptography.manifest" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography3.dll.manifest" Vital="yes"/>
+            <File Id="file.sxs.deep_cryptography.dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography5.dll" AssemblyManifest="file.sxs.deep_cryptography.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
+            <File Id="file.sxs.deep_cryptography.cat" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography5.dll.cat" Vital="yes"/>
+            <File Id="file.sxs.deep_cryptography.manifest" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography5.dll.manifest" Vital="yes"/>
         </Component>
 
         <Component Directory="directory.bin" Id="$(var.DEEP_BASE_COMPONENT_SXS_DEEP_CRYPTOGRAPHY_XML_ID)" Guid="$(var.DEEP_BASE_COMPONENT_SXS_DEEP_CRYPTOGRAPHY_XML_GUID)">
-            <File Id="file.sxs.deep_cryptography_xml.dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography-xml3.dll" AssemblyManifest="file.sxs.deep_cryptography_xml.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
-            <File Id="file.sxs.deep_cryptography_xml.cat" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography-xml3.dll.cat" Vital="yes"/>
-            <File Id="file.sxs.deep_cryptography_xml.manifest" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography-xml3.dll.manifest" Vital="yes"/>
+            <File Id="file.sxs.deep_cryptography_xml.dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography-xml5.dll" AssemblyManifest="file.sxs.deep_cryptography_xml.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
+            <File Id="file.sxs.deep_cryptography_xml.cat" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography-xml5.dll.cat" Vital="yes"/>
+            <File Id="file.sxs.deep_cryptography_xml.manifest" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-cryptography-xml5.dll.manifest" Vital="yes"/>
         </Component>
 
         <Component Directory="directory.bin" Id="$(var.DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_ID)" Guid="$(var.DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_GUID)">
-            <File Id="file.sxs.deep_launcher.dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher3.dll" AssemblyManifest="file.sxs.deep_launcher.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
-            <File Id="file.sxs.deep_launcher.cat" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher3.dll.cat" Vital="yes"/>
-            <File Id="file.sxs.deep_launcher.manifest" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher3.dll.manifest" Vital="yes"/>
+            <File Id="file.sxs.deep_launcher.dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher5.dll" AssemblyManifest="file.sxs.deep_launcher.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
+            <File Id="file.sxs.deep_launcher.cat" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher5.dll.cat" Vital="yes"/>
+            <File Id="file.sxs.deep_launcher.manifest" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher5.dll.manifest" Vital="yes"/>
         </Component>
 
         <Component Directory="directory.bin" Id="$(var.DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_CURL_ID)" Guid="$(var.DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_CURL_GUID)">
-            <File Id="file.sxs.deep_launcher_curl.dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-curl3.dll" AssemblyManifest="file.sxs.deep_launcher_curl.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
-            <File Id="file.sxs.deep_launcher_curl.cat" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-curl3.dll.cat" Vital="yes"/>
-            <File Id="file.sxs.deep_launcher_curl.manifest" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-curl3.dll.manifest" Vital="yes"/>
+            <File Id="file.sxs.deep_launcher_curl.dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-curl5.dll" AssemblyManifest="file.sxs.deep_launcher_curl.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
+            <File Id="file.sxs.deep_launcher_curl.cat" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-curl5.dll.cat" Vital="yes"/>
+            <File Id="file.sxs.deep_launcher_curl.manifest" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-curl5.dll.manifest" Vital="yes"/>
         </Component>
 
         <Component Directory="directory.bin" Id="$(var.DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_LIBXML2_ID)" Guid="$(var.DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_LIBXML2_GUID)">
-            <File Id="file.sxs.deep_launcher_libxml2.dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-libxml2-3.dll" AssemblyManifest="file.sxs.deep_launcher_libxml2.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
-            <File Id="file.sxs.deep_launcher_libxml2.cat" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-libxml2-3.dll.cat" Vital="yes"/>
-            <File Id="file.sxs.deep_launcher_libxml2.manifest" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-libxml2-3.dll.manifest" Vital="yes"/>
+            <File Id="file.sxs.deep_launcher_libxml2.dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-libxml2-5.dll" AssemblyManifest="file.sxs.deep_launcher_libxml2.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
+            <File Id="file.sxs.deep_launcher_libxml2.cat" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-libxml2-5.dll.cat" Vital="yes"/>
+            <File Id="file.sxs.deep_launcher_libxml2.manifest" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-libxml2-5.dll.manifest" Vital="yes"/>
         </Component>
 
         <Component Directory="directory.bin" Id="$(var.DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_OPENSSL_ID)" Guid="$(var.DEEP_BASE_COMPONENT_SXS_DEEP_LAUNCHER_OPENSSL_GUID)">
-            <File Id="file.sxs.deep_launcher_openssl.dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-openssl3.dll" AssemblyManifest="file.sxs.deep_launcher_openssl.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
-            <File Id="file.sxs.deep_launcher_openssl.cat" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-openssl3.dll.cat" Vital="yes"/>
-            <File Id="file.sxs.deep_launcher_openssl.manifest" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-openssl3.dll.manifest" Vital="yes"/>
+            <File Id="file.sxs.deep_launcher_openssl.dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-openssl5.dll" AssemblyManifest="file.sxs.deep_launcher_openssl.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
+            <File Id="file.sxs.deep_launcher_openssl.cat" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-openssl5.dll.cat" Vital="yes"/>
+            <File Id="file.sxs.deep_launcher_openssl.manifest" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-launcher-openssl5.dll.manifest" Vital="yes"/>
         </Component>
 
         <Component Directory="directory.bin" Id="$(var.DEEP_BASE_COMPONENT_SXS_DEEP_XML_ID)" Guid="$(var.DEEP_BASE_COMPONENT_SXS_DEEP_XML_GUID)">
-            <File Id="file.sxs.deep_xml.dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-xml3.dll" AssemblyManifest="file.sxs.deep_xml.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
-            <File Id="file.sxs.deep_xml.cat" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-xml3.dll.cat" Vital="yes"/>
-            <File Id="file.sxs.deep_xml.manifest" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-xml3.dll.manifest" Vital="yes"/>
+            <File Id="file.sxs.deep_xml.dll" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-xml5.dll" AssemblyManifest="file.sxs.deep_xml.manifest" Assembly="win32" KeyPath="yes" Vital="yes"/>
+            <File Id="file.sxs.deep_xml.cat" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-xml5.dll.cat" Vital="yes"/>
+            <File Id="file.sxs.deep_xml.manifest" Source="$(var.SGPKG_INPUT_DIRECTORY)\bin\deep-xml5.dll.manifest" Vital="yes"/>
         </Component>
         
         <Feature Id="feature.main" Title="Bibliotecas deep-base" Description="Bibliotecas de tempo de execução da deep-base" Absent="disallow" ConfigurableDirectory="TARGETDIR">
