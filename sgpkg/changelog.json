@@ -2,6 +2,13 @@
     "source-package-name": "deep-base-src",
     "releases": [
         {
+            "version": "5.0.1",
+            "date": 1751031699,
+            "changes": [
+                "Corrigido escrita de finaliza\u00e7\u00e3o do XML"
+            ]
+        },
+        {
             "version": "5.0.0",
             "date": 1739475222,
             "changes": [
