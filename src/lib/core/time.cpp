@@ -1,7 +1,8 @@
 #include "deep/core/time.hpp"
 #include "deep/core/utility.hpp"
-#include "deep/core/utility.hpp"
 #include "deep/core/detail/datetime.hpp"
+
+#include <sstream>
 
 struct DEEPBASE_CORE_VISIBILITY_HIDDEN deep::core::time::pimpl_allocator_type
 {
@@ -223,44 +224,55 @@ deep::core::converter_status deep::core::chars_converter<deep::core::time>::make
     return deep::core::converter_status::success;
 }
 
-deep::core::converter_status deep::core::value_converter<deep::core::time>::make_value(deep::core::time &time, const char *str, std::size_t size)
+deep::core::converter_status deep::core::value_converter<deep::core::time>::make_value(deep::core::time &time, const char *str, std::size_t /*size*/)
 {
     /* 00:00:00.00000000 */
-    static const deep::core::time invalid_time{0, 0, 0};
 
-    if(size < 8 || size == 9 || str[2] != ':' || str[5] != ':' || (size > 8 && str[8] != '.')) {
-        time = invalid_time;
+    std::stringstream str2(str);
+    std::string token;
+
+    if (!std::getline(str2, token, ':'))
         return deep::core::converter_status::unsupported_argument;
-    }
 
-    int h;
     deep::core::converter_status cs;
-    cs = deep::core::from_chars(h, str, 2);
-    if (cs != deep::core::converter_status::success) {
-        time = invalid_time;
-        return cs;
-    }
 
-    unsigned m;
-    cs = deep::core::from_chars(m, &str[3], 2);
-    if (cs != deep::core::converter_status::success) {
-        time = invalid_time;
+    int h = 0;
+    cs = deep::core::from_chars(h, token.c_str(), token.size());
+    if (cs != deep::core::converter_status::success)
         return cs;
-    }
 
-    unsigned int s;
-    cs = deep::core::from_chars(s, &str[6], 2);
-    if (cs != deep::core::converter_status::success) {
-        time = invalid_time;
+    if (!std::getline(str2, token, ':') || token.size() > 2)
+        return deep::core::converter_status::unsupported_argument;
+
+    unsigned m = 0;
+    cs = deep::core::from_chars(m, token.c_str(), token.size());
+    if (cs != deep::core::converter_status::success)
         return cs;
-    }
 
-    unsigned int ms = 0;
-    if(size > 8) {
-        cs = deep::core::from_chars(ms, &str[9], size - 9);
-        if (cs != deep::core::converter_status::success) {
-            time = invalid_time;
+    if (m > 59)
+        return deep::core::converter_status::unsupported_argument;
+
+    unsigned int s = 0, ms = 0;
+
+    if (std::getline(str2, token, '.')) {
+
+        if (token.size() > 2)
+            return deep::core::converter_status::unsupported_argument;
+
+        cs = deep::core::from_chars(s, token.c_str(), token.size());
+        if (cs != deep::core::converter_status::success)
             return cs;
+
+        if (s > 59)
+            return deep::core::converter_status::unsupported_argument;
+
+        if (std::getline(str2, token, '.')) {
+            if (token.size() > 8)
+                return deep::core::converter_status::unsupported_argument;
+
+            cs = deep::core::from_chars(ms, token.c_str(), token.size());
+            if (cs != deep::core::converter_status::success)
+                return cs;
         }
     }
 
