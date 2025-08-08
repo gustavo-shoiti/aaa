@@ -19,3 +19,17 @@ TEST(DateTest, DMYConstructorWorksCorrectly)
     EXPECT_EQ(4, d.get_month());
     EXPECT_EQ(2020, d.get_year());
 }
+
+TEST(DateTest, WrongDate)
+{
+    deep::core::date d(33, 01, 2020);
+
+    EXPECT_TRUE(2 == d.get_day());
+    EXPECT_TRUE(02 == d.get_month());
+    EXPECT_TRUE(2020 == d.get_year());
+
+    d.set_month(13);
+    EXPECT_TRUE(2 == d.get_day());
+    EXPECT_TRUE(01 == d.get_month());
+    EXPECT_TRUE(2021 == d.get_year());
+}
